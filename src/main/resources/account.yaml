@@ -1,0 +1,203 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "account"
+  description: "Manage users and their informations"
+paths:
+  /user/{userId}/passwordReset:
+    post:
+      tags:
+      - "account"
+      summary: "Create a request for password reset"
+      description: ""
+      operationId: "createPasswordReset"
+      parameters:
+      - in: "path"
+        name: "userId"
+        description: "User id to create a password reset on"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PasswordReset"
+        400:
+          description: "Invalid ID supplied"
+        404:
+          description: "User not found"
+    patch:
+      tags:
+      - "account"
+      summary: "Create a request for password reset"
+      description: ""
+      operationId: "confirmPasswordReset"
+      requestBody:
+        description: "Password reset updated"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PasswordReset"
+      parameters:
+      - in: "path"
+        name: "userId"
+        description: "User id to modify a password reset on"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PasswordReset"
+        400:
+          description: "Invalid ID supplied"
+        404:
+          description: "User not found"
+components:
+  schemas:
+    PasswordReset:
+      type: "object"
+      properties:
+        token:
+          type: "string"
+          description: "Token generated to protect/confirm a password reset"
+        newPassword:
+          type: "string"
+          description: "New password to apply on the user"
+          
+    SecurityRole:
+      type: "object"
+      properties:
+        readableName:
+          type: "string"
+        machineName:
+          $ref: "#/components/schemas/ClientRole"
+          
+    Address:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        street:
+          type: "string"
+        city:
+          type: "string"
+        zipCode:
+          type: "string"
+              
+    Client:
+      type: "object"
+      properties:
+        role:
+          $ref: "#/components/schemas/SecurityRole"
+        pharmacyName:
+          type: "string"
+        soletrader:
+          type: "boolean"
+        firstname:
+          type: "string"
+        lastname:
+          type: "string"
+        birthdate:
+          type: "number"
+          description: "Date of birth"
+        email:
+          type: "string"
+        password:
+          type: "string"
+        phone:
+          type: "string"
+        fax:
+          type: "string"
+        pharmacyAddress:
+          $ref: "#/components/schemas/Address"
+        turnover:
+          type: "string"
+        numberEmployees:
+          type: "string"
+        location:
+          type: "string"
+        finess:
+          type: "string"
+        managementSoftware:
+          type: "string"
+        pharmacyGroup:
+          type: "string"
+        pollQuestion:
+          type: "string"
+        cipPharma:
+          type: "string"
+        shippingAddress:
+          $ref: "#/components/schemas/Address"
+        intercommunityVAT:
+          type: "string"
+        siret:
+          type: "string"
+        identity:
+          type: "string"
+          description: "REST API URL to retrieve the document"
+        organizationStatus:
+          type: "string"
+          description: "REST API URL to retrieve the document"
+        kbis:
+          type: "string"
+          description: "REST API URL to retrieve the document"
+        shareHolder:
+          type: "string"
+          description: "REST API URL to retrieve the document"
+        lastLogin:
+          type: "number"
+          description: "Last login date"
+        cgvAccepted:
+          type: "boolean"
+        mandatAccepted:
+          type: "boolean"
+        comment:
+          type: "string"
+        statusLogs:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ClientStatusLog"
+ 
+    ClientStatusLog:
+      type: "object"
+      properties:
+        status:
+          $ref: "#/components/schemas/ClientRole"
+          
+    ClientRole:
+      type: "string"
+      description: ""
+      enum:
+      - subscription_in_progress
+      - waiting
+      - test
+      - seller_buyer
+      - buyer
+      - unpaid
+      - litigation
+      - archived
+      - hollidays
+      - blocked
+      - administrator
+      - laboratory 
