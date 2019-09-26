@@ -1,0 +1,71 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "pharmaide"
+  description: "Help users to manage their ads/cart according to their stocks"
+paths:
+  /stock:
+    get:
+      tags:
+      - "pharmaide"
+      summary: "Request all product in stock"
+      description: ""
+      operationId: "getStocks"
+      parameters:
+      - in: "header"
+        name: "authorization"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "number"
+        description: "Number of notifications"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 10.0
+          minimum: 1.0
+          format: "int64"
+      - in: "query"
+        name: "page"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 10.0
+          minimum: 1.0
+          format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Product"
+        400:
+          description: "Invalid ID supplied"
+        403:
+          description: "Access denied"
+        405:
+          description: "User not found"
+components:
+  schemas:
+    Product:
+      type: "object"
+      properties:
+        reference:
+          type: "string"
+          description: ""
