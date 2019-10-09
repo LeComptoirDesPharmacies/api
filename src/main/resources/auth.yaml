@@ -22,8 +22,6 @@ paths:
       summary: "Create a new session"
       description: ""
       operationId: "login"
-      x-restrict:
-      - ADMINISTRATOR
       requestBody:
         description: "Credentials to use in order to create the session"
         required: true
@@ -54,6 +52,8 @@ paths:
       summary: "Delete an existing session"
       description: ""
       operationId: "logout"
+      x-restrict:
+        - ADMINISTRATOR
       parameters:
       - in: "header"
         name: "authorization"
