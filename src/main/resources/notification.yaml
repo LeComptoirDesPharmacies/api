@@ -1,6 +1,6 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/v1'
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
