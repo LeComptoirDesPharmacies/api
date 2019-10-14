@@ -22,6 +22,9 @@ paths:
       summary: "Request all product in stock"
       description: ""
       operationId: "getStocks"
+      x-restrict:
+        - ADMINISTRATOR
+        - SELLER_BUYER
       parameters:
       - in: "header"
         name: "authorization"
@@ -30,7 +33,7 @@ paths:
           type: "string"
       - in: "query"
         name: "number"
-        description: "Number of notifications"
+        description: "Number of products"
         required: false
         schema:
           type: "integer"
@@ -60,7 +63,7 @@ paths:
         403:
           description: "Access denied"
         405:
-          description: "User not found"
+          description: "Product not found"
 components:
   schemas:
     Product:

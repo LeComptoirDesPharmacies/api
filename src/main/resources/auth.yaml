@@ -45,28 +45,19 @@ paths:
         405:
           description: "Invalid input"
           
-  /session/{sessionId}:
+  /session/logout:
     delete:
       tags:
       - "auth"
       summary: "Delete an existing session"
       description: ""
       operationId: "logout"
-      x-restrict:
-        - ADMINISTRATOR
       parameters:
       - in: "header"
         name: "authorization"
-        required: false
-        schema:
-          type: "string"
-      - in: "path"
-        name: "sessionId"
-        description: "Session id to delete"
         required: true
         schema:
-          type: "integer"
-          format: "int64"
+          type: "string"
       responses:
         400:
           description: "Invalid ID supplied"
