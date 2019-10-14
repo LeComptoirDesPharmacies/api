@@ -52,12 +52,6 @@ paths:
       summary: "Delete an existing session"
       description: ""
       operationId: "logout"
-      parameters:
-      - in: "header"
-        name: "authorization"
-        required: true
-        schema:
-          type: "string"
       responses:
         400:
           description: "Invalid ID supplied"
