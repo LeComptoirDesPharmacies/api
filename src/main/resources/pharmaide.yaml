@@ -16,18 +16,20 @@ tags:
   description: "Help users to manage their ads/cart according to their stocks"
 paths:
   /stock:
-    get:
+    post:
       tags:
       - "pharmaide"
       summary: "Request all product in stock"
       description: ""
-      operationId: "getStocks"
+      operationId: "getStock"
       x-restrict:
         - ADMINISTRATOR
         - SELLER_BUYER
+        - BUYER
+        - LABORATORY
       parameters:
-      - in: "header"
-        name: "authorization"
+      - in: "query"
+        name: "filter"
         required: false
         schema:
           type: "string"
@@ -37,7 +39,7 @@ paths:
         required: false
         schema:
           type: "integer"
-          maximum: 10.0
+          maximum: 50.0
           minimum: 1.0
           format: "int64"
       - in: "query"
@@ -46,9 +48,8 @@ paths:
         required: false
         schema:
           type: "integer"
-          maximum: 10.0
-          minimum: 1.0
           format: "int64"
+          minimum: 0
       responses:
         200:
           description: "successful operation"
@@ -57,7 +58,107 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/Product"
+                  $ref: "#/components/schemas/StockProduct"
+        400:
+          description: "Invalid ID supplied"
+        403:
+          description: "Access denied"
+        405:
+          description: "Product not found"
+  /overstock:
+    post:
+      tags:
+      - "pharmaide"
+      summary: "Request all product in overstock"
+      description: ""
+      operationId: "getOverStock"
+      x-restrict:
+        - ADMINISTRATOR
+        - SELLER_BUYER
+        - BUYER
+        - LABORATORY
+      parameters:
+      - in: "query"
+        name: "filter"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "number"
+        description: "Number of products"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 50.0
+          minimum: 1.0
+          format: "int64"
+      - in: "query"
+        name: "page"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/OverstockProduct"
+        400:
+          description: "Invalid ID supplied"
+        403:
+          description: "Access denied"
+        405:
+          description: "Product not found"
+  /unsold:
+    post:
+      tags:
+      - "pharmaide"
+      summary: "Request all product unsold"
+      description: ""
+      operationId: "getUnsold"
+      x-restrict:
+        - ADMINISTRATOR
+        - SELLER_BUYER
+        - BUYER
+        - LABORATORY
+      parameters:
+      - in: "query"
+        name: "filter"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "number"
+        description: "Number of products"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 50.0
+          minimum: 1.0
+          format: "int64"
+      - in: "query"
+        name: "page"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/UnsoldProduct"
         400:
           description: "Invalid ID supplied"
         403:
@@ -66,9 +167,59 @@ paths:
           description: "Product not found"
 components:
   schemas:
-    Product:
+    Ad:
       type: "object"
       properties:
+        adId:
+          type: "integer"
+          description: ""
         reference:
           type: "string"
           description: ""
+    ProductOffisante:
+      type: "object"
+      properties:
+        offisanteId:
+          type: "integer"
+          description: ""
+        cip7:
+          type: "string"
+          description: ""
+        code13:
+          type: "string"
+          description: ""
+        quantity:
+          type: "integer"
+          description: ""
+        type:
+          type: "string"
+          description: ""
+        ads:
+          $ref: "#/components/schemas/Ad"
+    StockProduct:
+      allOf:
+        - $ref: '#/components/schemas/ProductOffisante'
+        - type: object
+          required:
+            - rootCause
+          properties:
+            rootCause:
+              type: string
+    OverstockProduct:
+      allOf:
+        - $ref: '#/components/schemas/ProductOffisante'
+        - type: object
+          required:
+            - rootCause
+          properties:
+            rootCause:
+              type: string
+    UnsoldProduct:
+      allOf:
+        - $ref: '#/components/schemas/ProductOffisante'
+        - type: object
+          required:
+            - rootCause
+          properties:
+            rootCause:
+              type: string
