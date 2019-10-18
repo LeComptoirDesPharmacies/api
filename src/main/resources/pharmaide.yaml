@@ -172,54 +172,60 @@ components:
       properties:
         adId:
           type: "integer"
+          format: "int64"
           description: ""
         reference:
           type: "string"
           description: ""
     ProductOffisante:
       type: "object"
+      required:
+        - offisanteId
+        - product_type
       properties:
         offisanteId:
           type: "integer"
-          description: ""
+          format: "int64"
+          description: "Id offisante product"
+        product_type:
+          type: string
+          description: "type d'objet"
         cip7:
           type: "string"
-          description: ""
+          description: "cip7"
         code13:
           type: "string"
-          description: ""
+          description: "cip13"
         quantity:
           type: "integer"
-          description: ""
-        type:
-          type: "string"
-          description: ""
+          description: "stock available"
         ads:
-          $ref: "#/components/schemas/Ad"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Ad"
+      discriminator:
+        propertyName: product_type
     StockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: object
-          required:
-            - rootCause
           properties:
-            rootCause:
-              type: string
+            type:
+              enum:
+                - stock
     OverstockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: object
-          required:
-            - rootCause
           properties:
-            rootCause:
-              type: string
+            type:
+              enum:
+                - overstock
     UnsoldProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: object
-          required:
-            - rootCause
           properties:
-            rootCause:
-              type: string
+            type:
+              enum:
+                - unsold
