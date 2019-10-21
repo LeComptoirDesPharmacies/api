@@ -53,10 +53,11 @@ paths:
       description: ""
       operationId: "logout"
       x-restrict:
-        - ADMINISTRATOR
-        - SELLER_BUYER
-        - BUYER
-        - LABORATORY
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
       responses:
         400:
           description: "Invalid ID supplied"

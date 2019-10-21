@@ -23,10 +23,11 @@ paths:
       description: ""
       operationId: "getStock"
       x-restrict:
-        - ADMINISTRATOR
-        - SELLER_BUYER
-        - BUYER
-        - LABORATORY
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
       parameters:
       - in: "query"
         name: "filter"
@@ -73,10 +74,11 @@ paths:
       description: ""
       operationId: "getOverStock"
       x-restrict:
-        - ADMINISTRATOR
-        - SELLER_BUYER
-        - BUYER
-        - LABORATORY
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
       parameters:
       - in: "query"
         name: "filter"
@@ -123,10 +125,11 @@ paths:
       description: ""
       operationId: "getUnsold"
       x-restrict:
-        - ADMINISTRATOR
-        - SELLER_BUYER
-        - BUYER
-        - LABORATORY
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
       parameters:
       - in: "query"
         name: "filter"
