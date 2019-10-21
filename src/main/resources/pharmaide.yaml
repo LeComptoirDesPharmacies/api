@@ -179,26 +179,35 @@ components:
           description: ""
     ProductOffisante:
       type: "object"
-      required:
-        - offisanteId
-        - product_type
       properties:
         offisanteId:
           type: "integer"
           format: "int64"
           description: "Id offisante product"
-        product_type:
-          type: string
-          description: "type d'objet"
+        productId:
+          type: "integer"
+          format: "int64"
+        clientId:
+          type: "integer"
+          format: "int64"
         cip7:
           type: "string"
           description: "cip7"
         code13:
           type: "string"
           description: "cip13"
+        label:
+          type: "string"
+          description: "cip7"
         quantity:
           type: "integer"
           description: "stock available"
+        unitPrice:
+          type: "number"
+          format: "float"
+        time:
+          type: "integer"
+          format: "int64"
         ads:
           type: "array"
           items:
@@ -208,24 +217,25 @@ components:
     StockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
-        - type: object
+        - type: "object"
           properties:
-            type:
-              enum:
-                - stock
+            lastVATRate:
+              type: "number"
+              format: "float"
+            productType:
+              type: "string"
     OverstockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
-        - type: object
+        - type: "object"
           properties:
-            type:
-              enum:
-                - overstock
+            forecast:
+              type: "integer"
     UnsoldProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
-        - type: object
+        - type: "object"
           properties:
-            type:
-              enum:
-                - unsold
+            lastSale:
+              type: "string"
+              format: "date"
