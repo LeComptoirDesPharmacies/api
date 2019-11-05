@@ -22,12 +22,15 @@ paths:
       summary: "Request all notifications"
       description: ""
       operationId: "getNotifications"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
       parameters:
-      - in: "header"
-        name: "authorization"
-        required: false
-        schema:
-          type: "string"
       - in: "query"
         name: "number"
         description: "Number of notifications"
@@ -177,3 +180,9 @@ components:
     
     MutlipleOrderNotificationSending:
       type: "object"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

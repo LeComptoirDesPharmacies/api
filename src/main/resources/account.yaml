@@ -200,4 +200,10 @@ components:
       - hollidays
       - blocked
       - administrator
-      - laboratory 
+      - laboratory
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

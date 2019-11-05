@@ -52,6 +52,8 @@ paths:
       summary: "Delete an existing session"
       description: ""
       operationId: "logout"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -74,3 +76,9 @@ components:
         password:
           type: "string"
           description: "User password"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

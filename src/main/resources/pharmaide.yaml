@@ -16,12 +16,14 @@ tags:
   description: "Help users to manage their ads/cart according to their stocks"
 paths:
   /stock:
-    post:
+    get:
       tags:
       - "pharmaide"
       summary: "Request all product in stock"
       description: ""
       operationId: "getStock"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -67,12 +69,14 @@ paths:
         405:
           description: "Product not found"
   /overstock:
-    post:
+    get:
       tags:
       - "pharmaide"
       summary: "Request all product in overstock"
       description: ""
       operationId: "getOverStock"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -118,12 +122,14 @@ paths:
         405:
           description: "Product not found"
   /unsold:
-    post:
+    get:
       tags:
       - "pharmaide"
       summary: "Request all product unsold"
       description: ""
       operationId: "getUnsold"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -242,3 +248,9 @@ components:
             lastSale:
               type: "string"
               format: "date"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
