@@ -4,7 +4,7 @@ servers:
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
-  title: "LCDP REST API"
+  title: "pharmaide-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
     email: "contact@lecomptoirdespharmacies.fr"
