@@ -4,7 +4,7 @@ servers:
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
-  title: "monolith-service"
+  title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
     email: "contact@lecomptoirdespharmacies.fr"
