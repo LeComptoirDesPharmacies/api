@@ -4,7 +4,7 @@ servers:
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
-  title: "LCDP REST API"
+  title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
     email: "contact@lecomptoirdespharmacies.fr"
@@ -15,72 +15,102 @@ tags:
 - name: "account"
   description: "Manage users and their informations"
 paths:
-  /user/{userId}/passwordReset:
+  /account/details:
+    get:
+      tags:
+      - "account"
+      summary: "Retrieve user details"
+      description: ""
+      operationId: "getUserDetails"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDetails"
+        400:
+          description: "Invalid ID supplied"
+        404:
+          description: "User not found"
+
+  /account/password:
     post:
       tags:
       - "account"
       summary: "Create a request for password reset"
       description: ""
       operationId: "createPasswordReset"
-      parameters:
-      - in: "path"
-        name: "userId"
-        description: "User id to create a password reset on"
+      requestBody:
+        description: ""
         required: true
-        schema:
-          type: "integer"
-          format: "int64"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PasswordResetCreationParameters"
       responses:
-        200:
+        202:
           description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PasswordReset"
-        400:
-          description: "Invalid ID supplied"
         404:
           description: "User not found"
     patch:
       tags:
       - "account"
-      summary: "Create a request for password reset"
+      summary: "Complete a request for password reset"
       description: ""
-      operationId: "confirmPasswordReset"
+      operationId: "completePasswordReset"
+      parameters:
+      - in: "query"
+        name: "token"
+        description: "Token used to confirm that user is the good one"
+        schema:
+          type: "integer"
+          format: "int64"
       requestBody:
-        description: "Password reset updated"
+        description: "Password Reset updated"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PasswordReset"
-      parameters:
-      - in: "path"
-        name: "userId"
-        description: "User id to modify a password reset on"
-        required: true
-        schema:
-          type: "integer"
-          format: "int64"
+              $ref: "#/components/schemas/PasswordResetCompletionParameters"
       responses:
-        200:
+        204:
           description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PasswordReset"
-        400:
-          description: "Invalid ID supplied"
         404:
-          description: "User not found"
+          description: "Password Reset not found"
 components:
   schemas:
-    PasswordReset:
+    UserDetails:
       type: "object"
       properties:
-        token:
+        firstname:
           type: "string"
-          description: "Token generated to protect/confirm a password reset"
+          description: "User firstname"
+        lastname:
+          type: "string"
+          description: "User lastname"
+        email:
+          type: "string"
+          description: "User email"
+
+    PasswordResetCreationParameters:
+      type: "object"
+      properties:
+        email:
+          type: "string"
+          description: "Email to which send the mail to renew password"
+
+    PasswordResetCompletionParameters:
+      type: "object"
+      properties:
         newPassword:
           type: "string"
           description: "New password to apply on the user"
