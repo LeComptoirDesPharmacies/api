@@ -109,6 +109,9 @@ components:
         password:
           type: "string"
           description: "User password"
+        duration:
+          type: "integer"
+          description: "Duration in hours (only applicable for administrators)"
 
   securitySchemes:
     bearerAuth:
