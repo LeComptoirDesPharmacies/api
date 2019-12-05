@@ -1,0 +1,30 @@
+components:
+  schemas:
+    # Schema for error response body
+    RestError:
+      type: object
+      properties:
+        code:
+          type: string
+          description: >
+            Unique code to identify an error :
+            * `CODE_001` - Login failed
+            * `CODE_002` - UNUSED
+          enum:
+            - CODE_001
+        message:
+          type: string
+      required:
+        - code
+        - message
+
+  HttpLink:
+    description: A base type of objects representing links to resources.
+    type: object
+    properties:
+      href:
+        description: Any URI that is using http or https protocol
+        type: string
+        format: uri
+    required:
+      - href
