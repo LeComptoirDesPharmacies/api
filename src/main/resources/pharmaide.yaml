@@ -29,7 +29,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
-          - LABORATORY
       parameters:
       - in: "query"
         name: "filter"
@@ -82,7 +81,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
-          - LABORATORY
       parameters:
       - in: "query"
         name: "filter"
@@ -135,7 +133,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
-          - LABORATORY
       parameters:
       - in: "query"
         name: "filter"
