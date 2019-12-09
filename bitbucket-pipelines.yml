@@ -11,16 +11,7 @@ pipelines:
             # build and deploy jar
             - mvn deploy
   branches:
-    develop:
-      - step:
-          caches:
-            - maven
-          name: Build & Deploy the LCDP API
-          script:
-            # build and deploy jar
-            - mvn deploy
-  branches:
-    evolution/*:
+    '{develop,feature/*}':
       - step:
           caches:
             - maven
