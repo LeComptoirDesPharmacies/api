@@ -1,6 +1,8 @@
 openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -37,9 +39,15 @@ paths:
               schema:
                 type: "string"
                 description: "Session token to use for future call"
+        401:
+          description: "Unauthorized"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         405:
           description: "Invalid input"
-          
+
   /session/{token}:
     put:
       tags:
