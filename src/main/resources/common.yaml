@@ -10,8 +10,11 @@ components:
             Unique code to identify an error :
             * `CODE_001` - Login failed
             * `CODE_002` - UNUSED
+            * `CODE_003` - Cannot renew token
           enum:
             - CODE_001
+            - CODE_002
+            - CODE_003
         message:
           type: string
       required:
