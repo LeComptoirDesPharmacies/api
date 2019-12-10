@@ -1,3 +1,6 @@
+# Auth Based on OAuth 2.0
+# https://tools.ietf.org/html/rfc6749
+
 openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
@@ -17,7 +20,7 @@ tags:
 - name: "auth"
   description: "Authentication/Authorization of users"
 paths:
-  /session:
+  /login:
     post:
       tags:
       - "auth"
@@ -60,12 +63,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - LABORATORY
+          - TEST
       parameters:
       - in: "path"
-        name: "token"
-        description: "Session token to delete"
+        name: "refreshToken"
+        description: "Refresh token who permit renew"
         required: true
         schema:
           type: "string"
@@ -75,7 +78,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Token"
+                $ref: "#/components/schemas/Session"
         405:
           description: "Invalid input"
     delete:
@@ -94,8 +97,8 @@ paths:
           - LABORATORY
       parameters:
       - in: "path"
-        name: "token"
-        description: "Session token to delete"
+        name: "refreshToken"
+        description: "Refresh token to delete"
         required: true
         schema:
           type: "string"
