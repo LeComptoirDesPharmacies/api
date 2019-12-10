@@ -37,7 +37,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Token"
+                $ref: "#/components/schemas/Session"
         401:
           description: "Unauthorized"
           content:
@@ -120,18 +120,23 @@ components:
           type: "integer"
           description: "Duration in hours (only applicable for administrators)"
 
-    Token:
+    Session:
       type: "object"
       properties:
         accessToken:
-          type: "string"
-          description: "Session token to use for future call"
+          $ref: "#/components/schemas/Token"
         refreshToken:
+          $ref: "#/components/schemas/Token"
+
+    Token:
+      type: "object"
+      properties:
+        value:
           type: "string"
-          description: "Token who permit user to renew his access token"
-        accessExpiration:
-          type: "date-time"
-          description: "Expiration date time of the access token"
+          description: "Value of the token to use for future call"
+        expiresIn:
+          type: "integer"
+          description: "Expiration in seconds"
 
   securitySchemes:
     bearerAuth:
