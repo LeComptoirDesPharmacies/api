@@ -20,7 +20,7 @@ tags:
 - name: "auth"
   description: "Authentication/Authorization of users"
 paths:
-  /login:
+  /token:
     post:
       tags:
       - "auth"
@@ -33,7 +33,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Credential"
+              $ref: "#/components/schemas/Authentication"
+            example:
+              password:
+                login: "example@example.fr"
+                password: "mymagicpassword"
+                grantType: "password"
+              refreshToken:
+                refreshToken: "mymagictoken"
+                grantType: "refresh_token"
       responses:
         200:
           description: "Session created"
@@ -50,67 +58,33 @@ paths:
         405:
           description: "Invalid input"
 
-  /session/{token}:
-    put:
-      tags:
-      - "auth"
-      summary: "Renew a session"
-      description: ""
-      operationId: "renew"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      parameters:
-      - in: "path"
-        name: "refreshToken"
-        description: "Refresh token who permit renew"
-        required: true
-        schema:
-          type: "string"
-      responses:
-        200:
-          description: "Session renew"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Session"
-        405:
-          description: "Invalid input"
     delete:
       tags:
-      - "auth"
+        - "auth"
       summary: "Delete an existing session"
       description: ""
       operationId: "logout"
       security:
         - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - LABORATORY
       parameters:
-      - in: "path"
-        name: "refreshToken"
-        description: "Refresh token to delete"
-        required: true
-        schema:
-          type: "string"
+        - in: "path"
+          name: "refreshToken"
+          description: "Refresh token to delete"
+          required: true
+          schema:
+            type: "string"
       responses:
         400:
           description: "Invalid ID supplied"
         404:
           description: "User not found"
+
 components:
   schemas:
-
-    Credential:
+    # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
+    # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
+    # Et le serveur devra implémenter la validation des champs
+    Authentication:
       type: "object"
       properties:
         login:
@@ -119,27 +93,31 @@ components:
         password:
           type: "string"
           description: "User password"
-        duration:
-          type: "integer"
-          description: "Duration in hours (only applicable for administrators)"
+        refreshToken:
+          type: "string"
+        grantType:
+          type: "string"
+          description: "Action allowed by the request"
+          pattern: "^(password|refresh_token)$"
+      required:
+        - grantType
 
     Session:
       type: "object"
       properties:
         accessToken:
-          $ref: "#/components/schemas/Token"
-        refreshToken:
-          $ref: "#/components/schemas/Token"
-
-    Token:
-      type: "object"
-      properties:
-        value:
           type: "string"
-          description: "Value of the token to use for future call"
-        expiresIn:
+          description: "Access Token who permit the user to connect"
+        refreshToken:
+          type: "string"
+          description: "Refresh Token who permit the user to renew his token"
+        expiredIn:
           type: "integer"
-          description: "Expiration in seconds"
+          description: "Expiration of access token in seconds"
+      required:
+        - accessToken
+        - refreshToken
+        - expiredIn
 
   securitySchemes:
     bearerAuth:
