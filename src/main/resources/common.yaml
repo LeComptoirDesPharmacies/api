@@ -5,16 +5,20 @@ components:
       type: object
       properties:
         code:
-          type: string
+          type: "string"
           description: >
             Unique code to identify an error :
-            * `CODE_001` - Login failed
-            * `CODE_002` - UNUSED
-            * `CODE_003` - Cannot renew token
+            * `CODE000` - Internal Server error
+            * `CODE001` - Login failed
+            * `CODE002` - UNUSED
+            * `CODE003` - Cannot renew token
+            * `CODE004` - Bad request
           enum:
-            - CODE_001
-            - CODE_002
-            - CODE_003
+          - CODE000
+          - CODE001
+          - CODE002
+          - CODE003
+          - CODE004
         message:
           type: string
       required:

@@ -35,13 +35,9 @@ paths:
             schema:
               $ref: "#/components/schemas/Authentication"
             example:
-              password:
-                login: "example@example.fr"
-                password: "mymagicpassword"
-                grantType: "password"
-              refreshToken:
-                refreshToken: "mymagictoken"
-                grantType: "refresh_token"
+              login: "example@example.fr"
+              password: "mymagicpassword"
+              grantType: "password"
       responses:
         200:
           description: "Session created"
@@ -49,14 +45,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Session"
-        401:
-          description: "Unauthorized"
+        4XX:
+          description: "Client error"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        405:
-          description: "Invalid input"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
     delete:
       tags:
@@ -74,10 +74,18 @@ paths:
           schema:
             type: "string"
       responses:
-        400:
-          description: "Invalid ID supplied"
-        404:
-          description: "User not found"
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
   schemas:
@@ -87,20 +95,41 @@ components:
     Authentication:
       type: "object"
       properties:
-        login:
-          type: "string"
-          description: "User e-mail"
-        password:
-          type: "string"
-          description: "User password"
-        refreshToken:
-          type: "string"
         grantType:
           type: "string"
           description: "Action allowed by the request"
           pattern: "^(password|refresh_token)$"
       required:
         - grantType
+      discriminator:
+        propertyName: grantType
+        mapping:
+          password: '#/components/schemas/Login'
+          refresh_token: '#/components/schemas/RefreshSession'
+    Login:
+      allOf:
+        - $ref: '#/components/schemas/Authentication'
+        - type: "object"
+          properties:
+            login:
+              type: "string"
+              description: "User e-mail"
+            password:
+              type: "string"
+              description: "User password"
+          required:
+            - login
+            - password
+
+    RefreshSession:
+      allOf:
+        - $ref: '#/components/schemas/Authentication'
+        - type: "object"
+          properties:
+            refreshToken:
+              type: "string"
+          required:
+            - refreshToken
 
     Session:
       type: "object"
