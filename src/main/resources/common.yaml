@@ -5,22 +5,36 @@ components:
       type: object
       properties:
         code:
-          type: "string"
+          type: string
           description: >
             Unique code to identify an error :
-            * `CODE000` - Internal Server error
+            * `CODE000` - Internal server error
             * `CODE001` - Login failed
-            * `CODE002` - UNUSED
-            * `CODE003` - Cannot renew token
-            * `CODE004` - Bad request
+            * `CODE002` - Cannot renew token
+            * `CODE003` - Bad request
           enum:
-          - CODE000
-          - CODE001
-          - CODE002
-          - CODE003
-          - CODE004
+            - CODE000
+            - CODE001
+            - CODE002
+            - CODE003
         message:
           type: string
+          description: >
+            Unique code to identify an error :
+            * `MESSAGE000` - Internal server error
+            * `MESSAGE001` - Login failed
+            * `MESSAGE002` - Cannot renew token
+            * `MESSAGE003` - Bad request
+          enum:
+            - 'Internal server error'
+            - 'Login failed'
+            - 'Cannot renew token'
+            - 'Bad request'
+          x-enum-varnames:
+            - MESSAGE000
+            - MESSAGE001
+            - MESSAGE002
+            - MESSAGE003
       required:
         - code
         - message
