@@ -10,6 +10,7 @@ pipelines:
           script:
             # build and deploy jar
             - mvn deploy
+            - npm publish
   branches:
     '{develop,feature/*}':
       - step:
@@ -19,6 +20,7 @@ pipelines:
           script:
             # build and deploy jar
             - mvn deploy
+            - npm publish
 definitions:
   services:
     docker:
