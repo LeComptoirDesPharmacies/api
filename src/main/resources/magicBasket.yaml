@@ -1,0 +1,128 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of Magic basket"
+  version: "1.0.0"
+  title: "lcdp-magic-basket"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "magic-basket"
+    description: "Create a basket from a list of product"
+security:
+  - bearerAuth: []
+paths:
+  /create-magic-basket:
+    post:
+      tags:
+        - "magicBasket"
+      summary: "Create magic ad basket"
+      description: ""
+      operationId: "magicBasket"
+      requestBody:
+        description: "Needs of the clients"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicProductBus"
+            example:
+              forbiddenSellers: [421, 2000, 3000]
+              complexity: "HARD"
+              needs:
+                - productVidalId: 1
+                  quantity : 23
+                  monthsBeforeLapsing: 3
+                - productVidalId: 3
+                  quantity : 2
+                  monthsBeforeLapsing: 3
+                - productVidalId: 5
+                  quantity : 1
+                  monthsBeforeLapsing: 3
+      responses:
+        200:
+          description: "Magic basket compute by the algorithm"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicAdBus"
+
+components:
+  schemas:
+    MagicProductBus:
+      type: "object"
+      description: "Payload who contain the wish of the client"
+      properties:
+        forbiddenSellers:
+          description: "Client that cannot be insert in the response"
+          type: array
+          items:
+            type: integer
+        complexity:
+          description: "Complexity of the request"
+          type: string
+        needs:
+          description: "Products needed by the client"
+          type: array
+          items:
+            $ref: '#/components/schemas/MagicWish'
+      required:
+        - forbiddenSellers
+        - complexity
+        - needs
+
+    MagicAdBus:
+      type: "object"
+      description: "The basket send to the client"
+      properties:
+        magicBasket:
+          $ref: "#/components/schemas/MagicProposal"
+
+    MagicProposal:
+      type: "object"
+      description: "Ad found by the algorithm"
+      properties:
+        productVidalId:
+          type: integer
+          description: "Unique identifier of the product"
+        quantity:
+          type: integer
+          description: "Quantity found"
+        adId:
+          type: integer
+          description: "Unique identifier of the proposal ad"
+      required:
+        - productVidalId
+        - quantity
+        - adId
+
+    MagicWish:
+      type: "object"
+      description: "Product wished by the client"
+      properties:
+        productVidalId:
+          type: integer
+          description: "Unique identifier of the product"
+        quantity:
+          type: integer
+          description: "Wished quantity"
+        monthsBeforeLapsing:
+          type: integer
+          description: "Acceptable month before lapsing"
+      required:
+        - productVidalId
+        - quantity
+        - monthsBeforeLapsing
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
