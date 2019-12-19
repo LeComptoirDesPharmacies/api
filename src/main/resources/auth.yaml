@@ -33,7 +33,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Authentication"
+              $ref: "#/components/schemas/AnyAuthenticationCredential"
             example:
               login: "example@example.fr"
               password: "mymagicpassword"
@@ -92,23 +92,29 @@ components:
     # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
     # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
     # Et le serveur devra implémenter la validation des champs
-    Authentication:
-      type: "object"
-      properties:
-        grantType:
-          type: "string"
-          description: "Action allowed by the request"
-          pattern: "^(password|refresh_token)$"
-      required:
-        - grantType
+    AnyAuthenticationCredential:
+      oneOf:
+        - $ref: "#/components/schemas/LoginCredential"
+        - $ref: "#/components/schemas/RefreshSessionCredential"
       discriminator:
         propertyName: grantType
         mapping:
-          password: '#/components/schemas/Login'
-          refresh_token: '#/components/schemas/RefreshSession'
-    Login:
+          password: '#/components/schemas/LoginCredential'
+          refresh_token: '#/components/schemas/RefreshSessionCredential'
+
+    AuthenticationCredential:
+      type: object
+      required:
+        - grantType
+      properties:
+        grantType:
+          type: string
+          description: "Action allowed by the request"
+          pattern: "^(password|refresh_token)$"
+
+    LoginCredential:
       allOf:
-        - $ref: '#/components/schemas/Authentication'
+        - $ref: '#/components/schemas/AuthenticationCredential'
         - type: "object"
           properties:
             login:
@@ -121,9 +127,9 @@ components:
             - login
             - password
 
-    RefreshSession:
+    RefreshSessionCredential:
       allOf:
-        - $ref: '#/components/schemas/Authentication'
+        - $ref: '#/components/schemas/AuthenticationCredential'
         - type: "object"
           properties:
             refreshToken:
