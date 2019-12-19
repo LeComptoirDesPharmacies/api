@@ -35,7 +35,7 @@ paths:
               $ref: "#/components/schemas/MagicProductBus"
             example:
               forbiddenSellers: [421, 2000, 3000]
-              complexity: "HARD"
+              complexity: "hard"
               needs:
                 - productVidalId: 1
                   quantity : 23
