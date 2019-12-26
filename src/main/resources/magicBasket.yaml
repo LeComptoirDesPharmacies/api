@@ -17,17 +17,6 @@ tags:
   - name: "magic-basket"
     description: "Create a basket from a list of product"
 paths:
-  /health:
-    get:
-      tags:
-        - "health"
-      summary: "Check app state"
-      description: "Check if the app is up"
-      operationId: "api.health.get"
-      responses:
-        202:
-          description: "App is up"
-
   /create-magic-basket:
     post:
       tags:
