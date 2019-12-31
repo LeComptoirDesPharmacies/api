@@ -178,16 +178,6 @@ paths:
           description: "Product not found"
 components:
   schemas:
-    Ad:
-      type: "object"
-      properties:
-        adId:
-          type: "integer"
-          format: "int64"
-          description: ""
-        reference:
-          type: "string"
-          description: ""
     ProductOffisante:
       type: "object"
       properties:
@@ -221,8 +211,9 @@ components:
           format: "int64"
         ads:
           type: "array"
+          description: "List of external url to retrieve the associated ads"
           items:
-            $ref: "#/components/schemas/Ad"
+            $ref: "common.yaml#/components/schemas/HttpLink"
       discriminator:
         propertyName: product_type
     StockProduct:

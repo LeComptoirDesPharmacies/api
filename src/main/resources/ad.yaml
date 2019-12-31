@@ -1,0 +1,196 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "search"
+  description: "Search ads"
+paths:
+  /ad:
+    get:
+      tags:
+      - "search"
+      summary: "Search ads"
+      description: ""
+      operationId: "getAds"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+      parameters:
+      - in: "query"
+        name: "c"
+        description: "Category to search on"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "lab"
+        description: "Laboratory to search on"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "s"
+        description: "Search by seller"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "q"
+        description: "Keyword to search on"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "pt"
+        description: "Product type to search on"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "orderBy"
+        description: "Order ad by column"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "asc"
+        description: "If true, order ascending. If false, order descending"
+        required: false
+        schema:
+          type: "boolean"
+      - in: "query"
+        name: "p"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          minimum: 0
+      - in: "query"
+        name: "lt"
+        description: "Number of products"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 50
+          minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Ad"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+components:
+  schemas:
+    Ad:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+          description: "Unique identifier for this ad"
+        reference:
+          type: "string"
+          description: ""
+        status:
+          type: "string"
+          enum: ["UNKNOWN", "ENABLED", "WAITING"]
+          description: "Is this ad enabled or not"
+        type:
+          type: "string"
+          enum: ["PRODUCT", "PHARMACY"]
+          description: "Type of ad"
+        product:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        stock:
+          $ref: "#/components/schemas/Stock"
+        canBeDuplicated:
+          type: "boolean"
+          description: "Indicate if this item can be duplicated"
+        description:
+          type: "string"
+          description: "Description of the ad"
+        distributionMode:
+          type: "string"
+          enum: ["RANGE", "UNITARY", "QUOTATION"]
+        distributionRange:
+          type: "array"
+          description: "Available range to buy product."
+          items:
+            $ref: "#/components/schemas/DistributionRange"
+        unitPrice:
+          type: "number"
+          description: "The unit price as a decimal. For range ads, it returns the minimal unit price."
+        rebate:
+          type: "string"
+          description: "Rebate for this ad"
+        minimalQuantity:
+          type: "integer"
+          description: "Minimal quantity if the distribution mode is by unit, 0 otherwise."
+        owner:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        updateDate:
+          type: "string"
+          format: "date-time"
+          description: ""
+        images:
+          type: array
+          items:
+            $ref: "common.yaml#/components/schemas/HttpLink"
+
+    DistributionRange:
+      type: "object"
+      properties:
+        quantity:
+          type: "integer"
+          description: "Number of item per batch"
+        unitPrice:
+          type: "number"
+          format: "double"
+          description: "The unit price as a decimal."
+        freeUnits:
+          type: "integer"
+          description: "Number of free units per batch"
+
+
+    Stock:
+      type: "object"
+      properties:
+        remainingQuantity:
+          type: "integer"
+          description: "Number of element in the quantity"
+        batch:
+          type: "string"
+          description: ""
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

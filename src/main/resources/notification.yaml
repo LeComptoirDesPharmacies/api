@@ -160,16 +160,16 @@ components:
         - $ref: '#/components/schemas/NotificationSending'
         - type: object
           properties:
-            ad:
-              $ref: "#/components/schemas/LOrder"
+            order:
+              $ref: "common.yaml#/components/schemas/HttpLink"
   
     ClientNotificationSending:
       allOf:
         - $ref: '#/components/schemas/NotificationSending'
         - type: object
           properties:
-            ad:
-              $ref: "account.yaml#/components/schemas/Client"
+            client:
+              $ref: "common.yaml#/components/schemas/HttpLink"
 
     WishlistLineNotificationSending:
       type: "object"

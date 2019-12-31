@@ -39,13 +39,13 @@ components:
         - code
         - message
 
-  HttpLink:
-    description: A base type of objects representing links to resources.
-    type: object
-    properties:
-      href:
-        description: Any URI that is using http or https protocol
-        type: string
-        format: uri
-    required:
-      - href
+    HttpLink:
+      description: A base type of objects representing links to resources.
+      type: object
+      properties:
+        href:
+          description: Any URI that is using http or https protocol
+          type: string
+          format: uri
+      required:
+        - href
