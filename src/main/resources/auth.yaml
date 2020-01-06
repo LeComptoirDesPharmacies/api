@@ -3,9 +3,9 @@
 
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: "https://lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://localhost:8080/api/v1"
+  - url: "http://localhost:9000/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -17,13 +17,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "auth"
-  description: "Authentication/Authorization of users"
+  - name: "auth"
+    description: "Authentication/Authorization of users"
 paths:
   /token:
     post:
       tags:
-      - "auth"
+        - "auth"
       summary: "Create a new session"
       description: ""
       operationId: "login"
@@ -58,6 +58,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /token/{refreshToken}:
     delete:
       tags:
         - "auth"
@@ -99,8 +100,8 @@ components:
       discriminator:
         propertyName: grantType
         mapping:
-          password: '#/components/schemas/LoginCredential'
-          refresh_token: '#/components/schemas/RefreshSessionCredential'
+          password: "#/components/schemas/LoginCredential"
+          refresh_token: "#/components/schemas/RefreshSessionCredential"
 
     AuthenticationCredential:
       type: object
@@ -114,7 +115,7 @@ components:
 
     LoginCredential:
       allOf:
-        - $ref: '#/components/schemas/AuthenticationCredential'
+        - $ref: "#/components/schemas/AuthenticationCredential"
         - type: "object"
           properties:
             login:
@@ -129,7 +130,7 @@ components:
 
     RefreshSessionCredential:
       allOf:
-        - $ref: '#/components/schemas/AuthenticationCredential'
+        - $ref: "#/components/schemas/AuthenticationCredential"
         - type: "object"
           properties:
             refreshToken:
