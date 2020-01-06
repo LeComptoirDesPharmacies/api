@@ -172,7 +172,6 @@ components:
           description: "Number of item per batch"
         unitPrice:
           type: "number"
-          format: "double"
           description: "The unit price as a decimal."
         freeUnits:
           type: "integer"
