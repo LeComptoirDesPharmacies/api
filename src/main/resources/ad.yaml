@@ -37,17 +37,32 @@ paths:
           - BUYER
       parameters:
       - in: "query"
-        name: "c"
-        description: "Category to search on"
+        name: "sldate"
+        description: "Retrieve ads from this lapsing date (RFC 3339, section 5.6)"
         required: false
         schema:
           type: "string"
+          format: "date"
+      - in: "query"
+        name: "sprice"
+        description: "Retrieve ads above this price (Dot as decimal sign)"
+        required: false
+        schema:
+          type: "number"
+      - in: "query"
+        name: "eprice"
+        description: "Retrieve ads below this price (Dot as decimal sign)"
+        required: false
+        schema:
+          type: "number""
       - in: "query"
         name: "lab"
-        description: "Laboratory to search on"
+        description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
         required: false
         schema:
-          type: "string"
+          type: "array"
+          items:
+            type: "string"
       - in: "query"
         name: "s"
         description: "Search by seller"
@@ -68,16 +83,11 @@ paths:
           type: "string"
       - in: "query"
         name: "orderBy"
-        description: "Order ad by column"
+        description: "Order ads using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         required: true
         schema:
           type: "string"
-      - in: "query"
-        name: "asc"
-        description: "If true, order ascending. If false, order descending"
-        required: true
-        schema:
-          type: "boolean"
+          enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
       - in: "query"
         name: "p"
         description: "Page number to search for"
@@ -207,7 +217,7 @@ components:
         updateDate:
           type: "string"
           format: "date-time"
-          description: ""
+          description: "Last update date (RFC 3339, section 5.6)"
         images:
           type: array
           items:
