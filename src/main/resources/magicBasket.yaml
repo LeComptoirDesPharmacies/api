@@ -23,7 +23,7 @@ paths:
         - "magicBasket"
       summary: "Create magic ad basket"
       description: ""
-      operationId: "api.magic_basket.create_magic_basket"
+      operationId: "api.magic_basket.create"
 #      security:
 #        - bearerAuth: []
       requestBody:
