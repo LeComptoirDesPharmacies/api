@@ -16,8 +16,6 @@ info:
 tags:
   - name: "magic-basket"
     description: "Create a basket from a list of product"
-security:
-  - bearerAuth: []
 paths:
   /magic-basket:
     post:
@@ -25,7 +23,9 @@ paths:
         - "magicBasket"
       summary: "Create magic ad basket"
       description: ""
-      operationId: "magicBasket"
+      operationId: "api.magic_basket.create_magic_basket"
+#      security:
+#        - bearerAuth: []
       requestBody:
         description: "Needs of the clients"
         required: true
@@ -73,6 +73,11 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/MagicWish'
+        cart:
+          description: "Shopping cart created by the client"
+          type: array
+          items:
+            $ref: "#/components/schemas/MagicProposal"
       required:
         - forbiddenSellers
         - complexity
@@ -83,7 +88,13 @@ components:
       description: "The basket send to the client"
       properties:
         magicBasket:
-          $ref: "#/components/schemas/MagicProposal"
+          type: array
+          items:
+            $ref: "#/components/schemas/MagicProposal"
+        trace:
+          type: array
+          items:
+            $ref: "#/components/schemas/Trace"
 
     MagicProposal:
       type: "object"
@@ -102,6 +113,21 @@ components:
         - productVidalId
         - quantity
         - adId
+
+    Trace:
+      type: "object"
+      description: "Algorithm stats"
+      properties:
+        nom:
+          type: string
+        type:
+          type: string
+        valeur:
+          anyOf:
+            - type: string
+            - type: integer
+            - type: number
+            - type: boolean
 
     MagicWish:
       type: "object"
@@ -126,3 +152,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+      x-bearerInfoFunc: api.token.decode_jwt
