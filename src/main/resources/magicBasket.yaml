@@ -19,7 +19,7 @@ tags:
 security:
   - bearerAuth: []
 paths:
-  /create-magic-basket:
+  /magic-basket:
     post:
       tags:
         - "magicBasket"
