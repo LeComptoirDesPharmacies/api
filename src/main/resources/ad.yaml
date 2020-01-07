@@ -54,7 +54,7 @@ paths:
         description: "Retrieve ads below this price (Dot as decimal sign)"
         required: false
         schema:
-          type: "number""
+          type: "number"
       - in: "query"
         name: "lab"
         description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
