@@ -57,8 +57,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
-  /token/{refreshToken}:
     delete:
       tags:
         - "auth"
@@ -67,14 +65,9 @@ paths:
       operationId: "logout"
       security:
         - bearerAuth: []
-      parameters:
-        - in: "path"
-          name: "refreshToken"
-          description: "Refresh token to delete"
-          required: true
-          schema:
-            type: "string"
       responses:
+        204:
+          description: "Session deleted"
         4XX:
           description: "Client error"
           content:
