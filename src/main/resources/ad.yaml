@@ -90,14 +90,14 @@ paths:
           enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
       - in: "query"
         name: "p"
-        description: "Page number to search for"
+        description: "Page number to search for (start at 0)"
         required: true
         schema:
           type: "integer"
           minimum: 0
       - in: "query"
-        name: "lt"
-        description: "Number of products"
+        name: "pp"
+        description: "Number of products per page"
         required: true
         schema:
           type: "integer"
@@ -109,9 +109,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Ad"
+                $ref: "#/components/schemas/PaginatedAds"
         400:
           description: "Bad Request"
           content:
@@ -171,6 +169,16 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 components:
   schemas:
+    PaginatedAds:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: "object"
+          properties:
+            records:
+              type: "array"
+              items:
+                $ref: "#/components/schemas/Ad"
+
     Ad:
       type: "object"
       properties:
@@ -186,7 +194,7 @@ components:
           enum: ["PRODUCT", "PHARMACY"]
           description: "Type of ad"
         product:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: "#/components/schemas/ProductLink"
         stock:
           $ref: "#/components/schemas/Stock"
         canBeDuplicated:
@@ -213,7 +221,7 @@ components:
           type: "integer"
           description: "Minimal quantity if the distribution mode is by unit, 0 otherwise."
         owner:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: "#/components/schemas/OwnerLink"
         updateDate:
           type: "string"
           format: "date-time"
@@ -236,7 +244,6 @@ components:
           type: "integer"
           description: "Number of free units per batch"
 
-
     Stock:
       type: "object"
       properties:
@@ -246,6 +253,24 @@ components:
         batch:
           type: "string"
           description: ""
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: "object"
+          properties:
+            identifier:
+              type: "string"
+              description: "Identifier of the product (ex: CIP/ACL)"
+
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: "object"
+          properties:
+            nickname:
+              type: "string"
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:
