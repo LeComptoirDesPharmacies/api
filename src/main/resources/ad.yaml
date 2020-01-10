@@ -256,6 +256,9 @@ components:
             identifier:
               type: string
               description: "Identifier of the product (ex: CIP/ACL)"
+            name:
+              type: string
+              description: "Name of the product"
 
     OwnerLink:
       allOf:
