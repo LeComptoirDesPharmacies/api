@@ -22,8 +22,8 @@ paths:
   /profile:
     get:
       tags:
-        - "search"
-      summary: "Search user seller"
+        - "profile"
+      summary: "Search a user"
       description: "Find with the pseudo or total active ads for a user. Return only ID and Pseudo. Can be sorted by Pseudo or total active ads"
       operationId: "getUsersProfile"
       security:
@@ -63,7 +63,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/UserSeller"
+                  $ref: "#/components/schemas/UserProfile"
         400:
           description: "Bad Request"
           content:
@@ -211,23 +211,38 @@ paths:
           description: "Password Reset not found"
 components:
   schemas:
-    UserSeller:
+
+    UserProfile:
       type: "object"
       properties:
         id:
           type: "number"
+          format: "int64"
           description: "User id"
-        pseudo:
-          type: "string"
-          description: "Pseudo of the user"
-    UserProfile:
-      type: "object"
-      properties:
         nickname:
           type: "string"
           description: "User nickname"
-        address:
-          $ref: "#/components/schemas/Address"
+        totalActive:
+          type: "number"
+          description: "Total active ads"
+        adsStats:
+          $ref: "#/components/schemas/UserAdsStats"
+
+    UserAdsStats:
+      type: "object"
+      properties:
+        medicalDevices:
+          type: "number"
+        parapharmacy:
+          type: "number"
+        veterinary:
+          type: "number"
+        medicine:
+          type: "number"
+        homeopathy:
+          type: "number"
+        complement:
+          type: "number"
 
     PasswordResetCreationParameters:
       type: "object"
@@ -262,7 +277,7 @@ components:
           type: "string"
         zipCode:
           type: "string"
-              
+
     UserAccount:
       type: "object"
       properties:
