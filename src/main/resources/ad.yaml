@@ -41,66 +41,60 @@ paths:
         description: "Retrieve ads from this lapsing date (RFC 3339, section 5.6)"
         required: false
         schema:
-          type: "string"
-          format: "date"
-      - in: "query"
-        name: "sprice"
-        description: "Retrieve ads above this price (Dot as decimal sign)"
-        required: false
-        schema:
-          type: "number"
-      - in: "query"
-        name: "eprice"
-        description: "Retrieve ads below this price (Dot as decimal sign)"
-        required: false
-        schema:
-          type: "number"
+          type: string
+          format: date
       - in: "query"
         name: "lab"
         description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
         required: false
         schema:
-          type: "array"
+          type: array
           items:
-            type: "string"
+            type: string
       - in: "query"
-        name: "s"
-        description: "Search by seller"
+        name: "s[eq]"
+        description: "Filter on seller id to include in the search"
         required: false
         schema:
-          type: "string"
+          type: string
+      - in: "query"
+        name: "s[neq]"
+        description: "Filter on seller id to exclude from the search"
+        required: false
+        schema:
+          type: string
       - in: "query"
         name: "q"
         description: "Keyword to search on"
         required: true
         schema:
-          type: "string"
+          type: string
       - in: "query"
         name: "pt"
         description: "Product type to search on"
         required: false
         schema:
-          type: "string"
+          type: string
       - in: "query"
         name: "orderBy"
         description: "Order ads using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         required: true
         schema:
-          type: "string"
+          type: string
           enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
       - in: "query"
         name: "p"
-        description: "Page number to search for"
+        description: "Page number to search for (start at 0)"
         required: true
         schema:
-          type: "integer"
+          type: integer
           minimum: 0
       - in: "query"
-        name: "lt"
-        description: "Number of products"
+        name: "pp"
+        description: "Number of products per page"
         required: true
         schema:
-          type: "integer"
+          type: integer
           maximum: 50
           minimum: 1
       responses:
@@ -109,9 +103,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Ad"
+                $ref: "#/components/schemas/PaginatedAds"
         400:
           description: "Bad Request"
           content:
@@ -145,14 +137,14 @@ paths:
         required: true
         description: The id of the classified ad to view similar one.
         schema:
-          type: "string"
+          type: string
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                type: "array"
+                type: array
                 items:
                   $ref: "#/components/schemas/Ad"
         400:
@@ -171,52 +163,62 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 components:
   schemas:
+    PaginatedAds:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Ad"
+
     Ad:
-      type: "object"
+      type: object
       properties:
         reference:
-          type: "string"
+          type: string
           description: "Unique identifier for this ad"
         status:
-          type: "string"
+          type: string
           enum: ["UNKNOWN", "ENABLED", "WAITING"]
           description: "Is this ad enabled or not"
         type:
-          type: "string"
+          type: string
           enum: ["PRODUCT", "PHARMACY"]
           description: "Type of ad"
         product:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: "#/components/schemas/ProductLink"
         stock:
           $ref: "#/components/schemas/Stock"
         canBeDuplicated:
-          type: "boolean"
+          type: boolean
           description: "Indicate if this item can be duplicated"
         description:
-          type: "string"
+          type: string
           description: "Description of the ad"
         distributionMode:
-          type: "string"
+          type: string
           enum: ["RANGE", "UNITARY", "QUOTATION"]
         distributionRange:
-          type: "array"
+          type: array
           description: "Available range to buy product."
           items:
             $ref: "#/components/schemas/DistributionRange"
         unitPrice:
-          type: "number"
+          type: number
           description: "The unit price as a decimal. For range ads, it returns the minimal unit price."
         rebate:
-          type: "string"
+          type: string
           description: "Rebate for this ad"
         minimalQuantity:
-          type: "integer"
+          type: integer
           description: "Minimal quantity if the distribution mode is by unit, 0 otherwise."
         owner:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: "#/components/schemas/OwnerLink"
         updateDate:
-          type: "string"
-          format: "date-time"
+          type: string
+          format: date-time
           description: "Last update date (RFC 3339, section 5.6)"
         images:
           type: array
@@ -224,28 +226,48 @@ components:
             $ref: "common.yaml#/components/schemas/HttpLink"
 
     DistributionRange:
-      type: "object"
+      type: object
       properties:
         quantity:
-          type: "integer"
+          type: integer
           description: "Number of item per batch"
         unitPrice:
-          type: "number"
+          type: number
           description: "The unit price as a decimal."
         freeUnits:
-          type: "integer"
+          type: integer
           description: "Number of free units per batch"
 
-
     Stock:
-      type: "object"
+      type: object
       properties:
         remainingQuantity:
-          type: "integer"
+          type: integer
           description: "Number of element in the quantity"
         batch:
-          type: "string"
+          type: string
           description: ""
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: string
+              description: "Identifier of the product (ex: CIP/ACL)"
+            name:
+              type: string
+              description: "Name of the product"
+
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            nickname:
+              type: string
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:

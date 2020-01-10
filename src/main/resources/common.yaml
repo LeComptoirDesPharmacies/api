@@ -49,3 +49,33 @@ components:
           format: uri
       required:
         - href
+
+    PaginatedObject:
+      description: An object which is not complete (only a specific page is available)
+      type: object
+      properties:
+        _metadata:
+          $ref: "#/components/schemas/PagingMetadata"
+      required:
+        - _metadata
+
+    PagingMetadata:
+      description: All information about current and available pages
+      type: object
+      properties:
+        page:
+          description: Current page requested. Start at 0.
+          type: integer
+          minimum: 0
+        perPage:
+          description: Number of item per page
+          type: integer
+          minimum: 1
+        totalCount:
+          description: Total number of item
+          type: integer
+          minimum: 0
+      required:
+        - page
+        - perPage
+        - totalCount
