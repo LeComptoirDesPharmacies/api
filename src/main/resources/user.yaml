@@ -15,15 +15,52 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
 - name: "account"
-  description: "Manage users and their informations"
+  description: "Manage users account"
+- name: "profile"
+  description: "Retrieve users informations"
 paths:
-  /account/details:
+  /profile/{userId}:
+    get:
+      tags:
+      - "profile"
+      summary: "Retrieve user profile"
+      description: ""
+      operationId: "getUserProfile"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - LABORATORY
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        description: The id of the user to retrieve. This can be 'me' if you want to consult your informations.
+        schema:
+          type: "integer"
+          format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        400:
+          description: "Invalid ID supplied"
+        404:
+          description: "User not found"
+
+  /account/me:
     get:
       tags:
       - "account"
-      summary: "Retrieve user details"
+      summary: "Retrieve current user account"
       description: ""
-      operationId: "getUserDetails"
+      operationId: "getCurrentUserAccount"
       security:
         - bearerAuth: []
       x-restrict:
@@ -38,7 +75,39 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserDetails"
+                $ref: "#/components/schemas/UserAccount"
+        400:
+          description: "Invalid ID supplied"
+        404:
+          description: "User not found"
+
+  /account/{userId}:
+    get:
+      tags:
+      - "account"
+      summary: "Retrieve user account"
+      description: ""
+      operationId: "getUserAccount"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: "integer"
+          format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserAccount"
         400:
           description: "Invalid ID supplied"
         404:
@@ -89,18 +158,14 @@ paths:
           description: "Password Reset not found"
 components:
   schemas:
-    UserDetails:
+    UserProfile:
       type: "object"
       properties:
-        firstname:
+        nickname:
           type: "string"
-          description: "User firstname"
-        lastname:
-          type: "string"
-          description: "User lastname"
-        email:
-          type: "string"
-          description: "User email"
+          description: "User nickname"
+        address:
+          $ref: "#/components/schemas/Address"
 
     PasswordResetCreationParameters:
       type: "object"
@@ -136,7 +201,7 @@ components:
         zipCode:
           type: "string"
               
-    Client:
+    UserAccount:
       type: "object"
       properties:
         role:
@@ -147,15 +212,16 @@ components:
           type: "boolean"
         firstname:
           type: "string"
+          description: "User firstname"
         lastname:
           type: "string"
+          description: "User lastname"
         birthdate:
           type: "number"
           description: "Date of birth"
         email:
           type: "string"
-        password:
-          type: "string"
+          description: "User email"
         phone:
           type: "string"
         fax:
