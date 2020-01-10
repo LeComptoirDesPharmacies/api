@@ -19,6 +19,59 @@ tags:
 - name: "profile"
   description: "Retrieve users informations"
 paths:
+  /user-seller/:
+    get:
+      tags:
+        - "search"
+      summary: "Search user seller"
+      description: "Find with the pseudo or total active ads for a user. Return only ID and Pseudo. Can be sorted by Pseudo or total active ads"
+      operationId: "getUsersSeller"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - in: "query"
+        name: q
+        required: true
+        description: Pseudo of the user to found
+        schema:
+          type: string
+      - in: "query"
+        name: totalActive
+        description: Actives ads count
+        schema:
+          type: number
+      - in: "query"
+        name: orderBy
+        description: Sort by
+        schema:
+          type: string
+          enum: ["USER_PSEUDO:asc", "USER_PSEUDO:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/UserSeller"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
   /profile/{userId}:
     get:
       tags:
@@ -158,6 +211,15 @@ paths:
           description: "Password Reset not found"
 components:
   schemas:
+    UserSeller:
+      type: "object"
+      properties:
+        id:
+          type: "number"
+          description: "User id"
+        pseudo:
+          type: "string"
+          description: "Pseudo of the user"
     UserProfile:
       type: "object"
       properties:
