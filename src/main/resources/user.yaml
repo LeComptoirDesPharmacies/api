@@ -48,7 +48,7 @@ paths:
         name: totalActive
         description: Actives ads count
         schema:
-          type: number
+          type: integer
       - in: "query"
         name: orderBy
         description: Sort by
