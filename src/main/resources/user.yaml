@@ -216,33 +216,34 @@ components:
       type: "object"
       properties:
         id:
-          type: "number"
+          type: "integer"
           format: "int64"
           description: "User id"
         nickname:
           type: "string"
           description: "User nickname"
         totalActive:
-          type: "number"
+          type: "integer"
           description: "Total active ads"
         adsStats:
           $ref: "#/components/schemas/UserAdsStats"
 
     UserAdsStats:
+      description: "Number of ads of each type"
       type: "object"
       properties:
         medicalDevices:
-          type: "number"
+          type: "integer"
         parapharmacy:
-          type: "number"
+          type: "integer"
         veterinary:
-          type: "number"
+          type: "integer"
         medicine:
-          type: "number"
+          type: "integer"
         homeopathy:
-          type: "number"
+          type: "integer"
         complement:
-          type: "number"
+          type: "integer"
 
     PasswordResetCreationParameters:
       type: "object"
