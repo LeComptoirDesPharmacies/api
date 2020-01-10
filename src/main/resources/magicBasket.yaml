@@ -14,13 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "magic-basket"
-    description: "Create a basket from a list of product"
+  - name: "create"
+    description: "Create a basket from a list of product or an existing shopping cart"
 paths:
   /magic-basket:
     post:
       tags:
-        - "magicBasket"
+        - "create"
       summary: "Create magic ad basket"
       description: ""
 #      security:
