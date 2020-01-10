@@ -19,13 +19,13 @@ tags:
 - name: "profile"
   description: "Retrieve users informations"
 paths:
-  /user-seller/:
+  /profile:
     get:
       tags:
         - "search"
       summary: "Search user seller"
       description: "Find with the pseudo or total active ads for a user. Return only ID and Pseudo. Can be sorted by Pseudo or total active ads"
-      operationId: "getUsersSeller"
+      operationId: "getUsersProfile"
       security:
         - bearerAuth: []
       x-restrict:
