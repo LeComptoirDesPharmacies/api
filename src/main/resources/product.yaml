@@ -59,9 +59,3 @@ components:
   schemas:
     Product:
       type: "object"
-
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT

@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:9000/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
+  description: "This is the REST API of LCDP laboratories"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -14,13 +14,54 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "search"
-  description: "Search for laboratories"
+- name: "laboratory"
+  description: "CRUD for laboratories"
 paths:
   /laboratory:
+    post:
+      tags:
+        - "laboratory"
+      summary: "Create laboratory with a name"
+      description: ""
+      operationId: "createLaboratory"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: name
+          required: true
+          description: Name of the laboratory to create
+          schema:
+            type: string
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Laboratory"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
     get:
       tags:
-        - "search"
+        - "laboratory"
       summary: "Search laboratories by his name"
       description: ""
       operationId: "getLaboratories"
@@ -68,7 +109,7 @@ components:
         id:
           type: "integer"
           format: "int64"
-          description: "Vidal identifier"
+          description: "Laboratory identifier"
         name:
           type: "string"
           description: "The laboratory name"
