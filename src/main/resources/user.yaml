@@ -39,23 +39,23 @@ paths:
           - LITIGATION
       parameters:
       - in: "query"
-        name: q
+        name: "q"
         required: true
-        description: Pseudo of the user to found
+        description: "Pseudo of the user to found"
         schema:
-          type: string
+          type: "string"
       - in: "query"
-        name: totalActive[gt]
+        name: "totalActive[gt]"
         required: true
-        description: With user have more than total active ads
+        description: "With user have more than total active ads"
         schema:
-          type: integer
-          format: int32
+          type: "integer"
+          format: "int32"
       - in: "query"
-        name: orderBy
-        description: Sort by
+        name: "orderBy"
+        description: "Sort by"
         schema:
-          type: string
+          type: "string"
           enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTALACTIVE:asc", "TOTALACTIVE:desc"]
       responses:
         200:
@@ -90,10 +90,10 @@ paths:
           - BUYER
           - LABORATORY
       parameters:
-      - in: path
-        name: userId
+      - in: "path"
+        name: "userId"
         required: true
-        description: The id of the user to retrieve. This can be 'me' if you want to consult your informations.
+        description: "The id of the user to retrieve. This can be 'me' if you want to consult your informations."
         schema:
           type: "integer"
           format: "int64"
@@ -149,10 +149,10 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: path
-        name: userId
+      - in: "path"
+        name: "userId"
         required: true
-        description: The id of the user to retrieve.
+        description: "The id of the user to retrieve."
         schema:
           type: "integer"
           format: "int64"
