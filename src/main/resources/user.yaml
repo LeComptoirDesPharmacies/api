@@ -24,7 +24,7 @@ paths:
       tags:
         - "profile"
       summary: "Search a user"
-      description: "Find with the pseudo or total active ads for a user. Return only ID and Pseudo. Can be sorted by Pseudo or total active ads"
+      description: "Find user with the pseudo or total active ads. Can be sorted by Pseudo or total active ads"
       operationId: "getUsersProfile"
       security:
         - bearerAuth: []
@@ -45,16 +45,18 @@ paths:
         schema:
           type: string
       - in: "query"
-        name: totalActive
-        description: Actives ads count
+        name: totalActive[gt]
+        required: true
+        description: With user have more than total active ads
         schema:
           type: integer
+          format: int32
       - in: "query"
         name: orderBy
         description: Sort by
         schema:
           type: string
-          enum: ["USER_PSEUDO:asc", "USER_PSEUDO:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTALACTIVE:asc", "TOTALACTIVE:desc"]
       responses:
         200:
           description: "successful operation"
