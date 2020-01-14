@@ -219,7 +219,7 @@ components:
         updateDate:
           type: string
           format: date-time
-          description: "Last update date (RFC 3339, section 5.6)"
+          description: "Last update date time (RFC 3339, section 5.6)"
         images:
           type: array
           items:
@@ -244,9 +244,13 @@ components:
         remainingQuantity:
           type: integer
           description: "Number of element in the quantity"
+        lapsingDate:
+          type: string
+          format: date
+          description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
         batch:
           type: string
-          description: ""
+          description: "Name of this stock batch"
 
     ProductLink:
       allOf:
