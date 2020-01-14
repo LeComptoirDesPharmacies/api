@@ -113,6 +113,10 @@ components:
         name:
           type: "string"
           description: "The laboratory name"
+        vidalId:
+          type: "integer"
+          format: "int64"
+          description: "Product vidal id"
 
   securitySchemes:
     bearerAuth:
