@@ -18,47 +18,6 @@ tags:
   description: "CRUD for laboratories"
 paths:
   /laboratory:
-    post:
-      tags:
-        - "laboratory"
-      summary: "Create laboratory with a name"
-      description: ""
-      operationId: "createLaboratory"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "query"
-          name: name
-          required: true
-          description: Name of the laboratory to create
-          schema:
-            type: string
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Laboratory"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
 
     get:
       tags:
