@@ -19,7 +19,7 @@ tags:
 - name: "profile"
   description: "Retrieve users informations"
 paths:
-  /profile:
+  /profiles:
     get:
       tags:
         - "profile"
@@ -74,7 +74,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-  /profile/{userId}:
+  /profiles/{userId}:
     get:
       tags:
       - "profile"

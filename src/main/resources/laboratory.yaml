@@ -35,13 +35,15 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      parameters:
-        - in: "query"
-          name: "name"
-          required: true
-          description: "Name of the laboratory to create"
-          schema:
-            type: "string"
+      requestBody:
+        description: "Name of the laboratory to create"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryRequest"
+            example:
+              name: "nom du laboratoire"
       responses:
         200:
           description: "successful operation"
@@ -51,7 +53,7 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/Laboratory"
-        400:
+        4XX:
           description: "Bad Request"
           content:
             application/json:
@@ -61,7 +63,7 @@ paths:
           description: "Access denied"
     get:
       tags:
-        - "laboratory"
+        - "laboratories"
       summary: "Search laboratories by his name"
       description: ""
       operationId: "getLaboratories"
@@ -89,10 +91,10 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
+                type: "object"
                 items:
                   $ref: "#/components/schemas/Laboratory"
-        400:
+        4XX:
           description: "Bad Request"
           content:
             application/json:
@@ -105,6 +107,7 @@ components:
 
     Laboratory:
       type: "object"
+      description: "Laboratory details"
       properties:
         id:
           type: "integer"
@@ -117,6 +120,14 @@ components:
           type: "integer"
           format: "int64"
           description: "Product vidal id"
+
+    LaboratoryRequest:
+      type: "object"
+      description: "Laboratory object creation"
+      properties:
+        name:
+          type: "string"
+          description: "The laboratory name"
 
   securitySchemes:
     bearerAuth:
