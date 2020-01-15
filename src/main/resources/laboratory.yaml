@@ -17,7 +17,7 @@ tags:
 - name: "laboratory"
   description: "CRUD for laboratories"
 paths:
-  /laboratory:
+  /laboratories:
     post:
       tags:
         - "laboratory"
@@ -63,7 +63,7 @@ paths:
           description: "Access denied"
     get:
       tags:
-        - "laboratories"
+        - "laboratory"
       summary: "Search laboratories by his name"
       description: ""
       operationId: "getLaboratories"
