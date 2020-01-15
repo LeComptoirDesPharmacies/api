@@ -51,14 +51,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Laboratory"
+        205:
+          description: "Laboratory already exist, here is the object found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Laboratory"
+        403:
+          description: "Access denied"
         4XX:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
     get:
       tags:
         - "laboratory"
@@ -117,7 +123,7 @@ components:
         vidalId:
           type: "integer"
           format: "int64"
-          description: "Product vidal id"
+          description: "Laboratory vidal id"
 
     LaboratoryRequest:
       type: "object"

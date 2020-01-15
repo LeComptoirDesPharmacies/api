@@ -40,20 +40,18 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        required: true
         description: "Pseudo of the user to found"
         schema:
           type: "string"
       - in: "query"
         name: "totalActive[gt]"
-        required: true
         description: "With user have more than total active ads"
         schema:
           type: "integer"
           format: "int32"
       - in: "query"
         name: "orderBy"
-        description: "Sort by"
+        description: "Sort by (default by Pseudo Asc)"
         schema:
           type: "string"
           enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTALACTIVE:asc", "TOTALACTIVE:desc"]
