@@ -50,9 +50,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "object"
-                items:
-                  $ref: "#/components/schemas/Laboratory"
+                $ref: "#/components/schemas/Laboratory"
         4XX:
           description: "Bad Request"
           content:
