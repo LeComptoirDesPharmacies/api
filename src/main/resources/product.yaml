@@ -14,13 +14,107 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "search"
-  description: "Search products"
+- name: "product"
+  description: "CRUD for product"
 paths:
-  /product/{productId}:
+  /products:
+    post:
+      tags:
+      - "product"
+      summary: "Create product from post data"
+      description: ""
+      operationId: "createProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        description: "Product to add"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Product"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "integer"
+                format: "int64"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+  /products-vidal:
+    post:
+      tags:
+      - "product"
+      summary: "Create product from Vidal"
+      description: ""
+      operationId: "createProductFromVidal"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "cip"
+          required: true
+          description: "Product's CIP"
+          schema:
+            type: "string"
+        - in: "query"
+          name: "lapsing"
+          required: true
+          description: "Product's lapsing"
+          schema:
+            type: "string"
+        - in: "query"
+          name: "batch"
+          required: true
+          description: "Product's batch"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "integer"
+                format: "int64"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+  /products/{productId}:
     get:
       tags:
-      - "search"
+      - "product"
       summary: "Search products"
       description: ""
       operationId: "getProduct"
@@ -31,6 +125,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: path
         name: productId
@@ -55,63 +153,11 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-  /laboratory:
-    get:
-      tags:
-        - "search"
-      summary: "Search laboratories by his name"
-      description: ""
-      operationId: "getLaboratories"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-      - in: "query"
-        name: q
-        required: true
-        description: Name of the laboratory to found
-        schema:
-          type: string
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Laboratory"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
+
 components:
   schemas:
     Product:
       type: "object"
-
-    Laboratory:
-      type: "object"
-      properties:
-        id:
-          type: "integer"
-          format: "int64"
-          description: "Vidal identifier"
-        name:
-          type: "string"
-          description: "The laboratory name"
 
   securitySchemes:
     bearerAuth:
