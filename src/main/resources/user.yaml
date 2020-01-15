@@ -227,25 +227,6 @@ components:
         totalActive:
           type: "integer"
           description: "Total active ads"
-        adsStats:
-          $ref: "#/components/schemas/UserAdsStats"
-
-    UserAdsStats:
-      description: "Number of ads of each type"
-      type: "object"
-      properties:
-        medicalDevices:
-          type: "integer"
-        parapharmacy:
-          type: "integer"
-        veterinary:
-          type: "integer"
-        medicine:
-          type: "integer"
-        homeopathy:
-          type: "integer"
-        complement:
-          type: "integer"
 
     PasswordResetCreationParameters:
       type: "object"
