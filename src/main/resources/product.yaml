@@ -31,6 +31,7 @@ paths:
       tags:
         - "Product"
       summary: "Search for products with name"
+      operationId: "startsWith"
       security:
         - bearerAuth: []
       x-restrict:
@@ -632,3 +633,9 @@ components:
           properties:
             pharmacyName:
               type: "string"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
