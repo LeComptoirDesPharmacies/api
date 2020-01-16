@@ -40,8 +40,8 @@ paths:
         required: true
         description: The id of the user to retrieve. This can be 'me' if you want to consult your informations.
         schema:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
       responses:
         200:
           description: "successful operation"
@@ -99,8 +99,8 @@ paths:
         required: true
         description: The id of the user to retrieve.
         schema:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
       responses:
         200:
           description: "successful operation"
@@ -143,7 +143,7 @@ paths:
         name: "token"
         description: "Token used to confirm that user is the good one"
         schema:
-          type: "string"
+          type: string
       requestBody:
         description: "Password Reset updated"
         required: true
@@ -159,132 +159,114 @@ paths:
 components:
   schemas:
     UserProfile:
-      type: "object"
+      type: object
       properties:
         nickname:
-          type: "string"
+          type: string
           description: "User nickname"
         address:
           $ref: "#/components/schemas/Address"
 
     PasswordResetCreationParameters:
-      type: "object"
+      type: object
       properties:
         email:
-          type: "string"
+          type: string
           description: "Email to which send the mail to renew password"
 
     PasswordResetCompletionParameters:
-      type: "object"
+      type: object
       properties:
         newPassword:
-          type: "string"
+          type: string
           description: "New password to apply on the user"
           
-    SecurityRole:
-      type: "object"
-      properties:
-        readableName:
-          type: "string"
-        machineName:
-          $ref: "#/components/schemas/ClientRole"
-          
     Address:
-      type: "object"
+      type: object
       properties:
         name:
-          type: "string"
+          type: string
         street:
-          type: "string"
+          type: string
         city:
-          type: "string"
+          type: string
         zipCode:
-          type: "string"
+          type: string
               
     UserAccount:
-      type: "object"
+      type: object
       properties:
         role:
-          $ref: "#/components/schemas/SecurityRole"
+          $ref: "#/components/schemas/UserRole"
         pharmacyName:
-          type: "string"
+          type: string
         soletrader:
-          type: "boolean"
+          type: boolean
         firstname:
-          type: "string"
+          type: string
           description: "User firstname"
         lastname:
-          type: "string"
+          type: string
           description: "User lastname"
         birthdate:
-          type: "number"
+          type: number
           description: "Date of birth"
         email:
-          type: "string"
+          type: string
           description: "User email"
         phone:
-          type: "string"
+          type: string
         fax:
-          type: "string"
+          type: string
         pharmacyAddress:
           $ref: "#/components/schemas/Address"
         turnover:
-          type: "string"
+          type: string
         numberEmployees:
-          type: "string"
+          type: string
         location:
-          type: "string"
+          type: string
         finess:
-          type: "string"
+          type: string
         managementSoftware:
-          type: "string"
+          type: string
         pharmacyGroup:
-          type: "string"
+          type: string
         pollQuestion:
-          type: "string"
+          type: string
         cipPharma:
-          type: "string"
+          type: string
         shippingAddress:
           $ref: "#/components/schemas/Address"
         intercommunityVAT:
-          type: "string"
+          type: string
         siret:
-          type: "string"
+          type: string
         identity:
-          type: "string"
+          type: string
           description: "REST API URL to retrieve the document"
         organizationStatus:
-          type: "string"
+          type: string
           description: "REST API URL to retrieve the document"
         kbis:
-          type: "string"
+          type: string
           description: "REST API URL to retrieve the document"
         shareHolder:
-          type: "string"
+          type: string
           description: "REST API URL to retrieve the document"
         lastLogin:
-          type: "number"
+          type: number
           description: "Last login date"
         cgvAccepted:
-          type: "boolean"
+          type: boolean
         mandatAccepted:
-          type: "boolean"
+          type: boolean
         comment:
-          type: "string"
-        statusLogs:
-          type: "array"
-          items:
-            $ref: "#/components/schemas/ClientStatusLog"
- 
-    ClientStatusLog:
-      type: "object"
-      properties:
-        status:
-          $ref: "#/components/schemas/ClientRole"
-          
-    ClientRole:
-      type: "string"
-      description: ""
+          type: string
+
+    UserRole:
+      type: string
+      description: "Role associated to the user"
       enum:
       - subscription_in_progress
       - waiting
