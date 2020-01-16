@@ -15,7 +15,11 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
 - name: "product"
-  description: "CRUD for product"
+  description: "product"
+- name: "vidal"
+  description: "product with vidal"
+- name: "image"
+  description: "product's images"
 paths:
   /products:
     post:
@@ -41,7 +45,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Product"
+              $ref: "#/components/schemas/ProductCreation"
       responses:
         200:
           description: "successful operation"
@@ -50,18 +54,63 @@ paths:
               schema:
                 type: "integer"
                 format: "int64"
-        400:
+        403:
+          description: "Access denied"
+        4XX:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+    get:
+      tags:
+        - "product"
+      summary: "Search for products with name"
+      operationId: "startsWith"
+      parameters:
+        - in: query
+          name: "startWith"
+          required: true
+          description: "Products name start with"
+          schema:
+            type: "string"
+        - in: query
+          name: "restrict"
+          required: true
+          description: "Must be restricted by the client's role"
+          schema:
+            type: "boolean"
+        - in: query
+          name: "isCreation"
+          required: true
+          description: "For creating an ad ?"
+          schema:
+            type: "boolean"
+      responses:
+        200:
+          description: "Product's list found"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
         403:
           description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
   /products-vidal:
     post:
       tags:
-      - "product"
+      - "vidal"
       summary: "Create product from Vidal"
       description: ""
       operationId: "createProductFromVidal"
@@ -111,6 +160,87 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+    get:
+      tags:
+        - "vidal"
+      summary: "Search product package in vidal"
+      operationId: "searchAsyncVidal"
+      parameters:
+        - in: query
+          name: "query"
+          required: true
+          description: "Vidal code or package name"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Package"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
+
+  /products/{$productId}/images:
+    get:
+      tags:
+        - "image"
+      summary: "Return product's images"
+      operationId: "getProductImages"
+      parameters:
+      - in: path
+        name: productId
+        required: true
+        description: The id of the product to retrieve
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Image"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
+    delete:
+      tags:
+        - "image"
+      summary: "Remove product's image"
+      operationId: "deleteImage"
+      parameters:
+      - in: path
+        name: productId
+        required: true
+        description: The id of the product to retrieve
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: tag
+        required: true
+        description: The tag of the product's image
+        schema:
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
+
+
   /products/{productId}:
     get:
       tags:
@@ -135,7 +265,8 @@ paths:
         required: true
         description: The id of the product to retrieve
         schema:
-          type: string
+          type: integer
+          format: int64
       responses:
         200:
           description: "successful operation"
@@ -153,11 +284,250 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+    patch:
+      tags:
+        - "product"
+      summary: "update product"
+      operationId: "updateProduct"
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          description: The id of the product to update
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        404:
+          description: "Product not found"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
 
 components:
   schemas:
+
+    ProductCreation:
+      type: "object"
+      properties:
+        cip:
+          type: "string"
+        ean:
+          type: "string"
+        dci:
+          type: "string"
+        name:
+          type: "string"
+        unitWeight:
+          type: "number"
+          format: "float"
+        unitPrice:
+          type: "number"
+          format: "float"
+        productType:
+          type: "string"
+        laboratory:
+          type: "string"
+        vat:
+          type: "string"
+
     Product:
       type: "object"
+      properties:
+        cip:
+          type: "string"
+        ean:
+          type: "string"
+        dci:
+          type: "string"
+        name:
+          type: "string"
+        unitWeight:
+          type: "number"
+          format: "float"
+        unitPrice:
+          type: "number"
+          format: "float"
+        productType:
+          $ref: "#/components/schemas/ProductType"
+        laboratory:
+          $ref: "#/components/schemas/LaboratoryLink"
+        vat:
+          $ref: "#/components/schemas/VatLink"
+
+    ProductType:
+      type: "object"
+      properties:
+        readableName:
+          type: "string"
+        machineName:
+          type: "string"
+
+    LaboratoryLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: string
+              description: "Identifier of the laboratory"
+            name:
+              type: string
+              description: "Name of the laboratory"
+
+    VatLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: string
+              description: "Identifier of the VAT"
+            name:
+              type: string
+              description: "readable name of the VAT"
+            value:
+              type: number
+              format: float
+              description: "value for the VAT"
+
+    LaboratoryPageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            name:
+              type: "string"
+
+    PubLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            name:
+              type: "string"
+
+    ImageTagLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            tag:
+              type: "string"
+
+    ClientLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            pharmacyName:
+              type: "string"
+
+    Package:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        dispensationPlace:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+        itemType:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+        cip:
+          type: "string"
+        cip13:
+          type: "string"
+        ean:
+          type: "string"
+        publicPrice:
+          type: "number"
+          format: "float"
+        vatRate:
+          type: "number"
+          format: "float"
+        pharmacistPrice:
+          type: "number"
+          format: "float"
+        otc:
+          type: "boolean"
+        shortLabel:
+          type: "string"
+        drugInSport:
+          type: "boolean"
+        narcoticPrescription:
+          type: "boolean"
+        vmp:
+          type: "string"
+        ucd:
+          type: "string"
+        marketStatus:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+        company:
+          $ref: "#/components/schemas/Company"
+        refundRate:
+          type: "string"
+        lppr:
+          type: "string"
+        storages:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Storage"
+        ammType:
+          type: "string"
+        manufacturerPrice:
+          type: "number"
+          format: "float"
+
+    Company:
+      type: "object"
+      properties:
+        vidalId:
+          type: "integer"
+          format: "int64"
+        type:
+          type: "string"
+        name:
+          type: "string"
+
+    Storage:
+      type: "object"
+      properties:
+        duration:
+          type: "string"
+        unpacked:
+          type: "boolean"
+        storageType:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+
+    Image:
+      type: "object"
+      properties:
+        laboratoryPage:
+          $ref: "#/components/schemas/LaboratoryPageLink"
+        productVidal:
+          $ref: "#/components/schemas/Product"
+        pub:
+          $ref: "#/components/schemas/PubLink"
+        name:
+          type: "string"
+        imageTag:
+          $ref: "#/components/schemas/ImageTagLink"
+        owner:
+          $ref: "#/components/schemas/ClientLink"
+        active:
+          type: "boolean"
 
   securitySchemes:
     bearerAuth:
