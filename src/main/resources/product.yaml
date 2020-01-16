@@ -14,20 +14,23 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "product"
-  description: "product"
-- name: "vidal"
-  description: "product with vidal"
-- name: "image"
-  description: "product's images"
+- name: "Product"
+  description: "The base product"
+- name: "Package"
+  description: "Product vidal package"
+- name: "AutoUpdate"
+  description: "Product auto-update from vidal"
+- name: "Images"
+  description: "Product's images"
 paths:
+
+  # Product
+  # GET 	/products   			product.startsWith(string, bool, bool)
   /products:
-    post:
+    get:
       tags:
-      - "product"
-      summary: "Create product from post data"
-      description: ""
-      operationId: "createProduct"
+        - "Product"
+      summary: "Search for products with name"
       security:
         - bearerAuth: []
       x-restrict:
@@ -39,35 +42,6 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      requestBody:
-        description: "Product to add"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ProductCreation"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "integer"
-                format: "int64"
-        403:
-          description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-    get:
-      tags:
-        - "product"
-      summary: "Search for products with name"
-      operationId: "startsWith"
       parameters:
         - in: query
           name: "startWith"
@@ -107,10 +81,53 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /products-vidal:
+  # POST 	/products				product.createFromScratch({product})
     post:
       tags:
-      - "vidal"
+      - "Product"
+      summary: "Create product from scratch"
+      description: ""
+      operationId: "createFromScratch"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        description: "Product to add"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductCreation"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "integer"
+                format: "int64"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  # PATCH 	/products	            product.getFromVidal(String cip, String lapsing, String batch)
+    patch:
+      tags:
+      - "Product"
       summary: "Create product from Vidal"
       description: ""
       operationId: "createProductFromVidal"
@@ -152,19 +169,34 @@ paths:
               schema:
                 type: "integer"
                 format: "int64"
-        400:
+        403:
+          description: "Access denied"
+        4XX:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
+
+  # Package:
+  # GET     /products/packages		product.searchAsyncVidal(String query)
+  /products/packages:
     get:
       tags:
-        - "vidal"
+        - "Package"
       summary: "Search product package in vidal"
       operationId: "searchAsyncVidal"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - in: query
           name: "query"
@@ -181,73 +213,135 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/Package"
-        404:
-          description: "No product found"
         403:
           description: "Bad request"
+        404:
+          description: "No product found"
 
-  /products/{$productId}/images:
-    get:
+  # POST	/products/packages		product.createFromPackage(vidalId)
+    post:
       tags:
-        - "image"
-      summary: "Return product's images"
-      operationId: "getProductImages"
+        - "Package"
+      summary: "Create product from vidal package"
+      operationId: "createFromPackage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product to retrieve
-        schema:
-          type: integer
-          format: int64
+        - in: query
+          name: vidalId
+          required: true
+          description: "Product's vidal ID"
+          schema:
+            type: "integer"
+            format: "int64"
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Image"
-        404:
-          description: "No product found"
+                $ref: "#/components/schemas/Package"
         403:
           description: "Bad request"
-    delete:
+        404:
+          description: "No product found"
+
+  # PATCH	/products/packages		product.updateProduct(Long id)
+    patch:
       tags:
-        - "image"
-      summary: "Remove product's image"
-      operationId: "deleteImage"
+        - "Package"
+      summary: "Update product from vidal"
+      operationId: "updateProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product to retrieve
-        schema:
-          type: integer
-          format: int64
-      - in: path
-        name: tag
-        required: true
-        description: The tag of the product's image
-        schema:
-          type: string
+        - in: query
+          name: vidalId
+          required: true
+          description: "Product's vidal ID"
+          schema:
+            type: "integer"
+            format: "int64"
       responses:
         200:
           description: "successful operation"
-        404:
-          description: "No product found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
         403:
           description: "Bad request"
+        404:
+          description: "No product found"
 
+  # AutoUpdate:
+  # POST	/products/auto-update	product.updateAutoUpdate(productId, active)
+  /products/auto-update:
+    post:
+      tags:
+        - "AutoUpdate"
+      summary: "Allows user to enable / disable automatic update on a product"
+      operationId: "updateAutoUpdate"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: productId
+          description: "Product's ID (if null, apply on all products)"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: active
+          required: true
+          description: "Enable auto-update if true, Disable auto-update if false"
+          schema:
+            type: "boolean"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Bad request"
+        404:
+          description: "No product found"
 
-  /products/{productId}:
+  # Images:
+  # POST uploadImage
+  # POST uploadMultipleImage
+  # GET		/products/{product_id}/images     getProductImages(Long productId)
+  /products/{product_id}/images:
     get:
       tags:
-      - "product"
-      summary: "Search products"
-      description: ""
-      operationId: "getProduct"
+        - "Images"
+      summary: "Return product's images"
+      operationId: "getProductImages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -275,75 +369,58 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/Product"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                  $ref: "#/components/schemas/Image"
+        404:
+          description: "No product found"
         403:
-          description: "Access denied"
-    patch:
+          description: "Bad request"
+
+  # DELETE	/products/{product_id}/images     deleteImage(Long productId, String tag)
+    delete:
       tags:
-        - "product"
-      summary: "update product"
-      operationId: "updateProduct"
+        - "Images"
+      summary: "Remove product's image"
+      operationId: "deleteImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
-        - in: path
-          name: productId
-          required: true
-          description: The id of the product to update
-          schema:
-            type: integer
-            format: int64
+      - in: path
+        name: productId
+        required: true
+        description: The id of the product to retrieve
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: tag
+        required: true
+        description: The tag of the product's image
+        schema:
+          type: string
       responses:
         200:
           description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Product"
         404:
-          description: "Product not found"
+          description: "No product found"
         403:
-          description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
+          description: "Bad request"
 
 
 components:
   schemas:
 
-    ProductCreation:
-      type: "object"
-      properties:
-        cip:
-          type: "string"
-        ean:
-          type: "string"
-        dci:
-          type: "string"
-        name:
-          type: "string"
-        unitWeight:
-          type: "number"
-          format: "float"
-        unitPrice:
-          type: "number"
-          format: "float"
-        productType:
-          type: "string"
-        laboratory:
-          type: "string"
-        vat:
-          type: "string"
-
+    ########################
+    # Entities
+    ########################
     Product:
       type: "object"
       properties:
@@ -376,65 +453,29 @@ components:
         machineName:
           type: "string"
 
-    LaboratoryLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            identifier:
-              type: string
-              description: "Identifier of the laboratory"
-            name:
-              type: string
-              description: "Name of the laboratory"
-
-    VatLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            identifier:
-              type: string
-              description: "Identifier of the VAT"
-            name:
-              type: string
-              description: "readable name of the VAT"
-            value:
-              type: number
-              format: float
-              description: "value for the VAT"
-
-    LaboratoryPageLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            name:
-              type: "string"
-
-    PubLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            name:
-              type: "string"
-
-    ImageTagLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            tag:
-              type: "string"
-
-    ClientLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            pharmacyName:
-              type: "string"
+    ProductCreation:
+      type: "object"
+      properties:
+        cip:
+          type: "string"
+        ean:
+          type: "string"
+        dci:
+          type: "string"
+        name:
+          type: "string"
+        unitWeight:
+          type: "number"
+          format: "float"
+        unitPrice:
+          type: "number"
+          format: "float"
+        productType:
+          type: "string"
+        laboratory:
+          type: "string"
+        vat:
+          type: "string"
 
     Package:
       type: "object"
@@ -529,8 +570,65 @@ components:
         active:
           type: "boolean"
 
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+    ########################
+    # Links
+    ########################
+    LaboratoryLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: string
+              description: "Identifier of the laboratory"
+            name:
+              type: string
+              description: "Name of the laboratory"
+
+    LaboratoryPageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            name:
+              type: "string"
+
+    VatLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: string
+              description: "Identifier of the VAT"
+            name:
+              type: string
+              description: "readable name of the VAT"
+            value:
+              type: number
+              format: float
+              description: "value for the VAT"
+
+    PubLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            name:
+              type: "string"
+
+    ImageTagLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            tag:
+              type: "string"
+
+    ClientLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            pharmacyName:
+              type: "string"
