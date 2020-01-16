@@ -335,8 +335,8 @@ paths:
   # Images:
   # POST uploadImage
   # POST uploadMultipleImage
-  # GET		/products/{product_id}/images     getProductImages(Long productId)
-  /products/{product_id}/images:
+  # GET		/products/{$productId}/images     getProductImages(Long productId)
+  /products/{$productId}/images:
     get:
       tags:
         - "Images"
@@ -375,7 +375,7 @@ paths:
         403:
           description: "Bad request"
 
-  # DELETE	/products/{product_id}/images     deleteImage(Long productId, String tag)
+  # DELETE	/products/{$productId}/images     deleteImage(Long productId, String tag)
     delete:
       tags:
         - "Images"
