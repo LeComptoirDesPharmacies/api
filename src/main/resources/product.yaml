@@ -474,6 +474,7 @@ components:
           format: "int64"
         vat:
           type: "string"
+          description: "VAT Machine name"
         isWishList:
           type: "boolean"
 
@@ -481,7 +482,7 @@ components:
       type: "object"
       properties:
         id:
-          type: "number"
+          type: "integer"
           format: "int64"
           description: "Identifier of the VAT"
         name:
@@ -489,7 +490,6 @@ components:
           description: "readable name of the VAT"
         value:
           type: number
-          format: float
           description: "value for the VAT"
 
     Package:
