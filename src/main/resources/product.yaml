@@ -465,10 +465,8 @@ components:
           type: "string"
         unitWeight:
           type: "number"
-          format: "float"
         unitPrice:
           type: "number"
-          format: "float"
         productType:
           type: "string"
         laboratory:
