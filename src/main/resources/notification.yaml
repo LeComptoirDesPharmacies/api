@@ -17,7 +17,7 @@ tags:
 - name: "notification"
   description: "Manage notifications"
 paths:
-  /notification:
+  /notifications:
     get:
       tags:
       - "notification"

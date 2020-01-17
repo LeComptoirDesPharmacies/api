@@ -107,7 +107,7 @@ paths:
         404:
           description: "User not found"
 
-  /account/me:
+  /accounts/me:
     get:
       tags:
       - "account"
@@ -134,7 +134,7 @@ paths:
         404:
           description: "User not found"
 
-  /account/{userId}:
+  /accounts/{userId}:
     get:
       tags:
       - "account"
@@ -166,7 +166,7 @@ paths:
         404:
           description: "User not found"
 
-  /account/password:
+  /accounts/password:
     post:
       tags:
       - "account"

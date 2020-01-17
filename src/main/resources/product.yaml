@@ -14,13 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "search"
+- name: "searchProduct"
   description: "Search products"
 paths:
-  /product/{productId}:
+  /products/{productId}:
     get:
       tags:
-      - "search"
+      - "searchProduct"
       summary: "Search products"
       description: ""
       operationId: "getProduct"
