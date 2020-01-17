@@ -442,7 +442,7 @@ components:
         laboratory:
           $ref: "#/components/schemas/LaboratoryLink"
         vat:
-          $ref: "#/components/schemas/VatLink"
+          $ref: "#/components/schemas/Vat"
 
     ProductType:
       type: "object"
@@ -476,6 +476,21 @@ components:
           type: "string"
         isWishList:
           type: "boolean"
+
+    Vat:
+      type: "object"
+      properties:
+        id:
+          type: "number"
+          format: "int64"
+          description: "Identifier of the VAT"
+        name:
+          type: "string"
+          description: "readable name of the VAT"
+        value:
+          type: number
+          format: float
+          description: "value for the VAT"
 
     Package:
       type: "object"
@@ -592,22 +607,6 @@ components:
           properties:
             name:
               type: "string"
-
-    VatLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            identifier:
-              type: string
-              description: "Identifier of the VAT"
-            name:
-              type: string
-              description: "readable name of the VAT"
-            value:
-              type: number
-              format: float
-              description: "value for the VAT"
 
     PubLink:
       allOf:
