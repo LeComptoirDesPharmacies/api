@@ -30,6 +30,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "filter"
@@ -86,6 +90,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "filter"
@@ -138,6 +146,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "filter"
