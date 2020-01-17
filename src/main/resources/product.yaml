@@ -435,16 +435,18 @@ components:
           type: "string"
         unitWeight:
           type: "number"
-          format: "float"
         unitPrice:
           type: "number"
-          format: "float"
         productType:
-          $ref: "#/components/schemas/ProductType"
+            $ref: "#/components/schemas/ProductType"
         laboratory:
-          $ref: "#/components/schemas/LaboratoryLink"
+            type: "integer"
+            format: "int64"
+          #$ref: "#/components/schemas/LaboratoryLink"
         vat:
-          $ref: "#/components/schemas/VatLink"
+            type: "integer"
+            format: "int64"
+          #$ref: "#/components/schemas/VatLink"
 
     ProductType:
       type: "object"
