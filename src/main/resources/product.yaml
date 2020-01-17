@@ -475,8 +475,7 @@ components:
           type: "integer"
           format: "int64"
         vat:
-          type: "integer"
-          format: "int64"
+          type: "string"
 
     Package:
       type: "object"
