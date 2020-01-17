@@ -438,15 +438,11 @@ components:
         unitPrice:
           type: "number"
         productType:
-            $ref: "#/components/schemas/ProductType"
+          $ref: "#/components/schemas/ProductType"
         laboratory:
-            type: "integer"
-            format: "int64"
-          #$ref: "#/components/schemas/LaboratoryLink"
+          $ref: "#/components/schemas/LaboratoryLink"
         vat:
-            type: "integer"
-            format: "int64"
-          #$ref: "#/components/schemas/VatLink"
+          $ref: "#/components/schemas/VatLink"
 
     ProductType:
       type: "object"
@@ -476,9 +472,11 @@ components:
         productType:
           type: "string"
         laboratory:
-          type: "string"
+          type: "integer"
+          format: "int64"
         vat:
-          type: "string"
+          type: "integer"
+          format: "int64"
 
     Package:
       type: "object"
