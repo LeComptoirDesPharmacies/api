@@ -13,13 +13,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "list"
+- name: "listInventory"
   description: "Help users to manage their ads/cart according to their stocks"
 paths:
   /in-stock-products:
     get:
       tags:
-      - "list"
+      - "listInventory"
       summary: "Request all product in stock"
       description: ""
       operationId: "getInStockProducts"
@@ -79,7 +79,7 @@ paths:
   /overstock-products:
     get:
       tags:
-      - "list"
+      - "listInventory"
       summary: "Request all product in overstock"
       description: ""
       operationId: "getOverstockProducts"
@@ -135,7 +135,7 @@ paths:
   /unsold-products:
     get:
       tags:
-      - "list"
+      - "listInventory"
       summary: "Request all product unsold"
       description: ""
       operationId: "getUnsoldProducts"

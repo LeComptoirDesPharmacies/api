@@ -14,13 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "search"
+- name: "searchAd"
   description: "Search ads"
 paths:
   /classified-ads:
     get:
       tags:
-      - "search"
+      - "searchAd"
       summary: "Search classified ads"
       description: ""
       operationId: "getClassifiedAds"
@@ -116,7 +116,7 @@ paths:
   /classified-ads/{classifiedAdReference}/similars:
     get:
       tags:
-      - "search"
+      - "searchAd"
       summary: "Search similar classified ads"
       description: ""
       operationId: "getSimilarClassifiedAds"
