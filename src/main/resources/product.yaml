@@ -474,6 +474,8 @@ components:
           format: "int64"
         vat:
           type: "string"
+        isWishList:
+          type: "boolean"
 
     Package:
       type: "object"
