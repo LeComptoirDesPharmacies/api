@@ -17,7 +17,7 @@ tags:
 - name: "search"
   description: "Search ads"
 paths:
-  /classified-ad:
+  /classified-ads:
     get:
       tags:
       - "search"
@@ -113,7 +113,7 @@ paths:
         403:
           description: "Access denied"
 
-  /classified-ad/{classifiedAdReference}/similar:
+  /classified-ads/{classifiedAdReference}/similars:
     get:
       tags:
       - "search"

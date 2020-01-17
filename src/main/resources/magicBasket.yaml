@@ -17,7 +17,7 @@ tags:
   - name: "create"
     description: "Create a basket from a list of product or an existing shopping cart"
 paths:
-  /magic-basket:
+  /magic-baskets:
     post:
       tags:
         - "create"

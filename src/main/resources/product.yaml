@@ -17,7 +17,7 @@ tags:
 - name: "search"
   description: "Search products"
 paths:
-  /product/{productId}:
+  /products/{productId}:
     get:
       tags:
       - "search"
