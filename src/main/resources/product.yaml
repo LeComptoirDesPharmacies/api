@@ -372,18 +372,11 @@ components:
     Image:
       type: "object"
       properties:
-        laboratoryPage:
-          $ref: "#/components/schemas/LaboratoryPageLink"
-        productVidal:
-          $ref: "#/components/schemas/Product"
-        pub:
-          $ref: "#/components/schemas/PubLink"
-        name:
+        id:
+          type: "integer"
+          format: "int64"
+        url:
           type: "string"
-        imageTag:
-          $ref: "#/components/schemas/ImageTagLink"
-        owner:
-          $ref: "#/components/schemas/ClientLink"
         active:
           type: "boolean"
 
@@ -401,38 +394,6 @@ components:
             name:
               type: string
               description: "Name of the laboratory"
-
-    LaboratoryPageLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            name:
-              type: "string"
-
-    PubLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            name:
-              type: "string"
-
-    ImageTagLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            tag:
-              type: "string"
-
-    ClientLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            pharmacyName:
-              type: "string"
 
   securitySchemes:
     bearerAuth:
