@@ -16,10 +16,6 @@ info:
 tags:
 - name: "Product"
   description: "The base product"
-- name: "Package"
-  description: "Product vidal package"
-- name: "AutoUpdate"
-  description: "Product auto-update from vidal"
 - name: "Images"
   description: "Product's images"
 paths:
@@ -30,7 +26,7 @@ paths:
     get:
       tags:
         - "Product"
-      summary: "Search for products with name"
+      summary: "Search for products with his name"
       operationId: "startsWith"
       security:
         - bearerAuth: []
@@ -82,13 +78,13 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # POST 	/products				product.createFromScratch({product})
+  # POST 	/products				product.createProductFrom(ProductCreation)
     post:
       tags:
       - "Product"
-      summary: "Create product from scratch"
+      summary: "Create product from product form"
       description: ""
-      operationId: "createFromScratch"
+      operationId: "createProductFrom"
       security:
         - bearerAuth: []
       x-restrict:
@@ -125,13 +121,13 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 
-  # PATCH 	/products	            product.getFromVidal(String cip, String lapsing, String batch)
-    patch:
+  # PUT 	/products	            product.updateProductFrom(ProductCreation)
+    put:
       tags:
       - "Product"
-      summary: "Create product from Vidal"
+      summary: "Update product from product form"
       description: ""
-      operationId: "createProductFromVidal"
+      operationId: "updateProductFrom"
       security:
         - bearerAuth: []
       x-restrict:
@@ -143,25 +139,13 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      parameters:
-        - in: "query"
-          name: "cip"
-          required: true
-          description: "Product's CIP"
-          schema:
-            type: "string"
-        - in: "query"
-          name: "lapsing"
-          required: true
-          description: "Product's lapsing"
-          schema:
-            type: "string"
-        - in: "query"
-          name: "batch"
-          required: true
-          description: "Product's batch"
-          schema:
-            type: "string"
+      requestBody:
+        description: "Product to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductCreation"
       responses:
         200:
           description: "successful operation"
@@ -179,163 +163,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # Package:
-  # GET     /products/packages		product.searchAsyncVidal(String query)
-  /products/packages:
-    get:
-      tags:
-        - "Package"
-      summary: "Search product package in vidal"
-      operationId: "searchAsyncVidal"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: "query"
-          required: true
-          description: "Vidal code or package name"
-          schema:
-            type: "string"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Package"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
-  # POST	/products/packages		product.createFromPackage(vidalId)
-    post:
-      tags:
-        - "Package"
-      summary: "Create product from vidal package"
-      operationId: "createFromPackage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: vidalId
-          required: true
-          description: "Product's vidal ID"
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Package"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
-  # PATCH	/products/packages		product.updateProduct(Long id)
-    patch:
-      tags:
-        - "Package"
-      summary: "Update product from vidal"
-      operationId: "updateProduct"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: vidalId
-          required: true
-          description: "Product's vidal ID"
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Product"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
-  # AutoUpdate:
-  # POST	/products/auto-update	product.updateAutoUpdate(productId, active)
-  /products/auto-update:
-    post:
-      tags:
-        - "AutoUpdate"
-      summary: "Allows user to enable / disable automatic update on a product"
-      operationId: "updateAutoUpdate"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: productId
-          description: "Product's ID (if null, apply on all products)"
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: active
-          required: true
-          description: "Enable auto-update if true, Disable auto-update if false"
-          schema:
-            type: "boolean"
-      responses:
-        200:
-          description: "successful operation"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
   # Images:
-  # POST uploadImage
-  # POST uploadMultipleImage
   # GET		/products/{productId}/images     getProductImages(Long productId)
   /products/{productId}/images:
     get:
@@ -371,6 +199,40 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/Image"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
+
+  # POST    /products/{product_id}/images    uploadMultipleImage(productId)
+    post:
+      tags:
+        - "Images"
+      summary: "Upload one or more images"
+      operationId: "uploadMultipleImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: files
+          required: true
+          description: "Images to upload"
+          schema:
+            type: "array"
+            items:
+              type: "string"
+      responses:
+        200:
+          description: "successful operation"
         404:
           description: "No product found"
         403:
@@ -463,11 +325,17 @@ components:
           type: "string"
         name:
           type: "string"
+        shortName:
+          type: "string"
         unitWeight:
           type: "number"
         unitPrice:
           type: "number"
+        manufacturerPrice:
+          type: "number"
         productType:
+          type: "string"
+        refundRate:
           type: "string"
         laboratory:
           type: "integer"
@@ -475,8 +343,10 @@ components:
         vat:
           type: "string"
           description: "VAT Machine name"
-        isWishList:
+        narcoticPrescription:
           type: "boolean"
+        storageType:
+          type: "string"
 
     Vat:
       type: "object"
@@ -491,81 +361,6 @@ components:
         value:
           type: number
           description: "value for the VAT"
-
-    Package:
-      type: "object"
-      properties:
-        name:
-          type: "string"
-        dispensationPlace:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
-        itemType:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
-        cip:
-          type: "string"
-        cip13:
-          type: "string"
-        ean:
-          type: "string"
-        publicPrice:
-          type: "number"
-          format: "float"
-        vatRate:
-          type: "number"
-          format: "float"
-        pharmacistPrice:
-          type: "number"
-          format: "float"
-        otc:
-          type: "boolean"
-        shortLabel:
-          type: "string"
-        drugInSport:
-          type: "boolean"
-        narcoticPrescription:
-          type: "boolean"
-        vmp:
-          type: "string"
-        ucd:
-          type: "string"
-        marketStatus:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
-        company:
-          $ref: "#/components/schemas/Company"
-        refundRate:
-          type: "string"
-        lppr:
-          type: "string"
-        storages:
-          type: "array"
-          items:
-            $ref: "#/components/schemas/Storage"
-        ammType:
-          type: "string"
-        manufacturerPrice:
-          type: "number"
-          format: "float"
-
-    Company:
-      type: "object"
-      properties:
-        vidalId:
-          type: "integer"
-          format: "int64"
-        type:
-          type: "string"
-        name:
-          type: "string"
-
-    Storage:
-      type: "object"
-      properties:
-        duration:
-          type: "string"
-        unpacked:
-          type: "boolean"
-        storageType:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
 
     Image:
       type: "object"

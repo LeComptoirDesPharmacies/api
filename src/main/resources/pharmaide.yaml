@@ -188,6 +188,47 @@ paths:
           description: "Access denied"
         405:
           description: "Product not found"
+
+  # AutoUpdate:
+  # POST	/auto-update	updateAutoUpdate(productId, active)
+  /auto-update:
+    post:
+      tags:
+        - "AutoUpdate"
+      summary: "Allows user to enable / disable automatic update on a product"
+      operationId: "updateAutoUpdate"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: productId
+          description: "Product's ID (if null, apply on all products)"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: active
+          required: true
+          description: "Enable auto-update if true, Disable auto-update if false"
+          schema:
+            type: "boolean"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Bad request"
+        404:
+          description: "No product found"
+
 components:
   schemas:
     ProductOffisante:

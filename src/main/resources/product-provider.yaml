@@ -1,0 +1,194 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "Vidal"
+  description: "The vidal product"
+paths:
+
+  # Product
+  # GET 	/products-providers/vidal/{cip}		getFromVidal(string cip)
+  /products-providers/vidal/{cip}:
+    get:
+      tags:
+        - "Vidal"
+      summary: "Return product package from vidal"
+      operationId: "getFromVidal"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: "cip"
+          required: true
+          description: "CIP of the product to found"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "Product package found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  # POST 	/products-providers/vidal		searchAsyncVidal(String query)
+  /products-providers/vidal:
+    get:
+      tags:
+      - "Vidal"
+      summary: "Search list of vidal packages corresponding to the query (CIP or Package name)"
+      description: ""
+      operationId: "searchAsyncVidal"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "query"
+          required: true
+          description: "CIP or Package name"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "Product's packages found"
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Package"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+components:
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    Package:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        dispensationPlace:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+        itemType:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+        cip:
+          type: "string"
+        cip13:
+          type: "string"
+        ean:
+          type: "string"
+        publicPrice:
+          type: "number"
+          format: "float"
+        vatRate:
+          type: "number"
+          format: "float"
+        pharmacistPrice:
+          type: "number"
+          format: "float"
+        otc:
+          type: "boolean"
+        shortLabel:
+          type: "string"
+        drugInSport:
+          type: "boolean"
+        narcoticPrescription:
+          type: "boolean"
+        vmp:
+          type: "string"
+        ucd:
+          type: "string"
+        marketStatus:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+        company:
+          $ref: "#/components/schemas/Company"
+        refundRate:
+          type: "string"
+        lppr:
+          type: "string"
+        storages:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Storage"
+        ammType:
+          type: "string"
+        manufacturerPrice:
+          type: "number"
+          format: "float"
+
+    Company:
+      type: "object"
+      properties:
+        vidalId:
+          type: "integer"
+          format: "int64"
+        type:
+          type: "string"
+        name:
+          type: "string"
+
+    Storage:
+      type: "object"
+      properties:
+        duration:
+          type: "string"
+        unpacked:
+          type: "boolean"
+        storageType:
+          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
