@@ -129,13 +129,10 @@ components:
           type: "string"
         publicPrice:
           type: "number"
-          format: "float"
         vatRate:
           type: "number"
-          format: "float"
         pharmacistPrice:
           type: "number"
-          format: "float"
         otc:
           type: "boolean"
         shortLabel:
@@ -164,7 +161,6 @@ components:
           type: "string"
         manufacturerPrice:
           type: "number"
-          format: "float"
 
     Company:
       type: "object"
