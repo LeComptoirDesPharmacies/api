@@ -165,7 +165,7 @@ paths:
 
   # Images:
   # GET		/products/{productId}/images     getProductImages(Long productId)
-  /products/{productId}/images:
+  /products/{product_id}/images:
     get:
       tags:
         - "Images"
@@ -184,7 +184,7 @@ paths:
           - LITIGATION
       parameters:
       - in: path
-        name: productId
+        name: product_id
         required: true
         description: The id of the product to retrieve
         schema:
@@ -222,6 +222,13 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - in: path
+          name: product_id
+          required: true
+          description: The id of the product to retrieve
+          schema:
+            type: integer
+            format: int64
         - in: query
           name: files
           required: true
@@ -238,7 +245,7 @@ paths:
         403:
           description: "Bad request"
 
-  # DELETE	/products/{productId}/images     deleteImage(Long productId, String tag)
+  # DELETE	/products/{product_id}/images     deleteImage(Long productId, String tag)
     delete:
       tags:
         - "Images"
@@ -257,9 +264,9 @@ paths:
           - LITIGATION
       parameters:
       - in: path
-        name: productId
+        name: product_id
         required: true
-        description: The id of the product to retrieve
+        description: The id of the product
         schema:
           type: integer
           format: int64
