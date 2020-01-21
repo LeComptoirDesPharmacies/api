@@ -14,18 +14,22 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: account
+- name: manageUser
   description: Manage users account
-- name: profile
+- name: searchUser
   description: Retrieve users informations
+- name: manageDocument
+  description: Manage users documents
+- name: searchDocument
+  description: Retrieve users documents
 paths:
-  /profiles:
+  /users:
     get:
       tags:
-        - profile
+        - searchUser
       summary: Search a user
       description: Find user with the pseudo or total active ads. Can be sorted by Pseudo or total active ads
-      operationId: "getUsersProfile"
+      operationId: "getUsers"
       security:
         - bearerAuth: []
       x-restrict:
@@ -63,7 +67,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserProfile"
+                  $ref: "#/components/schemas/User"
         400:
           description: Bad Request
           content:
@@ -72,104 +76,289 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-  /profiles/{userId}:
-    get:
-      tags:
-      - profile
-      summary: "Retrieve user profile"
-      description: ""
-      operationId: "getUserProfile"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - LABORATORY
-      parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/UserProfile"
-        400:
-          description: Invalid ID supplied
-        404:
-          description: User not found
 
-  /accounts/me:
-    get:
-      tags:
-      - account
-      summary: "Retrieve current user account"
-      description: ""
-      operationId: "getCurrentUserAccount"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - LABORATORY
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/UserAccount"
-        400:
-          description: Invalid ID supplied
-        404:
-          description: User not found
-
-  /accounts/{userId}:
-    get:
-      tags:
-      - account
-      summary: "Retrieve user account"
-      description: ""
-      operationId: "getUserAccount"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/UserAccount"
-        400:
-          description: Invalid ID supplied
-        404:
-          description: User not found
-
-  /accounts/password:
     post:
       tags:
-      - account
+      - manageUser
+      summary: "Create a new user"
+      description: ""
+      operationId: "createUser"
+      requestBody:
+        description: "Informations about new user to create"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCreationParameters"
+      responses:
+        201:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        409:
+          description: User already exists
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        503:
+          description: User creation is temporary out of service
+
+  /users/{userId}:
+    get:
+      tags:
+      - searchUser
+      summary: "Retrieve one user"
+      description: ""
+      operationId: "getUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid ID supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/me:
+    get:
+      tags:
+      - searchUser
+      summary: "Retrieve current user account"
+      description: ""
+      operationId: "getCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid ID supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/{userId}/documents/{documentType}:
+    post:
+      tags:
+      - manageDocument
+      summary: "Upload documents associated to given user"
+      description: ""
+      operationId: "createUserDocuments"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to upload documents for.
+        schema:
+          type: integer
+          format: int64
+      - $ref: '#/components/parameters/DocumentTypeParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/UserDocumentCreationParameters"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserDocumentLink"
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+    get:
+      tags:
+      - searchDocument
+      summary: "Get document associated to given user"
+      description: ""
+      operationId: "getUserDocument"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to request documents on.
+        schema:
+          type: integer
+          format: int64
+      - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            img/jpeg:
+              schema:
+                type: string
+                format: binary
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User or Document not found
+
+  /users/me/documents/{documentType}:
+    post:
+      tags:
+      - manageDocument
+      summary: "Upload documents associated to current user"
+      description: ""
+      operationId: "createCurrentUserDocuments"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - $ref: '#/components/parameters/DocumentTypeParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/UserDocumentCreationParameters"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserDocumentLink"
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+    get:
+      tags:
+      - searchDocument
+      summary: "Get document associated to current user"
+      description: ""
+      operationId: "getCurrentUserDocument"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        200:
+          description: successful operation
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.jpg"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            img/jpeg:
+              schema:
+                type: string
+                format: binary
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Document not found
+
+  /users/password:
+    post:
+      tags:
+      - manageUser
       summary: "Create a request for password reset"
       description: ""
       operationId: "createPasswordReset"
@@ -187,7 +376,7 @@ paths:
           description: User not found
     patch:
       tags:
-      - account
+      - manageUser
       summary: "Complete a request for password reset"
       description: ""
       operationId: "completePasswordReset"
@@ -210,21 +399,33 @@ paths:
         404:
           description: Password Reset not found
 components:
-  schemas:
+  parameters:
+    DocumentTypeParameter:
+      in: "path"
+      name: "documentType"
+      required: true
+      description: Type of the document to upload
+      schema:
+        type: string
+        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV"]
 
-    UserProfile:
+  schemas:
+    UserCreationParameters:
       type: object
       properties:
-        id:
-          type: integer
-          format: int64
-          description: User id
-        nickname:
+        firstname:
           type: string
-          description: User nickname
-        totalActive:
-          type: integer
-          description: Total active ads
+          description: User firstname
+        lastname:
+          type: string
+          description: User lastname
+        email:
+          type: string
+          description: User email
+        phone:
+          type: string
+        password:
+          type: string
 
     PasswordResetCreationParameters:
       type: object
@@ -252,7 +453,7 @@ components:
         zipCode:
           type: string
 
-    UserAccount:
+    User:
       type: object
       properties:
         id:
@@ -261,6 +462,9 @@ components:
           description: Id of the user
         role:
           $ref: "#/components/schemas/UserRole"
+        nickname:
+          type: string
+          description: User nickname
         pharmacyName:
           type: string
         soletrader:
@@ -343,6 +547,30 @@ components:
       - blocked
       - administrator
       - laboratory
+
+    UserDocumentCreationParameters:
+      type: object
+      properties:
+        upload:
+          description: List of files to upload. All files will be concatened in one to create a unique document.
+          type: array
+          items:
+            type: string
+            format: binary
+
+    UserDocumentLink:
+     description: "Document of a given user"
+     allOf:
+       - $ref: 'common.yaml#/components/schemas/HttpLink'
+       - type: object
+         properties:
+          userId:
+            type: integer
+            format: int64
+            description: "User id that is linked to this document"
+          documentType:
+            type: string
+            description: "Type of the document"
 
   securitySchemes:
     bearerAuth:
