@@ -20,7 +20,7 @@ tags:
   - name: "auth"
     description: "Authentication/Authorization of users"
 paths:
-  /token:
+  /tokens:
     post:
       tags:
         - "auth"
