@@ -183,7 +183,7 @@ paths:
           description: User not found
 
   /users/{userId}/documents/{documentType}:
-    patch:
+    put:
       tags:
       - manageDocument
       summary: "Upload documents associated to given user"
@@ -272,7 +272,7 @@ paths:
           description: User or Document not found
 
   /users/me/documents/{documentType}:
-    patch:
+    put:
       tags:
       - manageDocument
       summary: "Upload documents associated to current user"
