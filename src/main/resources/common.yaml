@@ -12,11 +12,17 @@ components:
             * `CODE001` - Login failed
             * `CODE002` - Cannot renew token
             * `CODE003` - Bad request
+            * `CODE004` - Resource already exists
+            * `CODE005` - File size exceeded
+            * `CODE006` - File type forbidden
           enum:
             - CODE000
             - CODE001
             - CODE002
             - CODE003
+            - CODE004
+            - CODE005
+            - CODE006
         message:
           type: string
           description: >
@@ -25,16 +31,25 @@ components:
             * `MESSAGE001` - Login failed
             * `MESSAGE002` - Cannot renew token
             * `MESSAGE003` - Bad request
+            * `MESSAGE004` - Resource already exists
+            * `MESSAGE005` - File size exceeded
+            * `MESSAGE005` - File type forbidden
           enum:
             - 'Internal server error'
             - 'Login failed'
             - 'Cannot renew token'
             - 'Bad request'
+            - 'Resource already exists'
+            - 'File size exceeded'
+            - 'File type forbidden'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
             - MESSAGE002
             - MESSAGE003
+            - MESSAGE004
+            - MESSAGE005
+            - MESSAGE006
       required:
         - code
         - message
