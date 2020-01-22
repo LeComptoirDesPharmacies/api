@@ -165,7 +165,7 @@ paths:
 
   # Images:
   # GET		/products/{productId}/images     getProductImages(Long productId)
-  /products/{product_id}/images:
+  /products/{productId}/images:
     get:
       tags:
         - "Images"
@@ -184,7 +184,7 @@ paths:
           - LITIGATION
       parameters:
       - in: path
-        name: product_id
+        name: productId
         required: true
         description: The id of the product to retrieve
         schema:
@@ -204,48 +204,7 @@ paths:
         403:
           description: "Bad request"
 
-  # POST    /products/{product_id}/images    uploadMultipleImage(productId)
-    post:
-      tags:
-        - "Images"
-      summary: "Upload one or more images"
-      operationId: "uploadMultipleImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: product_id
-          required: true
-          description: The id of the product to retrieve
-          schema:
-            type: integer
-            format: int64
-        - in: query
-          name: files
-          required: true
-          description: "Images to upload"
-          schema:
-            type: "array"
-            items:
-              type: "string"
-      responses:
-        200:
-          description: "successful operation"
-        404:
-          description: "No product found"
-        403:
-          description: "Bad request"
-
-  # DELETE	/products/{product_id}/images     deleteImage(Long productId, String tag)
+  # DELETE	/products/{productId}/images     deleteImage(Long productId, String tag)
     delete:
       tags:
         - "Images"
@@ -264,7 +223,7 @@ paths:
           - LITIGATION
       parameters:
       - in: path
-        name: product_id
+        name: productId
         required: true
         description: The id of the product
         schema:
@@ -284,13 +243,75 @@ paths:
         403:
           description: "Bad request"
 
+  # POST    /products/{productId}/images/{imageType}    uploadMultipleImage(productId)
+  /products/{productId}/images/{imageType}:
+    post:
+      tags:
+        - "Images"
+      summary: "Upload one or more images"
+      operationId: "uploadMultipleImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - in: path
+        name: productId
+        required: true
+        description: The id of the product to retrieve
+        schema:
+          type: integer
+          format: int64
+      - $ref: '#/components/parameters/ImageTypeParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ProductImageCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
 
 components:
+  parameters:
+    ImageTypeParameter:
+      in: "path"
+      name: "imageType"
+      required: true
+      description: Type of image to upload
+      schema:
+        type: string
+        enum: ["COVER", "PHOTO_1", "PHOTO_2", "PHOTO_3"]
+
+
   schemas:
 
     ########################
     # Entities
     ########################
+
+    ProductImageCreationParameters:
+      type: object
+      properties:
+        upload:
+          description: List of files to upload
+          type: array
+          items:
+            type: string
+            format: binary
+
+
     Product:
       type: "object"
       properties:
@@ -379,6 +400,8 @@ components:
           type: "string"
         active:
           type: "boolean"
+
+
 
     ########################
     # Links
