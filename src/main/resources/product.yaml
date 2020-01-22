@@ -14,8 +14,10 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Product"
-  description: "The base product"
+- name: "SearchProduct"
+  description: "The product reader"
+- name: "ManageProduct"
+  description: "The product update"
 - name: "Images"
   description: "Product's images"
 paths:
@@ -25,7 +27,7 @@ paths:
   /products:
     get:
       tags:
-        - "Product"
+        - "SearchProduct"
       summary: "Search for products with his name"
       operationId: "startsWith"
       security:
@@ -81,7 +83,7 @@ paths:
   # POST 	/products				product.createProductFrom(ProductCreation)
     post:
       tags:
-      - "Product"
+      - "ManageProduct"
       summary: "Create product from product form"
       description: ""
       operationId: "createProductFrom"
@@ -124,7 +126,7 @@ paths:
   # PUT 	/products	            product.updateProductFrom(ProductCreation)
     put:
       tags:
-      - "Product"
+      - "ManageProduct"
       summary: "Update product from product form"
       description: ""
       operationId: "updateProductFrom"
@@ -249,7 +251,7 @@ paths:
       tags:
         - "Images"
       summary: "Upload one or more images"
-      operationId: "uploadMultipleImage"
+      operationId: "uploadImage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -305,8 +307,8 @@ components:
       type: object
       properties:
         upload:
-          description: List of files to upload
-          type: array
+          description: File to upload related to image type
+          type: object
           items:
             type: string
             format: binary
