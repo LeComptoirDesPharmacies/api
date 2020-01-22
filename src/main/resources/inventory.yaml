@@ -13,16 +13,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "pharmaide"
+- name: "listInventory"
   description: "Help users to manage their ads/cart according to their stocks"
 paths:
-  /stock:
+  /in-stock-products:
     get:
       tags:
-      - "pharmaide"
+      - "listInventory"
       summary: "Request all product in stock"
       description: ""
-      operationId: "getStock"
+      operationId: "getInStockProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -30,6 +30,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "filter"
@@ -61,7 +65,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/StockProduct"
+                  $ref: "#/components/schemas/InStockProduct"
         400:
           description: "Invalid ID supplied"
         403:
@@ -72,13 +76,13 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         405:
           description: "Product not found"
-  /overstock:
+  /overstock-products:
     get:
       tags:
-      - "pharmaide"
+      - "listInventory"
       summary: "Request all product in overstock"
       description: ""
-      operationId: "getOverStock"
+      operationId: "getOverstockProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -86,6 +90,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "filter"
@@ -124,13 +132,13 @@ paths:
           description: "Access denied"
         405:
           description: "Product not found"
-  /unsold:
+  /unsold-products:
     get:
       tags:
-      - "pharmaide"
+      - "listInventory"
       summary: "Request all product unsold"
       description: ""
-      operationId: "getUnsold"
+      operationId: "getUnsoldProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -138,6 +146,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "filter"
@@ -216,7 +228,7 @@ components:
             $ref: "common.yaml#/components/schemas/HttpLink"
       discriminator:
         propertyName: product_type
-    StockProduct:
+    InStockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: "object"

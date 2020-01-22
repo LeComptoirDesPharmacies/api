@@ -14,13 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "search"
+- name: "searchAd"
   description: "Search ads"
 paths:
-  /classified-ad:
+  /classified-ads:
     get:
       tags:
-      - "search"
+      - "searchAd"
       summary: "Search classified ads"
       description: ""
       operationId: "getClassifiedAds"
@@ -113,10 +113,10 @@ paths:
         403:
           description: "Access denied"
 
-  /classified-ad/{classifiedAdReference}/similar:
+  /classified-ads/{classifiedAdReference}/similars:
     get:
       tags:
-      - "search"
+      - "searchAd"
       summary: "Search similar classified ads"
       description: ""
       operationId: "getSimilarClassifiedAds"
@@ -219,7 +219,7 @@ components:
         updateDate:
           type: string
           format: date-time
-          description: "Last update date (RFC 3339, section 5.6)"
+          description: "Last update date time (RFC 3339, section 5.6)"
         images:
           type: array
           items:
@@ -244,9 +244,13 @@ components:
         remainingQuantity:
           type: integer
           description: "Number of element in the quantity"
+        lapsingDate:
+          type: string
+          format: date
+          description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
         batch:
           type: string
-          description: ""
+          description: "Name of this stock batch"
 
     ProductLink:
       allOf:
