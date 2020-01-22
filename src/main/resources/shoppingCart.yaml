@@ -1,0 +1,318 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "carts"
+    description: "User shopping cart"
+  - name: "sub-carts"
+    description: "User sub carts"
+  - name: "cart-lines"
+    description: "Cart line"
+paths:
+  #/shopping-carts:
+    #post:
+    # From list shopping-cart -> sub-shopping-cart
+    # Return list shopping cart
+    # /order : post
+    # From list of shopping-cart
+    # Return order
+  /carts/{userId}:
+    get:
+      tags:
+        - "carts"
+      summary: "Get user shopping cart"
+      operationId: "getUserCarts"
+      security:
+        - bearerAuth: []
+      #TODO: Créer des schéma pour les x-restrict redondant
+      x-restrict:
+        roles:
+          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+      responses:
+        200:
+          description: "Shopping cart retrieved successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/shoppingCart'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /carts/{userId}/sellers:
+    get:
+      tags:
+        - "sub-carts"
+      summary: "Get user shopping cart splited by seller"
+      operationId: "getUserCartSellers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+      responses:
+        200:
+          description: "Sub carts retrieved successfully"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/subShoppingCart'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /carts/{userId}/sellers/{sellerId}:
+    get:
+      tags:
+        - "sub-carts"
+      summary: "Get user sub cart specific seller"
+      operationId: "getSubCart"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+      responses:
+        200:
+          description: "Sub cart retrieved successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/subShoppingCart'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    put:
+      tags:
+        - "sub-carts"
+      summary: "Update sub cart of a specific seller"
+      operationId: "UpdateSubCart"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+      requestBody:
+        description: "Sub cart to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/subShoppingCart"
+      responses:
+        200:
+          description: "Sub cart updated successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/subShoppingCart'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    delete:
+      tags:
+        - "sub-carts"
+      summary: "Update sub cart of a specific seller"
+      operationId: "DeleteSubCart"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+      parameters:
+        - in: "path"
+          name: "sellerId"
+          description: "Seller to remove from cart"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        201:
+          description: "Sub cart deleted successfully"
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /carts/{userId}/sellers/{sellerId}/lines:
+    get:
+      tags:
+        - "cart-lines"
+      summary: "Get user shopping cart seller lines"
+      operationId: "getSubCartLines"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+      responses:
+        200:
+          description: "Sub cart lines retrived successfully"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/shoppingCartLine'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+components:
+  schemas:
+    shoppingCart:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        subShoppingCarts:
+          $ref: '#/components/schemas/subShoppingCart'
+
+    subShoppingCart:
+      type: "object"
+      properties:
+        transport:
+          type: 'object'
+          properties:
+            totalSPHT:
+              type: float
+              description: "Total shipping fees price HT of the sub cart"
+            threshold:
+              type: float
+              description: "Limit in euro (totalHT) to achieve to have free sheeping fees"
+        seller:
+          $ref: '#/components/schemas/SellerLink'
+        shoppingCartLines:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        totalCommissionBuyerHT:
+          type: float
+          description: "Total buyer commission for this sub cart"
+        totalHT:
+          type: float
+          description: "Total HT price of the cart"
+
+    shoppingCartLine:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        quantity:
+          type: "integer"
+          description: "Quantity desired by the buyer"
+        product:
+          $ref: '#/components/schemas/ProductLink'
+        ad:
+          $ref: '#/components/schemas/AdLink'
+        buyable:
+          type: boolean
+          description: "Indicate if the line can be buy"
+
+    AdLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            discount:
+              type: integer
+              description: "Discount"
+            discountedPrice:
+              type: float
+              description: "Discounted price"
+
+    SellerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            nickname:
+              type: string
+              description: "User nickname"
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: string
+              description: "Identifier of the product (ex: CIP/ACL)"
+            name:
+              type: string
+              description: "Name of the product"
+            lapsing:
+              format: date-time
+              description: "Product lapsing"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

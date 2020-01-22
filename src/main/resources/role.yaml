@@ -1,0 +1,10 @@
+components:
+  schemas:
+    # Shopping Cart Role
+    shoppingCartRole:
+      type: string
+      enum:
+        - ADMINISTRATOR
+        - SELLER_BUYER
+        - BUYER
+        - TEST
