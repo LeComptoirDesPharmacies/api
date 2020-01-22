@@ -308,10 +308,8 @@ components:
       properties:
         upload:
           description: File to upload related to image type
-          type: object
-          items:
-            type: string
-            format: binary
+          type: string
+          format: binary
 
 
     Product:
