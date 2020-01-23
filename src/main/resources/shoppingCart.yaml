@@ -47,7 +47,12 @@ paths:
       #TODO: Créer des schéma pour les x-restrict redondant
       x-restrict:
         roles:
-          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
       responses:
         200:
           description: "Shopping cart retrieved successfully"
@@ -86,7 +91,12 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
       responses:
         200:
           description: "Sub carts retrieved successfully"
@@ -135,7 +145,12 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
       responses:
         200:
           description: "Sub cart retrieved successfully"
@@ -179,7 +194,12 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
       requestBody:
         description: "Sub cart to update"
         required: true
@@ -230,7 +250,12 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
       responses:
         201:
           description: "Sub cart deleted successfully"
@@ -272,7 +297,12 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          $ref: 'role.yaml#/components/schemas/shoppingCartRole'
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
       responses:
         200:
           description: "Sub cart lines retrived successfully"
