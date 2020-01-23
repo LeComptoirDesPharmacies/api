@@ -50,16 +50,16 @@ paths:
             type: "string"
         - in: query
           name: "restrict"
-          required: true
           description: "Must be restricted by the client's role"
           schema:
             type: "boolean"
+            default: false
         - in: query
           name: "isCreation"
-          required: true
           description: "For creating an ad ?"
           schema:
             type: "boolean"
+            default: false
       responses:
         200:
           description: "Product's list found"
@@ -71,8 +71,6 @@ paths:
                   $ref: "#/components/schemas/Product"
         403:
           description: "Access denied"
-        404:
-          description: "Product not found"
         4XX:
           description: "Bad Request"
           content:
@@ -115,6 +113,8 @@ paths:
                 format: "int64"
         403:
           description: "Access denied"
+        409:
+          description: "Product already exist"
         4XX:
           description: "Bad Request"
           content:
@@ -158,6 +158,8 @@ paths:
                 format: "int64"
         403:
           description: "Access denied"
+        404:
+          description: "Product not found"
         4XX:
           description: "Bad Request"
           content:
@@ -201,10 +203,16 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/Image"
-        404:
-          description: "No product found"
         403:
-          description: "Bad request"
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   # DELETE	/products/{productId}/images     deleteImage(Long productId, String tag)
     delete:
@@ -243,7 +251,9 @@ paths:
         404:
           description: "No product found"
         403:
-          description: "Bad request"
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
 
   # POST    /products/{productId}/images/{imageType}    uploadMultipleImage(productId)
     post:
