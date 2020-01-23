@@ -28,20 +28,12 @@ paths:
     # /order : post
     # From list of shopping-cart
     # Return order
-  /carts/{userId}:
+  /carts/me:
     get:
       tags:
         - "carts"
       summary: "Get user shopping cart"
       operationId: "getUserCarts"
-      parameters:
-        - name: userId
-          in: path
-          description: "User owner of the cart ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
       security:
         - bearerAuth: []
       #TODO: Créer des schéma pour les x-restrict redondant
@@ -73,20 +65,12 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/{userId}/sellers:
+  /carts/me/sellers:
     get:
       tags:
         - "sub-carts"
       summary: "Get user shopping cart splited by seller"
       operationId: "getUserCartSellers"
-      parameters:
-        - name: userId
-          in: path
-          description: "User owner of the cart ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
       security:
         - bearerAuth: []
       x-restrict:
@@ -119,20 +103,13 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/{userId}/sellers/{sellerId}:
+  /carts/me/sellers/{sellerId}:
     get:
       tags:
         - "sub-carts"
       summary: "Get user sub cart specific seller"
       operationId: "getSubCart"
       parameters:
-        - name: userId
-          in: path
-          description: "User owner of the cart ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
         - name: sellerId
           in: path
           description: Seller ID
@@ -176,13 +153,6 @@ paths:
       summary: "Update sub cart of a specific seller"
       operationId: "UpdateSubCart"
       parameters:
-        - name: userId
-          in: path
-          description: "User owner of the cart ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
         - name: sellerId
           in: path
           description: Seller ID
@@ -232,13 +202,6 @@ paths:
       summary: "Update sub cart of a specific seller"
       operationId: "DeleteSubCart"
       parameters:
-        - name: userId
-          in: path
-          description: "User owner of the cart ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
         - name: sellerId
           in: path
           description: Seller ID
@@ -272,20 +235,13 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/{userId}/sellers/{sellerId}/lines:
+  /carts/me/sellers/{sellerId}/lines:
     get:
       tags:
         - "cart-lines"
       summary: "Get user shopping cart seller lines"
       operationId: "getSubCartLines"
       parameters:
-        - name: userId
-          in: path
-          description: "User owner of the cart ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
         - name: sellerId
           in: path
           description: Seller ID
