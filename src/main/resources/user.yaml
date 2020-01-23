@@ -58,7 +58,7 @@ paths:
         description: Sort by (default by Pseudo Asc)
         schema:
           type: string
-          enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTALACTIVE:asc", "TOTALACTIVE:desc"]
+          enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
       responses:
         200:
           description: successful operation
@@ -543,18 +543,18 @@ components:
       type: string
       description: "Role associated to the user"
       enum:
-      - subscription_in_progress
-      - waiting
-      - test
-      - seller_buyer
-      - buyer
-      - unpaid
-      - litigation
-      - archived
-      - hollidays
-      - blocked
-      - administrator
-      - laboratory
+      - SUBSCRIPTION_IN_PROGRESS
+      - WAITING
+      - TEST
+      - SELLER_BUYER
+      - BUYER
+      - UNPAID
+      - LITIGATION
+      - ARCHIVED
+      - HOLLIDAYS
+      - BLOCKED
+      - ADMINISTRATOR
+      - LABORATORY
 
     UserDocumentCreationParameters:
       type: object
