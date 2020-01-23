@@ -332,8 +332,13 @@ components:
         id:
           type: "integer"
           format: "int64"
+        lineCount:
+          type: "integer"
+          format: "int32"
         subShoppingCarts:
-          $ref: '#/components/schemas/subShoppingCart'
+          type: "array"
+          items:
+            $ref: '#/components/schemas/subShoppingCart'
 
     subShoppingCart:
       type: "object"
@@ -342,20 +347,24 @@ components:
           type: 'object'
           properties:
             totalSPHT:
-              type: float
+              type: number
+              format: float
               description: "Total shipping fees price HT of the sub cart"
             threshold:
-              type: float
+              type: number
+              format: float
               description: "Limit in euro (totalHT) to achieve to have free sheeping fees"
         seller:
           $ref: '#/components/schemas/SellerLink'
         shoppingCartLines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalCommissionBuyerHT:
-          type: float
+          type: number
+          format: float
           description: "Total buyer commission for this sub cart"
         totalHT:
-          type: float
+          type: number
+          format: float
           description: "Total HT price of the cart"
 
     shoppingCartLine:
@@ -384,7 +393,8 @@ components:
               type: integer
               description: "Discount"
             discountedPrice:
-              type: float
+              type: number
+              format: float
               description: "Discounted price"
 
     SellerLink:
