@@ -23,6 +23,50 @@ tags:
 paths:
 
   # Product
+  # GET 	/products/{productId}  			getProduct(Long)
+  /products/{productId}:
+    get:
+      tags:
+        - "SearchProduct"
+      summary: "Retrieve a product with ID"
+      operationId: "getProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          required: true
+          name: "productId"
+          description: "Products id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "Product found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
   # GET 	/products   			product.startsWith(string, bool, bool)
   /products:
     get:
@@ -160,6 +204,40 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  # Product Types
+  /products/types:
+    get:
+      tags:
+        - "SearchProduct"
+      summary: "Get product types"
+      operationId: "getProductTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductType"
+        403:
+          description: "Access denied"
         4XX:
           description: "Bad Request"
           content:
