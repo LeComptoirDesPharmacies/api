@@ -338,7 +338,7 @@ components:
         subShoppingCarts:
           type: "array"
           items:
-            $ref: '#/components/schemas/subShoppingCart'
+            $ref: "common.yaml#/components/schemas/HttpLink"
 
     subShoppingCart:
       type: "object"
