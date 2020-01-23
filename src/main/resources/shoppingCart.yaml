@@ -304,11 +304,9 @@ components:
           properties:
             totalSPHT:
               type: number
-              format: float
               description: "Total shipping fees price HT of the sub cart"
             threshold:
               type: number
-              format: float
               description: "Limit in euro (totalHT) to achieve to have free sheeping fees"
         seller:
           $ref: '#/components/schemas/SellerLink'
@@ -316,11 +314,9 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalCommissionBuyerHT:
           type: number
-          format: float
           description: "Total buyer commission for this sub cart"
         totalHT:
           type: number
-          format: float
           description: "Total HT price of the cart"
 
     shoppingCartLine:
@@ -339,19 +335,26 @@ components:
         buyable:
           type: boolean
           description: "Indicate if the line can be buy"
+        distributionRange:
+          $ref: 'ad.yaml#/components/schemas/DistributionRange'
 
     AdLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
+            stock:
+              $ref: 'ad.yaml#/components/schemas/Stock'
             discount:
               type: integer
               description: "Discount"
             discountedPrice:
               type: number
-              format: float
               description: "Discounted price"
+            distributionRanges:
+              type: array
+              items:
+                $ref: 'ad.yaml#/components/schemas/DistributionRange'
 
     SellerLink:
       allOf:
@@ -373,9 +376,6 @@ components:
             name:
               type: string
               description: "Name of the product"
-            lapsing:
-              format: date-time
-              description: "Product lapsing"
 
   securitySchemes:
     bearerAuth:
