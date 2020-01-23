@@ -34,6 +34,14 @@ paths:
         - "carts"
       summary: "Get user shopping cart"
       operationId: "getUserCarts"
+      parameters:
+        - name: userId
+          in: path
+          description: "User owner of the cart ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
       security:
         - bearerAuth: []
       #TODO: Créer des schéma pour les x-restrict redondant
@@ -66,6 +74,14 @@ paths:
         - "sub-carts"
       summary: "Get user shopping cart splited by seller"
       operationId: "getUserCartSellers"
+      parameters:
+        - name: userId
+          in: path
+          description: "User owner of the cart ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
       security:
         - bearerAuth: []
       x-restrict:
@@ -99,6 +115,22 @@ paths:
         - "sub-carts"
       summary: "Get user sub cart specific seller"
       operationId: "getSubCart"
+      parameters:
+        - name: userId
+          in: path
+          description: "User owner of the cart ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+
       security:
         - bearerAuth: []
       x-restrict:
@@ -128,6 +160,21 @@ paths:
         - "sub-carts"
       summary: "Update sub cart of a specific seller"
       operationId: "UpdateSubCart"
+      parameters:
+        - name: userId
+          in: path
+          description: "User owner of the cart ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
       security:
         - bearerAuth: []
       x-restrict:
@@ -164,18 +211,26 @@ paths:
         - "sub-carts"
       summary: "Update sub cart of a specific seller"
       operationId: "DeleteSubCart"
+      parameters:
+        - name: userId
+          in: path
+          description: "User owner of the cart ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           $ref: 'role.yaml#/components/schemas/shoppingCartRole'
-      parameters:
-        - in: "path"
-          name: "sellerId"
-          description: "Seller to remove from cart"
-          schema:
-            type: "integer"
-            format: "int64"
       responses:
         201:
           description: "Sub cart deleted successfully"
@@ -198,6 +253,21 @@ paths:
         - "cart-lines"
       summary: "Get user shopping cart seller lines"
       operationId: "getSubCartLines"
+      parameters:
+        - name: userId
+          in: path
+          description: "User owner of the cart ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
       security:
         - bearerAuth: []
       x-restrict:
