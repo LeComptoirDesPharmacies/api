@@ -14,6 +14,8 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+- name: "ProductTypes"
+  description: "Get product's types"
 - name: "SearchProduct"
   description: "The product reader"
 - name: "ManageProduct"
@@ -211,40 +213,6 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # Product Types
-  /products/types:
-    get:
-      tags:
-        - "SearchProduct"
-      summary: "Get product types"
-      operationId: "getProductTypes"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Product's types found"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProductType"
-        403:
-          description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
   # Images:
   # GET		/products/{productId}/images     getProductImages(Long productId)
   /products/{productId}/images:
@@ -376,6 +344,40 @@ paths:
           description: "No product found"
         403:
           description: "Bad request"
+
+  # Product Types
+  /products/types:
+    get:
+      tags:
+        - "ProductTypes"
+      summary: "Get product types"
+      operationId: "getProductTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductType"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
   parameters:
