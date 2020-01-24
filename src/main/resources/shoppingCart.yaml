@@ -335,6 +335,9 @@ components:
         buyable:
           type: boolean
           description: "Indicate if the line can be buy"
+        goodQuantity:
+          type: boolean
+          description: "Indicate if the line has a good quantity"
         distributionRange:
           $ref: 'ad.yaml#/components/schemas/DistributionRange'
 
