@@ -188,9 +188,9 @@ paths:
     put:
       tags:
       - manageDocument
-      summary: "Upload documents associated to given user"
+      summary: "Upload document associated to given user"
       description: ""
-      operationId: "createUserDocuments"
+      operationId: "createOrUpdateUserDocument"
       security:
         - bearerAuth: []
       x-restrict:
@@ -277,9 +277,9 @@ paths:
     put:
       tags:
       - manageDocument
-      summary: "Upload documents associated to current user"
+      summary: "Upload document associated to current user"
       description: ""
-      operationId: "createCurrentUserDocuments"
+      operationId: "createOrUpdateCurrentUserDocument"
       security:
         - bearerAuth: []
       x-restrict:
