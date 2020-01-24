@@ -318,6 +318,45 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+    delete:
+      tags:
+        - "cart-lines"
+      summary: "Delete user shopping cart line"
+      operationId: "deleteShoppingCartLine"
+      parameters:
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
+      responses:
+        204:
+          description: "Cart lines created successfully"
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 
 components:
   schemas:
