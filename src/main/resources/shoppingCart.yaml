@@ -459,7 +459,7 @@ components:
               description: "Name of the product"
 
     ShoppedOffer:
-      type: "object"
+      type: object
       properties:
         offerReference:
           required: true
