@@ -21,13 +21,6 @@ tags:
   - name: "cart-lines"
     description: "Cart line"
 paths:
-  #/shopping-carts:
-    #post:
-    # From list shopping-cart -> sub-shopping-cart
-    # Return list shopping cart
-    # /order : post
-    # From list of shopping-cart
-    # Return order
   /carts/me:
     get:
       tags:
@@ -51,7 +44,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/shoppingCart'
+                $ref: '#/components/schemas/ShoppingCart'
         4XX:
           description: "Client error"
           content:
@@ -89,7 +82,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/subShoppingCart'
+                  $ref: '#/components/schemas/SubShoppingCart'
         4XX:
           description: "Client error"
           content:
@@ -134,7 +127,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/subShoppingCart'
+                $ref: '#/components/schemas/SubShoppingCart'
         4XX:
           description: "Client error"
           content:
@@ -147,7 +140,7 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    put:
+    patch:
       tags:
         - "sub-carts"
       summary: "Update sub cart of a specific seller"
@@ -176,14 +169,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/subShoppingCart"
+              $ref: "#/components/schemas/ShoppingCartLine"
       responses:
         200:
           description: "Sub cart updated successfully"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/subShoppingCart'
+                $ref: '#/components/schemas/SubShoppingCart'
         4XX:
           description: "Client error"
           content:
@@ -267,7 +260,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/shoppingCartLine'
+                  $ref: '#/components/schemas/ShoppingCartLine'
         4XX:
           description: "Client error"
           content:
@@ -280,9 +273,55 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - "cart-lines"
+      summary: "Create new user shopping cart line"
+      operationId: "createShoppingCartLine"
+      parameters:
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
+      requestBody:
+        description: "Sale offer shopped by the client"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShoppedOffer'
+      responses:
+        201:
+          description: "Cart lines created successfully"
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 components:
   schemas:
-    shoppingCart:
+    ShoppingCart:
       type: "object"
       properties:
         id:
@@ -296,7 +335,7 @@ components:
           items:
             $ref: "common.yaml#/components/schemas/HttpLink"
 
-    subShoppingCart:
+    SubShoppingCart:
       type: "object"
       properties:
         transport:
@@ -319,7 +358,7 @@ components:
           type: number
           description: "Total HT price of the cart"
 
-    shoppingCartLine:
+    ShoppingCartLine:
       type: "object"
       properties:
         id:
@@ -379,6 +418,22 @@ components:
             name:
               type: string
               description: "Name of the product"
+
+    ShoppedOffer:
+      type: "object"
+      properties:
+        offerReference:
+          required: true
+          type: string
+          description: "Identifier of the sale offer (ex: CIP/ACL)"
+        distributedRangeId:
+          type: "integer"
+          format: "int64"
+        quantity:
+          required: true
+          type: integer
+          default: 1
+
 
   securitySchemes:
     bearerAuth:
