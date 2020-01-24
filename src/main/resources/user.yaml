@@ -166,6 +166,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
       responses:
         200:
           description: successful operation
@@ -289,6 +291,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
       parameters:
       - $ref: '#/components/parameters/DocumentTypeParameter'
       requestBody:
@@ -434,6 +438,12 @@ components:
           type: string
         password:
           type: string
+      required:
+        - firstname
+        - lastname
+        - email
+        - phone
+        - password
 
     PasswordResetCreationParameters:
       type: object
@@ -441,6 +451,8 @@ components:
         email:
           type: string
           description: Email to which send the mail to renew password
+      required:
+        - email
 
     PasswordResetCompletionParameters:
       type: object
@@ -448,6 +460,8 @@ components:
         newPassword:
           type: string
           description: New password to apply on the user
+      required:
+        - newPassword
 
     Address:
       type: object
