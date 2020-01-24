@@ -462,14 +462,12 @@ components:
       properties:
         offerReference:
           type: string
-          required: true
           description: "Identifier of the sale offer (ex: CIP/ACL)"
         distributedRangeId:
           type: "integer"
           format: "int64"
         quantity:
           type: integer
-          required: true
           default: 1
 
 
