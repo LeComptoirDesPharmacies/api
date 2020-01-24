@@ -140,55 +140,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    patch:
-      tags:
-        - "sub-carts"
-      summary: "Update sub cart of a specific seller"
-      operationId: "UpdateSubCart"
-      parameters:
-        - name: sellerId
-          in: path
-          description: Seller ID
-          required: true
-          schema:
-            type: integer
-            format: int64
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - LITIGATION
-          - HOLLIDAYS
-          - UNPAID
-      requestBody:
-        description: "Sub cart to update"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ShoppingCartLine"
-      responses:
-        200:
-          description: "Sub cart updated successfully"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SubShoppingCart'
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
         - "sub-carts"
@@ -213,7 +164,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
       responses:
-        201:
+        204:
           description: "Sub cart deleted successfully"
         4XX:
           description: "Client error"
@@ -304,7 +255,7 @@ paths:
             schema:
               $ref: "#/components/schemas/ShoppedOffer"
       responses:
-        201:
+        200:
           description: "Cart lines created successfully"
         4XX:
           description: "Client error"
