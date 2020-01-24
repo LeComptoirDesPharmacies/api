@@ -466,9 +466,10 @@ components:
         distributedRangeId:
           type: "integer"
           format: "int64"
+          description: "Identifier of choosen distributed range"
         quantity:
           type: integer
-          default: 1
+          description: "Quantity wanted by the buyer"
 
 
   securitySchemes:
