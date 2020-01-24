@@ -273,11 +273,11 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    post:
+    put:
       tags:
         - "cart-lines"
       summary: "Create new user shopping cart line"
-      operationId: "createShoppingCartLine"
+      operationId: "createOrUpdateShoppingCartLine"
       parameters:
         - name: sellerId
           in: path
@@ -318,6 +318,57 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /carts/me/sellers/{sellerId}/lines/{lineId}:
+    put:
+      tags:
+        - "cart-lines"
+      summary: "Update user shopping cart line"
+      operationId: "updateShoppingCartLine"
+      parameters:
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: lineId
+          in: path
+          description: Shopping cart line ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
+      responses:
+        200:
+          description: "Cart line updated successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingCartLine'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
         - "cart-lines"
@@ -327,6 +378,13 @@ paths:
         - name: sellerId
           in: path
           description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: lineId
+          in: path
+          description: Shopping cart line ID
           required: true
           schema:
             type: integer
@@ -343,7 +401,7 @@ paths:
           - UNPAID
       responses:
         204:
-          description: "Cart lines created successfully"
+          description: "Cart lines deleted successfully"
         4XX:
           description: "Client error"
           content:
