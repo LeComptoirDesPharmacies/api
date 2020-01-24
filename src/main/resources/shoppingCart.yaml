@@ -297,11 +297,12 @@ paths:
           - HOLLIDAYS
           - UNPAID
       requestBody:
+        required: true
         description: "Sale offer shopped by the client"
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ShoppedOffer'
+              $ref: "#/components/schemas/ShoppedOffer"
       responses:
         201:
           description: "Cart lines created successfully"
@@ -470,7 +471,6 @@ components:
         quantity:
           type: integer
           description: "Quantity wanted by the buyer"
-
 
   securitySchemes:
     bearerAuth:
