@@ -298,7 +298,6 @@ paths:
           - UNPAID
       requestBody:
         description: "Sale offer shopped by the client"
-        required: true
         content:
           application/json:
             schema:
@@ -462,15 +461,15 @@ components:
       type: object
       properties:
         offerReference:
-          required: true
           type: string
+          required: true
           description: "Identifier of the sale offer (ex: CIP/ACL)"
         distributedRangeId:
           type: "integer"
           format: "int64"
         quantity:
-          required: true
           type: integer
+          required: true
           default: 1
 
 
