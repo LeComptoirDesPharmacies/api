@@ -19,13 +19,13 @@ tags:
 paths:
 
   # Product
-  # GET 	/products-providers/vidal/{cip}		getFromVidal(string cip)
+  # GET 	/products-providers/vidal/{cip}		getVidalPackage(string cip)
   /products-providers/vidal/{cip}:
     get:
       tags:
         - "Vidal"
       summary: "Return product package from vidal"
-      operationId: "getFromVidal"
+      operationId: "getVidalPackage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -62,14 +62,14 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # POST 	/products-providers/vidal		searchAsyncVidal(String query)
-  /products-providers/vidal:
+  # GET 	/products-providers/vidal		getVidalPackages(String query)
+  /products-providers/vidal/products:
     get:
       tags:
       - "Vidal"
       summary: "Search list of vidal packages corresponding to the query (CIP or Package name)"
       description: ""
-      operationId: "searchAsyncVidal"
+      operationId: "getVidalPackages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -84,7 +84,6 @@ paths:
       parameters:
         - in: query
           name: "query"
-          required: true
           description: "CIP or Package name"
           schema:
             type: "string"

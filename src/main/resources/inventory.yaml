@@ -13,13 +13,15 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "listInventory"
+- name: "AutoUpdate"
+  description: "Allow user or admin to enable or disable automatic products update"
+- name: "List Inventory"
   description: "Help users to manage their ads/cart according to their stocks"
 paths:
   /in-stock-products:
     get:
       tags:
-      - "listInventory"
+      - "List Inventory"
       summary: "Request all product in stock"
       description: ""
       operationId: "getInStockProducts"
@@ -79,7 +81,7 @@ paths:
   /overstock-products:
     get:
       tags:
-      - "listInventory"
+      - "List Inventory"
       summary: "Request all product in overstock"
       description: ""
       operationId: "getOverstockProducts"
@@ -135,7 +137,7 @@ paths:
   /unsold-products:
     get:
       tags:
-      - "listInventory"
+      - "List Inventory"
       summary: "Request all product unsold"
       description: ""
       operationId: "getUnsoldProducts"
@@ -190,18 +192,18 @@ paths:
           description: "Product not found"
 
   # AutoUpdate:
-  # POST	/auto-update	updateAutoUpdate(productId, active)
-  /auto-update:
-    post:
+
+  #PATCH /auto-updates/me/products/{idProduct} Enabled
+  /auto-updates/me/products/{productId}:
+    put:
       tags:
         - "AutoUpdate"
       summary: "Allows user to enable / disable automatic update on a product"
-      operationId: "updateAutoUpdate"
+      operationId: "changeProductAutoUpdateStatusForUser"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
-          - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -209,14 +211,14 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: query
+        - in: path
           name: productId
-          description: "Product's ID (if null, apply on all products)"
+          description: "Product's ID"
           schema:
             type: "integer"
             format: "int64"
         - in: query
-          name: active
+          name: enabled
           required: true
           description: "Enable auto-update if true, Disable auto-update if false"
           schema:
@@ -229,8 +231,127 @@ paths:
         404:
           description: "No product found"
 
+  /auto-updates/me:
+    put:
+      tags:
+        - "AutoUpdate"
+      summary: "Allows user to enable / disable automatic update on products"
+      operationId: "changeProductsAutoUpdateStatusForUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        description: "Product to add"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/AutoUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Bad request"
+        404:
+          description: "No product found"
+
+
+  /auto-updates/{userId}/products/{productId}:
+    put:
+      tags:
+        - "AutoUpdate"
+      summary: "Allows admin to enable / disable automatic update on a product"
+      operationId: "changeProductAutoUpdateStatusForAdmin"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: userId
+          description: "User's ID"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: path
+          name: productId
+          description: "Product's ID"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: enabled
+          required: true
+          description: "Enable auto-update if true, Disable auto-update if false"
+          schema:
+            type: "boolean"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Bad request"
+        404:
+          description: "No product found"
+
+  /auto-updates/{userId}:
+    put:
+      tags:
+        - "AutoUpdate"
+      summary: "Allows admin to enable / disable automatic update on products"
+      operationId: "changeProductsAutoUpdateStatusForAdmin"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: userId
+          description: "User's ID"
+          schema:
+            type: "integer"
+            format: "int64"
+      requestBody:
+        description: "Product to add"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/AutoUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Bad request"
+        404:
+          description: "No product found"
+
 components:
   schemas:
+
+    AutoUpdateParameters:
+      type: "object"
+      properties:
+        productId:
+          type: "integer"
+          format: "int64"
+          description: "Product's ID"
+        enabled:
+          type: "boolean"
+          description: "Product auto-update is enabled or not"
+
     ProductOffisante:
       type: "object"
       properties:
