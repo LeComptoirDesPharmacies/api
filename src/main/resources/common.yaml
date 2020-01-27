@@ -69,10 +69,10 @@ components:
       description: An object which is not complete (only a specific page is available)
       type: object
       properties:
-        _metadata:
+        metadata:
           $ref: "#/components/schemas/PagingMetadata"
       required:
-        - _metadata
+        - metadata
 
     PagingMetadata:
       description: All information about current and available pages
