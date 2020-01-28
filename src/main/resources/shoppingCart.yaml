@@ -62,7 +62,7 @@ paths:
     get:
       tags:
         - "sub-carts"
-      summary: "Get user shopping cart splited by seller"
+      summary: "Get user shopping cart split by seller"
       operationId: "getUserCartSellers"
       security:
         - bearerAuth: []
@@ -100,7 +100,7 @@ paths:
     get:
       tags:
         - "sub-carts"
-      summary: "Get user sub cart specific seller"
+      summary: "Get user sub cart for a specific seller"
       operationId: "getSubCart"
       parameters:
         - name: sellerId
@@ -143,7 +143,7 @@ paths:
     delete:
       tags:
         - "sub-carts"
-      summary: "Update sub cart of a specific seller"
+      summary: "Delete a seller for user shopping cart"
       operationId: "DeleteSubCart"
       parameters:
         - name: sellerId
@@ -183,7 +183,7 @@ paths:
     get:
       tags:
         - "cart-lines"
-      summary: "Get user shopping cart seller lines"
+      summary: "Get all shopping cart lines for a seller"
       operationId: "getSubCartLines"
       parameters:
         - name: sellerId
@@ -227,7 +227,7 @@ paths:
     put:
       tags:
         - "cart-lines"
-      summary: "Create new user shopping cart line"
+      summary: "Create or update a shopping cart line"
       operationId: "createOrUpdateShoppingCartLine"
       parameters:
         - name: sellerId
@@ -302,7 +302,6 @@ paths:
           - HOLLIDAYS
           - UNPAID
       requestBody:
-        required: true
         description: "Line to update by the client"
         content:
           application/json:
@@ -439,6 +438,9 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
+            reference:
+              type: string
+              description: "Ad identifier"
             stock:
               $ref: 'ad.yaml#/components/schemas/Stock'
             discount:
