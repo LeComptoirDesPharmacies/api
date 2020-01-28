@@ -271,6 +271,56 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
   /carts/me/sellers/{sellerId}/lines/{lineId}:
+    get:
+      tags:
+        - "cart-lines"
+      summary: "Get user shopping cart line"
+      operationId: "getShoppingCartLine"
+      parameters:
+        - name: sellerId
+          in: path
+          description: Seller ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: lineId
+          in: path
+          description: Shopping cart line ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
+      responses:
+        200:
+          description: "Cart line updated successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingCartLine'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+                
     put:
       tags:
         - "cart-lines"
@@ -302,6 +352,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
       requestBody:
+        required: true
         description: "Line to update by the client"
         content:
           application/json:
