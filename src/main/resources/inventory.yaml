@@ -2,6 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
+  - url: "http://localhost:9000/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -13,8 +14,10 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "AutoUpdate"
-  description: "Allow user or admin to enable or disable automatic products update"
+- name: "Manage AutoUpdate"
+  description: "Allow User or Admin to enable or disable automatic products update"
+- name: "Search AutoUpdate"
+  description: "Search User or Admin products auto-update values according some parameters"
 - name: "List Inventory"
   description: "Help users to manage their ads/cart according to their stocks"
 paths:
@@ -192,12 +195,11 @@ paths:
           description: "Product not found"
 
   # AutoUpdate:
-
-  #PATCH /auto-updates/me/products/{idProduct} Enabled
+  # PUT /auto-updates/me/products/{idProduct} Enabled
   /auto-updates/me/products/{productId}:
     put:
       tags:
-        - "AutoUpdate"
+        - "Manage AutoUpdate"
       summary: "Allows user to enable / disable automatic update on a product"
       operationId: "changeProductAutoUpdateStatusForUser"
       security:
@@ -214,6 +216,7 @@ paths:
         - in: path
           name: productId
           description: "Product's ID"
+          required: true
           schema:
             type: "integer"
             format: "int64"
@@ -232,9 +235,70 @@ paths:
           description: "No product found"
 
   /auto-updates/me:
+    get:
+      tags:
+        - "Search AutoUpdate"
+      summary: "Search products with params for a user"
+      operationId: "getAutoUpdateProductsForUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: startWith
+          description: "Product's name, cip, cip13 or ean start with"
+          schema:
+            type: "string"
+        - in: query
+          name: laboratory
+          description: "Laboratory name provider of the product"
+          schema:
+            type: "string"
+        - in: query
+          name: orderBy
+          description: "Sort by"
+          schema:
+            type: "string"
+            enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
+        - in: query
+          name: page
+          description: "Page number"
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: query
+          name: limit
+          description: "Number of products per page"
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAutoUpdateProduct"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
     put:
       tags:
-        - "AutoUpdate"
+        - "Manage AutoUpdate"
       summary: "Allows user to enable / disable automatic update on products"
       operationId: "changeProductsAutoUpdateStatusForUser"
       security:
@@ -268,9 +332,9 @@ paths:
   /auto-updates/{userId}/products/{productId}:
     put:
       tags:
-        - "AutoUpdate"
+        - "Manage AutoUpdate"
       summary: "Allows admin to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForAdmin"
+      operationId: "changeProductAutoUpdateStatusForUserAdmin"
       security:
         - bearerAuth: []
       x-restrict:
@@ -280,12 +344,14 @@ paths:
         - in: path
           name: userId
           description: "User's ID"
+          required: true
           schema:
             type: "integer"
             format: "int64"
         - in: path
           name: productId
           description: "Product's ID"
+          required: true
           schema:
             type: "integer"
             format: "int64"
@@ -304,11 +370,11 @@ paths:
           description: "No product found"
 
   /auto-updates/{userId}:
-    put:
+    get:
       tags:
-        - "AutoUpdate"
-      summary: "Allows admin to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForAdmin"
+        - "Search AutoUpdate"
+      summary: "Search products with params for an Admin"
+      operationId: "getAutoUpdateProductsForUserAdmin"
       security:
         - bearerAuth: []
       x-restrict:
@@ -318,6 +384,70 @@ paths:
         - in: path
           name: userId
           description: "User's ID"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: startWith
+          description: "Product's name, cip, cip13 or ean start with"
+          schema:
+            type: "string"
+        - in: query
+          name: laboratory
+          description: "Laboratory name provider of the product"
+          schema:
+            type: "string"
+        - in: query
+          name: orderBy
+          description: "Sort by"
+          schema:
+            type: "string"
+            enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
+        - in: query
+          name: page
+          description: "Page number"
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: query
+          name: limit
+          description: "Number of products per page"
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAutoUpdateProduct"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    put:
+      tags:
+        - "Manage AutoUpdate"
+      summary: "Allows admin to enable / disable automatic update on products"
+      operationId: "changeProductsAutoUpdateStatusForUserAdmin"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: userId
+          description: "User's ID"
+          required: true
           schema:
             type: "integer"
             format: "int64"
@@ -340,6 +470,31 @@ paths:
 
 components:
   schemas:
+
+    PaginatedAutoUpdateProduct:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/AutoUpdateProduct"
+
+    AutoUpdateProduct:
+      type: "object"
+      properties:
+        productId:
+          type: "integer"
+          format: "int64"
+          description: ""
+        adsNumber:
+          type: "integer"
+          description: ""
+        totalQuantity:
+          type: "integer"
+        hasAutoUpdate:
+          type: "boolean"
 
     AutoUpdateParameters:
       type: "object"
@@ -390,6 +545,7 @@ components:
             $ref: "common.yaml#/components/schemas/HttpLink"
       discriminator:
         propertyName: product_type
+
     InStockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
@@ -400,6 +556,7 @@ components:
               format: "float"
             productType:
               type: "string"
+
     OverstockProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
@@ -407,6 +564,7 @@ components:
           properties:
             forecast:
               type: "integer"
+
     UnsoldProduct:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
