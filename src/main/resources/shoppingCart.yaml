@@ -301,6 +301,13 @@ paths:
           - LITIGATION
           - HOLLIDAYS
           - UNPAID
+      requestBody:
+        required: true
+        description: "Line to update by the client"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShoppingCartLine"
       responses:
         200:
           description: "Cart line updated successfully"
@@ -365,7 +372,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
 
 components:
   schemas:
