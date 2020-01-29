@@ -79,7 +79,6 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        required: true
         description: "Name of the laboratory to found"
         schema:
           type: "string"
