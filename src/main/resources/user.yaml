@@ -16,6 +16,8 @@ info:
 tags:
 - name: manageUser
   description: Manage users account
+- name: manageClient
+  description: Manage client account
 - name: searchUser
   description: Retrieve users informations
 - name: manageDocument
@@ -48,6 +50,18 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "un[eq]"
+        description: "User nickname equal"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "um[eq]"
+        description: "User email equal"
+        required: false
+        schema:
+          type: string
+      - in: "query"
         name: "totalActive[gt]"
         description: With user have more than total active ads
         schema:
@@ -59,6 +73,23 @@ paths:
         schema:
           type: string
           enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+      - in: "query"
+        name: "p"
+        description: "Page number to search for (start at 0)"
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - in: "query"
+        name: "pp"
+        description: "Number of user per page"
+        required: true
+        schema:
+          type: integer
+          default: 50
+          maximum: 50
+          minimum: 1
       responses:
         200:
           description: successful operation
@@ -67,7 +98,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/User"
+                  $ref: "#/components/schemas/PaginatedUsers"
         400:
           description: Bad Request
           content:
@@ -151,7 +182,7 @@ paths:
   /users/me:
     get:
       tags:
-      - searchUser
+      - manageClient
       summary: "Retrieve current user account"
       description: ""
       operationId: "getCurrentUser"
@@ -168,6 +199,46 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid ID supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+    patch:
+      tags:
+        - manageClient
+      summary: "Update current user account"
+      operationId: "updateCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: "Partial information to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateParameters'
       responses:
         200:
           description: successful operation
@@ -445,6 +516,39 @@ components:
         - phone
         - password
 
+    UserUpdateParameters:
+      type: object
+      properties:
+        firstname:
+          type: string
+          description: User firstname
+        lastname:
+          type: string
+          description: User lastname
+        email:
+          type: string
+          description: User email
+        pseudo:
+          type: string
+          description: User pseudo
+        phone:
+          type: string
+          description: Pharmacy phone number
+        intercommunityVAT:
+          type: string
+          description: Pharmacy vat number
+        siret:
+          type: string
+          description: Pharmacy Siret
+        accountantEmail:
+          type: string
+          description: Email of pharmacy accountant
+        additionalEmails:
+          type: array
+          items:
+            type: string
+            description: other emails
+
     PasswordResetCreationParameters:
       type: object
       properties:
@@ -474,7 +578,6 @@ components:
           type: string
         zipCode:
           type: string
-
     User:
       type: object
       properties:
@@ -502,6 +605,7 @@ components:
           description: Date of birth
         email:
           type: string
+          format: email
           description: User email
         phone:
           type: string
@@ -553,6 +657,15 @@ components:
         comment:
           type: string
 
+    PaginatedUsers:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/User"
     UserRole:
       type: string
       description: "Role associated to the user"
