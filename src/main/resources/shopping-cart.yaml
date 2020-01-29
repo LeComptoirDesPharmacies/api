@@ -320,7 +320,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-                
     put:
       tags:
         - "cart-lines"
