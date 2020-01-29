@@ -29,7 +29,6 @@ paths:
       operationId: "getUserCarts"
       security:
         - bearerAuth: []
-      #TODO: Créer des schéma pour les x-restrict redondant
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -105,12 +104,11 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
             format: int64
-
       security:
         - bearerAuth: []
       x-restrict:
@@ -148,7 +146,7 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
@@ -188,7 +186,7 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
@@ -232,7 +230,7 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
@@ -279,14 +277,14 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
             format: int64
         - name: lineId
           in: path
-          description: Shopping cart line ID
+          description: Shopping cart line unique identifier
           required: true
           schema:
             type: integer
@@ -328,14 +326,14 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
             format: int64
         - name: lineId
           in: path
-          description: Shopping cart line ID
+          description: Shopping cart line unique identifier
           required: true
           schema:
             type: integer
@@ -384,14 +382,14 @@ paths:
       parameters:
         - name: sellerId
           in: path
-          description: Seller ID
+          description: Seller unique identifier
           required: true
           schema:
             type: integer
             format: int64
         - name: lineId
           in: path
-          description: Shopping cart line ID
+          description: Shopping cart line unique identifier
           required: true
           schema:
             type: integer
