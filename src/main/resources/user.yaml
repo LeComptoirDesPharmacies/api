@@ -16,8 +16,6 @@ info:
 tags:
 - name: manageUser
   description: Manage users account
-- name: manageClient
-  description: Manage client account
 - name: searchUser
   description: Retrieve users informations
 - name: manageDocument
@@ -182,7 +180,7 @@ paths:
   /users/me:
     get:
       tags:
-      - manageClient
+      - searchUser
       summary: "Retrieve current user account"
       description: ""
       operationId: "getCurrentUser"
@@ -216,7 +214,7 @@ paths:
           description: User not found
     patch:
       tags:
-        - manageClient
+        - manageUser
       summary: "Update current user account"
       operationId: "updateCurrentUser"
       security:
