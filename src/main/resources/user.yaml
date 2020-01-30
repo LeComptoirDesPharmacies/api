@@ -730,7 +730,7 @@ components:
         facebook:
           type: string
           description: Facebook link
-        webSite:
+        website:
           type: string
           description: web site link
         google:
@@ -739,6 +739,12 @@ components:
         linkedIn:
           type: string
           description: linkedin link
+        instagram:
+          type: string
+          description: instagram link
+        youtube:
+          type: string
+          description: youtube link
 
     PaginatedUsers:
       allOf:
