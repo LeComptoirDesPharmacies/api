@@ -22,6 +22,8 @@ tags:
   description: Manage users documents
 - name: searchDocument
   description: Retrieve users documents
+- name: manageSocialNetworks
+  description: Manage laboratories social networks
 paths:
   /users:
     get:
@@ -101,9 +103,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/PaginatedUsers"
+                $ref: "#/components/schemas/PaginatedUsers"
         400:
           description: Bad Request
           content:
@@ -259,6 +259,65 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+
+  /users/me/social-networks:
+    get:
+      tags:
+        - manageSocialNetworks
+      summary: "Retrieve current user social networks"
+      description: ""
+      operationId: "getCurrentUserSocialNetworks"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialNetwork"
+        4XX:
+          description: failed operation
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    put:
+      tags:
+        - manageSocialNetworks
+      summary: "Update current user social networks"
+      description: ""
+      operationId: "updateCurrentUserSocialNetworks"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SocialNetwork"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialNetwork"
+        4XX:
+          description: failed operation
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /users/{userId}/documents/{documentType}:
     put:
@@ -661,6 +720,25 @@ components:
           type: boolean
         comment:
           type: string
+
+    SocialNetwork:
+      type: object
+      properties:
+        twitter:
+          type: string
+          description: Twitter link
+        facebook:
+          type: string
+          description: Facebook link
+        webSite:
+          type: string
+          description: web site link
+        google:
+          type: string
+          description: google link
+        linkedIn:
+          type: string
+          description: linkedin link
 
     PaginatedUsers:
       allOf:
