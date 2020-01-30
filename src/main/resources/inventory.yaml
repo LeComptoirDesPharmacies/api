@@ -201,11 +201,12 @@ paths:
       tags:
         - "Manage AutoUpdate"
       summary: "Allows user to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForUser"
+      operationId: "changeProductAutoUpdateStatusForCurrentUser"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
+          - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -239,11 +240,12 @@ paths:
       tags:
         - "Search AutoUpdate"
       summary: "Search products with params for a user"
-      operationId: "getAutoUpdateProductsForUser"
+      operationId: "getAutoUpdateProductsForCurrentUser"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
+          - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -269,12 +271,14 @@ paths:
             enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
         - in: query
           name: page
+          required: true
           description: "Page number"
           schema:
             type: "integer"
             minimum: 0
         - in: query
           name: limit
+          required: true
           description: "Number of products per page"
           schema:
             type: "integer"
@@ -300,11 +304,12 @@ paths:
       tags:
         - "Manage AutoUpdate"
       summary: "Allows user to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForUser"
+      operationId: "changeProductsAutoUpdateStatusForCurrentUser"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
+          - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -334,7 +339,7 @@ paths:
       tags:
         - "Manage AutoUpdate"
       summary: "Allows admin to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForUserAdmin"
+      operationId: "changeProductAutoUpdateStatusForSpecificUser"
       security:
         - bearerAuth: []
       x-restrict:
@@ -374,7 +379,7 @@ paths:
       tags:
         - "Search AutoUpdate"
       summary: "Search products with params for an Admin"
-      operationId: "getAutoUpdateProductsForUserAdmin"
+      operationId: "getAutoUpdateProductsForSpecificUser"
       security:
         - bearerAuth: []
       x-restrict:
@@ -407,12 +412,14 @@ paths:
         - in: query
           name: page
           description: "Page number"
+          required: true
           schema:
             type: "integer"
             minimum: 0
         - in: query
           name: limit
           description: "Number of products per page"
+          required: true
           schema:
             type: "integer"
             maximum: 50
@@ -437,7 +444,7 @@ paths:
       tags:
         - "Manage AutoUpdate"
       summary: "Allows admin to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForUserAdmin"
+      operationId: "changeProductsAutoUpdateStatusForSpecificUser"
       security:
         - bearerAuth: []
       x-restrict:
