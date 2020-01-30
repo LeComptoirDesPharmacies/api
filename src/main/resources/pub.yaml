@@ -1,0 +1,188 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "Pub"
+  description: "Get available pubs"
+- name: "Tracking"
+  description: "Tracking clicks on pubs"
+paths:
+
+  /pubs:
+    get:
+      tags:
+        - "Pub"
+      summary: "Retrieve pub list to display on a website location"
+      operationId: "getPubToDisplayOnLocation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          required: true
+          name: "location"
+          description: "Pub location"
+          schema:
+            type: "string"
+            enum:
+              - DASHBOARD
+      responses:
+        200:
+          description: "Pubs list"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Pub"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  /pubs/{pubId}:
+    get:
+      tags:
+        - "Pub"
+      summary: "Retrieve a pub with ID"
+      operationId: "getSpecificPub"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          required: true
+          name: "pubId"
+          description: "Pub id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "Pub found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pub"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  /pubs/{pubId}/tracking:
+    post:
+      tags:
+        - "Tracking"
+      summary: "Tracking clicks on pubs"
+      operationId: "trackingClicksOnPubs"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          required: true
+          name: "pubId"
+          description: "Pub id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "URL to targeted page"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/HttpLink"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    Pub:
+      type: object
+      properties:
+        id:
+          description: Pub's ID
+          type: integer
+          format: int64
+        image_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        tracking_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        clicksNumber:
+          description: "Number of clicks to the pub (only for Admin)"
+          type: "integer"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
