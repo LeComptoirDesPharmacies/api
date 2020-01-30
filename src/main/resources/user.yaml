@@ -60,6 +60,13 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "u[neq]"
+        description: "User id to exclude from search"
+        required: false
+        schema:
+          type: integer
+          format: int64
+      - in: "query"
         name: "totalActive[gt]"
         description: With user have more than total active ads
         schema:
