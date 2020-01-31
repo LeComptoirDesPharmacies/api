@@ -1,0 +1,272 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: "http://localhost:9000/api/v1"
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-pharmaide-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "Search Invoices"
+  description: "Search invoices with Product CIP, order's date and invoice type."
+- name: "Search Monthly Invoices"
+  description: "Send PDF by mail with orders of the month selected"
+
+paths:
+
+  /invoices/me/{invoiceType}:
+    get:
+      tags:
+        - "Search Invoices"
+      summary: "Search invoices for current user"
+      operationId: "searchInvoicesCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: invoiceType
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - PURCHASING
+              - SALES
+              - SUBSCRIPTION
+              - SERVICE
+        - in: query
+          name: "query"
+          description: "Product identifier (name, CIP, CIP13, EAN)"
+          schema:
+            type: "string"
+        - in: query
+          name: "date"
+          description: "Day of the order RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: "string"
+            format: "date"
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          required: true
+          schema:
+            type: string
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+        - in: query
+          name: "page"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: query
+          name: "limit"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 0
+      responses:
+        200:
+          description: "Invoices list found"
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Invoice"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  /invoices/{userId}/{invoiceType}:
+    get:
+      tags:
+        - "Search Invoices"
+      summary: "Search invoices for specific user"
+      operationId: "searchInvoicesSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: path
+          name: invoiceType
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - PURCHASING
+              - SALES
+              - SUBSCRIPTION
+              - SERVICE
+        - in: query
+          name: "query"
+          description: "Product identifier (name, CIP, CIP13, EAN)"
+          schema:
+            type: "string"
+        - in: query
+          name: "date"
+          description: "Day of the order RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: "string"
+            format: "date"
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          required: true
+          schema:
+            type: string
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+        - in: query
+          name: "page"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: query
+          name: "limit"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 0
+      responses:
+        200:
+          description: "Invoices found"
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Invoice"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  /invoices/me/summary:
+    get:
+      tags:
+        - "Search Monthly Invoices"
+      summary: "Search monthly invoices for current user"
+      operationId: "searchMonthlyInvoicesCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "month"
+          description: "Month of year to retrieve invoices (format YYYY/MM)"
+          schema:
+            type: "string"
+            format: "date"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /invoices/{userId}/summary:
+    get:
+      tags:
+        - "Search Monthly Invoices"
+      summary: "Search monthly invoices for specific user"
+      operationId: "searchMonthlyInvoicesSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: "month"
+          description: "Month of year to retrieve invoices (format YYYY-MM)"
+          schema:
+            type: "string"
+            format: "date"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+    Invoice:
+      type: "object"
+      properties:
+        reference:
+          type: "string"
+        date:
+          type: "string"
+          format: "date"
+        amount:
+          type: "number"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
