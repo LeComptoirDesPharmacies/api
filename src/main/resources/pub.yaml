@@ -141,11 +141,7 @@ paths:
             format: "int64"
       responses:
         200:
-          description: "URL to targeted page"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/HttpLink"
+          description: "Success"
         403:
           description: "Access denied"
         404:
