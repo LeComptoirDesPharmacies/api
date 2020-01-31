@@ -14,16 +14,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Pub"
+- name: "Search Pub"
   description: "Get available pubs"
-- name: "Tracking"
+- name: "Track Pub"
   description: "Tracking clicks on pubs"
 paths:
 
   /pubs:
     get:
       tags:
-        - "Pub"
+        - "Search Pub"
       summary: "Retrieve pub list to display on a website location"
       operationId: "getPubToDisplayOnLocation"
       security:
@@ -71,7 +71,7 @@ paths:
   /pubs/{pubId}:
     get:
       tags:
-        - "Pub"
+        - "Search Pub"
       summary: "Retrieve a pub with ID"
       operationId: "getSpecificPub"
       security:
@@ -116,7 +116,7 @@ paths:
   /pubs/{pubId}/tracking:
     post:
       tags:
-        - "Tracking"
+        - "Track Pub"
       summary: "Tracking clicks on pubs"
       operationId: "trackingClicksOnPubs"
       security:
@@ -140,7 +140,7 @@ paths:
             type: "integer"
             format: "int64"
       responses:
-        200:
+        204:
           description: "Success"
         403:
           description: "Access denied"
