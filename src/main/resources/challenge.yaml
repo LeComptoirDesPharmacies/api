@@ -1,0 +1,72 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: manageChallenges
+    description: Manage challenges
+paths:
+  /challenges:
+    post:
+      summary: "Create challenge"
+      tags:
+        - manageChallenges
+      operationId: createChallenge
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        description: 'Create a new challenge for action'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChallengeAction'
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Challenge'
+        4XX:
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+components:
+  schemas:
+    ChallengeAction:
+      type: string
+      description: "Challenge actions"
+      enum:
+        - CREATE_MANDATE
+    Challenge:
+      type: object
+      properties:
+        reference:
+          type: string
+          description: 'Unique reference of the challenge'
+        action:
+          $ref: '#/components/schemas/ChallengeAction'

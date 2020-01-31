@@ -24,6 +24,8 @@ tags:
   description: Retrieve users documents
 - name: manageSocialNetworks
   description: Manage laboratories social networks
+- name: manageUserBankAccount
+  description: Manage user bank account
 paths:
   /users:
     get:
@@ -318,6 +320,39 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/me/bank-account:
+    put:
+      tags:
+        - manageUserBankAccount
+      summary: "Create or update a bank account for user"
+      description: ""
+      operationId: "createOrUpdateBankAccount"
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BankDetails"
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 
   /users/{userId}/documents/{documentType}:
     put:
@@ -720,6 +755,16 @@ components:
           type: boolean
         comment:
           type: string
+
+    BankDetails:
+      type: object
+      properties:
+        bic:
+          type: string
+          description: bic
+        iban:
+          type: string
+          description: iban
 
     SocialNetwork:
       type: object
