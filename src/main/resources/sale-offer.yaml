@@ -14,16 +14,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "searchAd"
-  description: "Search ads"
+- name: "searchSaleOffer"
+  description: "Search Sale Offers"
 paths:
-  /classified-ads:
+  /sale-offers:
     get:
       tags:
-      - "searchAd"
-      summary: "Search classified ads"
+      - "searchSaleOffer"
+      summary: "Search sale offers"
       description: ""
-      operationId: "getClassifiedAds"
+      operationId: "getSaleOffers"
       security:
         - bearerAuth: []
       x-restrict:
@@ -37,36 +37,54 @@ paths:
           - BUYER
       parameters:
       - in: "query"
-        name: "sldate"
-        description: "Retrieve ads from this lapsing date (RFC 3339, section 5.6)"
-        required: false
-        schema:
-          type: string
-          format: date
-      - in: "query"
-        name: "lab"
+        name: "lab[eq]"
         description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
         required: false
         schema:
           type: array
           items:
-            type: string
+            type: integer
+            format: int64
       - in: "query"
         name: "s[eq]"
-        description: "Filter on seller id to include in the search"
+        description: "Filter on seller id to include in the search (can be given multiple time which result in a OR condition)"
         required: false
         schema:
-          type: string
+          type: array
+          items:
+            type: integer
+            format: int64
       - in: "query"
         name: "s[neq]"
-        description: "Filter on seller id to exclude from the search"
+        description: "Filter on seller id to exclude from the search (can be given multiple time which result in a AND condition)"
         required: false
         schema:
-          type: string
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
+        name: "st[eq]"
+        description: "Filter on status to include int the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+            enum: ["WAITING_FOR_PRODUCT",  "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
+      - in: "query"
+        name: "st[neq]"
+        description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+            enum: ["WAITING_FOR_PRODUCT",  "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
       - in: "query"
         name: "q"
         description: "Keyword to search on"
-        required: true
+        required: false
         schema:
           type: string
       - in: "query"
@@ -77,22 +95,22 @@ paths:
           type: string
       - in: "query"
         name: "orderBy"
-        description: "Order ads using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-        required: true
+        description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+        required: false
         schema:
           type: string
-          enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
+          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH::desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
-        required: true
+        required: false
         schema:
           type: integer
           minimum: 0
       - in: "query"
         name: "pp"
-        description: "Number of products per page"
-        required: true
+        description: "Number of sale offers per page"
+        required: false
         schema:
           type: integer
           maximum: 50
@@ -103,7 +121,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedAds"
+                $ref: "#/components/schemas/PaginatedSaleOffers"
         400:
           description: "Bad Request"
           content:
@@ -113,13 +131,13 @@ paths:
         403:
           description: "Access denied"
 
-  /classified-ads/{classifiedAdReference}/similars:
+  /sale-offers/{saleOfferReference}:
     get:
       tags:
-      - "searchAd"
-      summary: "Search similar classified ads"
+      - "searchSaleOffer"
+      summary: "Get one sale offer"
       description: ""
-      operationId: "getSimilarClassifiedAds"
+      operationId: "getSaleOffer"
       security:
         - bearerAuth: []
       x-restrict:
@@ -133,9 +151,9 @@ paths:
           - BUYER
       parameters:
       - in: path
-        name: classifiedAdReference
+        name: saleOfferReference
         required: true
-        description: The id of the classified ad to view similar one.
+        description: The id of the sale offer to view similar one.
         schema:
           type: string
       responses:
@@ -144,9 +162,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Ad"
+                $ref: "#/components/schemas/SaleOffer"
         400:
           description: "Bad Request"
           content:
@@ -156,14 +172,14 @@ paths:
         403:
           description: "Access denied"
         404:
-          description: "Classified Ad not found"
+          description: "Sale Offer not found"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 components:
   schemas:
-    PaginatedAds:
+    PaginatedSaleOffers:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -171,22 +187,22 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Ad"
+                $ref: "#/components/schemas/SaleOffer"
 
-    Ad:
+    SaleOffer:
       type: object
       properties:
         reference:
           type: string
-          description: "Unique identifier for this ad"
+          description: "Unique identifier for this sale offer"
         status:
           type: string
           enum: ["UNKNOWN", "ENABLED", "WAITING"]
-          description: "Is this ad enabled or not"
+          description: "Is this sale offer enabled or not"
         type:
           type: string
           enum: ["PRODUCT", "PHARMACY"]
-          description: "Type of ad"
+          description: "Type of sale offer"
         product:
           $ref: "#/components/schemas/ProductLink"
         stock:
@@ -196,7 +212,7 @@ components:
           description: "Indicate if this item can be duplicated"
         description:
           type: string
-          description: "Description of the ad"
+          description: "Description of the sale offer"
         distributionMode:
           type: string
           enum: ["RANGE", "UNITARY", "QUOTATION"]
@@ -207,10 +223,10 @@ components:
             $ref: "#/components/schemas/DistributionRange"
         unitPrice:
           type: number
-          description: "The unit price as a decimal. For range ads, it returns the minimal unit price."
+          description: "The unit price as a decimal. For range sale offers, it returns the minimal unit price."
         rebate:
           type: string
-          description: "Rebate for this ad"
+          description: "Rebate for this sale offer"
         minimalQuantity:
           type: integer
           description: "Minimal quantity if the distribution mode is by unit, 0 otherwise."

@@ -14,9 +14,9 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ProductTypes"
-  description: "Get product's types"
 - name: "SearchProductMetadata"
+  description: "Get product's types"
+- name: "SearchProduct"
   description: "The product reader"
 - name: "ManageProduct"
   description: "The product update"
@@ -29,7 +29,7 @@ paths:
   /products/{productId}:
     get:
       tags:
-        - "SearchProductMetadata"
+        - "SearchProduct"
       summary: "Retrieve a product with ID"
       operationId: "getProduct"
       security:
@@ -74,7 +74,7 @@ paths:
   /products:
     get:
       tags:
-        - "SearchProductMetadata"
+        - "SearchProduct"
       summary: "Search for products with his name or status"
       operationId: "getProducts"
       security:
@@ -331,7 +331,7 @@ paths:
   /products/types:
     get:
       tags:
-        - "ProductTypes"
+        - "SearchProductMetadata"
       summary: "Get product types"
       operationId: "getProductTypes"
       security:
