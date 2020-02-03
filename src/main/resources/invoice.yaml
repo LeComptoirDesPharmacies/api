@@ -86,7 +86,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: "#/components/schemas/Invoice"
+                  $ref: "#/components/schemas/InvoiceGroup"
         403:
           description: "Access denied"
         4XX:
@@ -162,7 +162,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: "#/components/schemas/Invoice"
+                  $ref: "#/components/schemas/InvoiceGroup"
         403:
           description: "Access denied"
         4XX:
@@ -254,6 +254,26 @@ components:
     ########################
     # Entities
     ########################
+    InvoiceGroup:
+      type: "object"
+      properties:
+        reference:
+          type: "string"
+        order_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        date:
+          type: "string"
+        payment_date:
+          type: "string"
+        amount:
+          type: "number"
+        print_all_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        invoices:
+            type: array
+            items:
+              $ref: '#/components/schemas/Invoice'
+
     Invoice:
       type: "object"
       properties:
@@ -261,9 +281,10 @@ components:
           type: "string"
         date:
           type: "string"
-          format: "date"
         amount:
           type: "number"
+        print_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
 
   securitySchemes:
     bearerAuth:
