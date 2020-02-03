@@ -58,10 +58,13 @@ paths:
 components:
   schemas:
     ChallengeAction:
-      type: string
-      description: "Challenge actions"
-      enum:
-        - CREATE_MANDATE
+      type: object
+      properties:
+        action:
+          type: string
+          description: "Challenge actions"
+          enum:
+            - CREATE_MANDATE
     Challenge:
       type: object
       properties:
