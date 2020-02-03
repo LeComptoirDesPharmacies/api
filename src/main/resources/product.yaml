@@ -16,7 +16,7 @@ info:
 tags:
 - name: "ProductTypes"
   description: "Get product's types"
-- name: "SearchProductMetadata"
+- name: "SearchProduct"
   description: "The product reader"
 - name: "ManageProduct"
   description: "The product update"
@@ -29,7 +29,7 @@ paths:
   /products/{productId}:
     get:
       tags:
-        - "SearchProductMetadata"
+        - "SearchProduct"
       summary: "Retrieve a product with ID"
       operationId: "getProduct"
       security:
@@ -74,7 +74,7 @@ paths:
   /products:
     get:
       tags:
-        - "SearchProductMetadata"
+        - "SearchProduct"
       summary: "Search for products with his name or status"
       operationId: "getProducts"
       security:
