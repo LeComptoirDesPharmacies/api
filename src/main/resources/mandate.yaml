@@ -108,6 +108,36 @@ paths:
         403:
           description: "Access denied"
 
+  /mandates/me/challenges:
+    post:
+      summary: "Create challenge for current client mandate"
+      tags:
+        - manageMandates
+      operationId: createChallengeForCurrentUserMandate
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        201:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MandateChallenge'
+        4XX:
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
 components:
   schemas:
     MandateCreationParameters:
@@ -120,6 +150,15 @@ components:
           description: 'Mangopay mandate identifier'
           type: string
 
+    MandateChallenge:
+      allOf:
+        - $ref: 'challenge.yaml#/components/schemas/Challenge'
+      type: object
+      properties:
+        actionUrl:
+          type: string
+          description: 'Redirecting url to the mandate'
+
     Mandate:
       type: object
       properties:
@@ -128,5 +167,5 @@ components:
           format: int64
           description: 'Unique identifier of the mandate'
         url:
-          description: 'Redirecting url to the mandate'
+          description: 'Url to the mandate'
           type: string

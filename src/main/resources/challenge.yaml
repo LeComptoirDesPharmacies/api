@@ -26,12 +26,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       requestBody:
         required: true
         description: 'Create a new challenge for action'
