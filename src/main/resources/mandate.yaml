@@ -158,6 +158,8 @@ components:
             actionUrl:
               type: string
               description: 'Redirecting url to the mandate'
+          required:
+            - actionUrl
 
     Mandate:
       type: object
