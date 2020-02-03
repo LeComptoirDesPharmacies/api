@@ -153,11 +153,11 @@ components:
     MandateChallenge:
       allOf:
         - $ref: 'challenge.yaml#/components/schemas/Challenge'
-        type: object
-        properties:
-          actionUrl:
-            type: string
-            description: 'Redirecting url to the mandate'
+        - type: object
+          properties:
+            actionUrl:
+              type: string
+              description: 'Redirecting url to the mandate'
 
     Mandate:
       type: object
