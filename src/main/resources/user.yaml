@@ -27,7 +27,7 @@ tags:
 - name: manageUserBankAccount
   description: Manage user bank account
 - name: manageUserRole
- description: Manage users role
+  description: Manage users role
 paths:
   /users:
     get:
