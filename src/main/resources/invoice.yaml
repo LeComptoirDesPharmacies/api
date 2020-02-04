@@ -266,7 +266,7 @@ components:
         payment_date:
           type: "string"
         amount:
-          type: "number"
+          type: "string"
         print_all_url:
           $ref: "common.yaml#/components/schemas/HttpLink"
         invoices:
