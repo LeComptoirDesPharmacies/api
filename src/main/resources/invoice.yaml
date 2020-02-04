@@ -14,7 +14,7 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Search Monthly Invoices"
+- name: "Search a Monthly Invoices"
   description: "Send PDF by mail with orders of the month selected"
 - name: "Search Invoices"
   description: "Search invoices with Product CIP, order's date and invoice type."
@@ -24,7 +24,7 @@ paths:
   /invoices/me/summary:
     get:
       tags:
-        - "Search Monthly Invoices"
+        - "Search a Monthly Invoices"
       summary: "Search monthly invoices for current user"
       operationId: "searchMonthlyInvoicesCurrentUser"
       security:
@@ -56,7 +56,7 @@ paths:
   /invoices/{userId}/summary:
     get:
       tags:
-        - "Search Monthly Invoices"
+        - "Search a Monthly Invoices"
       summary: "Search monthly invoices for specific user"
       operationId: "searchMonthlyInvoicesSpecificUser"
       security:
