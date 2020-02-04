@@ -541,6 +541,14 @@ paths:
         - manageUser
       summary: "Update user role"
       operationId: "updateUserRole"
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          description: The id of the user to request documents on.
+          schema:
+            type: integer
+            format: int64
       security:
         - bearerAuth: []
       x-restrict:
