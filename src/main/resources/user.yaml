@@ -753,6 +753,14 @@ components:
           type: boolean
         comment:
           type: string
+        accountantEmail:
+          type: string
+          description: Email of pharmacy accountant
+        additionalEmails:
+          type: array
+          items:
+            type: string
+            description: other emails
 
     BankDetails:
       type: object
