@@ -450,7 +450,6 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-
   /users/{userId}/documents/{documentType}:
     put:
       tags:
@@ -676,46 +675,6 @@ paths:
         404:
           description: Not found
 
-  /users/me/role:
-    patch:
-      tags:
-        - manageUserRole
-      summary: "Update current user role"
-      operationId: "updateCurrentUserRole"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
-      requestBody:
-        required: true
-        description: New status
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserRoleObject'
-      responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRoleObject'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: Not found
 
   /users/password:
     post:
