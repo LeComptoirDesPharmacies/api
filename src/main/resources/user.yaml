@@ -26,6 +26,8 @@ tags:
   description: Manage laboratories social networks
 - name: manageUserBankAccount
   description: Manage user bank account
+- name: manageUserRole
+ description: Manage users role
 paths:
   /users:
     get:
@@ -259,6 +261,103 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+    delete:
+      tags:
+        - manageUser
+      summary: 'Delete user account'
+      operationId: deleteCurrentUser
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/me/holidays:
+    post:
+      tags:
+        - manageUserRole
+      summary: 'Set user to holidays'
+      operationId: setHolidays
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRoleObject'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
+    delete:
+      tags:
+        - manageUserRole
+      summary: 'Unset user to holidays'
+      operationId: unsetHolidays
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRoleObject'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
 
   /users/me/social-networks:
     get:
@@ -538,7 +637,7 @@ paths:
   /users/{userId}/role:
     patch:
       tags:
-        - manageUser
+        - manageUserRole
       summary: "Update user role"
       operationId: "updateUserRole"
       parameters:
@@ -580,7 +679,7 @@ paths:
   /users/me/role:
     patch:
       tags:
-        - manageUser
+        - manageUserRole
       summary: "Update current user role"
       operationId: "updateCurrentUserRole"
       security:
