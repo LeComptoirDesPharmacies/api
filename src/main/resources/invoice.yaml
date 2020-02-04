@@ -41,7 +41,7 @@ paths:
       parameters:
         - in: query
           name: "month"
-          description: "Month of year to retrieve invoices (format YYYY/MM)"
+          description: "Month of year to retrieve invoices (format YYYY-MM-DD)"
           schema:
             type: "string"
             format: "date"
@@ -73,7 +73,7 @@ paths:
             format: "int64"
         - in: query
           name: "month"
-          description: "Month of year to retrieve invoices (format YYYY-MM)"
+          description: "Month of year to retrieve invoices (format YYYY-MM-DD)"
           schema:
             type: "string"
             format: "date"
@@ -120,8 +120,8 @@ paths:
           schema:
             type: "string"
         - in: query
-          name: "date"
-          description: "Day of the order RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          name: "start_date"
+          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: "string"
             format: "date"
@@ -196,8 +196,8 @@ paths:
           schema:
             type: "string"
         - in: query
-          name: "date"
-          description: "Day of the order RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          name: "start_date"
+          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: "string"
             format: "date"
@@ -219,7 +219,8 @@ paths:
           required: true
           schema:
             type: "integer"
-            minimum: 0
+            minimum: 1
+            maximum: 50
       responses:
         200:
           description: "Invoices found"
@@ -265,6 +266,8 @@ components:
     Invoice:
       type: "object"
       properties:
+        description:
+          type: "string"
         reference:
           type: "string"
         date:
