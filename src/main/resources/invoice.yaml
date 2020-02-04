@@ -21,6 +21,71 @@ tags:
 
 paths:
 
+  /invoices/me/summary:
+    get:
+      tags:
+        - "Search Monthly Invoices"
+      summary: "Search monthly invoices for current user"
+      operationId: "searchMonthlyInvoicesCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "month"
+          description: "Month of year to retrieve invoices (format YYYY/MM)"
+          schema:
+            type: "string"
+            format: "date"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        429:
+          description: "Too many request (no more than one request every two minutes)"
+
+  /invoices/{userId}/summary:
+    get:
+      tags:
+        - "Search Monthly Invoices"
+      summary: "Search monthly invoices for specific user"
+      operationId: "searchMonthlyInvoicesSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: "month"
+          description: "Month of year to retrieve invoices (format YYYY-MM)"
+          schema:
+            type: "string"
+            format: "date"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        429:
+          description: "Too many request (no more than one request every two minutes)"
+
+
   /invoices/me/{invoiceType}:
     get:
       tags:
@@ -171,73 +236,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
-
-  /invoices/me/summary:
-    get:
-      tags:
-        - "Search Monthly Invoices"
-      summary: "Search monthly invoices for current user"
-      operationId: "searchMonthlyInvoicesCurrentUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: "month"
-          description: "Month of year to retrieve invoices (format YYYY/MM)"
-          schema:
-            type: "string"
-            format: "date"
-      responses:
-        200:
-          description: "Success"
-        403:
-          description: "Access denied"
-        429:
-          description: "Too many request (no more than one request every two minutes)"
-
-  /invoices/{userId}/summary:
-    get:
-      tags:
-        - "Search Monthly Invoices"
-      summary: "Search monthly invoices for specific user"
-      operationId: "searchMonthlyInvoicesSpecificUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - in: path
-          name: userId
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: "month"
-          description: "Month of year to retrieve invoices (format YYYY-MM)"
-          schema:
-            type: "string"
-            format: "date"
-      responses:
-        200:
-          description: "Success"
-        403:
-          description: "Access denied"
-        429:
-          description: "Too many request (no more than one request every two minutes)"
-
-
 
 components:
 
