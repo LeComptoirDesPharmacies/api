@@ -14,10 +14,10 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Search Invoices"
-  description: "Search invoices with Product CIP, order's date and invoice type."
 - name: "Search Monthly Invoices"
   description: "Send PDF by mail with orders of the month selected"
+- name: "Search Invoices"
+  description: "Search invoices with Product CIP, order's date and invoice type."
 
 paths:
 
@@ -202,12 +202,8 @@ paths:
           description: "Success"
         403:
           description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        429:
+          description: "Too many request (no more than one request every two minutes)"
 
   /invoices/{userId}/summary:
     get:
@@ -238,12 +234,8 @@ paths:
           description: "Success"
         403:
           description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        429:
+          description: "Too many request (no more than one request every two minutes)"
 
 
 
@@ -259,15 +251,13 @@ components:
       properties:
         reference:
           type: "string"
-        order_url:
-          $ref: "common.yaml#/components/schemas/HttpLink"
         date:
           type: "string"
         payment_date:
           type: "string"
         amount:
           type: "string"
-        print_all_url:
+        print_url:
           $ref: "common.yaml#/components/schemas/HttpLink"
         invoices:
             type: array
