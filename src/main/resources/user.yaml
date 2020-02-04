@@ -560,20 +560,14 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                role:
-                  $ref: "#/components/schemas/UserRole"
+              $ref: '#/components/schemas/UserRoleObject'
       responses:
         200:
           description: Successful operation
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  role:
-                    $ref: "#/components/schemas/UserRole"
+                $ref: '#/components/schemas/UserRoleObject'
         4XX:
           description: Rest error
           content:
@@ -607,20 +601,14 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                role:
-                  $ref: "#/components/schemas/UserRole"
+              $ref: '#/components/schemas/UserRoleObject'
       responses:
         200:
           description: Successful operation
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  role:
-                    $ref: "#/components/schemas/UserRole"
+                $ref: '#/components/schemas/UserRoleObject'
         4XX:
           description: Rest error
           content:
@@ -927,6 +915,12 @@ components:
           items:
             type: string
             format: binary
+
+    UserRoleObject:
+      type: object
+      properties:
+        role:
+          $ref: "#/components/schemas/UserRole"
 
     UserDocumentLink:
      description: "Document of a given user"
