@@ -921,6 +921,8 @@ components:
       properties:
         role:
           $ref: "#/components/schemas/UserRole"
+      required:
+        - role
 
     UserDocumentLink:
      description: "Document of a given user"
