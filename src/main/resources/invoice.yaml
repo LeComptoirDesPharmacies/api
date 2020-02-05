@@ -14,12 +14,120 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+- name: "Print Invoices"
+  description: "Allow user to print invoices"
 - name: "Search a Monthly Invoices"
   description: "Send PDF by mail with orders of the month selected"
 - name: "Search Invoices"
   description: "Search invoices with Product CIP, order's date and invoice type."
 
+
 paths:
+
+
+#  /invoices/pdf/allInOne/{orderReference}:
+#    get:
+#      tags:
+#        - "Print Invoices"
+#      summary: ""
+#      operationId: "getAllInOnePDF"
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#          - SELLER_BUYER
+#          - BUYER
+#          - TEST
+#          - HOLLIDAYS
+#          - UNPAID
+#          - LITIGATION
+#      parameters:
+#        - in: path
+#          name: "orderReference"
+#          description: "Order reference"
+#          schema:
+#            type: "string"
+#      responses:
+#        200:
+#          description: "Success"
+#          content:
+#            application/pdf:
+#              schema:
+#                type: "string"
+#                format: "binary"
+#        403:
+#          description: "Access denied"
+#        4XX:
+#          description: "Bad Request"
+#          content:
+#            application/json:
+#              schema:
+#                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  /invoices/pdf/{invoiceType}/{reference}:
+    get:
+      tags:
+        - "Print Invoices"
+      summary: ""
+      operationId: "getInvoicePDF"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: invoiceType
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - PURCHASING
+              - SALES
+              - SUBSCRIPTION
+              - SERVICE
+        - in: path
+          name: "reference"
+          required: true
+          description: "Invoice reference or ID"
+          schema:
+            type: "string"
+        - in: query
+          name: "globalInvoice"
+          description: "When true, merge all invoice in one PDF, when false return only invoice according reference"
+          schema:
+            type: "boolean"
+            default: "false"
+      responses:
+        200:
+          description: "Success"
+          headers:
+            Content-Disposition:
+              schema:
+                type: "string"
+                example: "attachment; filename=myFile.jpg"
+          content:
+            application/pdf:
+              schema:
+                type: "string"
+                format: "binary"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 
   /invoices/me/summary:
     get:
