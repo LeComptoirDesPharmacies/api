@@ -603,7 +603,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserDocumentLink'
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserDocumentLink'
         4XX:
           description: Rest error
           content:
