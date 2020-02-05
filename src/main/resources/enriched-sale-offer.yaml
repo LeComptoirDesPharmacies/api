@@ -120,54 +120,6 @@ paths:
         403:
           description: "Access denied"
 
-  /enriched-sale-offers/{saleOfferReference}/similars:
-    get:
-      tags:
-      - "searchEnrichedSaleOffer"
-      summary: "Search similar enriched sale offers"
-      description: ""
-      operationId: "getSimilarEnrichedSaleOffers"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-      parameters:
-      - in: path
-        name: saleOfferReference
-        required: true
-        description: The id of the sale offer to view similar one.
-        schema:
-          type: string
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/EnrichedSaleOffer"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-        404:
-          description: "Enriched Sale Offer not found"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 components:
   schemas:
     PaginatedEnrichedSaleOffers:
@@ -195,9 +147,9 @@ components:
           enum: ["PRODUCT", "PHARMACY"]
           description: "Type of sale offer"
         product:
-          $ref: "#/components/schemas/ProductLink"
+          $ref: "sale-offer.yaml#/components/schemas/ProductLink"
         stock:
-          $ref: "#/components/schemas/Stock"
+          $ref: "sale-offer.yaml#/components/schemas/Stock"
         canBeDuplicated:
           type: boolean
           description: "Indicate if this item can be duplicated"
@@ -205,80 +157,22 @@ components:
           type: string
           description: "Description of the sale offer"
         distributionMode:
-          type: string
-          enum: ["RANGE", "UNITARY", "QUOTATION"]
-        distributionRange:
-          type: array
-          description: "Available range to buy product."
-          items:
-            $ref: "#/components/schemas/DistributionRange"
-        unitPrice:
+          $ref: "sale-offer.yaml#/components/schemas/AnyDistributionMode"
+        minimalUnitPrice:
           type: number
           description: "The unit price as a decimal. For range sale offers, it returns the minimal unit price."
         rebate:
           type: string
           description: "Rebate for this sale offer"
-        minimalQuantity:
-          type: integer
-          description: "Minimal quantity if the distribution mode is by unit, 0 otherwise."
         owner:
-          $ref: "#/components/schemas/OwnerLink"
+          $ref: "sale-offer.yaml#/components/schemas/OwnerLink"
         updateDate:
           type: string
           format: date-time
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
-          type: array
-          items:
-            $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: "sale-offer.yaml#/components/schemas/TaggedImageLinks"
 
-    DistributionRange:
-      type: object
-      properties:
-        quantity:
-          type: integer
-          description: "Number of item per batch"
-        unitPrice:
-          type: number
-          description: "The unit price as a decimal."
-        freeUnits:
-          type: integer
-          description: "Number of free units per batch"
-
-    Stock:
-      type: object
-      properties:
-        remainingQuantity:
-          type: integer
-          description: "Number of element in the quantity"
-        lapsingDate:
-          type: string
-          format: date
-          description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
-        batch:
-          type: string
-          description: "Name of this stock batch"
-
-    ProductLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            identifier:
-              type: string
-              description: "Identifier of the product (ex: CIP/ACL)"
-            name:
-              type: string
-              description: "Name of the product"
-
-    OwnerLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            nickname:
-              type: string
-              description: "User nickname"
 
   securitySchemes:
     bearerAuth:

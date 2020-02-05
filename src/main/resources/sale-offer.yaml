@@ -16,6 +16,8 @@ info:
 tags:
 - name: "searchSaleOffer"
   description: "Search Sale Offers"
+- name: "manageSaleOffer"
+  description: "Manage Sale Offers"
 paths:
   /sale-offers:
     get:
@@ -65,13 +67,12 @@ paths:
             format: int64
       - in: "query"
         name: "st[eq]"
-        description: "Filter on status to include int the search (can be given multiple time which result in a OR condition)"
+        description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
         required: false
         schema:
           type: array
           items:
-            type: string
-            enum: ["WAITING_FOR_PRODUCT",  "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
+            $ref: "#/components/schemas/SaleOfferStatus"
       - in: "query"
         name: "st[neq]"
         description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
@@ -79,8 +80,41 @@ paths:
         schema:
           type: array
           items:
+            $ref: "#/components/schemas/SaleOfferStatus"
+      - in: "query"
+        name: "pid[eq]"
+        description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
+        name: "pid[neq]"
+        description: "Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
+        name: "ref[eq]"
+        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
             type: string
-            enum: ["WAITING_FOR_PRODUCT",  "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
+      - in: "query"
+        name: "ref[neq]"
+        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
       - in: "query"
         name: "q"
         description: "Keyword to search on"
@@ -122,12 +156,70 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedSaleOffers"
+            application/zip:
+              schema:
+                type: string
+                format: binary
         400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    post:
+      tags:
+      - "manageSaleOffer"
+      summary: Create a new sale offer
+      description: |
+        Create a new sale offer. WARNING : There is some special restrictions according the user that create ad
+        # Pharmacy :
+          - Can only create UNITARY ads
+          - Can not set images on ads
+          - Can not create ads without stock
+        # Laboratory :
+          - Can not create an ad on a product that already have an existing non-disabled ad
+      operationId: "createSaleOffer"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+      parameters:
+      - in: "query"
+        name: "from"
+        description: "Reference of the sale offer to clone from"
+        required: false
+        schema:
+          type: string
+      requestBody:
+        description: "Fields to use for sale offer creation"
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaleOfferCreationParameters"
+      responses:
+        201:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaleOffer"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
 
@@ -177,6 +269,111 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+    delete:
+      tags:
+      - "manageSaleOffer"
+      summary: "Delete a sale offer"
+      operationId: "deleteSaleOffer"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+      parameters:
+      - in: path
+        name: saleOfferReference
+        required: true
+        description: The id of the sale offer to view similar one.
+        schema:
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Sale Offer not found"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /sale-offers/{saleOfferReference}/versions:
+    post:
+      tags:
+      - "manageSaleOffer"
+      summary: "Create new version of a sale offer"
+      description: ""
+      operationId: "createSaleOfferVersion"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+      parameters:
+      - in: path
+        name: saleOfferReference
+        required: true
+        description: The id of the sale offer to view similar one.
+        schema:
+          type: string
+      requestBody:
+        description: "Fields modifications for the new version"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaleOfferUpdateParameters"
+      responses:
+        201:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaleOffer"
+        204:
+          description: "No modification from the current version"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaleOffer"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
+        404:
+          description: "Sale Offer not found"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        412:
+          description: "Precondition failed if creating a version on a non modifiable Ad"
+        503:
+          description: "Service unavailable"
+
 components:
   schemas:
     PaginatedSaleOffers:
@@ -196,9 +393,7 @@ components:
           type: string
           description: "Unique identifier for this sale offer"
         status:
-          type: string
-          enum: ["UNKNOWN", "ENABLED", "WAITING"]
-          description: "Is this sale offer enabled or not"
+          $ref: "#/components/schemas/SaleOfferStatus"
         type:
           type: string
           enum: ["PRODUCT", "PHARMACY"]
@@ -214,22 +409,13 @@ components:
           type: string
           description: "Description of the sale offer"
         distributionMode:
-          type: string
-          enum: ["RANGE", "UNITARY", "QUOTATION"]
-        distributionRange:
-          type: array
-          description: "Available range to buy product."
-          items:
-            $ref: "#/components/schemas/DistributionRange"
-        unitPrice:
+          $ref: "#/components/schemas/AnyDistributionMode"
+        minimalUnitPrice:
           type: number
-          description: "The unit price as a decimal. For range sale offers, it returns the minimal unit price."
+          description: "The minimal unit price."
         rebate:
           type: string
           description: "Rebate for this sale offer"
-        minimalQuantity:
-          type: integer
-          description: "Minimal quantity if the distribution mode is by unit, 0 otherwise."
         owner:
           $ref: "#/components/schemas/OwnerLink"
         updateDate:
@@ -237,9 +423,7 @@ components:
           format: date-time
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
-          type: array
-          items:
-            $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: "#/components/schemas/TaggedImageLinks"
 
     DistributionRange:
       type: object
@@ -253,6 +437,65 @@ components:
         freeUnits:
           type: integer
           description: "Number of free units per batch"
+      required:
+        - quantity
+        - unitPrice
+
+    AnyDistributionMode:
+      oneOf:
+        - $ref: "#/components/schemas/RangeDistributionMode"
+        - $ref: "#/components/schemas/QuotationDistributionMode"
+        - $ref: "#/components/schemas/UnitaryDistributionMode"
+      discriminator:
+        propertyName: distributionType
+        mapping:
+          range: "#/components/schemas/RangeDistributionMode"
+          quotation: "#/components/schemas/QuotationDistributionMode"
+          unitay: "#/components/schemas/UnitaryDistributionMode"
+
+    DistributionMode:
+      type: object
+      required:
+        - distributionType
+      properties:
+        distributionType:
+          type: string
+          enum: ["RANGE", "UNITARY", "QUOTATION"]
+          description: "Type of distribution for this ad"
+          pattern: "^(range|quotation|unitary)$"
+
+    RangeDistributionMode:
+      allOf:
+        - $ref: "#/components/schemas/DistributionMode"
+        - type: "object"
+          properties:
+            ranges:
+              type: array
+              description: "Available range to buy product."
+              items:
+                $ref: "#/components/schemas/DistributionRange"
+          required:
+            - ranges
+
+    QuotationDistributionMode:
+      allOf:
+        - $ref: "#/components/schemas/DistributionMode"
+        - type: "object"
+
+    UnitaryDistributionMode:
+      allOf:
+        - $ref: "#/components/schemas/DistributionMode"
+        - type: "object"
+          properties:
+            unitPrice:
+              type: number
+              description: "The unit price as a decimal."
+            minimalQuantity:
+              type: integer
+              description: "Minimal quantity."
+          required:
+            - unitPrice
+            - minimalQuantity
 
     Stock:
       type: object
@@ -268,14 +511,32 @@ components:
           type: string
           description: "Name of this stock batch"
 
+    TaggedImageLinks:
+      type: object
+      description: "Tagged images for a sale offer"
+      properties:
+        logo:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        cover:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        photo_1:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        photo_2:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        photo_3:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        pub:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+
     ProductLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             identifier:
-              type: string
-              description: "Identifier of the product (ex: CIP/ACL)"
+              type: integer
+              format: int64
+              description: "Identifier of the product"
             name:
               type: string
               description: "Name of the product"
@@ -288,6 +549,74 @@ components:
             nickname:
               type: string
               description: "User nickname"
+
+    SaleOfferStatus:
+      type: string
+      enum: ["WAITING_FOR_PRODUCT", "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
+      description: "Is this sale offer enabled or not"
+
+    SaleOfferCreationParameters:
+      type: object
+      description: "All these fields are required for ad creation from scratch but optional when copying from an existing ad"
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: "Id of the product to create ad on."
+        stock:
+          $ref: "#/components/schemas/Stock"
+        distributionMode:
+          $ref: "#/components/schemas/AnyDistributionMode"
+        scannerUsed:
+          type: boolean
+          description: "Is this ad was created using the scanner"
+        description:
+          type: string
+          description: "Free text to describe this ad"
+        images:
+          $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
+        rank:
+          type: integer
+          description: "Rank of this ad. Only useful for laboratories ad yet"
+
+    SaleOfferCreationImagesParameters:
+      type: object
+      description: "Tagged images for a sale offer"
+      properties:
+        logo:
+          type: "integer"
+          format: "int64"
+          description: "Image id to display as sale offer logo"
+        cover:
+          type: "integer"
+          format: "int64"
+          description: "Image id to display as sale offer cover"
+        photo_1:
+          type: "integer"
+          format: "int64"
+          description: "Image id to display as sale offer first photo"
+        photo_2:
+          type: "integer"
+          format: "int64"
+          description: "Image id to display as sale offer secondary photo"
+        photo_3:
+          type: "integer"
+          format: "int64"
+          description: "Image id to display as sale offer third photo"
+        pub:
+          type: "integer"
+          format: "int64"
+          description: "Image id to display as sale offer pub photo"
+
+
+    SaleOfferUpdateParameters:
+      type: object
+      properties:
+        stock:
+          $ref: "#/components/schemas/Stock"
+        distributionMode:
+          $ref: "#/components/schemas/AnyDistributionMode"
+
 
   securitySchemes:
     bearerAuth:
