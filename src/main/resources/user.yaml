@@ -578,6 +578,41 @@ paths:
         404:
           description: User or Document not found
 
+  /users/me/documents:
+    get:
+      tags:
+        - manageDocument
+      summary: "Get all current user documents"
+      operationId: 'getAllCurrentUserDocument'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDocumentLink'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Documents not found
+
   /users/me/documents/{documentType}:
     put:
       tags:
@@ -1033,6 +1068,9 @@ components:
           documentType:
             type: string
             description: "Type of the document"
+          documentStatus:
+            type: string
+            description: 'status of the document on mangopay'
 
     UpdatePasswordParameters:
       description: 'Field to update user password'
