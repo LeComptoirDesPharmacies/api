@@ -16,6 +16,8 @@ info:
 tags:
 - name: "notification"
   description: "Manage notifications"
+- name: "manageUserNotification"
+  description: "Manage user notifications"
 paths:
   /notifications:
     get:
@@ -66,6 +68,88 @@ paths:
           description: "Access denied"
         405:
           description: "User not found"
+
+  /user/me/notifications:
+    get:
+      tags:
+        - manageUserNotification
+      summary: 'Get active and inactive notification for client'
+      operationId: 'getUserNotification'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserManageableNotificationObject'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    put:
+      tags:
+        - manageUserNotification
+      summary: 'Update notification for client'
+      operationId: 'updateUserNotification'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: 'List of notification to update'
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserManageableNotificationObject'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserManageableNotificationObject'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
 components:
   schemas:
     Ad:
@@ -140,6 +224,36 @@ components:
           type: "array"
           items:
             $ref: "#/components/schemas/NotificationSending"
+
+    UserManageableNotificationObject:
+      description: 'Object representation of notification'
+      type: object
+      properties:
+        notification:
+          $ref: '#/components/schemas/UserManageableNotificationEnum'
+        enabled:
+          description: 'Notification is enabled by the client'
+          type: boolean
+
+    UserManageableNotification:
+      description: 'Notification user can manage'
+      type: array
+      items:
+        $ref: '#/components/schemas/UserManageableNotificationObject'
+
+    UserManageableNotificationEnum:
+      description: 'Enum of notification user can manage'
+      type: string
+      enum:
+        - ORDER_CREATED_BUYER
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - AD_WISHLIST_LINE
+        - CLIENT_HAS_A_REQUEST
+        - DAILY_MAIL
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
 
     NotificationSending:
       type: "object"

@@ -28,6 +28,8 @@ tags:
   description: Manage user bank account
 - name: manageUserRole
   description: Manage users role
+- name: managePassword
+  description: Manage user password
 paths:
   /users:
     get:
@@ -279,6 +281,43 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/me/password:
+    put:
+      summary: 'Allow user to change his password'
+      operationId: updatePassword
+      tags:
+        - managePassword
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: 'Body to update user password'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePasswordParameters'
       responses:
         204:
           description: successful operation
@@ -634,7 +673,7 @@ paths:
           description: Document not found
 
   /users/{userId}/role:
-    patch:
+    put:
       tags:
         - manageUserRole
       summary: "Update user role"
@@ -674,7 +713,6 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
-
 
   /users/password:
     post:
@@ -995,6 +1033,17 @@ components:
           documentType:
             type: string
             description: "Type of the document"
+
+    UpdatePasswordParameters:
+      description: 'Field to update user password'
+      type: object
+      properties:
+        oldPassword:
+          description: "User old password"
+          type: string
+        newPassword:
+          description: "User new password"
+          type: string
 
   securitySchemes:
     bearerAuth:
