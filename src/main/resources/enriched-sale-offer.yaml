@@ -157,13 +157,13 @@ components:
           type: string
           description: "Description of the sale offer"
         distributionMode:
-          $ref: "sale-offer.yaml#/components/schemas/AnyDistributionMode"
+          $ref: "sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode"
         minimalUnitPrice:
           type: number
-          description: "The unit price as a decimal. For range sale offers, it returns the minimal unit price."
-        rebate:
+          description: "The minimal unit price for this sale offer."
+        bestRebate:
           type: string
-          description: "Rebate for this sale offer"
+          description: "Best Rebate for this sale offer"
         owner:
           $ref: "sale-offer.yaml#/components/schemas/OwnerLink"
         updateDate:

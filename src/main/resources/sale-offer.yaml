@@ -409,13 +409,13 @@ components:
           type: string
           description: "Description of the sale offer"
         distributionMode:
-          $ref: "#/components/schemas/AnyDistributionMode"
+          $ref: "#/components/schemas/AnyIdentifiedDistributionMode"
         minimalUnitPrice:
           type: number
-          description: "The minimal unit price."
-        rebate:
+          description: "The minimal unit price for this sale offer."
+        bestRebate:
           type: string
-          description: "Rebate for this sale offer"
+          description: "Best Rebate for this sale offer"
         owner:
           $ref: "#/components/schemas/OwnerLink"
         updateDate:
@@ -441,6 +441,22 @@ components:
         - quantity
         - unitPrice
 
+    IdentifiedDistributionRange:
+      allOf:
+        - $ref: "#/components/schemas/DistributionRange"
+        - type: "object"
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Range id."
+            rebate:
+              type: string
+              description: "Rebate for this distribution range"
+          required:
+            - id
+            - rebate
+
     AnyDistributionMode:
       oneOf:
         - $ref: "#/components/schemas/RangeDistributionMode"
@@ -450,6 +466,18 @@ components:
         propertyName: distributionType
         mapping:
           range: "#/components/schemas/RangeDistributionMode"
+          quotation: "#/components/schemas/QuotationDistributionMode"
+          unitay: "#/components/schemas/UnitaryDistributionMode"
+
+    AnyIdentifiedDistributionMode:
+      oneOf:
+        - $ref: "#/components/schemas/IdentifiedRangeDistributionMode"
+        - $ref: "#/components/schemas/QuotationDistributionMode"
+        - $ref: "#/components/schemas/UnitaryDistributionMode"
+      discriminator:
+        propertyName: distributionType
+        mapping:
+          range: "#/components/schemas/IdentifiedRangeDistributionMode"
           quotation: "#/components/schemas/QuotationDistributionMode"
           unitay: "#/components/schemas/UnitaryDistributionMode"
 
@@ -474,6 +502,20 @@ components:
               description: "Available range to buy product."
               items:
                 $ref: "#/components/schemas/DistributionRange"
+          required:
+            - ranges
+
+
+    IdentifiedRangeDistributionMode:
+      allOf:
+        - $ref: "#/components/schemas/DistributionMode"
+        - type: "object"
+          properties:
+            ranges:
+              type: array
+              description: "Available range to buy product."
+              items:
+                $ref: "#/components/schemas/IdentifiedDistributionRange"
           required:
             - ranges
 
@@ -515,17 +557,11 @@ components:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        logo:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        cover:
-          $ref: "common.yaml#/components/schemas/HttpLink"
         photo_1:
           $ref: "common.yaml#/components/schemas/HttpLink"
         photo_2:
           $ref: "common.yaml#/components/schemas/HttpLink"
         photo_3:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        pub:
           $ref: "common.yaml#/components/schemas/HttpLink"
 
     ProductLink:
@@ -583,14 +619,6 @@ components:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        logo:
-          type: "integer"
-          format: "int64"
-          description: "Image id to display as sale offer logo"
-        cover:
-          type: "integer"
-          format: "int64"
-          description: "Image id to display as sale offer cover"
         photo_1:
           type: "integer"
           format: "int64"
@@ -603,11 +631,6 @@ components:
           type: "integer"
           format: "int64"
           description: "Image id to display as sale offer third photo"
-        pub:
-          type: "integer"
-          format: "int64"
-          description: "Image id to display as sale offer pub photo"
-
 
     SaleOfferUpdateParameters:
       type: object
