@@ -950,6 +950,8 @@ components:
           type: string
         siret:
           type: string
+        mangopayBankAccountId:
+          type: string
         identity:
           type: string
           description: REST API URL to retrieve the document
