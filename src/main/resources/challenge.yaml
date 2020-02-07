@@ -23,6 +23,8 @@ paths:
       tags:
         - manageChallenges
       operationId: createChallenge
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -67,3 +69,9 @@ components:
           description: 'Unique reference of the challenge'
         action:
           $ref: '#/components/schemas/ChallengeAction'
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

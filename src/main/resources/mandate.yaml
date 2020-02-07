@@ -23,6 +23,8 @@ paths:
       tags:
         - manageMandates
       operationId: getCurrentUserMandate
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -52,6 +54,8 @@ paths:
       tags:
         - manageMandates
       operationId: createCurrentUserMandate
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -88,6 +92,8 @@ paths:
       tags:
         - manageMandates
       operationId: deleteCurrentUserMandate
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -114,6 +120,8 @@ paths:
       tags:
         - manageMandates
       operationId: createChallengeForCurrentUserMandate
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -171,3 +179,9 @@ components:
         url:
           description: 'Url to the mandate'
           type: string
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
