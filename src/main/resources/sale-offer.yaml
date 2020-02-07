@@ -465,9 +465,9 @@ components:
       discriminator:
         propertyName: distributionType
         mapping:
-          range: "#/components/schemas/RangeDistributionMode"
-          quotation: "#/components/schemas/QuotationDistributionMode"
-          unitay: "#/components/schemas/UnitaryDistributionMode"
+          RANGE: "#/components/schemas/RangeDistributionMode"
+          QUOTATION: "#/components/schemas/QuotationDistributionMode"
+          UNITARY: "#/components/schemas/UnitaryDistributionMode"
 
     AnyIdentifiedDistributionMode:
       oneOf:
@@ -477,9 +477,9 @@ components:
       discriminator:
         propertyName: distributionType
         mapping:
-          range: "#/components/schemas/IdentifiedRangeDistributionMode"
-          quotation: "#/components/schemas/QuotationDistributionMode"
-          unitay: "#/components/schemas/UnitaryDistributionMode"
+          RANGE: "#/components/schemas/IdentifiedRangeDistributionMode"
+          QUOTATION: "#/components/schemas/QuotationDistributionMode"
+          UNITARY: "#/components/schemas/UnitaryDistributionMode"
 
     DistributionMode:
       type: object
@@ -488,9 +488,8 @@ components:
       properties:
         distributionType:
           type: string
-          enum: ["RANGE", "UNITARY", "QUOTATION"]
           description: "Type of distribution for this ad"
-          pattern: "^(range|quotation|unitary)$"
+          pattern: "^(RANGE|QUOTATION|UNITARY)$"
 
     RangeDistributionMode:
       allOf:
