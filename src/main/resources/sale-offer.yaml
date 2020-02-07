@@ -467,7 +467,7 @@ components:
         mapping:
           range: "#/components/schemas/RangeDistributionMode"
           quotation: "#/components/schemas/QuotationDistributionMode"
-          unitay: "#/components/schemas/UnitaryDistributionMode"
+          unitary: "#/components/schemas/UnitaryDistributionMode"
 
     AnyIdentifiedDistributionMode:
       oneOf:
@@ -479,7 +479,7 @@ components:
         mapping:
           range: "#/components/schemas/IdentifiedRangeDistributionMode"
           quotation: "#/components/schemas/QuotationDistributionMode"
-          unitay: "#/components/schemas/UnitaryDistributionMode"
+          unitary: "#/components/schemas/UnitaryDistributionMode"
 
     DistributionMode:
       type: object
