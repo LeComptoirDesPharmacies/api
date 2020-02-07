@@ -464,6 +464,8 @@ paths:
       summary: "Create or update a bank account for user"
       description: ""
       operationId: "createOrUpdateBankAccount"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
