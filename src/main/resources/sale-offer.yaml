@@ -488,7 +488,6 @@ components:
       properties:
         distributionType:
           type: string
-          enum: ["RANGE", "UNITARY", "QUOTATION"]
           description: "Type of distribution for this ad"
           pattern: "^(range|quotation|unitary)$"
 
