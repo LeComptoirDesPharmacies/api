@@ -21,57 +21,76 @@ tags:
 - name: "Search Invoices"
   description: "Search invoices with Product CIP, order's date and invoice type."
 
-
 paths:
-
-
-#  /invoices/pdf/allInOne/{orderReference}:
-#    get:
-#      tags:
-#        - "Print Invoices"
-#      summary: ""
-#      operationId: "getAllInOnePDF"
-#      security:
-#        - bearerAuth: []
-#      x-restrict:
-#        roles:
-#          - ADMINISTRATOR
-#          - SELLER_BUYER
-#          - BUYER
-#          - TEST
-#          - HOLLIDAYS
-#          - UNPAID
-#          - LITIGATION
-#      parameters:
-#        - in: path
-#          name: "orderReference"
-#          description: "Order reference"
-#          schema:
-#            type: "string"
-#      responses:
-#        200:
-#          description: "Success"
-#          content:
-#            application/pdf:
-#              schema:
-#                type: "string"
-#                format: "binary"
-#        403:
-#          description: "Access denied"
-#        4XX:
-#          description: "Bad Request"
-#          content:
-#            application/json:
-#              schema:
-#                $ref: "common.yaml#/components/schemas/RestError"
-
-
-  /invoices/pdf/{invoiceType}/{reference}:
+  /invoices:
     get:
       tags:
         - "Print Invoices"
-      summary: ""
-      operationId: "getInvoicePDF"
+      summary: "Get invoices from order reference, json format or PDF"
+      operationId: "getInvoices"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "orderReference"
+          description: "Invoice reference"
+          required: true
+          schema:
+            type: "string"
+        - in: "query"
+          name: "clientType"
+          description: ""
+          required: true
+          schema:
+            type: "string"
+            description: "Customer order as seller or buyer"
+            enum:
+              - BUYER
+              - SELLER
+      responses:
+        200:
+          description: "Success"
+          headers:
+            Content-Disposition:
+              schema:
+                type: "string"
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                description: "Invoices list related to the order reference"
+                items:
+                  $ref: "#/components/schemas/InvoiceGroup"
+            application/pdf:
+              schema:
+                type: "string"
+                description: "Merged invoices in one PDF"
+                format: "binary"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /invoices/{invoiceType}/{reference}:
+    get:
+      tags:
+        - "Print Invoices"
+      summary: "Get PDF related to invoice type and reference"
+      operationId: "getInvoiceByType"
       security:
         - bearerAuth: []
       x-restrict:
@@ -100,12 +119,6 @@ paths:
           description: "Invoice reference or ID"
           schema:
             type: "string"
-        - in: query
-          name: "globalInvoice"
-          description: "When true, merge all invoice in one PDF, when false return only invoice according reference"
-          schema:
-            type: "boolean"
-            default: "false"
       responses:
         200:
           description: "Success"
@@ -118,6 +131,7 @@ paths:
             application/pdf:
               schema:
                 type: "string"
+                description: "Merged invoices in one PDF"
                 format: "binary"
         403:
           description: "Access denied"
@@ -129,59 +143,34 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 
-  /invoices/me/summary:
-    get:
+  /invoices-summary:
+    post:
       tags:
         - "Search a Monthly Invoices"
-      summary: "Search monthly invoices for current user"
-      operationId: "searchMonthlyInvoicesCurrentUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: "month"
-          description: "Month of year to retrieve invoices (format YYYY-MM-DD)"
-          schema:
-            type: "string"
-            format: "date"
-      responses:
-        200:
-          description: "Success"
-        403:
-          description: "Access denied"
-        429:
-          description: "Too many request (no more than one request every two minutes)"
-
-  /invoices/{userId}/summary:
-    get:
-      tags:
-        - "Search a Monthly Invoices"
-      summary: "Search monthly invoices for specific user"
+      summary: "Activate monthly invoices for specific user"
       operationId: "searchMonthlyInvoicesSpecificUser"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
-        - in: path
-          name: userId
+        - in: "query"
+          name: "userId"
           required: true
           schema:
             type: "integer"
             format: "int64"
-        - in: query
+        - in: "query"
           name: "month"
           description: "Month of year to retrieve invoices (format YYYY-MM-DD)"
+          required: true
           schema:
             type: "string"
             format: "date"
@@ -194,83 +183,7 @@ paths:
           description: "Too many request (no more than one request every two minutes)"
 
 
-  /invoices/me/{invoiceType}:
-    get:
-      tags:
-        - "Search Invoices"
-      summary: "Search invoices for current user"
-      operationId: "searchInvoicesCurrentUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: invoiceType
-          required: true
-          schema:
-            type: "string"
-            enum:
-              - PURCHASING
-              - SALES
-              - SUBSCRIPTION
-              - SERVICE
-        - in: query
-          name: "query"
-          description: "Product identifier (name, CIP, CIP13, EAN)"
-          schema:
-            type: "string"
-        - in: query
-          name: "start_date"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
-          schema:
-            type: "string"
-            format: "date"
-        - in: "query"
-          name: "orderBy"
-          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-          required: true
-          schema:
-            type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
-        - in: query
-          name: "page"
-          required: true
-          schema:
-            type: "integer"
-            minimum: 0
-        - in: query
-          name: "limit"
-          required: true
-          schema:
-            type: "integer"
-            minimum: 0
-      responses:
-        200:
-          description: "Invoices list found"
-          content:
-            application/json:
-              schema:
-                items:
-                  $ref: "#/components/schemas/InvoiceGroup"
-        403:
-          description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-
-  /invoices/{userId}/{invoiceType}:
+  /invoices/{invoiceType}:
     get:
       tags:
         - "Search Invoices"
@@ -281,8 +194,14 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
-        - in: path
+        - in: query
           name: userId
           required: true
           schema:
@@ -312,21 +231,21 @@ paths:
         - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-          required: true
           schema:
+            default: "DATE:desc"
             type: string
             enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
         - in: query
           name: "page"
-          required: true
           schema:
             type: "integer"
+            default: 0
             minimum: 0
         - in: query
           name: "limit"
-          required: true
           schema:
             type: "integer"
+            default: 25
             minimum: 1
             maximum: 50
       responses:
@@ -374,6 +293,9 @@ components:
     Invoice:
       type: "object"
       properties:
+        id:
+          type: "integer"
+          format: "int64"
         description:
           type: "string"
         reference:
