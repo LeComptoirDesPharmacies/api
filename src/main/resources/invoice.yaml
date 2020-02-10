@@ -67,10 +67,8 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
                 description: "Invoices list related to the order reference"
-                items:
-                  $ref: "#/components/schemas/InvoiceGroup"
+                $ref: "#/components/schemas/InvoiceGroup"
             application/pdf:
               schema:
                 type: "string"
@@ -113,6 +111,9 @@ paths:
               - SALES
               - SUBSCRIPTION
               - SERVICE
+              - CREDIT_NOTE_DESTOCK
+              - CREDIT_NOTE_BUYER
+              - CREDIT_NOTE_SELLER
         - in: path
           name: "reference"
           required: true
@@ -126,7 +127,7 @@ paths:
             Content-Disposition:
               schema:
                 type: "string"
-                example: "attachment; filename=myFile.jpg"
+                example: "attachment; filename=myFile.pdf"
           content:
             application/pdf:
               schema:
