@@ -69,7 +69,7 @@ paths:
         405:
           description: "User not found"
 
-  /user/me/notifications:
+  /users/me/notifications:
     get:
       tags:
         - manageUserNotification

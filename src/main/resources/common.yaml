@@ -98,7 +98,7 @@ components:
           description: Number of item per page
           type: integer
           minimum: 1
-        totalCount:
+        totalVisible:
           description: Total number of item in the request
           type: integer
           minimum: 0
@@ -109,5 +109,5 @@ components:
       required:
         - page
         - perPage
-        - totalCount
+        - totalVisible
         - totalFound
