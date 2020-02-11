@@ -14,13 +14,94 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "notification"
-  description: "Manage notifications"
+- name: "Manage notifications"
+  description: ""
+- name: "Search notifications"
+  description: ""
 paths:
+
+  /notifications/{notificationId}:
+    get:
+      tags:
+        - "Search notifications"
+      summary: "Get notification link"
+      operationId: "getNotification"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "notificationId"
+          required: true
+          schema:
+            type: "number"
+            format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/NotificationSending"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Notification not found"
+    post:
+      tags:
+        - "Manage notifications"
+      summary: "Mark notification readed or viewed"
+      operationId: "updateNotification"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "notificationId"
+          required: true
+          schema:
+            type: "number"
+            format: "int64"
+        - in: "query"
+          name: "readed"
+          required: true
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "viewed"
+          required: true
+          schema:
+            type: "boolean"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Notification not found"
+
   /notifications:
     get:
       tags:
-      - "notification"
+      - "Search notifications"
       summary: "Request all notifications"
       description: ""
       operationId: "getNotifications"
@@ -31,7 +112,10 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
-          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
         name: "number"
@@ -60,12 +144,43 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/NotificationSending"
-        400:
-          description: "Invalid ID supplied"
         403:
           description: "Access denied"
-        405:
-          description: "User not found"
+
+    post:
+      tags:
+        - "Manage notifications"
+      summary: "Mark all notifications readed or viewed"
+      operationId: "updateNotifications"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "readed"
+          required: true
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "viewed"
+          required: true
+          schema:
+            type: "boolean"
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+
+
 components:
   schemas:
     Ad:
@@ -74,14 +189,7 @@ components:
         reference:
           type: "string"
           description: ""
-         
-    LOrder:
-      type: "object"
-      properties:
-        reference:
-          type: "string"
-          description: ""
- 
+
     Notification:
       type: "object"
       properties:
