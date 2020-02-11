@@ -99,7 +99,7 @@ components:
           type: integer
           minimum: 1
         totalVisible:
-          description: Total number of item in the request
+          description: Total number of item visible by the client in the request
           type: integer
           minimum: 0
         totalFound:
