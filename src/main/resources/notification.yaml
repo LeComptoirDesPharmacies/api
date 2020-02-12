@@ -149,9 +149,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/NotificationSending"
+                $ref: "#/components/schemas/ClientNotification"
         403:
           description: "Access denied"
           content:
@@ -206,60 +204,16 @@ paths:
 components:
   schemas:
 
-    Notification:
+
+    ClientNotification:
       type: "object"
       properties:
-        name:
-          type: "string"
-          description: "Notification type"
-          enum:
-          - ORDER_CREATED_SELLER
-          - ORDER_CREATED_BUYER
-          - ORDER_ACCEPTED
-          - ORDER_SENT_BUYER
-          - ORDER_RECEIVED
-          - ORDER_ARCHIVED_BUYER
-          - ORDER_VALIDATED_SELLER
-          - ORDER_VALIDATED_BUYER
-          - ORDER_CANCELED_BUYER
-          - AD_ARCHIVED
-          - AD_ARCHIVED_BY_ADMIN
-          - AD_VALIDATED
-          - AD_EXPIRED
-          - AD_MANIFESTATION_INTERET
-          - AD_SOLD_OUT
-          - AD_PRICE_UPDATE_REFUSED
-          - AD_PRICE_UPDATE_ACCEPTED
-          - AD_WISHLIST_LINE
-          - ORDER_ACCEPTATION_DELAY
-          - ORDER_SENDING_DELAY
-          - CLIENT_SUBSCRIPTION_STEP_4_VALIDATED
-          - CLIENT_SUBSCRIPTION_VALIDATED
-          - CLIENT_TEST_ACCOUNT_EXPIRED
-          - CLIENT_KYC_LIMITED
-          - CLIENT_CREDIT_CARD_EXPIRATION
-          - CLIENT_FIRST_SALE
-          - CLIENT_FIRST_BUY
-          - CLIENT_FIRST_AD
-          - DAILY_MAIL
-          - AD_DAILY_MAIL
-          - ORDER_DAILY_MAIL
-          - ORDER_TWICE_DAILY_MAIL
-          - CLIENT_HAS_A_REQUEST
-          - DOCUMENT_EXPIRE
-          - GLOBAL_COMMISSION_INVOICE
-          - PHARMAIDE_FIRST_SUBSCRIPTION
-          - PHARMAIDE_TEST_TEST_EXPIRATION
-          - PHARMAIDE_SB_TEST_EXPIRATION
-        readableName:
-          type: "string"
-          description: "Human readable name"
-        subject:
-          type: "string"
-          description: ""
-        content:
-          type: "string"
-          description: ""
+        numberOfNewNotification:
+          type: "integer"
+        notifications:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/NotificationSending"
 
     NotificationSending:
       type: "object"
@@ -267,22 +221,55 @@ components:
         id:
           type: "integer"
           format: "int64"
-        notification:
-          $ref: "#/components/schemas/Notification"
         name:
-          type: "string"
+          description: "Notification type name"
+          enum:
+            - ORDER_CREATED_SELLER
+            - ORDER_CREATED_BUYER
+            - ORDER_ACCEPTED
+            - ORDER_SENT_BUYER
+            - ORDER_RECEIVED
+            - ORDER_ARCHIVED_BUYER
+            - ORDER_VALIDATED_SELLER
+            - ORDER_VALIDATED_BUYER
+            - ORDER_CANCELED_BUYER
+            - AD_ARCHIVED
+            - AD_ARCHIVED_BY_ADMIN
+            - AD_VALIDATED
+            - AD_EXPIRED
+            - AD_MANIFESTATION_INTERET
+            - AD_SOLD_OUT
+            - AD_PRICE_UPDATE_REFUSED
+            - AD_PRICE_UPDATE_ACCEPTED
+            - AD_WISHLIST_LINE
+            - ORDER_ACCEPTATION_DELAY
+            - ORDER_SENDING_DELAY
+            - CLIENT_SUBSCRIPTION_STEP_4_VALIDATED
+            - CLIENT_SUBSCRIPTION_VALIDATED
+            - CLIENT_TEST_ACCOUNT_EXPIRED
+            - CLIENT_KYC_LIMITED
+            - CLIENT_CREDIT_CARD_EXPIRATION
+            - CLIENT_FIRST_SALE
+            - CLIENT_FIRST_BUY
+            - CLIENT_FIRST_AD
+            - DAILY_MAIL
+            - AD_DAILY_MAIL
+            - ORDER_DAILY_MAIL
+            - ORDER_TWICE_DAILY_MAIL
+            - CLIENT_HAS_A_REQUEST
+            - DOCUMENT_EXPIRE
+            - GLOBAL_COMMISSION_INVOICE
+            - PHARMAIDE_FIRST_SUBSCRIPTION
+            - PHARMAIDE_TEST_TEST_EXPIRATION
+            - PHARMAIDE_SB_TEST_EXPIRATION
         duration:
           type: "string"
-        adReference:
-          type: "string"
-        orderReference:
-          type: "string"
-        numberOfNewNotification:
-          type: "integer"
         viewed:
           type: "boolean"
         isRead:
           type: "boolean"
+        actionURL:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
   securitySchemes:
     bearerAuth:
