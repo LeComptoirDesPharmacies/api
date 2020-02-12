@@ -50,12 +50,14 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/NotificationSending"
+                $ref: "#/components/schemas/NotificationSending"
         403:
           description: "Access denied"
-        4XX:
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
           description: "Notification not found"
     post:
       tags:
@@ -95,7 +97,11 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
-        4XX:
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
           description: "Notification not found"
 
   /notifications:
@@ -125,22 +131,18 @@ paths:
           format: "int64"
       - in: "query"
         name: "number"
-        description: "Number of notifications"
+        description: "Number of notifications per page"
         required: false
         schema:
           type: "integer"
-          maximum: 10.0
-          minimum: 1.0
-          format: "int64"
+          minimum: 1
       - in: "query"
         name: "page"
         description: "Page number to search for"
         required: false
         schema:
           type: "integer"
-          maximum: 10.0
-          minimum: 1.0
-          format: "int64"
+          minimum: 0
       responses:
         200:
           description: "successful operation"
@@ -152,6 +154,10 @@ paths:
                   $ref: "#/components/schemas/NotificationSending"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
     post:
       tags:
@@ -191,16 +197,14 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 
 components:
   schemas:
-    Ad:
-      type: "object"
-      properties:
-        reference:
-          type: "string"
-          description: ""
 
     Notification:
       type: "object"
@@ -256,70 +260,29 @@ components:
         content:
           type: "string"
           description: ""
-        notificationSendings:
-          type: "array"
-          items:
-            $ref: "#/components/schemas/NotificationSending"
 
     NotificationSending:
       type: "object"
       properties:
+        id:
+          type: "integer"
+          format: "int64"
         notification:
           $ref: "#/components/schemas/Notification"
-        adNotificationSending:
-          $ref: "#/components/schemas/AdNotificationSending"
-        lOrderNotificationSending:
-          $ref: '#/components/schemas/LOrderNotificationSending'
-        clientNotificationSending:
-          $ref: '#/components/schemas/ClientNotificationSending'
-        wishlistLineNotificationSending:
-          $ref: '#/components/schemas/WishlistLineNotificationSending'
-        dailyMailNotificationSending:
-          $ref: '#/components/schemas/DailyMailNotificationSending'
-        perishableNotificationSending:
-          $ref: '#/components/schemas/PerishableNotificationSending'
-        multipleOrderNotificationSending:
-          $ref: '#/components/schemas/MutlipleOrderNotificationSending'
+        name:
+          type: "string"
+        duration:
+          type: "string"
+        adReference:
+          type: "string"
+        orderReference:
+          type: "string"
+        numberOfNewNotification:
+          type: "integer"
         viewed:
           type: "boolean"
         isRead:
           type: "boolean"
-
-    AdNotificationSending:
-      allOf:
-        - $ref: '#/components/schemas/NotificationSending'
-        - type: object
-          properties:
-            ad:
-              $ref: "#/components/schemas/Ad"
-  
-    LOrderNotificationSending:
-      allOf:
-        - $ref: '#/components/schemas/NotificationSending'
-        - type: object
-          properties:
-            order:
-              $ref: "common.yaml#/components/schemas/HttpLink"
-  
-    ClientNotificationSending:
-      allOf:
-        - $ref: '#/components/schemas/NotificationSending'
-        - type: object
-          properties:
-            client:
-              $ref: "common.yaml#/components/schemas/HttpLink"
-
-    WishlistLineNotificationSending:
-      type: "object"
-    
-    DailyMailNotificationSending:
-      type: "object"
-    
-    PerishableNotificationSending:
-      type: "object"
-    
-    MutlipleOrderNotificationSending:
-      type: "object"
 
   securitySchemes:
     bearerAuth:
