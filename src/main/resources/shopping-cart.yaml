@@ -492,7 +492,7 @@ components:
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             discount:
-              type: integer
+              type: number
               description: "Discount"
             discountedPrice:
               type: number
