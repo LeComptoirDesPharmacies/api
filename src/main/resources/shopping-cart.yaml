@@ -479,7 +479,7 @@ components:
           type: boolean
           description: "Indicate if the line has a good quantity"
         distributionRange:
-          $ref: 'ad.yaml#/components/schemas/DistributionRange'
+          $ref: 'sale-offer.yaml#/components/schemas/DistributionRange'
 
     AdLink:
       allOf:
@@ -490,7 +490,7 @@ components:
               type: string
               description: "Ad identifier"
             stock:
-              $ref: 'ad.yaml#/components/schemas/Stock'
+              $ref: 'sale-offer.yaml#/components/schemas/Stock'
             discount:
               type: integer
               description: "Discount"
@@ -500,7 +500,7 @@ components:
             distributionRanges:
               type: array
               items:
-                $ref: 'ad.yaml#/components/schemas/DistributionRange'
+                $ref: 'sale-offer.yaml#/components/schemas/DistributionRange'
 
     SellerLink:
       allOf:
