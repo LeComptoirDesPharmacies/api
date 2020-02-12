@@ -15,11 +15,11 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
   - name: "ManageCarts"
-    description: "User shopping cart"
+    description: "Manage User shopping cart"
   - name: "ManageSubCarts"
-    description: "User sub carts"
+    description: "Mange User sub carts"
   - name: "ManageCartLines"
-    description: "Cart line"
+    description: "Manage user Cart line"
 paths:
   /carts/me:
     get:
@@ -470,8 +470,8 @@ components:
           description: "Quantity desired by the buyer"
         product:
           $ref: '#/components/schemas/ProductLink'
-        ad:
-          $ref: '#/components/schemas/AdLink'
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
         buyable:
           type: boolean
           description: "Indicate if the line can be buy"
@@ -481,14 +481,14 @@ components:
         distributionRange:
           $ref: 'sale-offer.yaml#/components/schemas/IdentifiedDistributionRange'
 
-    AdLink:
+    SaleOfferLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             reference:
               type: string
-              description: "Ad identifier"
+              description: "Sale offer reference"
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             discount:
@@ -501,6 +501,8 @@ components:
               type: array
               items:
                 $ref: 'sale-offer.yaml#/components/schemas/IdentifiedDistributionRange'
+          required:
+            - reference
 
     SellerLink:
       allOf:
@@ -536,6 +538,9 @@ components:
         quantity:
           type: integer
           description: "Quantity wanted by the buyer"
+      required:
+        - offerReference
+        - quantity
 
   securitySchemes:
     bearerAuth:
