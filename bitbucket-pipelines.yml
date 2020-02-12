@@ -18,7 +18,7 @@ pipelines:
             - npm version --allow-same-version ${BITBUCKET_TAG}
             - npm publish
   branches:
-    '{develop,feature/*}':
+    '{develop,feature/*,bugfix/*}':
       - step:
           caches:
             - maven
