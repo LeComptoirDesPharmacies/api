@@ -14,16 +14,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Manage notifications"
+- name: "ManageNotifications"
   description: ""
-- name: "Search notifications"
+- name: "SearchNotifications"
   description: ""
 paths:
 
   /notifications/{notificationId}:
     get:
       tags:
-        - "Search notifications"
+        - "SearchNotifications"
       summary: "Get notification link"
       operationId: "getNotification"
       security:
@@ -32,7 +32,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -59,9 +59,9 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "Notification not found"
-    post:
+    put:
       tags:
-        - "Manage notifications"
+        - "ManageNotifications"
       summary: "Mark notification as readed or viewed"
       operationId: "updateNotification"
       security:
@@ -70,7 +70,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -93,7 +93,7 @@ paths:
           schema:
             type: "boolean"
       responses:
-        200:
+        204:
           description: "successful operation"
         403:
           description: "Access denied"
@@ -107,7 +107,7 @@ paths:
   /notifications:
     get:
       tags:
-      - "Search notifications"
+      - "SearchNotifications"
       summary: "Request all notifications"
       description: ""
       operationId: "getNotifications"
@@ -117,7 +117,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -159,9 +159,9 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-    post:
+    put:
       tags:
-        - "Manage notifications"
+        - "ManageNotifications"
       summary: "Mark all notifications as readed or viewed"
       operationId: "updateNotifications"
       security:
@@ -170,7 +170,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -193,7 +193,7 @@ paths:
           schema:
             type: "boolean"
       responses:
-        200:
+        204:
           description: "successful operation"
         403:
           description: "Access denied"
