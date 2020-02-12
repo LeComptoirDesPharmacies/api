@@ -14,17 +14,17 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "carts"
+  - name: "ManageCarts"
     description: "User shopping cart"
-  - name: "sub-carts"
+  - name: "ManageSubCarts"
     description: "User sub carts"
-  - name: "cart-lines"
+  - name: "ManageCartLines"
     description: "Cart line"
 paths:
   /carts/me:
     get:
       tags:
-        - "carts"
+        - "ManageCarts"
       summary: "Get user shopping cart"
       operationId: "getUserCarts"
       security:
@@ -60,7 +60,7 @@ paths:
   /carts/me/sellers:
     get:
       tags:
-        - "sub-carts"
+        - "ManageSubCarts"
       summary: "Get user shopping cart split by seller"
       operationId: "getUserCartSellers"
       security:
@@ -98,7 +98,7 @@ paths:
   /carts/me/sellers/{sellerId}:
     get:
       tags:
-        - "sub-carts"
+        - "ManageSubCarts"
       summary: "Get user sub cart for a specific seller"
       operationId: "getSubCart"
       parameters:
@@ -140,7 +140,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
-        - "sub-carts"
+        - "ManageSubCarts"
       summary: "Delete a seller for user shopping cart"
       operationId: "DeleteSubCart"
       parameters:
@@ -180,7 +180,7 @@ paths:
   /carts/me/sellers/{sellerId}/lines:
     get:
       tags:
-        - "cart-lines"
+        - "ManageCartLines"
       summary: "Get all shopping cart lines for a seller"
       operationId: "getSubCartLines"
       parameters:
@@ -224,7 +224,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     put:
       tags:
-        - "cart-lines"
+        - "ManageCartLines"
       summary: "Create or update a shopping cart line"
       operationId: "createOrUpdateShoppingCartLine"
       parameters:
@@ -271,7 +271,7 @@ paths:
   /carts/me/sellers/{sellerId}/lines/{lineId}:
     get:
       tags:
-        - "cart-lines"
+        - "ManageCartLines"
       summary: "Get user shopping cart line"
       operationId: "getShoppingCartLine"
       parameters:
@@ -320,7 +320,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     put:
       tags:
-        - "cart-lines"
+        - "ManageCartLines"
       summary: "Update user shopping cart line"
       operationId: "updateShoppingCartLine"
       parameters:
@@ -376,7 +376,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
-        - "cart-lines"
+        - "ManageCartLines"
       summary: "Delete user shopping cart line"
       operationId: "deleteShoppingCartLine"
       parameters:
@@ -479,7 +479,7 @@ components:
           type: boolean
           description: "Indicate if the line has a good quantity"
         distributionRange:
-          $ref: 'sale-offer.yaml#/components/schemas/DistributionRange'
+          $ref: 'sale-offer.yaml#/components/schemas/IdentifiedDistributionRange'
 
     AdLink:
       allOf:
@@ -500,7 +500,7 @@ components:
             distributionRanges:
               type: array
               items:
-                $ref: 'sale-offer.yaml#/components/schemas/DistributionRange'
+                $ref: 'sale-offer.yaml#/components/schemas/IdentifiedDistributionRange'
 
     SellerLink:
       allOf:
