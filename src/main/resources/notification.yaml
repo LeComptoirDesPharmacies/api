@@ -42,7 +42,7 @@ paths:
           name: "notificationId"
           required: true
           schema:
-            type: "number"
+            type: "integer"
             format: "int64"
       responses:
         200:
@@ -60,7 +60,7 @@ paths:
     post:
       tags:
         - "Manage notifications"
-      summary: "Mark notification readed or viewed"
+      summary: "Mark notification as readed or viewed"
       operationId: "updateNotification"
       security:
         - bearerAuth: []
@@ -78,7 +78,7 @@ paths:
           name: "notificationId"
           required: true
           schema:
-            type: "number"
+            type: "integer"
             format: "int64"
         - in: "query"
           name: "readed"
@@ -118,6 +118,12 @@ paths:
           - LITIGATION
       parameters:
       - in: "query"
+        name: "userId"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+      - in: "query"
         name: "number"
         description: "Number of notifications"
         required: false
@@ -150,7 +156,7 @@ paths:
     post:
       tags:
         - "Manage notifications"
-      summary: "Mark all notifications readed or viewed"
+      summary: "Mark all notifications as readed or viewed"
       operationId: "updateNotifications"
       security:
         - bearerAuth: []
@@ -164,6 +170,12 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - in: "query"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
         - in: "query"
           name: "readed"
           required: true
@@ -254,6 +266,24 @@ components:
       properties:
         notification:
           $ref: "#/components/schemas/Notification"
+        adNotificationSending:
+          $ref: "#/components/schemas/AdNotificationSending"
+        lOrderNotificationSending:
+          $ref: '#/components/schemas/LOrderNotificationSending'
+        clientNotificationSending:
+          $ref: '#/components/schemas/ClientNotificationSending'
+        wishlistLineNotificationSending:
+          $ref: '#/components/schemas/WishlistLineNotificationSending'
+        dailyMailNotificationSending:
+          $ref: '#/components/schemas/DailyMailNotificationSending'
+        perishableNotificationSending:
+          $ref: '#/components/schemas/PerishableNotificationSending'
+        multipleOrderNotificationSending:
+          $ref: '#/components/schemas/MutlipleOrderNotificationSending'
+        viewed:
+          type: "boolean"
+        isRead:
+          type: "boolean"
 
     AdNotificationSending:
       allOf:
