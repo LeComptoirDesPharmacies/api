@@ -26,7 +26,7 @@ paths:
       tags:
         - "ManageCarts"
       summary: "Get user shopping cart"
-      operationId: "getUserCarts"
+      operationId: "getUserCart"
       security:
         - bearerAuth: []
       x-restrict:
@@ -40,6 +40,40 @@ paths:
       responses:
         200:
           description: "Shopping cart retrieved successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingCart'
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - "ManageCarts"
+      summary: "Get user shopping cart"
+      operationId: "createUserCart"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - LITIGATION
+          - HOLLIDAYS
+          - UNPAID
+      responses:
+        200:
+          description: "Shopping cart created successfully"
           content:
             application/json:
               schema:
