@@ -59,7 +59,7 @@ paths:
     post:
       tags:
         - "ManageCarts"
-      summary: "Get user shopping cart"
+      summary: "Create user shopping cart if get shopping cart return object not found"
       operationId: "createUserCart"
       security:
         - bearerAuth: []
@@ -525,9 +525,9 @@ components:
               description: "Sale offer reference"
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
-            discount:
-              type: number
-              description: "Discount"
+            rebate:
+              type: string
+              description: "Sale offer rebate"
             discountedPrice:
               type: number
               description: "Discounted price"
@@ -558,6 +558,9 @@ components:
             name:
               type: string
               description: "Name of the product"
+            shortName:
+              type: string
+              description: "Shorted name of the product"
 
     ShoppedOffer:
       type: object
