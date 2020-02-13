@@ -546,6 +546,10 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            identifier:
+              type: "integer"
+              format: "int64"
+              description: "Unique identifier of the seller"
 
     ProductLink:
       allOf:
