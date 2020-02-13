@@ -256,10 +256,10 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    put:
+    post:
       tags:
         - "ManageCartLines"
-      summary: "Create or update a shopping cart line"
+      summary: "Create or update a shopping cart line if its already exist"
       operationId: "createOrUpdateShoppingCartLine"
       parameters:
         - name: sellerId
@@ -352,7 +352,7 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    put:
+    patch:
       tags:
         - "ManageCartLines"
       summary: "Update user shopping cart line"
@@ -388,7 +388,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ShoppingCartLine"
+              $ref: "#/components/schemas/UpdateShoppingCartLineParams"
       responses:
         200:
           description: "Cart line updated successfully"
@@ -562,19 +562,34 @@ components:
               type: string
               description: "Shorted name of the product"
 
+    UpdateShoppingCartLineParams:
+      type: object
+      properties:
+        distributedRangeId:
+          type: "integer"
+          format: "int64"
+          description: "Identifier of the distributed range to change in shopping cart line"
+          default: null
+        quantity:
+          type: integer
+          description: "Quantity to change in shopping cart line"
+      required:
+        - quantity
+
     ShoppedOffer:
       type: object
       properties:
         offerReference:
           type: string
-          description: "Identifier of the sale offer (ex: CIP/ACL)"
+          description: "Reference of the sale offer"
         distributedRangeId:
           type: "integer"
           format: "int64"
-          description: "Identifier of choosen distributed range"
+          description: "Identifier of picked distributed range"
+          default: null
         quantity:
           type: integer
-          description: "Quantity wanted by the buyer"
+          description: "Quantity to add in the shopping cart"
       required:
         - offerReference
         - quantity
