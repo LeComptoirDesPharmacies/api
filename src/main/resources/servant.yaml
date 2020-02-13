@@ -1,0 +1,126 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "searchServant"
+  description: "Search Servant"
+- name: "payServant"
+  description: "Search Servant"
+paths:
+  /servants:
+    get:
+      tags:
+      - "searchServant"
+      summary: "Search servants"
+      description: ""
+      operationId: "getServants"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Servants"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /servants/salaries:
+    post:
+      tags:
+      - "payServant"
+      summary: "Pay a servant"
+      description: ""
+      operationId: "receiveSalary"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+
+components:
+  schemas:
+    Servants:
+      type: array
+      items:
+        $ref: "#/components/schemas/Servant"
+
+    Servant:
+      type: object
+      properties:
+        identifier:
+          type: string
+          format: uuid
+          description: "Unique identifier for this servant"
+        birthDate:
+          type: string
+          format: date-time
+          description: Date of birth
+        expectedSalary:
+          type: string
+          format: duration
+          description: Expected salary for this servant
+        lastSalary:
+          type: string
+          format: date-time
+          description: Date of last received salary
+        tasks:
+          $ref: "#/components/schemas/Tasks"
+      required:
+        - identifier
+        - lastSalary
+        - tasks
+
+    Tasks:
+      type: array
+      items:
+        $ref: "#/components/schemas/Task"
+
+    Task:
+      type: "object"
+      properties:
+        name:
+          type: string
+          description: "Name of the task"
+      required:
+        - name
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
