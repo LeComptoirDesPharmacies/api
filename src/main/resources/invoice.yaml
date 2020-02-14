@@ -14,6 +14,8 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+- name: "Jobs"
+  description: "Build jobs"
 - name: "Print Invoices"
   description: "Allow user to print invoices"
 - name: "Search a Monthly Invoices"
@@ -52,7 +54,7 @@ paths:
           required: true
           schema:
             type: "string"
-            description: "Customer order as seller or buyer"
+            description: "Only for ADMIN ! Can get seller or buyer invoice"
             enum:
               - BUYER
               - SELLER
@@ -67,7 +69,6 @@ paths:
           content:
             application/json:
               schema:
-                description: "Invoices list related to the order reference"
                 $ref: "#/components/schemas/InvoiceGroup"
             application/pdf:
               schema:
@@ -76,7 +77,7 @@ paths:
                 format: "binary"
         403:
           description: "Access denied"
-        4XX:
+        400:
           description: "Bad Request"
           content:
             application/json:
@@ -107,13 +108,14 @@ paths:
           schema:
             type: "string"
             enum:
-              - PURCHASING
-              - SALES
+              - COMMISSION_BUYER
+              - COMMISSION_SELLER
               - SUBSCRIPTION
               - SERVICE
               - CREDIT_NOTE_DESTOCK
               - CREDIT_NOTE_BUYER
               - CREDIT_NOTE_SELLER
+              - DESTOCK
         - in: path
           name: "reference"
           required: true
@@ -136,12 +138,43 @@ paths:
                 format: "binary"
         403:
           description: "Access denied"
-        4XX:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /jobs/invoice-zip/build:
+    post:
+      tags:
+        - "Jobs"
+      summary: "Build invoice zip and send it to client by mail"
+      operationId: "buildInvoicesZip"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "nbProcessed"
+          required: true
+          schema:
+            type: "integer"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad request"
 
 
   /invoices-summary:
@@ -176,12 +209,28 @@ paths:
             type: "string"
             format: "date"
       responses:
-        200:
+        204:
           description: "Success"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-        429:
-          description: "Too many request (no more than one request every two minutes)"
+        404:
+          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "Request asked already exist"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 
   /invoices/{invoiceType}:
@@ -214,8 +263,8 @@ paths:
           schema:
             type: "string"
             enum:
-              - PURCHASING
-              - SALES
+              - DESTOCK_BUYER
+              - DESTOCK_SELLER
               - SUBSCRIPTION
               - SERVICE
         - in: query
@@ -259,7 +308,7 @@ paths:
                   $ref: "#/components/schemas/InvoiceGroup"
         403:
           description: "Access denied"
-        4XX:
+        400:
           description: "Bad Request"
           content:
             application/json:
