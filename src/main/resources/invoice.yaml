@@ -202,8 +202,15 @@ paths:
             type: "integer"
             format: "int64"
         - in: "query"
-          name: "month"
-          description: "Month of year to retrieve invoices (format YYYY-MM-DD)"
+          name: "dateFrom"
+          description: "Start date to retrieve invoices (format YYYY-MM-DD)"
+          required: true
+          schema:
+            type: "string"
+            format: "date"
+        - in: "query"
+          name: "dateTo"
+          description: "End date to retrieve invoices (format YYYY-MM-DD)"
           required: true
           schema:
             type: "string"
