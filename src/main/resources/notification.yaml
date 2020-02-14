@@ -209,7 +209,7 @@ components:
       type: "object"
       properties:
         numberOfNewNotification:
-          description: "Number of notification not READED"
+          description: "Number of notification not READ"
           type: "integer"
         notifications:
           type: "array"
