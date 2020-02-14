@@ -54,11 +54,6 @@ paths:
       summary: "Pay a servant"
       description: ""
       operationId: "receiveSalary"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
       responses:
         200:
           description: "successful operation"
