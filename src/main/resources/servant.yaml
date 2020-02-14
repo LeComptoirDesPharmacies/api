@@ -113,9 +113,13 @@ components:
     Task:
       type: "object"
       properties:
-        name:
+        id:
           type: string
-          description: "Name of the task"
+          format: uuid
+          description: "Id of the task"
+        lastSuccessfulDate:
+          type: string
+          format: 'date-time'
       required:
         - name
 
