@@ -19,7 +19,7 @@ tags:
 
 paths:
 
-  /rfi:
+  /rfis:
     post:
       tags:
         - "RequestForInformation"
