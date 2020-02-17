@@ -167,7 +167,7 @@ paths:
 
 
   # PUT 	/products	            product.updateProduct(ProductCreationParameters)
-    put:
+    patch:
       tags:
       - "ManageProduct"
       summary: "Update product from product form"
