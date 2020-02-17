@@ -43,6 +43,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Order not found"
 
 components:
   schemas:
