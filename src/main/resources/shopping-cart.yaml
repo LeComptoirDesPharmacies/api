@@ -557,7 +557,8 @@ components:
         - type: object
           properties:
             identifier:
-              type: string
+              type: "integer"
+              format: "int64"
               description: "Database Identifier of the product"
             barcode:
               type: string
