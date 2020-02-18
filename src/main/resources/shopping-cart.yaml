@@ -484,6 +484,9 @@ components:
               description: "Limit in euro (totalHT) to achieve to have free sheeping fees"
         seller:
           $ref: '#/components/schemas/SellerLink'
+        lineCount:
+          type: "integer"
+          format: "int32"
         shoppingCartLines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalCommissionBuyerHT:
