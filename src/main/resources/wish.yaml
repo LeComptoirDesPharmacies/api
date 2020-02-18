@@ -17,10 +17,11 @@ tags:
 - name: "SearchWishes"
   description: "Get available wishes"
 - name: "ManageWishes"
-  description: "Create / Update / Archive a wishe"
+  description: "Create / Update a wish"
 paths:
 
-  /wishes:
+  /wishes/{productId}/lines:
+
     post:
       tags:
         - "ManageWishes"
@@ -38,6 +39,13 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+            format: int64
       requestBody:
         description: "Wish line to create"
         required: true
@@ -56,6 +64,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /wishes/:
     get:
       tags:
         - "SearchWishes"
@@ -75,11 +85,17 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "myWishList"
-          description: "If true, return only connected user wish list, else return other user wish list"
+          name: "b[eq]"
+          description: "Buyer equal"
           schema:
-            type: "boolean"
-            default: false
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "b[neq]"
+          description: "Buyer not equal"
+          schema:
+            type: "integer"
+            format: "int64"
         - in: "query"
           name: "p[sw]"
           description: "Product name (start with) to found in wishes list"
@@ -90,20 +106,20 @@ paths:
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "CIP:ASC", "CIP:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODE:ASC", "BARCODE:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
           required: false
           schema:
-            type: integer
+            type: "integer"
             minimum: 0
         - in: "query"
           name: "pp"
           description: "Number of wishes per page"
           required: false
           schema:
-            type: integer
+            type: "integer"
             maximum: 50
             minimum: 1
       responses:
@@ -124,7 +140,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /wishes/{wishId}:
+  /wishes/{productId}/{wishLineId}:
     patch:
       tags:
         - "ManageWishes"
@@ -142,6 +158,17 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      parameters:
+        - in: "path"
+          name: "productId"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "path"
+          name: "wishLineId"
+          schema:
+            type: "integer"
+            format: "int64"
       requestBody:
         description: "Wish line to update"
         required: true
@@ -150,18 +177,12 @@ paths:
             schema:
               $ref: "#/components/schemas/WishLine"
       responses:
-        200:
-          description: "Wishes list"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/WishLine"
+        204:
+          description: "Wish updated"
         403:
           description: "Access denied"
         404:
-          description: "Wish not found"
+          description: "Product or Wish not found"
         405:
           description: "Bad Request"
           content:
@@ -211,26 +232,13 @@ components:
           description: "Product Id"
           type: "integer"
           format: "int64"
-        cip:
-          description: ""
-          type: "string"
-        cip13:
-          description: ""
-          type: "string"
-        ean:
-          description: ""
-          type: "string"
-        dci:
-          description: ""
+        barcode:
+          description: "Product bar code"
           type: "string"
 
     WishLine:
       type: object
       properties:
-        id:
-          description: "Wish Line ID"
-          type: "integer"
-          format: "int64"
         date:
           description: "Date of the demand"
           type: "string"
@@ -251,12 +259,10 @@ components:
     WishLineCreation:
       type: object
       properties:
-        cip:
+        barcode:
           type: "string"
         quantity:
           type: "integer"
-        productType:
-          type: "string"
         sellerId:
           type: "integer"
           format: "int64"
