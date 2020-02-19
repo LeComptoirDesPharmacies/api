@@ -523,6 +523,10 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
+            type:
+              type: string
+              enum: ["UNITARY","RANGE","QUOTATION"]
+              description: "type of the sale offer (range, unit, quotation..)"
             reference:
               type: string
               description: "Sale offer reference"
@@ -531,6 +535,9 @@ components:
             rebate:
               type: string
               description: "Sale offer rebate"
+            soldBy:
+              type: "integer"
+              description: "Sale offer can be sold at least by this number and only by {sold by} multiples"
             discountedPrice:
               type: number
               description: "Discounted price"
