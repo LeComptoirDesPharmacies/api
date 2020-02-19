@@ -20,51 +20,6 @@ tags:
   description: "Create / Update a wish"
 paths:
 
-  /wishes/{productId}/lines:
-
-    post:
-      tags:
-        - "ManageWishes"
-      summary: "Create wish line from scratch"
-      operationId: "createWishLine"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: productId
-          required: true
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        description: "Wish line to create"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/WishLineCreation"
-      responses:
-        204:
-          description: "Wish created"
-        403:
-          description: "Access denied"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
   /wishes/:
     get:
       tags:
@@ -140,7 +95,51 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /wishes/{productId}/{wishLineId}:
+  /wishes/{productId}/lines:
+    post:
+      tags:
+        - "ManageWishes"
+      summary: "Create wish line from scratch"
+      operationId: "createWishLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Wish line to create"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishLineCreation"
+      responses:
+        204:
+          description: "Wish created"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /wishes/{productId}/lines/{wishLineId}:
     patch:
       tags:
         - "ManageWishes"
@@ -175,7 +174,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WishLine"
+              $ref: "#/components/schemas/WishLineCreation"
       responses:
         204:
           description: "Wish updated"
@@ -210,10 +209,9 @@ components:
         date:
           description: "Date of the last demand"
           type: "string"
-          format: "date"
         rebate:
           description: "Max rebate amount in percent"
-          type: "number"
+          type: "string"
         quantity:
           description: "Total quantity"
           type: "integer"
@@ -242,32 +240,32 @@ components:
         date:
           description: "Date of the demand"
           type: "string"
-          format: "date"
         rebate:
           description: "Rebate amount in percent"
-          type: "number"
+          type: "string"
         quantity:
           description: "Associated quantity"
           type: "integer"
         status:
           description: "Wish status"
           type: "string"
-          enum:
-            - ARCHIVED
-            - ACTIVE
 
     WishLineCreation:
       type: object
       properties:
-        barcode:
-          type: "string"
         quantity:
           type: "integer"
         sellerId:
           type: "integer"
           format: "int64"
         rebate:
-          type: "number"
+          type: "integer"
+        status:
+          type: "string"
+          enum:
+            - ACTIVE
+            - ARCHIVED
+            - WAITING_FOR_VALIDATION
 
   securitySchemes:
     bearerAuth:
