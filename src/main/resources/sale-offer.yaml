@@ -575,15 +575,8 @@ components:
             name:
               type: string
               description: "Name of the product"
-            cip:
+            barcode:
               type: string
-              description: "Product CIP"
-            ean:
-              type: string
-              description: "Product EAN"
-            dci:
-              type: string
-              description: "Product DCI"
 
     OwnerLink:
       allOf:
