@@ -275,7 +275,7 @@ paths:
               - SUBSCRIPTION
               - SERVICE
         - in: query
-          name: "query"
+          name: "q"
           description: "Product identifier (name, CIP, CIP13, EAN)"
           schema:
             type: "string"
