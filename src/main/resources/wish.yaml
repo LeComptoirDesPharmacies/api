@@ -31,7 +31,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - LABORATORY
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -96,6 +95,47 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
   /wishes/{productId}/lines:
+    get:
+      tags:
+        - "SearchWishes"
+      summary: "Get wishes lines from product"
+      operationId: "getWishesLines"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        204:
+          description: "Wishes lines"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/WishLine'
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
     post:
       tags:
         - "ManageWishes"
@@ -106,7 +146,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - LABORATORY
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -150,7 +189,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - LABORATORY
           - SELLER_BUYER
           - BUYER
           - TEST
@@ -237,6 +275,10 @@ components:
     WishLine:
       type: object
       properties:
+        id:
+          description: "Wish line ID"
+          type: "integer"
+          format: "int64"
         date:
           description: "Date of the demand"
           type: "string"
@@ -255,6 +297,7 @@ components:
       properties:
         quantity:
           type: "integer"
+          required: true
         sellerId:
           type: "integer"
           format: "int64"
