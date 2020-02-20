@@ -198,11 +198,13 @@ paths:
       parameters:
         - in: "path"
           name: "productId"
+          required: true
           schema:
             type: "integer"
             format: "int64"
         - in: "path"
           name: "wishLineId"
+          required: true
           schema:
             type: "integer"
             format: "int64"
@@ -297,7 +299,6 @@ components:
       properties:
         quantity:
           type: "integer"
-          required: true
         sellerId:
           type: "integer"
           format: "int64"
