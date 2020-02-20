@@ -1,0 +1,262 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "SearchLaboratories"
+  description: "Get availables laboratories"
+- name: "ManageLaboratories"
+  description: "Manage laboratories"
+- name: "ManageImages"
+  description: "Upload or Delete image"
+
+paths:
+
+  /pharmlabs:
+    get:
+      tags:
+        - "SearchLaboratories"
+      summary: "Search laboratories"
+      operationId: "searchLaboratories"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "startsWith"
+          description: "Laboratory name start with"
+          schema:
+            type: "string"
+        - in: "query"
+          name: "category"
+          description: "Laboratory category"
+          schema:
+            type: "string"
+        - in: "query"
+          name: "p"
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          schema:
+            type: "integer"
+            minimum: 1
+            maximum: 50
+
+      responses:
+        200:
+          description: "Laboratories list"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Laboratory"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /pharmlabs/{laboratoryId}:
+    get:
+      tags:
+        - "SearchLaboratories"
+      summary: "Get one laboratory"
+      operationId: "getLaboratory"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: laboratoryId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Laboratory'
+    patch:
+      tags:
+        - "ManageLaboratories"
+      summary: "Toggle laboratory favorite"
+      operationId: "toggleLaboratoryFavorite"
+      parameters:
+        - in: path
+          name: laboratoryId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Laboratory'
+    post:
+      tags:
+        - "ManageLaboratories"
+      summary: "Send contact message"
+      operationId: "sendContactMessage"
+      parameters:
+        - in: path
+          name: laboratoryId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: ""
+
+  /pharmlabs/{laboratoryId}/images:
+    put:
+      tags:
+        - "ManageImages"
+      summary: "Upload an image"
+      operationId: "sendLaboratoryImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: laboratoryId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "imageTag"
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - LOGO
+              - COVER
+              - PHOTO_1
+              - PHOTO_2
+              - PHOTO_3
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ImageCreationParameters"
+      responses:
+        200:
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Laboratory'
+    delete:
+      tags:
+        - "ManageImages"
+      summary: "Delete an image"
+      operationId: "deleteLaboratoryImage"
+      parameters:
+        - in: path
+          name: laboratoryId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Laboratory'
+
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    Laboratory:
+      type: object
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        name:
+          type: "string"
+        description:
+          type: "string"
+        imageURL:
+          type: "string"
+        isFeatured:
+          type: "boolean"
+        isFavorite:
+          type: "boolean"
+
+    ImageCreationParameters:
+      type: object
+      properties:
+        productImage:
+          description: File to upload related to image type
+          type: array
+          items:
+            type: string
+            format: binary
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
