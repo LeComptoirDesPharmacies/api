@@ -51,17 +51,25 @@ paths:
           description: "Laboratory category"
           schema:
             type: "string"
+            enum:
+              - MEDICAMENT
+              - PARAPHARMACIE
+              - VETERINAIRE
+              - COMPLEMENT
+              - DM
         - in: "query"
           name: "p"
           schema:
             type: "integer"
             minimum: 0
+            default: 0
         - in: "query"
           name: "pp"
           schema:
             type: "integer"
             minimum: 1
             maximum: 50
+            default: 50
 
       responses:
         200:
@@ -234,6 +242,8 @@ components:
         name:
           type: "string"
         description:
+          type: "string"
+        category:
           type: "string"
         isFeatured:
           type: "boolean"
