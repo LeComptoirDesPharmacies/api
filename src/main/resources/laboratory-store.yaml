@@ -42,8 +42,8 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "startsWith"
-          description: "Laboratory name start with"
+          name: "q"
+          description: "Laboratory name contains q"
           schema:
             type: "string"
         - in: "query"
