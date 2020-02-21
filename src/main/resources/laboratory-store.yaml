@@ -217,9 +217,6 @@ paths:
             enum:
               - LOGO
               - COVER
-              - PHOTO_1
-              - PHOTO_2
-              - PHOTO_3
       requestBody:
         content:
           multipart/form-data:
