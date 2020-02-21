@@ -235,12 +235,14 @@ components:
           type: "string"
         description:
           type: "string"
-        imageURL:
-          type: "string"
         isFeatured:
           type: "boolean"
         isFavorite:
           type: "boolean"
+        imageLogoURL:
+          type: "string"
+        imageCoverURL:
+          type: "string"
 
     ImageCreationParameters:
       type: object
