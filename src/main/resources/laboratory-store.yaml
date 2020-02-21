@@ -58,6 +58,14 @@ paths:
               - COMPLEMENT
               - DM
         - in: "query"
+          name: "isFeatured"
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "isFavorite"
+          schema:
+            type: "boolean"
+        - in: "query"
           name: "p"
           schema:
             type: "integer"
