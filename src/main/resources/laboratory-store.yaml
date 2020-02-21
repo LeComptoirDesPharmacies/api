@@ -109,27 +109,8 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: laboratoryId
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: ""
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Laboratory'
-    patch:
-      tags:
-        - "ManageLaboratories"
-      summary: "Toggle laboratory favorite"
-      operationId: "toggleLaboratoryFavorite"
-      parameters:
-        - in: path
-          name: laboratoryId
+        - in: "path"
+          name: "laboratoryId"
           required: true
           schema:
             type: "integer"
@@ -146,23 +127,6 @@ paths:
         - "ManageLaboratories"
       summary: "Send contact message"
       operationId: "sendContactMessage"
-      parameters:
-        - in: path
-          name: laboratoryId
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: ""
-
-  /laboratory-store/{laboratoryId}/images:
-    put:
-      tags:
-        - "ManageImages"
-      summary: "Upload an image"
-      operationId: "sendLaboratoryImage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -181,7 +145,68 @@ paths:
           schema:
             type: "integer"
             format: "int64"
-        - in: "query"
+      responses:
+        200:
+          description: ""
+
+  /laboratory-store/{laboratoryId}/isFavourite:
+    put:
+      tags:
+        - "ManageLaboratories"
+      summary: "Toggle laboratory favorite"
+      operationId: "toggleLaboratoryFavorite"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "laboratoryId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Laboratory'
+
+
+  /laboratory-store/{laboratoryId}/images/{imageTag}:
+    put:
+      tags:
+        - "ManageImages"
+      summary: "Upload an image"
+      operationId: "sendLaboratoryImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "laboratoryId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "path"
           name: "imageTag"
           required: true
           schema:
@@ -200,15 +225,22 @@ paths:
       responses:
         200:
           description: ""
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Laboratory'
     delete:
       tags:
         - "ManageImages"
       summary: "Delete an image"
       operationId: "deleteLaboratoryImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - in: path
           name: laboratoryId
@@ -216,13 +248,20 @@ paths:
           schema:
             type: "integer"
             format: "int64"
+        - in: "path"
+          name: "imageTag"
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - LOGO
+              - COVER
+              - PHOTO_1
+              - PHOTO_2
+              - PHOTO_3
       responses:
         200:
           description: ""
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Laboratory'
 
 
 components:
