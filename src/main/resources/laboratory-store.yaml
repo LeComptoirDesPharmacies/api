@@ -23,7 +23,7 @@ tags:
 
 paths:
 
-  /pharmlabs:
+  /laboratory-store:
     get:
       tags:
         - "SearchLaboratories"
@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -77,14 +76,14 @@ paths:
           description: "Access denied"
         404:
           description: "Pub not found"
-        4XX:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /pharmlabs/{laboratoryId}:
+  /laboratory-store/{laboratoryId}:
     get:
       tags:
         - "SearchLaboratories"
@@ -97,7 +96,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -151,7 +149,7 @@ paths:
         200:
           description: ""
 
-  /pharmlabs/{laboratoryId}/images:
+  /laboratory-store/{laboratoryId}/images:
     put:
       tags:
         - "ManageImages"
@@ -164,7 +162,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
