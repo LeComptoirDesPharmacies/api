@@ -126,32 +126,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Laboratory'
-    post:
-      tags:
-        - "ManageLaboratories"
-      summary: "Send contact message"
-      operationId: "sendContactMessage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: laboratoryId
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: ""
 
   /laboratory-store/{laboratoryId}/isFavourite:
     put:
