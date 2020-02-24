@@ -66,13 +66,10 @@ components:
       properties:
         title:
           type: "string"
-          required: true
         message:
           type: "string"
-          required: true
         orderReference:
           type: "string"
-          required: true
 
   securitySchemes:
     bearerAuth:
