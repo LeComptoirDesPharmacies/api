@@ -99,7 +99,8 @@ paths:
           Id of the meta-order
         required: true
         schema:
-          type: number
+          type: integer
+          format: int64
           description: Meta-Order identifier
       requestBody:
         required: true
@@ -143,6 +144,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - LABORATORY
       parameters:
       - in: path
         name: "orderReference"
@@ -240,6 +242,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - LABORATORY
       parameters:
       - in: path
         name: orderReference
@@ -287,10 +290,11 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+          - LABORATORY
       parameters:
       - in: "query"
-        name: "sb[eq]"
-        description: "Filter on seller/buyer id to include in the search (can be given multiple time which result in a OR condition)"
+        name: "bors[eq]"
+        description: "Filter on buyer/seller id to include in the search (can be given multiple time which result in a OR condition)"
         required: false
         schema:
           type: array
@@ -368,6 +372,26 @@ paths:
             type: integer
             format: int64
       - in: "query"
+        name: "cdate[gte]"
+        description: "Filter on creation date greater than (equals) to this date"
+        required: false
+        schema:
+          type: string
+          format: date
+      - in: "query"
+        name: "cdate[lte]"
+        description: "Filter on creation date lesser than (equals) to this date"
+        required: false
+        schema:
+          type: string
+          format: date
+      - in: "query"
+        name: "dc[eq]"
+        description: "Filter orders where deliveryConfirmed property equals this"
+        required: false
+        schema:
+          type: boolean
+      - in: "query"
         name: "ref[like]"
         description: "Filter on reference to include in the search"
         required: false
@@ -379,7 +403,7 @@ paths:
         required: false
         schema:
           type: string
-          enum: ["REFERENCE:asc", "REFERENCE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "TTC_PRICE:asc", "TTC_PRICE:desc", "STATUS:asc", "STATUS:desc"]
+          enum: ["REFERENCE:asc", "REFERENCE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "SELLER_NICKNAME:asc", "SELLER_NICKNAME:desc", "PAYOUT_DATE:asc", "PAYOUT_DATE:desc", "STATUS:asc", "STATUS:desc"]
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -532,7 +556,7 @@ paths:
               type: object
               properties:
                 parcelQuantity:
-                  type: number
+                  type: integer
                   description: "Quantity of parcels in this shipment"
       responses:
         201:
@@ -570,7 +594,8 @@ components:
       type: object
       properties:
         id:
-          type: number
+          type: integer
+          format: int64
           description: "Unique identifier for this meta-order"
         validated:
           type: boolean
