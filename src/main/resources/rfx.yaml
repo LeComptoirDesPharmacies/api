@@ -46,6 +46,33 @@ paths:
         404:
           description: "Order not found"
 
+  /rfil:
+    post:
+      tags:
+        - "RequestForInformation"
+      summary: "Contact form laboratory"
+      operationId: "requestForInformationAboutLaboratory"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - in: "path"
+          name: "laboratoryId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "Message sent to LCDP"
+
 components:
   schemas:
 
