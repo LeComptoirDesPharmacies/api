@@ -81,10 +81,8 @@ components:
       properties:
         title:
           type: "string"
-          required: true
         message:
           type: "string"
-          required: true
         email:
           type: "string"
         orderReference:
