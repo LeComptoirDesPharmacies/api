@@ -180,15 +180,15 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Software"
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PharmacySoftware"
         400:
           description: "Bad Request"
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -254,15 +254,15 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Location"
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PharmacyLocation"
         400:
           description: "Bad Request"
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -397,7 +397,7 @@ components:
     # Entities
     ########################
 
-    Software:
+    PharmacySoftware:
       type: object
       properties:
         id:
@@ -419,7 +419,7 @@ components:
           description: Group's name
           type: string
 
-    Location:
+    PharmacyLocation:
       type: object
       properties:
         id:
@@ -476,8 +476,6 @@ components:
           type: "array"
           items:
             $ref: '#/components/schemas/SaleOfferLink'
-
-
 
     ProductLink:
       allOf:
