@@ -20,6 +20,8 @@ tags:
   description: "Search User or Admin products auto-update values according some parameters"
 - name: "List Inventory"
   description: "Help users to manage their ads/cart according to their stocks"
+- name: "Manage Inventory"
+  description: "Manage user inventory"
 paths:
   /in-stock-products:
     get:
@@ -299,7 +301,6 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
     put:
       tags:
         - "Manage AutoUpdate"
@@ -332,7 +333,6 @@ paths:
           description: "Bad request"
         404:
           description: "No product found"
-
 
   /auto-updates/{userId}/products/{productId}:
     put:
@@ -439,7 +439,6 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
     put:
       tags:
         - "Manage AutoUpdate"
@@ -474,6 +473,42 @@ paths:
           description: "Bad request"
         404:
           description: "No product found"
+
+  /blacklist/{productId}:
+    post:
+      tags:
+        - "Manage Inventory"
+      summary: "Add product to black list"
+      operationId: "addProductBlackList"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "productId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "Product added to black list"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
 
 components:
   schemas:
