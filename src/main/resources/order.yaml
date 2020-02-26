@@ -41,18 +41,12 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
-      parameters:
-      - in: query
-        name: "fromCartSeller"
-        description: |
-          Id of the cart/seller to create this meta-order from.
-          This can be given multiple times resulting in a AND condition.
-          Value should be given as {cartId}/{sellerId} where {cartId} is the unique identifier of the shopping cart
-          and {sellerId} the identifier of a seller in this cart.
-        required: false
-        schema:
-          type: string
-          pattern: ^\d+\/\d+$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MetaOrderCreationParameters'
       responses:
         201:
           description: "successful operation"
@@ -446,9 +440,7 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
+          - LABORATORY
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -578,6 +570,51 @@ paths:
         412:
           description: "Precondition failed if maximum of two shipment already created on this order"
 
+  /orders/{orderReference}/items:
+    get:
+      tags:
+      - "searchOrder"
+      summary: "Get items for order identified by orderReference"
+      description: ""
+      operationId: "getOrderItems"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+      parameters:
+      - in: path
+        name: orderReference
+        required: true
+        description: The ref of the order to get items on.
+        schema:
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderItem'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
 components:
   schemas:
     PaginatedOrders:
@@ -644,6 +681,7 @@ components:
           - 'deliveryVoucher' property is not null
         * Accept the order :
           - Status in (WAITING_FOR_ACCEPTANCE, ACCEPTANCE_DELAY)
+          - 'accepted' property is false
           - You are the SELLER
         * Confirm delivery :
           - Status in (DELIVERY_ONGOING, DELIVERY_LATE, WAITING_FOR_VALIDATION, WAITING_FOR_ADMIN_VALIDATION)
@@ -681,7 +719,7 @@ components:
           $ref: '#/components/schemas/UserLink'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        availableShipment:
+        remainingShipment:
           type: integer
           description: "Number of remaining shipment available"
         maxShippingDate:
@@ -690,10 +728,8 @@ components:
           description: "Order shall be shipped before this date"
         prices:
           $ref: '#/components/schemas/OrderPrices'
-        lines:
-          type: array
-          items:
-            $ref: '#/components/schemas/OrderLine'
+        items:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     OrderPrices:
       type: object
@@ -714,22 +750,21 @@ components:
           type: number
           description: "Total buyer commission excluding taxes for this order"
 
-    OrderLine:
+    OrderItem:
       type: object
       properties:
-        productName:
-          type: string
-          description: "Name of the product for this item"
+        product:
+          $ref: '#/components/schemas/ProductLink'
         quantity:
           type: integer
-          description: "Number of unit in this line"
+          description: "Number of unit in this item"
         freeUnits:
           type: integer
-          description: "Number of free units for this line"
+          description: "Number of free units for this item"
         prices:
-          $ref: '#/components/schemas/OrderLinePrices'
+          $ref: '#/components/schemas/OrderItemPrices'
 
-    OrderLinePrices:
+    OrderItemPrices:
       type: object
       properties:
         dicountedUnitPriceExcludingTaxes:
@@ -751,7 +786,7 @@ components:
         An order shipment is a transport request for X parcels.
       properties:
         reservationNumber:
-          type: integer
+          type: string
           description: "Unique reservation number for this shipment"
         label:
           $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -773,20 +808,24 @@ components:
           - 'skybill' property is not null
       properties:
         status:
-          type: string
-          description: "Delivery status returned from Chronopost"
+          $ref: '#/components/schemas/OrderShipmentParcelStatus'
         skybill:
           $ref: '#/components/schemas/SkybillLink'
 
     OrderStatus:
       type: string
-      enum: ["WAITING_FOR_ACCEPTANCE", "ACCEPTANCE_DELAY", "WAITING_FOR_SENDING", "SENDING_DELAY", "DELIVERY_ONGOING", "WAITING_FOR_VALIDATION", "LITIGATION", "LITIGATION_RESOLVED", "CANCELED", "ARCHIVED", "INVALIDATED", "WAITING_FOR_ADMIN_VALIDATION", "DELIVERY_LATE"]
+      enum: ["WAITING_FOR_ACCEPTANCE", "ACCEPTANCE_DELAY", "TO_SEND", "SENDING_DELAY", "DELIVERY_ONGOING", "WAITING_FOR_VALIDATION", "LITIGATION", "LITIGATION_RESOLVED", "CANCELED", "ARCHIVED", "INVALIDATED", "WAITING_FOR_ADMIN_VALIDATION", "DELIVERY_LATE"]
       description: "Order global status"
 
     PaymentStatus:
       type: string
       enum: ["FAILED", "DONE", "WAITING_FOR_PAYMENT"]
       description: "Order payment status"
+
+    OrderShipmentParcelStatus:
+      type: string
+      enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
+      description: "Delivery status for a shipment parcel"
 
     SkybillLink:
       description: Allow to track a parcel
@@ -806,6 +845,33 @@ components:
             nickname:
               type: string
               description: "User nickname"
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            identifier:
+              type: integer
+              format: int64
+              description: "Identifier of the product"
+            name:
+              type: string
+              description: "Name of the product"
+
+    MetaOrderCreationParameters:
+      type: object
+      properties:
+        cartId:
+          type: integer
+          format: int64
+          description: "Cart from which to create the meta-order"
+        sellers:
+          type: array
+          items:
+            type: integer
+            format: int64
+            description: "Id of the seller in the associated cart"
 
   securitySchemes:
     bearerAuth:
