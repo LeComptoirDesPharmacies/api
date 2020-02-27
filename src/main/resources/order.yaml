@@ -53,7 +53,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/MetaOrder"
+                $ref: "#/components/schemas/MetaOrderWithWarnings"
         400:
           description: "Bad Request"
           content:
@@ -64,6 +64,8 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+        412:
+          description: "Precondition failed if user linked to the shopping cart id do not have a valid Mandate"
 
   /meta-orders/{metaOrderId}/validated:
     put:
@@ -75,6 +77,8 @@ paths:
         # You can not :
           - Set flag with value true if already true
           - Set flag with value false if already true
+        Preconditions for TRUE :
+          - Buyer have accepted the CGV
       operationId: "setMetaOrderValidated"
       security:
         - bearerAuth: []
@@ -167,6 +171,10 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+        412:
+          description: "Precondition failed if order state is unexpected"
+        503:
+          description: "Service unavailable"
 
   /orders/{orderReference}/deliveryConfirmed:
     put:
@@ -627,6 +635,16 @@ components:
               items:
                 $ref: "#/components/schemas/Order"
 
+    MetaOrderWithWarnings:
+      type: object
+      properties:
+        metaOrder:
+          $ref: '#/components/schemas/MetaOrder'
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetaOrderWarning'
+
     MetaOrder:
       type: object
       properties:
@@ -647,6 +665,27 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Order'
+
+    MetaOrderWarning:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: "Id of the order linked to this warning. Note : Could be NULL if all lines from a subcart were ignored."
+        productName:
+          type: string
+          description: "Name of the product associated to this line"
+        requestedQuantity:
+          type: integer
+          description: "Number of items requested by the user"
+        finalQuantity:
+          type: integer
+          description: "Number of items finally selected for this line"
+        cause:
+          type: string
+          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT"]
+          description: "Warning cause"
 
     MetaOrderPrices:
       type: object
@@ -866,12 +905,27 @@ components:
           type: integer
           format: int64
           description: "Cart from which to create the meta-order"
-        sellers:
+        subCartParameters:
           type: array
           items:
-            type: integer
-            format: int64
-            description: "Id of the seller in the associated cart"
+            $ref: '#/components/schemas/MetaOrderCreationSubCartParameters'
+      required:
+        - cartId
+        - subCartParameters
+
+    MetaOrderCreationSubCartParameters:
+      type: object
+      properties:
+        subCartId:
+          type: integer
+          format: int64
+          description: "Id of the associated sub cart"
+        posAdvertisingAccepted:
+          type: boolean
+          description: "True if you desire POS (Point of Sale display - Akka PLV in french) advertising for this order, False if not"
+      required:
+        - sellerId
+        - posAdvertisingAccepted
 
   securitySchemes:
     bearerAuth:
