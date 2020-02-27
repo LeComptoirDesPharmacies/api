@@ -280,7 +280,7 @@ paths:
           schema:
             type: "string"
         - in: query
-          name: "start_date"
+          name: "invoiceDate[gte]"
           description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: "string"
@@ -293,13 +293,13 @@ paths:
             type: string
             enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
         - in: query
-          name: "page"
+          name: "p"
           schema:
             type: "integer"
             default: 0
             minimum: 0
         - in: query
-          name: "limit"
+          name: "pp"
           schema:
             type: "integer"
             default: 25
