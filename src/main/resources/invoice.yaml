@@ -202,14 +202,14 @@ paths:
             type: "integer"
             format: "int64"
         - in: "query"
-          name: "dateFrom"
+          name: "date[gte]"
           description: "Start date to retrieve invoices (format YYYY-MM-DD)"
           required: true
           schema:
             type: "string"
             format: "date"
         - in: "query"
-          name: "dateTo"
+          name: "date[lte]"
           description: "End date to retrieve invoices (format YYYY-MM-DD)"
           required: true
           schema:
@@ -311,8 +311,7 @@ paths:
           content:
             application/json:
               schema:
-                items:
-                  $ref: "#/components/schemas/InvoiceGroup"
+                $ref: "#/components/schemas/PaginatedInvoices"
         403:
           description: "Access denied"
         400:
@@ -329,6 +328,18 @@ components:
     ########################
     # Entities
     ########################
+
+
+    PaginatedInvoices:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoiceGroup"
+
     InvoiceGroup:
       type: "object"
       properties:
