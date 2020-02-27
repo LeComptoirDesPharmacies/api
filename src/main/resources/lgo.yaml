@@ -14,145 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "Advice LGO"
-    description: ""
   - name: "Manage LGO"
-    description: ""
+    description: "Manage pharmacy information to offisante"
   - name: "Search LGO"
-    description: ""
+    description: "Search informations about pharmacy"
 paths:
 
-  /lgos/destock-advice:
-    get:
-      tags:
-        - "Advice LGO"
-      summary: "Get products that the pharmacian should destock"
-      operationId: "getShouldDestockProduct"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: "startWith"
-          schema:
-            type: string
-        - in: query
-          name: "laboratory"
-          schema:
-            type: string
-        - in: query
-          name: "filter"
-          schema:
-            type: "string"
-        - in: query
-          name: "productType"
-          schema:
-            type: "string"
-        - in: query
-          name: "orderBy"
-          schema:
-            type: "string"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
-        - in: query
-          name: "p"
-          schema:
-            type: "integer"
-            default: 0
-            minimum: 0
-        - in: query
-          name: "pp"
-          schema:
-            type: "integer"
-            default: 50
-            minimum: 1
-            maximum: 50
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/ShouldDestockProduct'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /lgos/required-action:
-    get:
-      tags:
-        - "Advice LGO"
-      summary: "Get product's where an action is required"
-      operationId: "getProductActionRequired"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: "startWith"
-          schema:
-            type: string
-        - in: query
-          name: "laboratory"
-          schema:
-            type: string
-        - in: query
-          name: "orderBy"
-          schema:
-            type: "string"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
-        - in: query
-          name: "p"
-          schema:
-            type: "integer"
-            default: 0
-            minimum: 0
-        - in: query
-          name: "pp"
-          schema:
-            type: "integer"
-            default: 50
-            minimum: 1
-            maximum: 50
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/NeedAssistanceProduct'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /lgos/pharmacies/software/{startWith}:
+  /lgos/pharmacy-softwares:
     get:
       tags:
         - "Search LGO"
@@ -169,8 +37,8 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "startWith"
+        - in: "query"
+          name: "softName[sw]"
           required: true
           schema:
             type: "string"
@@ -192,7 +60,7 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacies/group/{startWith}:
+  /lgos/pharmaceutical-groups:
     get:
       tags:
         - "Search LGO"
@@ -209,8 +77,8 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "startWith"
+        - in: "query"
+          name: "groupName[sw]"
           required: true
           schema:
             type: "string"
@@ -232,7 +100,7 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacies/location:
+  /lgos/pharmacy-locations:
     get:
       tags:
         - "Search LGO"
@@ -266,7 +134,7 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacies/information:
+  /lgos/pharmacy/informations:
     get:
       tags:
         - "Search LGO"
@@ -282,6 +150,13 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
       responses:
         200:
           description: "successful operation"
@@ -346,7 +221,7 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacies/cip:
+  /lgos/pharmacy/cip:
     post:
       tags:
         - "Manage LGO"
@@ -383,8 +258,6 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
-
 
 
 
@@ -448,58 +321,6 @@ components:
           type: string
         hasOffisante:
           type: boolean
-
-    ShouldDestockProduct:
-      type: object
-      properties:
-        productLink:
-          $ref: '#/components/schemas/ProductLink'
-        type:
-          type: "string"
-        pharmacyDestock:
-          type: "integer"
-        shoudDestockStock:
-          type: "integer"
-
-    NeedAssistanceProduct:
-      type: "object"
-      properties:
-        productLink:
-          $ref: '#/components/schemas/ProductLink'
-        adsNumber:
-          type: "integer"
-        lcdpStock:
-          type: "integer"
-        pharmacyStock:
-          type: "integer"
-        saleOfferLink:
-          type: "array"
-          items:
-            $ref: '#/components/schemas/SaleOfferLink'
-
-    ProductLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            barcode:
-              type: integer
-              format: int64
-              description: "Identifier of the product"
-            name:
-              type: string
-              description: "Name of the product"
-
-    SaleOfferLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            reference:
-              type: string
-            name:
-              type: string
-              description: "Name of the product"
 
   securitySchemes:
     bearerAuth:

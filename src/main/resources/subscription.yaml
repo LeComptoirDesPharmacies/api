@@ -14,51 +14,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "Subscription"
-    description: "View subscription plan"
-  - name: "Subscribe"
+  - name: "ManageSubscriptionPlan"
     description: "Manage subscription plan"
+  - name: "SearchSubscriptionMetadata"
+    description: ""
 paths:
 
-  /subscriptions-tests:
+  /subscriptions/{userId}:
     post:
       tags:
-        - "Subscribe"
-      summary: "Subscribe to a test plan"
-      operationId: "subscribeTestPlan"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/Subscription'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-
-  /subscriptions:
-    post:
-      tags:
-        - "Subscribe"
+        - "ManageSubscriptionPlan"
       summary: "Subscribe to a plan"
       operationId: "subscribePlan"
       security:
@@ -72,8 +37,59 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
         - in: "query"
           name: "planId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "isTestPlan"
+          required: true
+          schema:
+            type: "boolean"
+            default: false
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    get:
+      tags:
+        - "SearchSubscriptionMetadata"
+      summary: "Get user subscription"
+      operationId: "getUserSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
           schema:
             type: "integer"
             format: "int64"
@@ -83,9 +99,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/Subscription'
+                $ref: '#/components/schemas/Subscription'
         400:
           description: "Bad Request"
           content:
@@ -95,74 +109,41 @@ paths:
         403:
           description: "Access denied"
 
-  /subscriptions/cards:
-    get:
-      tags:
-        - "Subscription"
-      summary: "Get subscription cards"
-      operationId: "getSubscriptionCards"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/FeatureCard'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /subscriptions/plans:
-    get:
-      tags:
-        - "Subscription"
-      summary:  "Return plan page"
-      operationId: "getPlanPage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/PlanPage'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
+#
+#  /subscription-plans:
+#    get:
+#      tags:
+#        - "SearchSubscriptionMetadata "
+#      summary:  "Return plan page"
+#      operationId: "getPlanPage"
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#          - SELLER_BUYER
+#          - TEST
+#          - HOLLIDAYS
+#          - UNPAID
+#          - LITIGATION
+#      responses:
+#        200:
+#          description: "Success"
+#          content:
+#            application/json:
+#              schema:
+#                type: "array"
+#                items:
+#                  $ref: '#/components/schemas/PlanPage'
+#        400:
+#          description: "Bad Request"
+#          content:
+#            application/json:
+#              schema:
+#                $ref: "common.yaml#/components/schemas/RestError"
+#        403:
+#          description: "Access denied"
+#
 
 
 
@@ -173,45 +154,45 @@ components:
     ########################
     # Entities
     ########################
-
-    PlanPage:
-      type: object
-      properties:
-        plans:
-          type: array
-          items:
-            $ref: '#/components/schemas/SubscriptionPlan'
-        information:
-          $ref: '#/components/schemas/PharmacyInformation'
-        isFirstSubscription:
-          type: boolean
-
-    PharmacyInformation:
-      type: object
-      properties:
-        clientId:
-          type: integer
-          format: int64
-        cip:
-          type: string
-        finess:
-          type: string
-        software:
-          type: string
-        locationType:
-          type: string
-        group:
-          type: string
-        hasOffisante:
-          type: boolean
+#
+#      PlanPage:
+#        type: object
+#        properties:
+#          plans:
+#            type: array
+#            items:
+#              $ref: '#/components/schemas/SubscriptionPlan'
+#          information:
+#            $ref: '#/components/schemas/PharmacyInformation'
+#          isFirstSubscription:
+#            type: boolean
+#
+#      PharmacyInformation:
+#        type: object
+#        properties:
+#          clientId:
+#            type: integer
+#            format: int64
+#          cip:
+#            type: string
+#          finess:
+#            type: string
+#          software:
+#            type: string
+#          locationType:
+#            type: string
+#          group:
+#            type: string
+#          hasOffisante:
+#            type: boolean
+#
 
     SubscriptionPlan:
       type: object
       properties:
-        id:
-          type: "integer"
-          format: int64
-        name:
+        machineName:
+          type: "string"
+        readableName:
           type: "string"
         description:
           type: "string"
@@ -233,47 +214,15 @@ components:
           type: string
         description:
           type: string
-        isEnabled:
-          type: string
 
-
-    FeatureCard:
-      type: object
-      properties:
-        autoUpdateCard:
-          $ref: '#/components/schemas/AutoUpdateCard'
-        needAssistCard:
-          $ref: '#/components/schemas/NeedAssistCard'
-        destockageCard:
-          $ref: '#/components/schemas/DestockageCard'
-
-    AutoUpdateCard:
-      type: object
-      properties:
-        activeProducts:
-          type: integer
-        autoUpdatedProducts:
-          type: integer
-
-    NeedAssistCard:
-      type: object
-      properties:
-        needAssistAds:
-          type: integer
-
-    DestockageCard:
-      type: object
-      properties:
-        destockAmount:
-          type: string
 
     Subscription:
       type: object
       properties:
-        plans:
+        user:
+          $ref: "#/components/schemas/UserLink"
+        plan:
           $ref: '#/components/schemas/SubscriptionPlan'
-        price:
-          type: "number"
         billingPrice:
           type: "number"
         validFrom:
@@ -287,6 +236,18 @@ components:
           format: "date"
         test:
           type: "boolean"
+          description: "Subscribe to a subscription test"
+
+    UserLink:
+      description: "User link"
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            userId:
+              type: integer
+              format: int64
+              description: "User id"
 
   securitySchemes:
     bearerAuth:

@@ -14,15 +14,17 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Manage AutoUpdate"
-  description: "Allow User or Admin to enable or disable automatic products update"
-- name: "Search AutoUpdate"
-  description: "Search User or Admin products auto-update values according some parameters"
+- name: "Search Advices"
+  description: "Get advices"
 - name: "List Inventory"
-  description: "Help users to manage their ads/cart according to their stocks"
+  description: "Show inventory with different criteria"
 - name: "Manage Inventory"
   description: "Manage user inventory"
+- name: "Manage AutoUpdate"
+  description: "Manage auto update products for user"
+
 paths:
+
   /in-stock-products:
     get:
       tags:
@@ -196,9 +198,7 @@ paths:
         405:
           description: "Product not found"
 
-  # AutoUpdate:
-  # PUT /auto-updates/me/products/{idProduct} Enabled
-  /auto-updates/me/products/{productId}:
+  /inventories/me/auto-updates/products/{productId}:
     put:
       tags:
         - "Manage AutoUpdate"
@@ -237,10 +237,10 @@ paths:
         404:
           description: "No product found"
 
-  /auto-updates/me:
+  /inventories/me/auto-updates:
     get:
       tags:
-        - "Search AutoUpdate"
+        - "List Inventory"
       summary: "Search products with params for a user"
       operationId: "getAutoUpdateProductsForCurrentUser"
       security:
@@ -334,7 +334,7 @@ paths:
         404:
           description: "No product found"
 
-  /auto-updates/{userId}/products/{productId}:
+  /inventories/{userId}/auto-updates/products/{productId}:
     put:
       tags:
         - "Manage AutoUpdate"
@@ -374,10 +374,10 @@ paths:
         404:
           description: "No product found"
 
-  /auto-updates/{userId}:
+  /inventories/{userId}/auto-updates:
     get:
       tags:
-        - "Search AutoUpdate"
+        - "List Inventory"
       summary: "Search products with params for an Admin"
       operationId: "getAutoUpdateProductsForSpecificUser"
       security:
@@ -474,12 +474,12 @@ paths:
         404:
           description: "No product found"
 
-  /blacklist/{productId}:
-    post:
+  /inventories/{userId}/blacklist/{productId}:
+    put:
       tags:
         - "Manage Inventory"
       summary: "Add product to black list"
-      operationId: "addProductBlackList"
+      operationId: "addProductToBlackList"
       security:
         - bearerAuth: []
       x-restrict:
@@ -492,6 +492,12 @@ paths:
           - LITIGATION
       parameters:
         - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "path"
           name: "productId"
           required: true
           schema:
@@ -500,6 +506,345 @@ paths:
       responses:
         204:
           description: "Product added to black list"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    delete:
+      tags:
+        - "Manage Inventory"
+      summary: "Remove product from black list"
+      operationId: "removeProductFromBlackList"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "path"
+          name: "productId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "Product removed from black list"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /inventories/{userId}/destock-advices:
+    get:
+      tags:
+        - "List Inventory"
+      summary: "Get products that the pharmacian should destock"
+      operationId: "getShouldDestockProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: "productName[sw]"
+          schema:
+            type: "string"
+        - in: query
+          name: "laboratory"
+          schema:
+            type: "string"
+        - in: query
+          name: "filter"
+          schema:
+            type: "string"
+            enum: ["OVERSTOCK", "UNSOLD"]
+        - in: query
+          name: "productType"
+          schema:
+            type: "string"
+        - in: query
+          name: "orderBy"
+          schema:
+            type: "string"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 50
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/DestockAdvice'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /inventories/{userId}/need-assistance-products:
+    get:
+      tags:
+        - "List Inventory"
+      summary: "Get product's where an action is required"
+      operationId: "getProductsWithActionRequired"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: "productName[sw]"
+          schema:
+            type: string
+        - in: query
+          name: "laboratory"
+          schema:
+            type: string
+        - in: query
+          name: "orderBy"
+          schema:
+            type: "string"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 50
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/NeedAssistanceProduct'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /advices/{userId}/auto-update:
+    get:
+      tags:
+        - "Search Advices"
+      summary: "Get advice auto-update"
+      operationId: "getAutoUpdateInfos"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdviceAutoUpdate'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /advices/{userId}/need-assistance:
+    get:
+      tags:
+        - "Search Advices"
+      summary: "Get advice need assistance"
+      operationId: "getNeedAssistanceInfos"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdviceNeedAssistance'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /advices/{userId}/should-destock:
+    get:
+      tags:
+        - "Search Advices"
+      summary: "Get advice should destock"
+      operationId: "getShouldDestockInfos"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdviceShouldDestock'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /advices/{userId}:
+    get:
+      tags:
+        - "Search Advices"
+      summary: "Get advices resume"
+      operationId: "getAdvicesResume"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvicesResume'
         400:
           description: "Bad Request"
           content:
@@ -587,6 +932,89 @@ components:
             $ref: "common.yaml#/components/schemas/HttpLink"
       discriminator:
         propertyName: product_type
+
+    DestockAdvice:
+      type: object
+      properties:
+        productLink:
+          $ref: '#/components/schemas/ProductLink'
+        type:
+          type: "string"
+          enum: ["OVERSTOCK", "UNSOLD"]
+        pharmacyStock:
+          type: "integer"
+        shoudDestockStock:
+          type: "integer"
+
+    NeedAssistanceProduct:
+      type: "object"
+      properties:
+        productLink:
+          $ref: '#/components/schemas/ProductLink'
+        adsNumber:
+          type: "integer"
+        lcdpStock:
+          type: "integer"
+        pharmacyStock:
+          type: "integer"
+        saleOfferLink:
+          type: "array"
+          items:
+            $ref: '#/components/schemas/SaleOfferLink'
+
+    AdvicesResume:
+      type: object
+      properties:
+        adviceAutoUpdate:
+          $ref: '#/components/schemas/AdviceAutoUpdate'
+        adviceNeedAssistance:
+          $ref: '#/components/schemas/AdviceNeedAssistance'
+        adviceShouldDestock:
+          $ref: '#/components/schemas/AdviceShouldDestock'
+
+    AdviceAutoUpdate:
+      type: "object"
+      properties:
+        activeProducts:
+          type: integer
+        autoUpdatedProducts:
+          type: integer
+
+    AdviceNeedAssistance:
+      type: "object"
+      properties:
+        needAssistAds:
+          type: integer
+
+    AdviceShouldDestock:
+      type: "object"
+      properties:
+        destockAmount:
+          type: string
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            barcode:
+              type: integer
+              format: int64
+              description: "Identifier of the product"
+            name:
+              type: string
+              description: "Name of the product"
+
+    SaleOfferLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+            name:
+              type: string
+              description: "Name of the product"
 
     InStockProduct:
       allOf:
