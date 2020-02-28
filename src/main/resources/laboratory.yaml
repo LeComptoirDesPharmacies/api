@@ -99,6 +99,42 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+  /laboratories/{laboratoryId}:
+    get:
+      tags:
+        - "laboratory"
+      summary: "Get laboratory info with his ID"
+      operationId: "getLaboratory"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: "laboratoryId"
+          required: true
+          description: "A Laboratory Id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Laboratory"
+        404:
+          description: "Laboratory not found"
+        403:
+          description: "Access denied"
 components:
   schemas:
 
