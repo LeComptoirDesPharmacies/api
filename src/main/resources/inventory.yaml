@@ -14,13 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Search Advices"
-  description: "Get advices"
-- name: "List Inventory"
+- name: "AdvicesResume"
+  description: "Get advices resume"
+- name: "ListInventory"
   description: "Show inventory with different criteria"
-- name: "Manage Inventory"
+- name: "ManageInventory"
   description: "Manage user inventory"
-- name: "Manage AutoUpdate"
+- name: "ManageAutoUpdate"
   description: "Manage auto update products for user"
 
 paths:
@@ -28,7 +28,7 @@ paths:
   /in-stock-products:
     get:
       tags:
-      - "List Inventory"
+      - "ListInventory"
       summary: "Request all product in stock"
       description: ""
       operationId: "getInStockProducts"
@@ -88,7 +88,7 @@ paths:
   /overstock-products:
     get:
       tags:
-      - "List Inventory"
+      - "ListInventory"
       summary: "Request all product in overstock"
       description: ""
       operationId: "getOverstockProducts"
@@ -144,7 +144,7 @@ paths:
   /unsold-products:
     get:
       tags:
-      - "List Inventory"
+      - "ListInventory"
       summary: "Request all product unsold"
       description: ""
       operationId: "getUnsoldProducts"
@@ -201,7 +201,7 @@ paths:
   /inventories/me/auto-updates/products/{productId}:
     put:
       tags:
-        - "Manage AutoUpdate"
+        - "ManageAutoUpdate"
       summary: "Allows user to enable / disable automatic update on a product"
       operationId: "changeProductAutoUpdateStatusForCurrentUser"
       security:
@@ -240,7 +240,7 @@ paths:
   /inventories/me/auto-updates:
     get:
       tags:
-        - "List Inventory"
+        - "ListInventory"
       summary: "Search products with params for a user"
       operationId: "getAutoUpdateProductsForCurrentUser"
       security:
@@ -270,22 +270,23 @@ paths:
           description: "Sort by"
           schema:
             type: "string"
+            default: "NAME:asc"
             enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
         - in: query
-          name: page
-          required: true
+          name: p
           description: "Page number"
           schema:
             type: "integer"
             minimum: 0
+            default: 0
         - in: query
-          name: limit
-          required: true
+          name: pp
           description: "Number of products per page"
           schema:
             type: "integer"
             maximum: 50
             minimum: 1
+            default: 25
       responses:
         200:
           description: "successful operation"
@@ -303,7 +304,7 @@ paths:
           description: "Access denied"
     put:
       tags:
-        - "Manage AutoUpdate"
+        - "ManageAutoUpdate"
       summary: "Allows user to enable / disable automatic update on products"
       operationId: "changeProductsAutoUpdateStatusForCurrentUser"
       security:
@@ -337,7 +338,7 @@ paths:
   /inventories/{userId}/auto-updates/products/{productId}:
     put:
       tags:
-        - "Manage AutoUpdate"
+        - "ManageAutoUpdate"
       summary: "Allows admin to enable / disable automatic update on a product"
       operationId: "changeProductAutoUpdateStatusForSpecificUser"
       security:
@@ -377,7 +378,7 @@ paths:
   /inventories/{userId}/auto-updates:
     get:
       tags:
-        - "List Inventory"
+        - "ListInventory"
       summary: "Search products with params for an Admin"
       operationId: "getAutoUpdateProductsForSpecificUser"
       security:
@@ -408,22 +409,23 @@ paths:
           description: "Sort by"
           schema:
             type: "string"
+            default: "NAME:asc"
             enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
         - in: query
           name: page
           description: "Page number"
-          required: true
           schema:
             type: "integer"
             minimum: 0
+            default: 0
         - in: query
           name: limit
           description: "Number of products per page"
-          required: true
           schema:
             type: "integer"
             maximum: 50
             minimum: 1
+            default: 25
       responses:
         200:
           description: "successful operation"
@@ -441,7 +443,7 @@ paths:
           description: "Access denied"
     put:
       tags:
-        - "Manage AutoUpdate"
+        - "ManageAutoUpdate"
       summary: "Allows admin to enable / disable automatic update on products"
       operationId: "changeProductsAutoUpdateStatusForSpecificUser"
       security:
@@ -477,7 +479,7 @@ paths:
   /inventories/{userId}/blacklist/{productId}:
     put:
       tags:
-        - "Manage Inventory"
+        - "ManageInventory"
       summary: "Add product to black list"
       operationId: "addProductToBlackList"
       security:
@@ -517,7 +519,7 @@ paths:
 
     delete:
       tags:
-        - "Manage Inventory"
+        - "ManageInventory"
       summary: "Remove product from black list"
       operationId: "removeProductFromBlackList"
       security:
@@ -558,7 +560,7 @@ paths:
   /inventories/{userId}/destock-advices:
     get:
       tags:
-        - "List Inventory"
+        - "ListInventory"
       summary: "Get products that the pharmacian should destock"
       operationId: "getShouldDestockProduct"
       security:
@@ -610,7 +612,7 @@ paths:
           name: "pp"
           schema:
             type: "integer"
-            default: 50
+            default: 25
             minimum: 1
             maximum: 50
       responses:
@@ -619,9 +621,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/DestockAdvice'
+                $ref: "#/components/schemas/PaginatedDestockAdvice"
         400:
           description: "Bad Request"
           content:
@@ -634,7 +634,7 @@ paths:
   /inventories/{userId}/need-assistance-products:
     get:
       tags:
-        - "List Inventory"
+        - "ListInventory"
       summary: "Get product's where an action is required"
       operationId: "getProductsWithActionRequired"
       security:
@@ -686,9 +686,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/NeedAssistanceProduct'
+                $ref: '#/components/schemas/PaginatedNeedAssistanceProduct'
         400:
           description: "Bad Request"
           content:
@@ -701,7 +699,7 @@ paths:
   /advices/{userId}/auto-update:
     get:
       tags:
-        - "Search Advices"
+        - "AdvicesResume"
       summary: "Get advice auto-update"
       operationId: "getAutoUpdateInfos"
       security:
@@ -740,7 +738,7 @@ paths:
   /advices/{userId}/need-assistance:
     get:
       tags:
-        - "Search Advices"
+        - "AdvicesResume"
       summary: "Get advice need assistance"
       operationId: "getNeedAssistanceInfos"
       security:
@@ -779,7 +777,7 @@ paths:
   /advices/{userId}/should-destock:
     get:
       tags:
-        - "Search Advices"
+        - "AdvicesResume"
       summary: "Get advice should destock"
       operationId: "getShouldDestockInfos"
       security:
@@ -818,7 +816,7 @@ paths:
   /advices/{userId}:
     get:
       tags:
-        - "Search Advices"
+        - "AdvicesResume"
       summary: "Get advices resume"
       operationId: "getAdvicesResume"
       security:
@@ -867,6 +865,26 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/AutoUpdateProduct"
+
+    PaginatedDestockAdvice:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/DestockAdvice'
+
+    PaginatedNeedAssistanceProduct:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: "array"
+              items:
+                $ref: '#/components/schemas/NeedAssistanceProduct'
 
     AutoUpdateProduct:
       type: "object"
