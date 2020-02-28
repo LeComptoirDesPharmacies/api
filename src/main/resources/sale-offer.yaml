@@ -575,6 +575,8 @@ components:
             name:
               type: string
               description: "Name of the product"
+            barcode:
+              type: string
 
     OwnerLink:
       allOf:
