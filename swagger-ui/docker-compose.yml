@@ -14,11 +14,13 @@ services:
               {url: \"http://localhost:8081/api/enriched-sale-offer.yaml\", name: \"enriched-sale-offer\"},
               {url: \"http://localhost:8081/api/inventory.yaml\", name: \"inventory\"},
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},
+              {url: \"http://localhost:8081/api/lgo.yaml\", name: \"lgo\"},
               {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
               {url: \"http://localhost:8081/api/notification.yaml\", name: \"notification\"},
               {url: \"http://localhost:8081/api/product.yaml\", name: \"product\"},
               {url: \"http://localhost:8081/api/product-provider.yaml\", name: \"product-provider\"},
               {url: \"http://localhost:8081/api/pub.yaml\", name: \"pub\"},
               {url: \"http://localhost:8081/api/sale-offer.yaml\", name: \"sale-offer\"},
-              {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
-              {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"}]"
+              {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"},
+              {url: \"http://localhost:8081/api/subscription.yaml\", name: \"subscription\"},
+              {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"}]"
