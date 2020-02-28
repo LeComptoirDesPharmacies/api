@@ -18,7 +18,7 @@ pipelines:
             - npm version --allow-same-version ${BITBUCKET_TAG}
             - npm publish
   branches:
-    '{develop,feature/*}':
+    '{develop,feature/*,bugfix/*}':
       - step:
           caches:
             - maven
@@ -31,7 +31,7 @@ pipelines:
           script:
             # build and deploy npm
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
-            - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
+            - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
             - npm publish
   custom:
     perform-release:
