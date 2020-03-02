@@ -49,7 +49,7 @@ paths:
               $ref: '#/components/schemas/MetaOrderCreationParameters'
       responses:
         201:
-          description: "successful operation"
+          description: "Successful operation."
           content:
             application/json:
               schema:
@@ -66,6 +66,10 @@ paths:
           description: "Access denied"
         412:
           description: "Precondition failed if user linked to the shopping cart id do not have a valid Mandate"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /meta-orders/{metaOrderId}/validated:
     put:
@@ -173,6 +177,9 @@ paths:
           description: "Access denied"
         412:
           description: "Precondition failed if order state is unexpected"
+        429:
+          description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
+
         503:
           description: "Service unavailable"
 
@@ -225,6 +232,15 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+        412:
+          description: "Precondition failed if order state is unexpected"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        429:
+          description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
+
 
   /orders/{orderReference}:
     get:

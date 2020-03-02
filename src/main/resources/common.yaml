@@ -16,6 +16,9 @@ components:
             * `CODE005` - File size exceeded
             * `CODE006` - File type forbidden
             * `CODE007` - Wrong Address according CHRONOPOST
+            * `CODE008` - Invalid Mangopay Mandate
+            * `CODE009` - Invalid Object Status
+            * `CODE010` - Empty Meta-Order on creation
           enum:
             - CODE000
             - CODE001
@@ -25,6 +28,9 @@ components:
             - CODE005
             - CODE006
             - CODE007
+            - CODE008
+            - CODE009
+            - CODE010
         message:
           type: string
           description: >
@@ -37,6 +43,9 @@ components:
             * `MESSAGE005` - File size exceeded
             * `MESSAGE006` - File type forbidden
             * `MESSAGE007` - Wrong Address according CHRONOPOST
+            * `MESSAGE008` - Invalid Mangopay Mandate
+            * `MESSAGE009` - Invalid Object Status
+            * `MESSAGE010` - Empty Meta-Order on creation
           enum:
             - 'Internal server error'
             - 'Login failed'
@@ -46,6 +55,9 @@ components:
             - 'File size exceeded'
             - 'File type forbidden'
             - 'Wrong Address according CHRONOPOST'
+            - 'Invalid Mangopay Mandate'
+            - 'Invalid Object Status'
+            - 'Empty Meta-Order on creation'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -55,6 +67,9 @@ components:
             - MESSAGE005
             - MESSAGE006
             - MESSAGE007
+            - MESSAGE008
+            - MESSAGE009
+            - MESSAGE010
       required:
         - code
         - message
