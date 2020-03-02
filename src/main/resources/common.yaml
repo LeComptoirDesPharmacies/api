@@ -15,6 +15,7 @@ components:
             * `CODE004` - Resource already exists
             * `CODE005` - File size exceeded
             * `CODE006` - File type forbidden
+            * `CODE007` - Iban not found
           enum:
             - CODE000
             - CODE001
@@ -23,6 +24,7 @@ components:
             - CODE004
             - CODE005
             - CODE006
+            - CODE007
         message:
           type: string
           description: >
@@ -33,7 +35,8 @@ components:
             * `MESSAGE003` - Bad request
             * `MESSAGE004` - Resource already exists
             * `MESSAGE005` - File size exceeded
-            * `MESSAGE005` - File type forbidden
+            * `MESSAGE006` - File type forbidden
+            * `MESSAGE007` - Iban not found
           enum:
             - 'Internal server error'
             - 'Login failed'
@@ -42,6 +45,7 @@ components:
             - 'Resource already exists'
             - 'File size exceeded'
             - 'File type forbidden'
+            - 'Iban not found'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -50,6 +54,7 @@ components:
             - MESSAGE004
             - MESSAGE005
             - MESSAGE006
+            - MESSAGE007
       required:
         - code
         - message

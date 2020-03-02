@@ -25,178 +25,178 @@ tags:
 
 paths:
 
-  /in-stock-products:
-    get:
-      tags:
-      - "ListInventory"
-      summary: "Request all product in stock"
-      description: ""
-      operationId: "getInStockProducts"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-      - in: "query"
-        name: "filter"
-        required: false
-        schema:
-          type: "string"
-      - in: "query"
-        name: "number"
-        description: "Number of products"
-        required: false
-        schema:
-          type: "integer"
-          maximum: 50.0
-          minimum: 1.0
-          format: "int64"
-      - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        required: false
-        schema:
-          type: "integer"
-          format: "int64"
-          minimum: 0
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/InStockProduct"
-        400:
-          description: "Invalid ID supplied"
-        403:
-          description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        405:
-          description: "Product not found"
-  /overstock-products:
-    get:
-      tags:
-      - "ListInventory"
-      summary: "Request all product in overstock"
-      description: ""
-      operationId: "getOverstockProducts"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-      - in: "query"
-        name: "filter"
-        required: false
-        schema:
-          type: "string"
-      - in: "query"
-        name: "number"
-        description: "Number of products"
-        required: false
-        schema:
-          type: "integer"
-          maximum: 50.0
-          minimum: 1.0
-          format: "int64"
-      - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        required: false
-        schema:
-          type: "integer"
-          format: "int64"
-          minimum: 0
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/OverstockProduct"
-        400:
-          description: "Invalid ID supplied"
-        403:
-          description: "Access denied"
-        405:
-          description: "Product not found"
-  /unsold-products:
-    get:
-      tags:
-      - "ListInventory"
-      summary: "Request all product unsold"
-      description: ""
-      operationId: "getUnsoldProducts"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-      - in: "query"
-        name: "filter"
-        required: false
-        schema:
-          type: "string"
-      - in: "query"
-        name: "number"
-        description: "Number of products"
-        required: false
-        schema:
-          type: "integer"
-          maximum: 50.0
-          minimum: 1.0
-          format: "int64"
-      - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        required: false
-        schema:
-          type: "integer"
-          format: "int64"
-          minimum: 0
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/UnsoldProduct"
-        400:
-          description: "Invalid ID supplied"
-        403:
-          description: "Access denied"
-        405:
-          description: "Product not found"
+#  /in-stock-products:
+#    get:
+#      tags:
+#      - "ListInventory"
+#      summary: "Request all product in stock"
+#      description: ""
+#      operationId: "getInStockProducts"
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#          - SELLER_BUYER
+#          - BUYER
+#          - TEST
+#          - HOLLIDAYS
+#          - UNPAID
+#          - LITIGATION
+#      parameters:
+#      - in: "query"
+#        name: "filter"
+#        required: false
+#        schema:
+#          type: "string"
+#      - in: "query"
+#        name: "number"
+#        description: "Number of products"
+#        required: false
+#        schema:
+#          type: "integer"
+#          maximum: 50.0
+#          minimum: 1.0
+#          format: "int64"
+#      - in: "query"
+#        name: "page"
+#        description: "Page number to search for"
+#        required: false
+#        schema:
+#          type: "integer"
+#          format: "int64"
+#          minimum: 0
+#      responses:
+#        200:
+#          description: "successful operation"
+#          content:
+#            application/json:
+#              schema:
+#                type: "array"
+#                items:
+#                  $ref: "#/components/schemas/InStockProduct"
+#        400:
+#          description: "Invalid ID supplied"
+#        403:
+#          description: "Access denied"
+#          content:
+#            application/json:
+#              schema:
+#                $ref: "common.yaml#/components/schemas/RestError"
+#        405:
+#          description: "Product not found"
+#  /overstock-products:
+#    get:
+#      tags:
+#      - "ListInventory"
+#      summary: "Request all product in overstock"
+#      description: ""
+#      operationId: "getOverstockProducts"
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#          - SELLER_BUYER
+#          - BUYER
+#          - TEST
+#          - HOLLIDAYS
+#          - UNPAID
+#          - LITIGATION
+#      parameters:
+#      - in: "query"
+#        name: "filter"
+#        required: false
+#        schema:
+#          type: "string"
+#      - in: "query"
+#        name: "number"
+#        description: "Number of products"
+#        required: false
+#        schema:
+#          type: "integer"
+#          maximum: 50.0
+#          minimum: 1.0
+#          format: "int64"
+#      - in: "query"
+#        name: "page"
+#        description: "Page number to search for"
+#        required: false
+#        schema:
+#          type: "integer"
+#          format: "int64"
+#          minimum: 0
+#      responses:
+#        200:
+#          description: "successful operation"
+#          content:
+#            application/json:
+#              schema:
+#                type: "array"
+#                items:
+#                  $ref: "#/components/schemas/OverstockProduct"
+#        400:
+#          description: "Invalid ID supplied"
+#        403:
+#          description: "Access denied"
+#        405:
+#          description: "Product not found"
+#  /unsold-products:
+#    get:
+#      tags:
+#      - "ListInventory"
+#      summary: "Request all product unsold"
+#      description: ""
+#      operationId: "getUnsoldProducts"
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#          - SELLER_BUYER
+#          - BUYER
+#          - TEST
+#          - HOLLIDAYS
+#          - UNPAID
+#          - LITIGATION
+#      parameters:
+#      - in: "query"
+#        name: "filter"
+#        required: false
+#        schema:
+#          type: "string"
+#      - in: "query"
+#        name: "number"
+#        description: "Number of products"
+#        required: false
+#        schema:
+#          type: "integer"
+#          maximum: 50.0
+#          minimum: 1.0
+#          format: "int64"
+#      - in: "query"
+#        name: "page"
+#        description: "Page number to search for"
+#        required: false
+#        schema:
+#          type: "integer"
+#          format: "int64"
+#          minimum: 0
+#      responses:
+#        200:
+#          description: "successful operation"
+#          content:
+#            application/json:
+#              schema:
+#                type: "array"
+#                items:
+#                  $ref: "#/components/schemas/UnsoldProduct"
+#        400:
+#          description: "Invalid ID supplied"
+#        403:
+#          description: "Access denied"
+#        405:
+#          description: "Product not found"
 
   /inventories/me/auto-updates/products/{productId}:
     put:
@@ -412,14 +412,14 @@ paths:
             default: "NAME:asc"
             enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
         - in: query
-          name: page
+          name: p
           description: "Page number"
           schema:
             type: "integer"
             minimum: 0
             default: 0
         - in: query
-          name: limit
+          name: pp
           description: "Number of products per page"
           schema:
             type: "integer"
@@ -476,6 +476,266 @@ paths:
         404:
           description: "No product found"
 
+  /inventories/me/destock-advices:
+    get:
+      tags:
+        - "ListInventory"
+      summary: "Get products that the pharmacian should destock"
+      operationId: "getShouldDestockProductForCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "productName[sw]"
+          schema:
+            type: "string"
+        - in: query
+          name: "laboratory"
+          schema:
+            type: "string"
+        - in: query
+          name: "filter"
+          schema:
+            type: "string"
+            enum: ["OVERSTOCK", "UNSOLD"]
+        - in: query
+          name: "productType"
+          schema:
+            type: "string"
+        - in: query
+          name: "orderBy"
+          schema:
+            default: "PRODUCT_NAME:ASC"
+            type: "string"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 25
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedDestockAdvice"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /inventories/{userId}/destock-advices:
+    get:
+      tags:
+        - "ListInventory"
+      summary: "Get products that the pharmacian should destock"
+      operationId: "getShouldDestockProductForSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: "productName[sw]"
+          schema:
+            type: "string"
+        - in: query
+          name: "laboratory"
+          schema:
+            type: "string"
+        - in: query
+          name: "filter"
+          schema:
+            type: "string"
+            enum: ["OVERSTOCK", "UNSOLD"]
+        - in: query
+          name: "productType"
+          schema:
+            type: "string"
+        - in: query
+          name: "orderBy"
+          schema:
+            default: "PRODUCT_NAME:ASC"
+            type: "string"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 25
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedDestockAdvice"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /inventories/me/need-assistance-products:
+    get:
+      tags:
+        - "ListInventory"
+      summary: "Get product's where an action is required"
+      operationId: "getProductsWithActionRequiredForCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "productName[sw]"
+          schema:
+            type: string
+        - in: query
+          name: "laboratory"
+          schema:
+            type: string
+        - in: query
+          name: "orderBy"
+          schema:
+            type: "string"
+            default: "PRODUCT_NAME:ASC"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 50
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNeedAssistanceProduct'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /inventories/{userId}/need-assistance-products:
+    get:
+      tags:
+        - "ListInventory"
+      summary: "Get product's where an action is required"
+      operationId: "getProductsWithActionRequiredForSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: query
+          name: "productName[sw]"
+          schema:
+            type: string
+        - in: query
+          name: "laboratory"
+          schema:
+            type: string
+        - in: query
+          name: "orderBy"
+          schema:
+            type: "string"
+            default: "PRODUCT_NAME:ASC"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 50
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNeedAssistanceProduct'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
   /inventories/{userId}/blacklist/{productId}:
     put:
       tags:
@@ -516,7 +776,6 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
     delete:
       tags:
         - "ManageInventory"
@@ -548,145 +807,6 @@ paths:
       responses:
         204:
           description: "Product removed from black list"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /inventories/{userId}/destock-advices:
-    get:
-      tags:
-        - "ListInventory"
-      summary: "Get products that the pharmacian should destock"
-      operationId: "getShouldDestockProduct"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: "productName[sw]"
-          schema:
-            type: "string"
-        - in: query
-          name: "laboratory"
-          schema:
-            type: "string"
-        - in: query
-          name: "filter"
-          schema:
-            type: "string"
-            enum: ["OVERSTOCK", "UNSOLD"]
-        - in: query
-          name: "productType"
-          schema:
-            type: "string"
-        - in: query
-          name: "orderBy"
-          schema:
-            type: "string"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
-        - in: query
-          name: "p"
-          schema:
-            type: "integer"
-            default: 0
-            minimum: 0
-        - in: query
-          name: "pp"
-          schema:
-            type: "integer"
-            default: 25
-            minimum: 1
-            maximum: 50
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PaginatedDestockAdvice"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /inventories/{userId}/need-assistance-products:
-    get:
-      tags:
-        - "ListInventory"
-      summary: "Get product's where an action is required"
-      operationId: "getProductsWithActionRequired"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: "productName[sw]"
-          schema:
-            type: string
-        - in: query
-          name: "laboratory"
-          schema:
-            type: string
-        - in: query
-          name: "orderBy"
-          schema:
-            type: "string"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTCOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
-        - in: query
-          name: "p"
-          schema:
-            type: "integer"
-            default: 0
-            minimum: 0
-        - in: query
-          name: "pp"
-          schema:
-            type: "integer"
-            default: 50
-            minimum: 1
-            maximum: 50
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedNeedAssistanceProduct'
         400:
           description: "Bad Request"
           content:
@@ -958,7 +1078,7 @@ components:
           $ref: '#/components/schemas/ProductLink'
         type:
           type: "string"
-          enum: ["OVERSTOCK", "UNSOLD"]
+          default: "Duration, example: Invendus (1 an), 4 mois de surstock, ..."
         pharmacyStock:
           type: "integer"
         shoudDestockStock:
@@ -975,10 +1095,6 @@ components:
           type: "integer"
         pharmacyStock:
           type: "integer"
-        saleOfferLink:
-          type: "array"
-          items:
-            $ref: '#/components/schemas/SaleOfferLink'
 
     AdvicesResume:
       type: object
@@ -1016,20 +1132,8 @@ components:
         - type: object
           properties:
             barcode:
-              type: integer
-              format: int64
+              type: string
               description: "Identifier of the product"
-            name:
-              type: string
-              description: "Name of the product"
-
-    SaleOfferLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            reference:
-              type: string
             name:
               type: string
               description: "Name of the product"

@@ -74,8 +74,8 @@ paths:
     get:
       tags:
         - "SearchSubscriptionMetadata"
-      summary: "Get user subscription"
-      operationId: "getUserSubscription"
+      summary: "Get current user subscription"
+      operationId: "getCurrentUserSubscription"
       security:
         - bearerAuth: []
       x-restrict:
