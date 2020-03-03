@@ -23,7 +23,7 @@ tags:
 
 paths:
 
-  /laboratory-store:
+  /laboratories-stores:
     get:
       tags:
         - "SearchLaboratories"
@@ -95,7 +95,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /laboratory-store/{laboratoryId}:
+  /laboratories-stores/{laboratoryId}:
     get:
       tags:
         - "SearchLaboratories"
@@ -127,7 +127,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Laboratory'
 
-  /laboratory-store/{laboratoryId}/isFavourite:
+  /laboratories-stores/{laboratoryId}/isFavourite:
     put:
       tags:
         - "ManageLaboratories"
@@ -159,7 +159,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Laboratory'
 
-  /laboratory-store/{laboratoryId}/images/{imageTag}:
+  /laboratories-stores/{laboratoryId}/images/{imageTag}:
     put:
       tags:
         - "ManageImages"
