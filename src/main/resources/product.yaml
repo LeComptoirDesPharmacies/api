@@ -90,7 +90,7 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "startWith"
+          name: "q"
           description: "Products name start with"
           schema:
             type: "string"
@@ -167,7 +167,7 @@ paths:
 
 
   # PUT 	/products	            product.updateProduct(ProductCreationParameters)
-    put:
+    patch:
       tags:
       - "ManageProduct"
       summary: "Update product from product form"
@@ -385,11 +385,7 @@ components:
     Product:
       type: "object"
       properties:
-        cip:
-          type: "string"
-        ean:
-          type: "string"
-        dci:
+        barcode:
           type: "string"
         name:
           type: "string"
@@ -415,7 +411,7 @@ components:
     ProductCreationParameters:
       type: "object"
       properties:
-        identifier:
+        barcode:
           description: "Product identifier, can be CIP, CIP13 or EAN"
           type: "string"
         name:
