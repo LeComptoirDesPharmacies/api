@@ -16,8 +16,64 @@ info:
 tags:
   - name: "RequestForInformation"
     description: "Client request for information"
-
+  - name: "RequestForOffisante"
+    description: "Client make request for offisante"
 paths:
+
+  /rfos/{userId}:
+    put:
+      tags:
+        - "RequestForOffisante"
+      summary: "Update pharmacy information on offisante"
+      operationId: "updatePharmacyInformation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: finess
+          schema:
+            type: string
+        - in: "query"
+          name: software
+          schema:
+            type: string
+        - in: "query"
+          name: locationType
+          schema:
+            type: string
+        - in: "query"
+          name: group
+          schema:
+            type: string
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PharmacyInformation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /rfis:
     post:
@@ -95,6 +151,25 @@ components:
           type: "string"
         orderReference:
           type: "string"
+
+    PharmacyInformation:
+      type: object
+      properties:
+        clientId:
+          type: integer
+          format: int64
+        cip:
+          type: string
+        finess:
+          type: string
+        software:
+          type: string
+        locationType:
+          type: string
+        group:
+          type: string
+        hasOffisante:
+          type: boolean
 
   securitySchemes:
     bearerAuth:
