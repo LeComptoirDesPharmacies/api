@@ -39,7 +39,7 @@ paths:
               password: "mymagicpassword"
               grantType: "password"
       responses:
-        200:
+        201:
           description: "Session created"
           content:
             application/json:
@@ -81,6 +81,50 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /future-tokens:
+    post:
+      tags:
+        - "auth"
+      summary: "Response with the way to get a token in the future that could be used to authenticate a user"
+      description: ""
+      operationId: "resolveFutureToken"
+      requestBody:
+        description: "Parameters to use in order to resolve the token future location"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FutureTokenResolvingParameters"
+      responses:
+        303:
+          description: |
+            Resolution of location to get the token.
+            ### Examples :
+              * Example 1 : Disposable Token <br/>
+              https://www.lecomptoirdespharmacies.fr/connexion?disposableToken=1234
+              * Example 2 : Login Token <br/>
+                https://www.lecomptoirdespharmacies.fr/connexion?email=webmaster@lecomptoirdespharmacies.fr
+              * Example 3 : Login Token through subscription <br/>
+                https://www.lecomptoirdespharmacies.fr/inscription?thirdPartyId=1&cipPharma=1234
+          headers:
+            location:
+              schema:
+                type: string
+                description: |
+                  Public URL to follow in order to get the token.
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 components:
   schemas:
     # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
@@ -89,12 +133,14 @@ components:
     AnyAuthenticationCredential:
       oneOf:
         - $ref: "#/components/schemas/LoginCredential"
-        - $ref: "#/components/schemas/RefreshSessionCredential"
+        - $ref: "#/components/schemas/RefreshCredential"
+        - $ref: "#/components/schemas/DisposableCredential"
       discriminator:
         propertyName: grantType
         mapping:
           password: "#/components/schemas/LoginCredential"
-          refresh_token: "#/components/schemas/RefreshSessionCredential"
+          refresh_token: "#/components/schemas/RefreshCredential"
+          disposable_token: "#/components/schemas/DisposableCredential"
 
     AuthenticationCredential:
       type: object
@@ -104,49 +150,114 @@ components:
         grantType:
           type: string
           description: "Action allowed by the request"
-          pattern: "^(password|refresh_token)$"
+          pattern: "^(password|refresh_token|disposable_token)$"
 
     LoginCredential:
       allOf:
         - $ref: "#/components/schemas/AuthenticationCredential"
-        - type: "object"
+        - type: object
           properties:
             login:
-              type: "string"
+              type: string
               description: "User e-mail"
             password:
-              type: "string"
+              type: string
               description: "User password"
           required:
             - login
             - password
 
-    RefreshSessionCredential:
+    RefreshCredential:
       allOf:
         - $ref: "#/components/schemas/AuthenticationCredential"
-        - type: "object"
+        - type: object
           properties:
             refreshToken:
-              type: "string"
+              type: string
           required:
             - refreshToken
 
+    DisposableCredential:
+      allOf:
+        - $ref: "#/components/schemas/AuthenticationCredential"
+        - type: object
+          properties:
+            disposableToken:
+              type: string
+          required:
+            - disposableToken
+
     Session:
-      type: "object"
+      type: object
       properties:
         accessToken:
-          type: "string"
+          type: string
           description: "Access Token who permit the user to connect"
         refreshToken:
-          type: "string"
+          type: string
           description: "Refresh Token who permit the user to renew his token"
         expiredIn:
-          type: "integer"
+          type: integer
           description: "Expiration of access token in seconds"
       required:
         - accessToken
         - refreshToken
         - expiredIn
+
+    FutureTokenResolvingParameters:
+      type: object
+      properties:
+        thirdPartyId:
+          type: integer
+          format: uint64
+          description: "Id of the third party to use to create the token"
+        user:
+          $ref: "#/components/schemas/AnyUser"
+        checksum:
+          type: string
+          description: "Encrypted value of the request using known secret"
+      required:
+        - thirdPartyId
+        - user
+        - checksum
+
+    AnyUser:
+      oneOf:
+        - $ref: "#/components/schemas/AnonymousUser"
+        - $ref: "#/components/schemas/IdentifiedUser"
+      discriminator:
+        propertyName: type
+        mapping:
+          anonymous: "#/components/schemas/AnonymousUser"
+          identified: "#/components/schemas/IdentifiedUser"
+
+    AnonymousUser:
+      allOf:
+        - $ref: "#/components/schemas/AnyUser"
+        - type: object
+          properties:
+            email:
+              type: string
+              description: "User email"
+            cipPharma:
+              type: string
+              description: "CIP of user pharma"
+      required:
+        - type
+        - email
+        - cipPharma
+
+    IdentifiedUser:
+      allOf:
+        - $ref: "#/components/schemas/AnyUser"
+        - type: object
+          properties:
+            externalId:
+              type: string
+              description: "Unique external id identifying this user"
+      required:
+        - type
+        - externalId
 
   securitySchemes:
     bearerAuth:
