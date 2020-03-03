@@ -148,6 +148,50 @@ paths:
         404:
           description: User not found
 
+    patch:
+      tags:
+        - manageUser
+      summary: "Send pharmacy CIP"
+      operationId: "sendPharmacyCIP"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "cip"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PharmacyInformation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+
   /users/me:
     get:
       tags:
@@ -593,6 +637,25 @@ components:
           documentType:
             type: string
             description: "Type of the document"
+
+    PharmacyInformation:
+      type: object
+      properties:
+        clientId:
+          type: integer
+          format: int64
+        cip:
+          type: string
+        finess:
+          type: string
+        software:
+          type: string
+        locationType:
+          type: string
+        group:
+          type: string
+        hasOffisante:
+          type: boolean
 
   securitySchemes:
     bearerAuth:

@@ -221,43 +221,43 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacy/cip:
-    post:
-      tags:
-        - "Manage LGO"
-      summary: "Send pharmacy CIP"
-      operationId: "sendPharmacyCIP"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "query"
-          name: "cip"
-          required: true
-          schema:
-            type: "string"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PharmacyInformation"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
+#  /lgos/pharmacy/cip:
+#    post:
+#      tags:
+#        - "Manage LGO"
+#      summary: "Send pharmacy CIP"
+#      operationId: "sendPharmacyCIP"
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#          - SELLER_BUYER
+#          - TEST
+#          - HOLLIDAYS
+#          - UNPAID
+#          - LITIGATION
+#      parameters:
+#        - in: "query"
+#          name: "cip"
+#          required: true
+#          schema:
+#            type: "string"
+#      responses:
+#        200:
+#          description: "successful operation"
+#          content:
+#            application/json:
+#              schema:
+#                $ref: "#/components/schemas/PharmacyInformation"
+#        400:
+#          description: "Bad Request"
+#          content:
+#            application/json:
+#              schema:
+#                $ref: "common.yaml#/components/schemas/RestError"
+#        403:
+#          description: "Access denied"
 
 
 

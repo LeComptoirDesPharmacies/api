@@ -620,7 +620,7 @@ paths:
       tags:
         - "ListInventory"
       summary: "Get product's where an action is required"
-      operationId: "getProductsWithActionRequiredForCurrentUser"
+      operationId: "getNeedAssistanceProductsForCurrentUser"
       security:
         - bearerAuth: []
       x-restrict:
@@ -680,7 +680,7 @@ paths:
       tags:
         - "ListInventory"
       summary: "Get product's where an action is required"
-      operationId: "getProductsWithActionRequiredForSpecificUser"
+      operationId: "getNeedAssistanceProductsForSpecificUser"
       security:
         - bearerAuth: []
       x-restrict:
