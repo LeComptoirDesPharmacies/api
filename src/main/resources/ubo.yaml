@@ -1,0 +1,253 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "SearchUBO"
+    description: "Get UBO"
+  - name: "SearchCountry"
+    description: "Search country"
+  - name: "ManageUBO"
+    description: "Update UBO"
+paths:
+
+  /countries/{country}:
+    get:
+      tags:
+        - "SearchCountry"
+      summary: "Search countries by name"
+      operationId: "searchCountryByName"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          required: true
+          name: "country"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "UBO found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Country"
+        403:
+          description: "Access denied"
+        404:
+          description: "Country not found"
+
+  /ubos-declaration/{userId}:
+    get:
+      tags:
+        - "SearchUBO"
+      summary: "Retrieve user's UBO"
+      operationId: "getUserUBO"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          required: true
+          name: "userId"
+          description: "User id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "UBO found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UboDeclaration"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /ubos-declaration/{userId}/ubo:
+    post:
+      tags:
+        - "ManageUBO"
+      summary: "Send user UBO"
+      operationId: "sendUserUBO"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          required: true
+          name: "userId"
+          description: "User id"
+          schema:
+            type: "integer"
+            format: "int64"
+      requestBody:
+        description: "Fields to use for sale offer creation"
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UboCreationParameter"
+      responses:
+        204:
+          description: "No content"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    UboCreationParameter:
+      type: object
+      properties:
+        declarationId:
+          type: "integer"
+          format: "int64"
+        ubos:
+          type: "array"
+          items:
+            $ref: '#/components/schemas/Ubo'
+
+    UboDeclaration:
+      type: object
+      properties:
+        id:
+          description: UBO's ID
+          type: integer
+          format: int64
+        mangoPayId:
+          type: string
+        reason:
+          type: string
+        message:
+          type: string
+        bankAccount:
+          $ref: '#/components/schemas/BankAccount'
+        uboState:
+          type: string
+          enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "INCOMPLETE"]
+        ubos:
+          type: "array"
+          items:
+            $ref: '#/components/schemas/Ubo'
+
+    BankAccount:
+      type: object
+      properties:
+        mangoPayId:
+          type: string
+        mangopayWalletId:
+          type: string
+        mangoPayBankAccountId:
+          type: string
+        mangoLevyWalletId:
+          type: string
+        mangoSubscriptionWalletId:
+          type: string
+        sepa:
+          type: string
+
+    Ubo:
+      type: object
+      properties:
+        mangoPayId:
+          type: string
+        fistname:
+          type: string
+        lastname:
+          type: string
+        address:
+          $ref: '#/components/schemas/UboAddress'
+        nationality:
+          $ref: '#/components/schemas/Country'
+        birthday:
+          type: string
+          format: date
+        birthplace:
+          $ref: '#/components/schemas/UboAddress'
+
+    UboAddress:
+      type: object
+      properties:
+        street:
+          type: string
+        street2:
+          type: string
+        city:
+          type: string
+        zipcode:
+          type: string
+        region:
+          type: string
+        country:
+          $ref: '#/components/schemas/Country'
+
+    Country:
+      type: object
+      properties:
+        name:
+          type: string
+        iso:
+          type: string
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
