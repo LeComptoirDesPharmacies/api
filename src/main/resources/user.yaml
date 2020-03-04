@@ -458,10 +458,13 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
   /users/me/bank-account:
-    put:
+    post:
       tags:
         - manageUserBankAccount
-      summary: "Create or update a bank account for user"
+      summary: |
+        Create a bank account for user.
+          A user can only have one bank account at a time.
+          Creating bank account on user that already have a bank account will replace the previous one.
       description: ""
       operationId: "createOrUpdateBankAccount"
       security:
@@ -480,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BankDetails"
+              $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
         204:
           description: successful operation
@@ -895,6 +898,9 @@ components:
           type: string
     User:
       type: object
+      description: |
+        Fields :
+          - bankAccount can be null if the user do not have any bank account yet
       properties:
         id:
           type: integer
@@ -950,8 +956,8 @@ components:
           type: string
         siret:
           type: string
-        mangopayBankAccountId:
-          type: string
+        bankAccount:
+          $ref: '#/components/schemas/UserBankAccountLink'
         identity:
           type: string
           description: REST API URL to retrieve the document
@@ -981,16 +987,6 @@ components:
           items:
             type: string
             description: other emails
-
-    BankDetails:
-      type: object
-      properties:
-        bic:
-          type: string
-          description: bic
-        iban:
-          type: string
-          description: iban
 
     SocialNetwork:
       type: object
@@ -1043,6 +1039,16 @@ components:
       - ADMINISTRATOR
       - LABORATORY
 
+    UserBankAccountCreationParameters:
+      type: object
+      properties:
+        bic:
+          type: string
+          description: bic
+        iban:
+          type: string
+          description: iban
+
     UserDocumentCreationParameters:
       type: object
       properties:
@@ -1077,6 +1083,15 @@ components:
           documentStatus:
             type: string
             description: 'status of the document on mangopay'
+
+    UserBankAccountLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Mangopay bank account id"
 
     UpdatePasswordParameters:
       description: 'Field to update user password'

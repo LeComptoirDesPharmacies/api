@@ -19,7 +19,7 @@ tags:
 paths:
   /mandates/me:
     get:
-      summary: 'Get current mandate for current user'
+      summary: 'Get mandate identified by current user'
       tags:
         - manageMandates
       operationId: getCurrentUserMandate
@@ -50,7 +50,7 @@ paths:
           description: "Access denied"
 
     post:
-      summary: "Create mandate for current client"
+      summary: "Create mandate identified by current user"
       tags:
         - manageMandates
       operationId: createCurrentUserMandate
@@ -114,12 +114,12 @@ paths:
         403:
           description: "Access denied"
 
-  /mandates/me/challenges:
+  /mandate-challenges:
     post:
-      summary: "Create challenge for current client mandate"
+      summary: "Create mandate challenge for a given client"
       tags:
         - manageMandates
-      operationId: createChallengeForCurrentUserMandate
+      operationId: createMandateChallenge
       security:
         - bearerAuth: []
       x-restrict:
@@ -130,6 +130,14 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      requestBody:
+        required: true
+        description: 'Id of the user to create the challenge for'
+        content:
+          application/json:
+            schema:
+              type: integer
+              format: int64
       responses:
         201:
           description: successful operation
@@ -154,8 +162,8 @@ components:
         challengeId:
           description: 'Challenge unique identifier'
           type: string
-        mandateId:
-          description: 'Mangopay mandate identifier'
+        mangopayId:
+          description: 'Mangopay mandate identifier linked to this mandate'
           type: string
 
     MandateChallenge:
@@ -163,11 +171,11 @@ components:
         - $ref: "challenge.yaml#/components/schemas/Challenge"
         - type: 'object'
           properties:
-            actionUrl:
+            url:
               type: string
               description: 'Redirecting url to the mandate'
           required:
-            - actionUrl
+            - url
 
     Mandate:
       type: object
@@ -176,6 +184,9 @@ components:
           type: integer
           format: int64
           description: 'Unique identifier of the mandate'
+        mangopayId:
+          type: string
+          description: 'Mangopay unique identifier linked to this mandate'
         url:
           description: 'Url to the mandate'
           type: string
