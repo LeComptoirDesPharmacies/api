@@ -101,7 +101,7 @@ paths:
             Resolution of location to get the token.
             ### Examples :
               * Example 1 : Disposable Token <br/>
-              https://www.lecomptoirdespharmacies.fr/connexion?disposableToken=1234
+                https://www.lecomptoirdespharmacies.fr/connexion?disposableToken=1234
               * Example 2 : Login Token <br/>
                 https://www.lecomptoirdespharmacies.fr/connexion?email=webmaster@lecomptoirdespharmacies.fr
               * Example 3 : Login Token through subscription <br/>
@@ -215,7 +215,12 @@ components:
           $ref: "#/components/schemas/AnyUser"
         checksum:
           type: string
-          description: "Encrypted value of the request using known secret"
+          description: |
+            Encrypted value of the request using known secret
+            * Method for anonymouse user :
+              hmac(secret, concat(thirdPartyId, email, cipPharma))
+            * Method for identified user :
+              hmac(secret, concat(thirdPartyId, externalId))
       required:
         - thirdPartyId
         - user
