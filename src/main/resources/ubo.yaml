@@ -201,6 +201,17 @@ components:
         mangoSubscriptionWalletId:
           type: string
         sepa:
+          $ref: '#/components/schemas/Sepa'
+
+    Sepa:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        mangoPayId:
+          type: string
+        status:
           type: string
 
     Ubo:
