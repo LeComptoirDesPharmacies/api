@@ -219,7 +219,7 @@ components:
       properties:
         mangoPayId:
           type: string
-        fistname:
+        firstname:
           type: string
         lastname:
           type: string
