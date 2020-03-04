@@ -81,20 +81,20 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /future-tokens:
+  /third-party-tokens:
     post:
       tags:
         - "auth"
       summary: "Response with the way to get a token in the future that could be used to authenticate a user"
       description: ""
-      operationId: "resolveFutureToken"
+      operationId: "resolveThirdPartyToken"
       requestBody:
         description: "Parameters to use in order to resolve the token future location"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FutureTokenResolvingParameters"
+              $ref: "#/components/schemas/ThirdPartyTokenResolvingParameters"
       responses:
         303:
           description: |
@@ -198,18 +198,22 @@ components:
           description: "Refresh Token who permit the user to renew his token"
         expiredIn:
           type: integer
+          format: uint64
           description: "Expiration of access token in seconds"
       required:
         - accessToken
         - refreshToken
         - expiredIn
 
-    FutureTokenResolvingParameters:
+    ThirdPartyTokenResolvingParameters:
       type: object
       properties:
+        requestDate:
+          type: string
+          format: date-time
+          description: "Date of the request. This allow to have a 'unique' checksum per request. Note : This date should be the current UTC date."
         thirdPartyId:
-          type: integer
-          format: uint64
+          type: string
           description: "Id of the third party to use to create the token"
         user:
           $ref: "#/components/schemas/AnyUser"
@@ -218,9 +222,9 @@ components:
           description: |
             Encrypted value of the request using known secret
             * Method for anonymouse user :
-              hmac(secret, concat(thirdPartyId, email, cipPharma))
+              hmac(secret, concat(requestDate, thirdPartyId, email, cipPharma))
             * Method for identified user :
-              hmac(secret, concat(thirdPartyId, externalId))
+              hmac(secret, concat(requestDate, thirdPartyId, externalId))
       required:
         - thirdPartyId
         - user
@@ -233,12 +237,22 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          anonymous: "#/components/schemas/AnonymousUser"
-          identified: "#/components/schemas/IdentifiedUser"
+          ANONYMOUS: "#/components/schemas/AnonymousUser"
+          IDENTIFIED: "#/components/schemas/IdentifiedUser"
+
+    User:
+      type: object
+      properties:
+        type:
+          type: string
+          description: "Type of user"
+          pattern: "^(ANONYMOUS|IDENTIFIED)$"
+      required:
+        - type
 
     AnonymousUser:
       allOf:
-        - $ref: "#/components/schemas/AnyUser"
+        - $ref: "#/components/schemas/User"
         - type: object
           properties:
             email:
@@ -254,7 +268,7 @@ components:
 
     IdentifiedUser:
       allOf:
-        - $ref: "#/components/schemas/AnyUser"
+        - $ref: "#/components/schemas/User"
         - type: object
           properties:
             externalId:
