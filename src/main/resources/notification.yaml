@@ -136,6 +136,9 @@ paths:
         schema:
           type: "integer"
           minimum: 1
+          maximum: 50
+          default: 25
+
       - in: "query"
         name: "page"
         description: "Page number to search for"
@@ -143,6 +146,7 @@ paths:
         schema:
           type: "integer"
           minimum: 0
+          default: 0
       responses:
         200:
           description: "successful operation"
