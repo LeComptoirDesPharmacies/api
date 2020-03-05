@@ -130,10 +130,16 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UboCreationParameter"
+              type: "array"
+              items:
+                $ref: '#/components/schemas/Ubo'
       responses:
-        204:
-          description: "No content"
+        200:
+          description: "UBO created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UboDeclaration"
         403:
           description: "Access denied"
         404:
@@ -152,17 +158,6 @@ components:
     ########################
     # Entities
     ########################
-
-    UboCreationParameter:
-      type: object
-      properties:
-        declarationId:
-          type: "integer"
-          format: "int64"
-        ubos:
-          type: "array"
-          items:
-            $ref: '#/components/schemas/Ubo'
 
     UboDeclaration:
       type: object
