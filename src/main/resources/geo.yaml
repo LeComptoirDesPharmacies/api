@@ -42,7 +42,7 @@ paths:
             type: "string"
       responses:
         200:
-          description: "UBO found"
+          description: "Countries found"
           content:
             application/json:
               schema:
