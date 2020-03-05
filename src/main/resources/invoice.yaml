@@ -1,0 +1,382 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: "http://localhost:9000/api/v1"
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-pharmaide-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "Jobs"
+  description: "Build jobs"
+- name: "Print Invoices"
+  description: "Allow user to print invoices"
+- name: "Search a Monthly Invoices"
+  description: "Send PDF by mail with orders of the month selected"
+- name: "Search Invoices"
+  description: "Search invoices with Product CIP, order's date and invoice type."
+
+paths:
+  /invoices:
+    get:
+      tags:
+        - "Print Invoices"
+      summary: "Get invoices from order reference, json format or PDF"
+      operationId: "getInvoices"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "orderReference"
+          description: "Invoice reference"
+          required: true
+          schema:
+            type: "string"
+        - in: "query"
+          name: "clientType"
+          description: ""
+          required: true
+          schema:
+            type: "string"
+            description: "Only for ADMIN ! Can get seller or buyer invoice"
+            enum:
+              - BUYER
+              - SELLER
+      responses:
+        200:
+          description: "Success"
+          headers:
+            Content-Disposition:
+              schema:
+                type: "string"
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceGroup"
+            application/pdf:
+              schema:
+                type: "string"
+                description: "Merged invoices in one PDF"
+                format: "binary"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /invoices/{invoiceType}/{reference}:
+    get:
+      tags:
+        - "Print Invoices"
+      summary: "Get PDF related to invoice type and reference"
+      operationId: "getInvoiceByType"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: invoiceType
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - COMMISSION_BUYER
+              - COMMISSION_SELLER
+              - SUBSCRIPTION
+              - SERVICE
+              - CREDIT_NOTE_DESTOCK
+              - CREDIT_NOTE_BUYER
+              - CREDIT_NOTE_SELLER
+              - DESTOCK
+        - in: path
+          name: "reference"
+          required: true
+          description: "Invoice reference or ID"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "Success"
+          headers:
+            Content-Disposition:
+              schema:
+                type: "string"
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: "string"
+                description: "Merged invoices in one PDF"
+                format: "binary"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /jobs/invoice-zip/build:
+    post:
+      tags:
+        - "Jobs"
+      summary: "Build invoice zip and send it to client by mail"
+      operationId: "buildInvoicesZip"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "nbProcessed"
+          required: true
+          schema:
+            type: "integer"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad request"
+
+
+  /invoices-summary:
+    post:
+      tags:
+        - "Search a Monthly Invoices"
+      summary: "Activate monthly invoices for specific user"
+      operationId: "searchMonthlyInvoicesSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "date[gte]"
+          description: "Start date to retrieve invoices (format YYYY-MM-DD)"
+          required: true
+          schema:
+            type: "string"
+            format: "date"
+        - in: "query"
+          name: "date[lte]"
+          description: "End date to retrieve invoices (format YYYY-MM-DD)"
+          required: true
+          schema:
+            type: "string"
+            format: "date"
+      responses:
+        204:
+          description: "Success"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "Request asked already exist"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+  /invoices/{invoiceType}:
+    get:
+      tags:
+        - "Search Invoices"
+      summary: "Search invoices for specific user"
+      operationId: "searchInvoicesSpecificUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: userId
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: path
+          name: invoiceType
+          required: true
+          schema:
+            type: "string"
+            enum:
+              - DESTOCK_BUYER
+              - DESTOCK_SELLER
+              - SUBSCRIPTION
+              - SERVICE
+        - in: query
+          name: "q"
+          description: "Product identifier (name, CIP, CIP13, EAN)"
+          schema:
+            type: "string"
+        - in: query
+          name: "invoiceDate[gte]"
+          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: "string"
+            format: "date"
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            default: "DATE:desc"
+            type: string
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+        - in: query
+          name: "p"
+          schema:
+            type: "integer"
+            default: 0
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: "integer"
+            default: 25
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Invoices found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedInvoices"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+
+    PaginatedInvoices:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoiceGroup"
+
+    InvoiceGroup:
+      type: "object"
+      properties:
+        reference:
+          type: "string"
+        date:
+          type: "string"
+        payment_date:
+          type: "string"
+        amount:
+          type: "string"
+        print_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        invoices:
+            type: array
+            items:
+              $ref: '#/components/schemas/Invoice'
+
+    Invoice:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        description:
+          type: "string"
+        reference:
+          type: "string"
+        date:
+          type: "string"
+        amount:
+          type: "number"
+        print_url:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
