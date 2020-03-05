@@ -22,42 +22,6 @@ tags:
     description: "Update UBO"
 paths:
 
-  /countries/{country}:
-    get:
-      tags:
-        - "SearchCountry"
-      summary: "Search countries by name"
-      operationId: "searchCountryByName"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          required: true
-          name: "country"
-          schema:
-            type: "string"
-      responses:
-        200:
-          description: "UBO found"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Country"
-        403:
-          description: "Access denied"
-        404:
-          description: "Country not found"
-
   /ubos-declarations/{userId}:
     get:
       tags:
