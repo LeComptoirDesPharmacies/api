@@ -18,7 +18,7 @@ tags:
     description: "Search country"
 paths:
 
-  /countries/{country}:
+  /countries:
     get:
       tags:
         - "SearchCountry"
@@ -35,9 +35,9 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
+        - in: query
           required: true
-          name: "country"
+          name: "name[ilike]"
           schema:
             type: "string"
       responses:
