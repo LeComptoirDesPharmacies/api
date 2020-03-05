@@ -16,8 +16,6 @@ info:
 tags:
   - name: "SearchUBO"
     description: "Get UBO"
-  - name: "SearchCountry"
-    description: "Search country"
   - name: "ManageUBO"
     description: "Update UBO"
 paths:
