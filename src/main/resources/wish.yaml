@@ -82,9 +82,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Wish"
+                $ref: "#/components/schemas/PaginatedWishes"
         403:
           description: "Access denied"
         405:
@@ -236,6 +234,16 @@ components:
     ########################
     # Entities
     ########################
+
+    PaginatedWishes:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Wish"
 
     Wish:
       type: object
