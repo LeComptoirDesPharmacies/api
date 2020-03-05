@@ -427,7 +427,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ThirdParty'
+                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
         400:
           description: Invalid document type supplied
           content:
@@ -494,7 +494,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ThirdParty'
+                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
         400:
           description: Invalid document type supplied
           content:
@@ -707,7 +707,7 @@ components:
         comment:
           type: string
         thirdParty:
-          $ref: '#/components/schemas/UserThirdPartyLink'
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     UserRole:
       type: string
@@ -756,32 +756,6 @@ components:
           documentType:
             type: string
             description: "Type of the document"
-
-    UserThirdPartyLink:
-      description: "Third party associated to a user"
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-              description: "Id of the third party"
-
-    ThirdParty:
-      type: object
-      properties:
-        id:
-          type: string
-          description: Unique identifier of this third party
-        isWhiteMark:
-          type: boolean
-          description: True if the website should be displayed as a white mark, False if not
-        canBypassRestrictionsInheritance:
-          type: boolean
-          description: True if user linked to this third party can bypass restriction inheritance, False if not
-        bypassRestrictionsInheritanceText:
-          type: string
-          description: Text to display on user subscription to describe restriction bypass
 
   securitySchemes:
     bearerAuth:

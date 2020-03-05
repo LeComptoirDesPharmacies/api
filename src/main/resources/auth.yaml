@@ -105,7 +105,7 @@ paths:
               * Example 2 : Login Token <br/>
                 https://www.lecomptoirdespharmacies.fr/connexion?thirdPartyId=1&email=webmaster@lecomptoirdespharmacies.fr
               * Example 3 : Login Token through subscription <br/>
-                https://www.lecomptoirdespharmacies.fr/inscription?thirdPartyId=1&cipPharma=1234
+                https://www.lecomptoirdespharmacies.fr/inscription?thirdPartyId=1&email=webmaster@lecomptoirdespharmacies.fr&cipPharma=1234
           headers:
             location:
               schema:
@@ -222,9 +222,9 @@ components:
           description: |
             Encrypted value of the request using known secret
             * Method for anonymouse user :
-              hmac(secret, concat(requestDate, thirdPartyId, email, cipPharma))
+              hmac(secret, concat(requestDate.toEpochMilli, thirdPartyId, email, cipPharma))
             * Method for identified user :
-              hmac(secret, concat(requestDate, thirdPartyId, externalId))
+              hmac(secret, concat(requestDate.toEpochMilli, thirdPartyId, externalId))
       required:
         - thirdPartyId
         - user
