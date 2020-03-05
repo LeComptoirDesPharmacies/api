@@ -278,7 +278,6 @@ paths:
           schema:
             type: "integer"
             minimum: 0
-            default: 0
         - in: query
           name: pp
           description: "Number of products per page"
@@ -286,7 +285,6 @@ paths:
             type: "integer"
             maximum: 50
             minimum: 1
-            default: 25
       responses:
         200:
           description: "successful operation"
@@ -417,7 +415,6 @@ paths:
           schema:
             type: "integer"
             minimum: 0
-            default: 0
         - in: query
           name: pp
           description: "Number of products per page"
@@ -425,7 +422,6 @@ paths:
             type: "integer"
             maximum: 50
             minimum: 1
-            default: 25
       responses:
         200:
           description: "successful operation"
@@ -520,13 +516,11 @@ paths:
           name: "p"
           schema:
             type: "integer"
-            default: 0
             minimum: 0
         - in: query
           name: "pp"
           schema:
             type: "integer"
-            default: 25
             minimum: 1
             maximum: 50
       responses:
@@ -590,13 +584,11 @@ paths:
           name: "p"
           schema:
             type: "integer"
-            default: 0
             minimum: 0
         - in: query
           name: "pp"
           schema:
             type: "integer"
-            default: 25
             minimum: 1
             maximum: 50
       responses:
@@ -650,13 +642,11 @@ paths:
           name: "p"
           schema:
             type: "integer"
-            default: 0
             minimum: 0
         - in: query
           name: "pp"
           schema:
             type: "integer"
-            default: 50
             minimum: 1
             maximum: 50
       responses:
@@ -711,13 +701,11 @@ paths:
           name: "p"
           schema:
             type: "integer"
-            default: 0
             minimum: 0
         - in: query
           name: "pp"
           schema:
             type: "integer"
-            default: 50
             minimum: 1
             maximum: 50
       responses:
