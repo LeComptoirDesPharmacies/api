@@ -58,7 +58,7 @@ paths:
         404:
           description: "Country not found"
 
-  /ubos-declaration/{userId}:
+  /ubos-declarations/{userId}:
     get:
       tags:
         - "SearchUBO"
@@ -100,7 +100,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /ubos-declaration/{userId}/ubo:
+  /ubos-declarations/{userId}/ubo:
     post:
       tags:
         - "ManageUBO"
