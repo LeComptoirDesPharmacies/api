@@ -198,7 +198,7 @@ components:
           description: "Refresh Token who permit the user to renew his token"
         expiredIn:
           type: integer
-          format: uint64
+          format: int64
           description: "Expiration of access token in seconds"
       required:
         - accessToken
