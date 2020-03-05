@@ -97,6 +97,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        404:
+          description: A key reference a non existent object (ex. Third Party)
         409:
           description: User already exists
           content:
@@ -367,6 +369,143 @@ paths:
         404:
           description: Document not found
 
+
+  /users/{userId}/thirdParty:
+    put:
+      tags:
+      - manageUser
+      summary: "Link third party to a user"
+      description: |
+        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
+      operationId: "linkUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+      responses:
+        200:
+          description: Third party linked
+        404:
+          description: Third party not found
+
+    get:
+      tags:
+      - searchUser
+      summary: "Get the third party of a user"
+      description: ""
+      operationId: "getUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThirdParty'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
+        404:
+          description: Third party not found
+
+  /users/me/thirdParty:
+    put:
+      tags:
+      - manageUser
+      summary: "Link third party to current user"
+      description: |
+        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
+      operationId: "linkCurrentUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+      responses:
+        200:
+          description: Third party linked
+        404:
+          description: Third party not found
+
+    get:
+      tags:
+      - searchUser
+      summary: "Get the third party of current user"
+      description: ""
+      operationId: "getCurrentUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThirdParty'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
+        404:
+          description: Third party not found
+
   /users/password:
     post:
       tags:
@@ -438,12 +577,27 @@ components:
           type: string
         password:
           type: string
+        thirdParty:
+          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
         - firstname
         - lastname
         - email
         - phone
         - password
+
+    UserCreationThirdPartyParameters:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the third party of this user
+        inheritRestrictions:
+          type: boolean
+          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
+          default: true
+      required:
+        - id
 
     PasswordResetCreationParameters:
       type: object
@@ -552,6 +706,8 @@ components:
           type: boolean
         comment:
           type: string
+        thirdParty:
+          $ref: '#/components/schemas/UserThirdPartyLink'
 
     UserRole:
       type: string
@@ -580,6 +736,13 @@ components:
             type: string
             format: binary
 
+    UserThirdPartyAssociationParameters:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Id of the third party to link to a user
+
     UserDocumentLink:
      description: "Document of a given user"
      allOf:
@@ -593,6 +756,32 @@ components:
           documentType:
             type: string
             description: "Type of the document"
+
+    UserThirdPartyLink:
+      description: "Third party associated to a user"
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the third party"
+
+    ThirdParty:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier of this third party
+        isWhiteMark:
+          type: boolean
+          description: True if the website should be displayed as a white mark, False if not
+        canBypassRestrictionsInheritance:
+          type: boolean
+          description: True if user linked to this third party can bypass restriction inheritance, False if not
+        bypassRestrictionsInheritanceText:
+          type: string
+          description: Text to display on user subscription to describe restriction bypass
 
   securitySchemes:
     bearerAuth:
