@@ -87,7 +87,7 @@ paths:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Fields to use for sale offer creation"
+        description: "Fields to use for ubo creation"
         required: false
         content:
           application/json:
