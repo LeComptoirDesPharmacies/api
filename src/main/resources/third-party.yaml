@@ -26,12 +26,15 @@ components:
         isWhiteMark:
           type: boolean
           description: True if the website should be displayed as a white mark, False if not
-        canBypassRestrictionsInheritance:
+        isRestrictionsInheritanceOptional:
           type: boolean
           description: True if user linked to this third party can bypass restriction inheritance, False if not
-        bypassRestrictionsInheritanceText:
+        restrictionsInheritanceSubscriptionText:
           type: string
           description: Text to display on user subscription to describe restriction bypass
+        restrictionsInheritanceProfileText:
+          type: string
+          description: Text to display on user profile to describe restriction bypass
 
   securitySchemes:
     bearerAuth:
