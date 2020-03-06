@@ -637,7 +637,7 @@ paths:
           schema:
             type: "string"
             default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "LCDPSTOCK:ASC", "LCDPSTOCK:DESC", "ADSNUMBER:ASC", "ADSNUMBER:DESC"]
         - in: query
           name: "p"
           schema:
@@ -696,7 +696,7 @@ paths:
           schema:
             type: "string"
             default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "SHOULD_DESTOCK:ASC", "SHOULD_DESTOCK:DESC", "STORAGE_COST:ASC", "STORAGE_COST:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "STOCK:ASC", "STOCK:DESC", "LCDPSTOCK:ASC", "LCDPSTOCK:DESC", "ADSNUMBER:ASC", "ADSNUMBER:DESC"]
         - in: query
           name: "p"
           schema:
