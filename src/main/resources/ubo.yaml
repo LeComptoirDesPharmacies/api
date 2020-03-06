@@ -62,7 +62,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /ubo-declarations/{userId}/ubo:
+  /ubo-declarations/{userId}/ubos:
     put:
       tags:
         - "ManageUBO"
