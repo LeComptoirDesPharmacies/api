@@ -36,7 +36,7 @@ paths:
       tags:
         - searchUser
       summary: Search a user
-      description: Find user with the pseudo or total active ads. Can be sorted by Pseudo or total active ads
+      description: Find user with the nickname or total active ads. Can be sorted by nickname or total active ads
       operationId: "getUsers"
       security:
         - bearerAuth: []
@@ -52,7 +52,7 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        description: Pseudo of the user to found
+        description: Nickname of the user to found
         schema:
           type: string
       - in: "query"
@@ -82,10 +82,11 @@ paths:
           format: int32
       - in: "query"
         name: "orderBy"
-        description: Sort by (default by Pseudo Asc)
+        description: Sort by
         schema:
           type: string
-          enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          default: "NICKNAME:asc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -846,15 +847,15 @@ components:
         email:
           type: string
           description: User email
-        pseudo:
+        nickname:
           type: string
-          description: User pseudo
+          description: User nickname
         phone:
           type: string
           description: Pharmacy phone number
-        intercommunityVAT:
+        intercommunityVat:
           type: string
-          description: Pharmacy vat number
+          description: Pharmacy VAT number
         siret:
           type: string
           description: Pharmacy Siret
@@ -952,7 +953,7 @@ components:
           type: string
         shippingAddress:
           $ref: "#/components/schemas/Address"
-        intercommunityVAT:
+        intercommunityVat:
           type: string
         siret:
           type: string
