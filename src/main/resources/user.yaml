@@ -125,13 +125,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
+      - $ref: '#/components/parameters/UserIdParameter'
       responses:
         200:
           description: successful operation
@@ -197,13 +191,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to upload documents for.
-        schema:
-          type: integer
-          format: int64
+      - $ref: '#/components/parameters/UserIdParameter'
       - $ref: '#/components/parameters/DocumentTypeParameter'
       requestBody:
         content:
@@ -244,13 +232,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to request documents on.
-        schema:
-          type: integer
-          format: int64
+      - $ref: '#/components/parameters/UserIdParameter'
       - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
         200:
@@ -367,6 +349,70 @@ paths:
         404:
           description: Document not found
 
+  /users/me/acl:
+    get:
+      tags:
+      - searchUser
+      summary: "Get ACL of current user"
+      description: ""
+      operationId: "getCurrentUserAcl"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAcl'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/{userId}/acl:
+    get:
+      tags:
+      - searchUser
+      summary: "Get ACL of given user"
+      description: ""
+      operationId: "getUserAcl"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAcl'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
   /users/password:
     post:
       tags:
@@ -420,6 +466,15 @@ components:
       schema:
         type: string
         enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV"]
+
+    UserIdParameter:
+      in: "path"
+      name: "userId"
+      required: true
+      description: The id of the user concerned by the request
+      schema:
+          type: integer
+          format: int64
 
   schemas:
     UserCreationParameters:
@@ -484,6 +539,8 @@ components:
           description: Id of the user
         role:
           $ref: "#/components/schemas/UserRole"
+        acl:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         nickname:
           type: string
           description: User nickname
@@ -569,6 +626,20 @@ components:
       - BLOCKED
       - ADMINISTRATOR
       - LABORATORY
+
+    UserAcl:
+      description: |
+        - LABORATORY : Authorized to access PharmLab service
+        - MESSAGE : Authorized to see welcome popup
+        - PUB : Authorized to see publicity
+        - PHARMAIDE : Authorized to access PharmAide service
+        - CART_PROFIT : UNUSED
+        - SOCIAL_NETWORK : Authorized to see social network
+      type: array
+      items:
+        type: string
+        enum: ["LABORATORY", "MESSAGE", "PUB", "PHARMAIDE", "CART_PROFIT", "SOCIAL_NETWORK"]
+        description: Permission assigned to the user
 
     UserDocumentCreationParameters:
       type: object
