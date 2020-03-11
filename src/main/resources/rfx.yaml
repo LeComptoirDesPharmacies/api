@@ -14,26 +14,26 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "ManageRequestForInformation"
+  - name: "ManageRfi"
     description: "Client request for information"
-  - name: "ManageRequestForInformationAboutLaboratory"
+  - name: "ManageRfil"
     description: "Client request for information about laboratory"
-  - name: "ManageRequestForOffisante"
+  - name: "ManageRfo"
     description: "Client make request for offisante"
 paths:
 
   /rfos:
     post:
       tags:
-        - "ManageRequestForOffisante"
+        - "ManageRfo"
       summary: "Create request for offisante"
       description: |
         # Preconditions :
           - User finess is filled
-          - User software is filled
+          - User management software is filled
           - User location type is filled
-          - User group is filled
-      operationId: "createRequestForOffisante"
+          - User pharmacy group is filled
+      operationId: "createRfo"
       security:
         - bearerAuth: []
       x-restrict:
@@ -68,9 +68,9 @@ paths:
   /rfis:
     post:
       tags:
-        - "ManageRequestForInformation"
+        - "ManageRfi"
       summary: "Contact form"
-      operationId: "createRequestForInformation"
+      operationId: "createRfi"
       security:
         - bearerAuth: []
       requestBody:
@@ -95,9 +95,9 @@ paths:
   /rfils:
     post:
       tags:
-        - "ManageRequestForInformationAboutLaboratory"
-      summary: "Contact form laboratory"
-      operationId: "requestForInformationAboutLaboratory"
+        - "ManageRfil"
+      summary: "Create request for information about laboratory"
+      operationId: "createRfil"
       security:
         - bearerAuth: []
       x-restrict:
@@ -140,8 +140,14 @@ components:
         - userId
 
     RfiCreationParameters:
+      description: |
+        If userId is given email of corresponding user will be included in the request.
+        If email is given in addition to userId, then email will be used. (This allow to give an email address different than current account email address)
       type: object
       properties:
+        userId:
+          type: integer
+          format: int64
         title:
           type: string
         message:
@@ -154,10 +160,14 @@ components:
     RfilCreationParameters:
       type: object
       properties:
+        userId:
+          type: integer
+          format: int64
         laboratoryId:
           type: integer
           format: int64
       required:
+        - userId
         - laboratoryId
 
 
