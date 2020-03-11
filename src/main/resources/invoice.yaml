@@ -351,6 +351,8 @@ components:
           type: "string"
         amount:
           type: "string"
+        invoiceType:
+          type: "string"
         print_url:
           $ref: "common.yaml#/components/schemas/HttpLink"
         invoices:
@@ -372,6 +374,8 @@ components:
           type: "string"
         amount:
           type: "number"
+        invoiceType:
+          type: "string"
         print_url:
           $ref: "common.yaml#/components/schemas/HttpLink"
 
