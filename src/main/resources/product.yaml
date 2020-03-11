@@ -385,6 +385,9 @@ components:
     Product:
       type: "object"
       properties:
+        id:
+          type: "integer"
+          format: "int64"
         barcode:
           type: "string"
         name:
