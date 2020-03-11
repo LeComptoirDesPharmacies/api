@@ -32,6 +32,10 @@ tags:
   description: Manage users role
 - name: managePassword
   description: Manage user password
+- name: searchUserAlert
+  description: Retrieve users alerts
+- name: manageUserAlerts
+  description: Manage users alerts
 paths:
   /users:
     get:
@@ -464,7 +468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRoleObject'
+                $ref: '#/components/schemas/UserRole'
         4XX:
           description: Rest error
           content:
@@ -497,7 +501,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRoleObject'
+                $ref: '#/components/schemas/UserRole'
         4XX:
           description: Rest error
           content:
@@ -532,7 +536,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRoleObject'
+                $ref: '#/components/schemas/UserRole'
         4XX:
           description: Rest error
           content:
@@ -565,7 +569,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRoleObject'
+                $ref: '#/components/schemas/UserRole'
         4XX:
           description: Rest error
           content:
@@ -1065,14 +1069,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserRoleObject'
+              $ref: '#/components/schemas/UserRole'
       responses:
         200:
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRoleObject'
+                $ref: '#/components/schemas/UserRole'
         4XX:
           description: Rest error
           content:
@@ -1081,6 +1085,184 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
+
+  /users/me/alerts:
+    get:
+      tags:
+        - searchUserAlert
+      summary: 'Get active and inactive alerts for client'
+      operationId: 'getCurrentUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    put:
+      tags:
+        - manageUserAlert
+      summary: 'Update alert for client'
+      operationId: 'updateCurrentUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: 'List of alert to update'
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserAlert'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/alerts:
+    get:
+      tags:
+        - searchUserAlert
+      summary: 'Get active and inactive alert for client'
+      operationId: 'getUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          description: The id of the user to request alerts on.
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    put:
+      tags:
+        - manageUserAlert
+      summary: 'Update alert for client'
+      operationId: 'updateUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          description: The id of the user to request alert on.
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: 'List of alert to update'
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserAlert'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /users/password:
     post:
@@ -1314,6 +1496,8 @@ components:
         accountantEmail:
           type: string
           description: Email of pharmacy accountant
+        alerts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         additionalEmails:
           type: array
           items:
@@ -1391,13 +1575,29 @@ components:
             type: string
             format: binary
 
-    UserRoleObject:
+    UserAlert:
+      description: 'Object representation of notification'
       type: object
       properties:
-        role:
-          $ref: "#/components/schemas/UserRole"
-      required:
-        - role
+        type:
+          $ref: '#/components/schemas/UserAlertType'
+        enabled:
+          description: 'Notification is enabled by the client'
+          type: boolean
+
+    UserAlertType:
+      description: 'Enum of alert type user can manage'
+      type: string
+      enum:
+        - ORDER_CREATED_BUYER
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - AD_WISHLIST_LINE
+        - CLIENT_HAS_A_REQUEST
+        - DAILY_MAIL
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
 
     UserDocumentLink:
      description: "Document of a given user"
