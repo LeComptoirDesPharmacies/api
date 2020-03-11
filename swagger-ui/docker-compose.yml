@@ -23,6 +23,8 @@ services:
               {url: \"http://localhost:8081/api/pub.yaml\", name: \"pub\"},
               {url: \"http://localhost:8081/api/rfx.yaml\", name: \"rfx\"},
               {url: \"http://localhost:8081/api/sale-offer.yaml\", name: \"sale-offer\"},
+              {url: \"http://localhost:8081/api/mandate.yaml\", name: \"mandate\"},
+              {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
               {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
               {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"},
               {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"}]"
