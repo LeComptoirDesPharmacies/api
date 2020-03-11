@@ -14,7 +14,7 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Litigation"
+- name: "ManageLitigation"
   description: "Client declare litigation"
 
 paths:
@@ -22,9 +22,9 @@ paths:
   /litigations:
     post:
       tags:
-        - "Litigation"
-      summary: "Client declare litigation"
-      operationId: "declareLitigation"
+        - "ManageLitigation"
+      summary: "Client create litigation"
+      operationId: "createLitigation"
       security:
         - bearerAuth: []
       x-restrict:
@@ -42,7 +42,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/litigationCreationParameters'
       responses:
         204:
           description: "Message sent"
@@ -60,16 +60,15 @@ paths:
 
 components:
   schemas:
-
-    Contact:
-      type: "object"
+    litigationCreationParameters:
+      type: object
       properties:
         title:
-          type: "string"
+          type: string
         message:
-          type: "string"
+          type: string
         orderReference:
-          type: "string"
+          type: string
 
   securitySchemes:
     bearerAuth:
