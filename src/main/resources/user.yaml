@@ -18,13 +18,13 @@ tags:
   description: Manage users account
 - name: searchUser
   description: Retrieve users informations
-- name: searchDocument
+- name: searchUserDocument
   description: Retrieve users documents
-- name: manageDocument
+- name: manageUserDocument
   description: Manage users documents
-- name: searchSocialNetworks
+- name: searchUserSocialNetworks
   description: Retrieve users social networks
-- name: manageSocialNetworks
+- name: manageUserSocialNetworks
   description: Manage users social networks
 - name: manageUserBankAccount
   description: Manage user bank account
@@ -582,7 +582,7 @@ paths:
   /users/me/social-networks:
     get:
       tags:
-        - searchSocialNetworks
+        - searchUserSocialNetworks
       summary: "Retrieve current user social networks"
       description: ""
       operationId: "getCurrentUserSocialNetworks"
@@ -598,7 +598,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialNetwork"
+                $ref: "#/components/schemas/UserSocialNetwork"
         4XX:
           description: failed operation
           content:
@@ -608,7 +608,7 @@ paths:
 
     put:
       tags:
-        - manageSocialNetworks
+        - manageUserSocialNetworks
       summary: "Update current user social networks"
       description: ""
       operationId: "updateCurrentUserSocialNetworks"
@@ -623,14 +623,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SocialNetwork"
+              $ref: "#/components/schemas/UserSocialNetwork"
       responses:
         200:
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialNetwork"
+                $ref: "#/components/schemas/UserSocialNetwork"
         4XX:
           description: failed operation
           content:
@@ -641,7 +641,7 @@ paths:
   /users/{userId}/social-networks:
     get:
       tags:
-        - searchSocialNetworks
+        - searchUserSocialNetworks
       summary: "Retrieve given user social networks"
       description: ""
       operationId: "getUserSocialNetworks"
@@ -664,7 +664,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialNetwork"
+                $ref: "#/components/schemas/UserSocialNetwork"
         4XX:
           description: failed operation
           content:
@@ -674,7 +674,7 @@ paths:
 
     put:
       tags:
-        - manageSocialNetworks
+        - manageUserSocialNetworks
       summary: "Update given user social networks"
       description: ""
       operationId: "updateUserSocialNetworks"
@@ -696,14 +696,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SocialNetwork"
+              $ref: "#/components/schemas/UserSocialNetwork"
       responses:
         200:
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialNetwork"
+                $ref: "#/components/schemas/UserSocialNetwork"
         4XX:
           description: failed operation
           content:
@@ -790,7 +790,7 @@ paths:
   /users/me/documents:
     get:
       tags:
-        - searchDocument
+        - searchUserDocument
       summary: "Get all current user documents"
       operationId: 'getAllCurrentUserDocument'
       security:
@@ -827,7 +827,7 @@ paths:
   /users/{userId}/documents:
     get:
       tags:
-        - searchDocument
+        - searchUserDocument
       summary: "Get all user documents"
       operationId: 'getAllUserDocument'
       security:
@@ -864,7 +864,7 @@ paths:
   /users/me/documents/{documentType}:
     put:
       tags:
-      - manageDocument
+      - manageUserDocument
       summary: "Upload document associated to current user"
       description: ""
       operationId: "createOrUpdateCurrentUserDocument"
@@ -912,7 +912,7 @@ paths:
 
     get:
       tags:
-      - searchDocument
+      - searchUserDocument
       summary: "Get document associated to current user"
       description: ""
       operationId: "getCurrentUserDocument"
@@ -958,7 +958,7 @@ paths:
   /users/{userId}/documents/{documentType}:
     put:
       tags:
-      - manageDocument
+      - manageUserDocument
       summary: "Upload document associated to given user"
       description: ""
       operationId: "createOrUpdateUserDocument"
@@ -1005,7 +1005,7 @@ paths:
 
     get:
       tags:
-      - searchDocument
+      - searchUserDocument
       summary: "Get document associated to given user"
       description: ""
       operationId: "getUserDocument"
@@ -1504,7 +1504,7 @@ components:
             type: string
             description: other emails
 
-    SocialNetwork:
+    UserSocialNetwork:
       type: object
       properties:
         twitter:
