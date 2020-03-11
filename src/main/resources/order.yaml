@@ -132,9 +132,11 @@ paths:
       summary: Set order accepted flag
       description: |
         Set the accepted flag for order identified by OrderId.
-        # You can not :
-          - Set flag with value true if already true
-          - Set flag with value false if already true
+        # Preconditions :
+          - 'paused' property is false
+          - Status in (WAITING_FOR_ACCEPTANCE, ACCEPTANCE_DELAY)
+          - 'accepted' property is false (Limitation that may be removed in the future)
+          - You are the SELLER
       operationId: "setOrderAccepted"
       security:
         - bearerAuth: []
@@ -190,9 +192,11 @@ paths:
       summary: Set order deliveryConfirmed flag
       description: |
         Set the deliveryConfirmed flag for order identified by OrderId.
-        # You can not :
-          - Set flag with value true if already true
-          - Set flag with value false if already true
+        # Preconditions :
+        - 'paused' property is false
+        - Status in (DELIVERY_ONGOING, DELIVERY_LATE, WAITING_FOR_VALIDATION, WAITING_FOR_ADMIN_VALIDATION)
+        - 'deliveryConfirmed' property is false (Limitation that may be removed in the future)
+        - You are the BUYER
       operationId: "setOrderDeliveryConfirmed"
       security:
         - bearerAuth: []
@@ -458,7 +462,10 @@ paths:
       tags:
       - "searchOrder"
       summary: "Get delivery voucher of order identified by orderReference"
-      description: ""
+      description: |
+        # Preconditions :
+          - 'paused' property is false
+          - 'deliveryVoucher' property is not null
       operationId: "getOrderDeliveryVoucher"
       security:
         - bearerAuth: []
@@ -543,7 +550,11 @@ paths:
       tags:
         - "manageOrder"
       summary: "Create shipment for order identified by orderReference"
-      description: ""
+      description: |
+        # Preconditions :
+        - 'paused' property is false
+        - 'remainingShipment' property is > 0
+        - You are the SELLER
       operationId: "createOrderShipment"
       security:
         - bearerAuth: []
@@ -725,22 +736,6 @@ components:
       type: object
       description: |
         One order contain all items that a buyer request to one seller.
-        Actions availables on this action have some preconditions listed below.
-        * Every actions :
-          - 'paused' property is false
-        * Download Delivery Voucher :
-          - 'deliveryVoucher' property is not null
-        * Accept the order :
-          - Status in (WAITING_FOR_ACCEPTANCE, ACCEPTANCE_DELAY)
-          - 'accepted' property is false
-          - You are the SELLER
-        * Confirm delivery :
-          - Status in (DELIVERY_ONGOING, DELIVERY_LATE, WAITING_FOR_VALIDATION, WAITING_FOR_ADMIN_VALIDATION)
-          - 'deliveryConfirmed' property is false
-          - You are the BUYER
-        * Create Shipment :
-          - 'availableShipment' property is > 0
-          - You are the SELLER
       properties:
         reference:
           type: string
