@@ -14,19 +14,19 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "ManageCarts"
-    description: "Manage User shopping cart"
-  - name: "ManageSubCarts"
-    description: "Mange User sub carts"
-  - name: "ManageCartLines"
-    description: "Manage user Cart line"
+  - name: "ManageCart"
+    description: "Manage cart"
+  - name: "ManageCartSubCart"
+    description: "Mange cart SubCarts"
+  - name: "ManageCartSubCartLine"
+    description: "Manage user Cart SubCart lines"
 paths:
   /carts/me:
     get:
       tags:
-        - "ManageCarts"
-      summary: "Get user shopping cart"
-      operationId: "getUserCart"
+        - "ManageCart"
+      summary: "Get current cart"
+      operationId: "getCurrentCart"
       security:
         - bearerAuth: []
       x-restrict:
@@ -39,11 +39,11 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Shopping cart retrieved successfully"
+          description: "Cart retrieved successfully"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ShoppingCart'
+                $ref: '#/components/schemas/Cart'
         4XX:
           description: "Client error"
           content:
@@ -58,9 +58,9 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     post:
       tags:
-        - "ManageCarts"
-      summary: "Create user shopping cart if get shopping cart return object not found"
-      operationId: "createUserCart"
+        - "ManageCart"
+      summary: "Create current cart if get cart return object not found"
+      operationId: "createCurrentCart"
       security:
         - bearerAuth: []
       x-restrict:
@@ -73,11 +73,11 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Shopping cart created successfully"
+          description: "Cart created successfully"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ShoppingCart'
+                $ref: '#/components/schemas/Cart'
         4XX:
           description: "Client error"
           content:
@@ -91,12 +91,12 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sellers:
+  /carts/me/sub-carts:
     get:
       tags:
-        - "ManageSubCarts"
-      summary: "Get user shopping cart split by seller"
-      operationId: "getUserCartSellers"
+        - "ManageCartSubCart"
+      summary: "Get user cart split by SubCart"
+      operationId: "getCurrentCartSubCarts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -115,7 +115,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/SubShoppingCart'
+                  $ref: '#/components/schemas/CartSubCart'
         4XX:
           description: "Client error"
           content:
@@ -129,16 +129,16 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sellers/{sellerId}:
+  /carts/me/sub-carts/{SubCartId}:
     get:
       tags:
-        - "ManageSubCarts"
-      summary: "Get user sub cart for a specific seller"
-      operationId: "getSubCart"
+        - "ManageCartSubCart"
+      summary: "Get user sub cart for a specific SubCart"
+      operationId: "getCurrentCartSubCart"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
@@ -159,7 +159,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SubShoppingCart'
+                $ref: '#/components/schemas/CartSubCart'
         4XX:
           description: "Client error"
           content:
@@ -174,13 +174,13 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
-        - "ManageSubCarts"
-      summary: "Delete a seller for user shopping cart"
-      operationId: "DeleteSubCart"
+        - "ManageCartSubCart"
+      summary: "Delete a SubCart for user cart"
+      operationId: "DeleteCurrentCartSubCart"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
@@ -211,16 +211,16 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sellers/{sellerId}/lines:
+  /carts/me/sub-carts/{SubCartId}/lines:
     get:
       tags:
-        - "ManageCartLines"
-      summary: "Get all shopping cart lines for a seller"
-      operationId: "getSubCartLines"
+        - "ManageCartSubCartLine"
+      summary: "Get all cart lines for a SubCart"
+      operationId: "getCurrentCartSubCartLines"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
@@ -243,7 +243,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/ShoppingCartLine'
+                  $ref: '#/components/schemas/CartSubCartLine'
         4XX:
           description: "Client error"
           content:
@@ -258,13 +258,13 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     post:
       tags:
-        - "ManageCartLines"
-      summary: "Create or update a shopping cart line if its already exist"
-      operationId: "createOrUpdateShoppingCartLine"
+        - "ManageCartSubCartLine"
+      summary: "Create or update a cart line if its already exist"
+      operationId: "createOrUpdateCurrentCartSubCartLines"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
@@ -302,23 +302,23 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sellers/{sellerId}/lines/{lineId}:
+  /carts/me/sub-carts/{SubCartId}/lines/{lineId}:
     get:
       tags:
-        - "ManageCartLines"
-      summary: "Get user shopping cart line"
-      operationId: "getShoppingCartLine"
+        - "ManageCartSubCartLine"
+      summary: "Get user cart line"
+      operationId: "getCurrentCartSubCartLine"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
             format: int64
         - name: lineId
           in: path
-          description: Shopping cart line unique identifier
+          description: Cart line unique identifier
           required: true
           schema:
             type: integer
@@ -339,7 +339,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ShoppingCartLine'
+                $ref: '#/components/schemas/CartSubCartLine'
         4XX:
           description: "Client error"
           content:
@@ -354,20 +354,20 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     patch:
       tags:
-        - "ManageCartLines"
-      summary: "Update user shopping cart line"
-      operationId: "updateShoppingCartLine"
+        - "ManageCartSubCartLine"
+      summary: "Update user cart line"
+      operationId: "updateCurrentCartSubCartLine"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
             format: int64
         - name: lineId
           in: path
-          description: Shopping cart line unique identifier
+          description: cart line unique identifier
           required: true
           schema:
             type: integer
@@ -388,14 +388,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateShoppingCartLineParams"
+              $ref: "#/components/schemas/CartSubCartLineUpdateParameters"
       responses:
         200:
           description: "Cart line updated successfully"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ShoppingCartLine'
+                $ref: '#/components/schemas/CartSubCartLine'
         4XX:
           description: "Client error"
           content:
@@ -410,20 +410,20 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
-        - "ManageCartLines"
-      summary: "Delete user shopping cart line"
-      operationId: "deleteShoppingCartLine"
+        - "ManageCartSubCartLine"
+      summary: "Delete user cart line"
+      operationId: "deleteCurrentCartSubCartLine"
       parameters:
-        - name: sellerId
+        - name: SubCartId
           in: path
-          description: Seller unique identifier
+          description: SubCart unique identifier
           required: true
           schema:
             type: integer
             format: int64
         - name: lineId
           in: path
-          description: Shopping cart line unique identifier
+          description: cart line unique identifier
           required: true
           schema:
             type: integer
@@ -456,7 +456,7 @@ paths:
 
 components:
   schemas:
-    ShoppingCart:
+    Cart:
       type: "object"
       properties:
         id:
@@ -465,14 +465,17 @@ components:
         lineCount:
           type: "integer"
           format: "int32"
-        subShoppingCarts:
+        subCarts:
           type: "array"
           items:
             $ref: "common.yaml#/components/schemas/HttpLink"
 
-    SubShoppingCart:
+    CartSubCart:
       type: "object"
       properties:
+        id:
+          type: "integer"
+          format: "int64"
         transport:
           type: 'object'
           properties:
@@ -487,7 +490,7 @@ components:
         lineCount:
           type: "integer"
           format: "int32"
-        shoppingCartLines:
+        lines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalCommissionBuyerHT:
           type: number
@@ -496,7 +499,7 @@ components:
           type: number
           description: "Total HT price of the cart"
 
-    ShoppingCartLine:
+    CartSubCartLine:
       type: "object"
       properties:
         id:
@@ -580,17 +583,17 @@ components:
               type: string
               description: "Shorted name of the product"
 
-    UpdateShoppingCartLineParams:
+    CartSubCartLineUpdateParameters:
       type: object
       properties:
         distributedRangeId:
           type: "integer"
           format: "int64"
-          description: "Identifier of the distributed range to change in shopping cart line"
+          description: "Identifier of the distributed range to change in cart line"
           default: null
         quantity:
           type: integer
-          description: "Quantity to change in shopping cart line"
+          description: "Quantity to change in cart line"
       required:
         - quantity
 
@@ -607,7 +610,7 @@ components:
           default: null
         quantity:
           type: integer
-          description: "Quantity to add in the shopping cart"
+          description: "Quantity to add in the cart"
       required:
         - offerReference
         - quantity
