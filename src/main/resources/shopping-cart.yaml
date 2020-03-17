@@ -129,14 +129,14 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sub-carts/{SubCartId}:
+  /carts/me/sub-carts/{subCartId}:
     get:
       tags:
         - "ManageCartSubCart"
       summary: "Get user sub cart for a specific SubCart"
       operationId: "getCurrentCartSubCart"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
@@ -178,7 +178,7 @@ paths:
       summary: "Delete a SubCart for user cart"
       operationId: "DeleteCurrentCartSubCart"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
@@ -211,14 +211,14 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sub-carts/{SubCartId}/lines:
+  /carts/me/sub-carts/{subCartId}/lines:
     get:
       tags:
         - "ManageCartSubCartLine"
       summary: "Get all cart lines for a SubCart"
       operationId: "getCurrentCartSubCartLines"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
@@ -262,7 +262,7 @@ paths:
       summary: "Create or update a cart line if its already exist"
       operationId: "createOrUpdateCurrentCartSubCartLines"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
@@ -302,14 +302,14 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /carts/me/sub-carts/{SubCartId}/lines/{lineId}:
+  /carts/me/sub-carts/{subCartId}/lines/{lineId}:
     get:
       tags:
         - "ManageCartSubCartLine"
       summary: "Get user cart line"
       operationId: "getCurrentCartSubCartLine"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
@@ -358,7 +358,7 @@ paths:
       summary: "Update user cart line"
       operationId: "updateCurrentCartSubCartLine"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
@@ -414,7 +414,7 @@ paths:
       summary: "Delete user cart line"
       operationId: "deleteCurrentCartSubCartLine"
       parameters:
-        - name: SubCartId
+        - name: subCartId
           in: path
           description: SubCart unique identifier
           required: true
