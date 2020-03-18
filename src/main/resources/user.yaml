@@ -18,17 +18,31 @@ tags:
   description: Manage users account
 - name: searchUser
   description: Retrieve users informations
-- name: manageDocument
-  description: Manage users documents
-- name: searchDocument
+- name: searchUserDocument
   description: Retrieve users documents
+- name: manageUserDocument
+  description: Manage users documents
+- name: searchUserSocialNetworks
+  description: Retrieve users social networks
+- name: manageUserSocialNetworks
+  description: Manage users social networks
+- name: manageUserBankAccount
+  description: Manage user bank account
+- name: manageUserRole
+  description: Manage users role
+- name: managePassword
+  description: Manage user password
+- name: searchUserAlert
+  description: Retrieve users alerts
+- name: manageUserAlerts
+  description: Manage users alerts
 paths:
   /users:
     get:
       tags:
         - searchUser
       summary: Search a user
-      description: Find user with the pseudo or total active ads. Can be sorted by Pseudo or total active ads
+      description: Find user with the nickname or total active ads. Can be sorted by nickname or total active ads
       operationId: "getUsers"
       security:
         - bearerAuth: []
@@ -44,9 +58,28 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        description: Pseudo of the user to found
+        description: Nickname of the user to found
         schema:
           type: string
+      - in: "query"
+        name: "un[eq]"
+        description: "User nickname equal"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "um[eq]"
+        description: "User email equal"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "u[neq]"
+        description: "User id to exclude from search"
+        required: false
+        schema:
+          type: integer
+          format: int64
       - in: "query"
         name: "totalActive[gt]"
         description: With user have more than total active ads
@@ -55,19 +88,33 @@ paths:
           format: int32
       - in: "query"
         name: "orderBy"
-        description: Sort by (default by Pseudo Asc)
+        description: Sort by
         schema:
           type: string
-          enum: ["PSEUDO:asc", "PSEUDO:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          default: "NICKNAME:asc"
+      - in: "query"
+        name: "p"
+        description: "Page number to search for (start at 0)"
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+      - in: "query"
+        name: "pp"
+        description: "Number of user per page"
+        required: true
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 1
       responses:
         200:
           description: successful operation
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/User"
+                $ref: "#/components/schemas/PaginatedUsers"
         400:
           description: Bad Request
           content:
@@ -147,6 +194,75 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+    patch:
+      tags:
+        - manageUser
+      summary: "Update user account"
+      operationId: updateUser
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: "Partial information to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateParameters'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid ID supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+    delete:
+      tags:
+        - manageUser
+      summary: 'Delete user account'
+      operationId: deleteUser
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
 
   /users/me:
     get:
@@ -183,14 +299,465 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+    patch:
+      tags:
+        - manageUser
+      summary: "Update current user account"
+      operationId: "updateCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: "Partial information to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateParameters'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid ID supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+    delete:
+      tags:
+        - manageUser
+      summary: 'Delete user account'
+      operationId: deleteCurrentUser
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
 
-  /users/{userId}/documents/{documentType}:
+  /users/me/password:
+    put:
+      summary: 'Change current user password'
+      operationId: setCurrentUserPassword
+      tags:
+        - managePassword
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: 'Body to update user password'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePasswordParameters'
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/{userId}/password:
+    put:
+      summary: 'Change user password'
+      operationId: setUserPassword
+      tags:
+        - managePassword
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user linked to this request.
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: 'Body to update user password'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePasswordParameters'
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+  /users/me/holidays:
+    post:
+      tags:
+        - manageUserRole
+      summary: 'Create current user holidays'
+      operationId: createCurrentUserHolidays
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRole'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
+    delete:
+      tags:
+        - manageUserRole
+      summary: 'Delete current user holidays'
+      operationId: deleteCurrentUserHolidays
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRole'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
+
+  /users/{userId}/holidays:
+    post:
+      tags:
+        - manageUserRole
+      summary: 'Create user holidays'
+      operationId: createUserHolidays
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user linked to this request.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRole'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
+    delete:
+      tags:
+        - manageUserRole
+      summary: 'Delete user holidays'
+      operationId: deleteUserHolidays
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user linked to this request.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRole'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
+
+  /users/me/social-networks:
+    get:
+      tags:
+        - searchUserSocialNetworks
+      summary: "Retrieve current user social networks"
+      description: ""
+      operationId: "getCurrentUserSocialNetworks"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSocialNetwork"
+        4XX:
+          description: failed operation
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
     put:
       tags:
-      - manageDocument
-      summary: "Upload document associated to given user"
+        - manageUserSocialNetworks
+      summary: "Update current user social networks"
       description: ""
-      operationId: "createOrUpdateUserDocument"
+      operationId: "updateCurrentUserSocialNetworks"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSocialNetwork"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSocialNetwork"
+        4XX:
+          description: failed operation
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/{userId}/social-networks:
+    get:
+      tags:
+        - searchUserSocialNetworks
+      summary: "Retrieve given user social networks"
+      description: ""
+      operationId: "getUserSocialNetworks"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user linked to this request.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSocialNetwork"
+        4XX:
+          description: failed operation
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    put:
+      tags:
+        - manageUserSocialNetworks
+      summary: "Update given user social networks"
+      description: ""
+      operationId: "updateUserSocialNetworks"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user linked to this request.
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSocialNetwork"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSocialNetwork"
+        4XX:
+          description: failed operation
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/me/bank-account:
+    post:
+      tags:
+        - manageUserBankAccount
+      summary: |
+        Create a bank account for user.
+          A user can only have one bank account at a time.
+          Creating bank account on user that already have a bank account will replace the previous one.
+      description: ""
+      operationId: "createOrUpdateCurrentUserBankAccount"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserBankAccountCreationParameters"
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/{userId}/bank-account:
+    post:
+      tags:
+        - manageUserBankAccount
+      summary: |
+        Create a bank account for user.
+          A user can only have one bank account at a time.
+          Creating bank account on user that already have a bank account will replace the previous one.
+      description: ""
+      operationId: "createOrUpdateUserBankAccount"
       security:
         - bearerAuth: []
       x-restrict:
@@ -204,40 +771,65 @@ paths:
         schema:
           type: integer
           format: int64
-      - $ref: '#/components/parameters/DocumentTypeParameter'
       requestBody:
+        required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
-              $ref: "#/components/schemas/UserDocumentCreationParameters"
+              $ref: "#/components/schemas/UserBankAccountCreationParameters"
+      responses:
+        204:
+          description: successful operation
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/me/documents:
+    get:
+      tags:
+        - searchUserDocument
+      summary: "Get all current user documents"
+      operationId: 'getAllCurrentUserDocument'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
       responses:
         200:
-          description: Existing document was updated
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserDocumentLink"
-        201:
-          description: New document was created
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/UserDocumentLink"
-        400:
-          description: Invalid ID or document type supplied
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserDocumentLink'
+        4XX:
+          description: Rest error
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
-          description: User not found
+          description: Documents not found
 
+  /users/{userId}/documents:
     get:
       tags:
-      - searchDocument
-      summary: "Get document associated to given user"
-      description: ""
-      operationId: "getUserDocument"
+        - searchUserDocument
+      summary: "Get all user documents"
+      operationId: 'getAllUserDocument'
       security:
         - bearerAuth: []
       x-restrict:
@@ -247,36 +839,32 @@ paths:
       - in: "path"
         name: "userId"
         required: true
-        description: The id of the user to request documents on.
+        description: The id of the user to upload documents for.
         schema:
           type: integer
           format: int64
-      - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
         200:
-          description: successful operation
+          description: 'successful operation'
           content:
-            application/pdf:
+            application/json:
               schema:
-                type: string
-                format: binary
-            img/jpeg:
-              schema:
-                type: string
-                format: binary
-        400:
-          description: Invalid ID or document type supplied
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserDocumentLink'
+        4XX:
+          description: Rest error
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
-          description: User or Document not found
+          description: Documents not found
 
   /users/me/documents/{documentType}:
     put:
       tags:
-      - manageDocument
+      - manageUserDocument
       summary: "Upload document associated to current user"
       description: ""
       operationId: "createOrUpdateCurrentUserDocument"
@@ -324,7 +912,7 @@ paths:
 
     get:
       tags:
-      - searchDocument
+      - searchUserDocument
       summary: "Get document associated to current user"
       description: ""
       operationId: "getCurrentUserDocument"
@@ -366,6 +954,315 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Document not found
+
+  /users/{userId}/documents/{documentType}:
+    put:
+      tags:
+      - manageUserDocument
+      summary: "Upload document associated to given user"
+      description: ""
+      operationId: "createOrUpdateUserDocument"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to upload documents for.
+        schema:
+          type: integer
+          format: int64
+      - $ref: '#/components/parameters/DocumentTypeParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/UserDocumentCreationParameters"
+      responses:
+        200:
+          description: Existing document was updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDocumentLink"
+        201:
+          description: New document was created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDocumentLink"
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
+
+    get:
+      tags:
+      - searchUserDocument
+      summary: "Get document associated to given user"
+      description: ""
+      operationId: "getUserDocument"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to request documents on.
+        schema:
+          type: integer
+          format: int64
+      - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            img/jpeg:
+              schema:
+                type: string
+                format: binary
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User or Document not found
+
+  /users/{userId}/role:
+    put:
+      tags:
+        - manageUserRole
+      summary: "Update user role"
+      operationId: "updateUserRole"
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          description: The id of the user to request documents on.
+          schema:
+            type: integer
+            format: int64
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        required: true
+        description: New status
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRole'
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRole'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Not found
+
+  /users/me/alerts:
+    get:
+      tags:
+        - searchUserAlert
+      summary: 'Get active and inactive alerts for client'
+      operationId: 'getCurrentUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    put:
+      tags:
+        - manageUserAlert
+      summary: 'Update alert for client'
+      operationId: 'updateCurrentUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        description: 'List of alert to update'
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserAlert'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/alerts:
+    get:
+      tags:
+        - searchUserAlert
+      summary: 'Get active and inactive alert for client'
+      operationId: 'getUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          description: The id of the user to request alerts on.
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    put:
+      tags:
+        - manageUserAlert
+      summary: 'Update alert for client'
+      operationId: 'updateUserAlerts'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          description: The id of the user to request alert on.
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: 'List of alert to update'
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserAlert'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserAlert'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /users/password:
     post:
@@ -433,9 +1330,11 @@ components:
           description: User lastname
         email:
           type: string
+          pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
           description: User email
         phone:
           type: string
+          pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
       required:
@@ -444,6 +1343,39 @@ components:
         - email
         - phone
         - password
+
+    UserUpdateParameters:
+      type: object
+      properties:
+        firstname:
+          type: string
+          description: User firstname
+        lastname:
+          type: string
+          description: User lastname
+        email:
+          type: string
+          description: User email
+        nickname:
+          type: string
+          description: User nickname
+        phone:
+          type: string
+          description: Pharmacy phone number
+        intercommunityVat:
+          type: string
+          description: Pharmacy VAT number
+        siret:
+          type: string
+          description: Pharmacy Siret
+        accountantEmail:
+          type: string
+          description: Email of pharmacy accountant
+        additionalEmails:
+          type: array
+          items:
+            type: string
+            description: other emails
 
     PasswordResetCreationParameters:
       type: object
@@ -474,9 +1406,11 @@ components:
           type: string
         zipCode:
           type: string
-
     User:
       type: object
+      description: |
+        Fields :
+          - bankAccount can be null if the user do not have any bank account yet
       properties:
         id:
           type: integer
@@ -502,6 +1436,7 @@ components:
           description: Date of birth
         email:
           type: string
+          format: email
           description: User email
         phone:
           type: string
@@ -527,10 +1462,12 @@ components:
           type: string
         shippingAddress:
           $ref: "#/components/schemas/Address"
-        intercommunityVAT:
+        intercommunityVat:
           type: string
         siret:
           type: string
+        bankAccount:
+          $ref: '#/components/schemas/UserBankAccountLink'
         identity:
           type: string
           description: REST API URL to retrieve the document
@@ -550,9 +1487,59 @@ components:
           type: boolean
         mandatAccepted:
           type: boolean
+        kycLevel:
+          type: string
+          enum: ["LIGHT", "REGULAR"]
+          description: Kyc level for this user. User can sell only if it is REGULAR.
         comment:
           type: string
+        socialNetworks:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        accountantEmail:
+          type: string
+          description: Email of pharmacy accountant
+        alerts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        additionalEmails:
+          type: array
+          items:
+            type: string
+            description: other emails
 
+    UserSocialNetwork:
+      type: object
+      properties:
+        twitter:
+          type: string
+          description: Twitter link
+        facebook:
+          type: string
+          description: Facebook link
+        website:
+          type: string
+          description: web site link
+        google:
+          type: string
+          description: google link
+        linkedIn:
+          type: string
+          description: linkedin link
+        instagram:
+          type: string
+          description: instagram link
+        youtube:
+          type: string
+          description: youtube link
+
+    PaginatedUsers:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/User"
     UserRole:
       type: string
       description: "Role associated to the user"
@@ -570,6 +1557,16 @@ components:
       - ADMINISTRATOR
       - LABORATORY
 
+    UserBankAccountCreationParameters:
+      type: object
+      properties:
+        bic:
+          type: string
+          description: bic
+        iban:
+          type: string
+          description: iban
+
     UserDocumentCreationParameters:
       type: object
       properties:
@@ -579,6 +1576,30 @@ components:
           items:
             type: string
             format: binary
+
+    UserAlert:
+      description: 'Object representation of notification'
+      type: object
+      properties:
+        type:
+          $ref: '#/components/schemas/UserAlertType'
+        enabled:
+          description: 'Notification is enabled by the client'
+          type: boolean
+
+    UserAlertType:
+      description: 'Enum of alert type user can manage'
+      type: string
+      enum:
+        - ORDER_CREATED_BUYER
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - AD_WISHLIST_LINE
+        - CLIENT_HAS_A_REQUEST
+        - DAILY_MAIL
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
 
     UserDocumentLink:
      description: "Document of a given user"
@@ -593,6 +1614,30 @@ components:
           documentType:
             type: string
             description: "Type of the document"
+          documentStatus:
+            type: string
+            enum: ["KYC_SUCCEEDED", "KYC_FAILED", "VALIDATION_ASKED"]
+            description: 'If mangopay document : Status of the document. If not : null'
+
+    UserBankAccountLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Mangopay bank account id"
+
+    UpdatePasswordParameters:
+      description: 'Field to update user password'
+      type: object
+      properties:
+        oldPassword:
+          description: "User old password"
+          type: string
+        newPassword:
+          description: "User new password"
+          type: string
 
   securitySchemes:
     bearerAuth:

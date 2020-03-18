@@ -1,0 +1,326 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "SearchWishes"
+  description: "Get available wishes"
+- name: "ManageWishes"
+  description: "Create / Update a wish"
+paths:
+
+  /wishes/:
+    get:
+      tags:
+        - "SearchWishes"
+      summary: "Search wish line for connected user or others"
+      operationId: "searchAll"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "b[eq]"
+          description: "Buyer equal"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "b[neq]"
+          description: "Buyer not equal"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "p[sw]"
+          description: "Product name (start with) to found in wishes list"
+          schema:
+            type: "string"
+        - in: "query"
+          name: "orderBy"
+          description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: "string"
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODE:ASC", "BARCODE:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of wishes per page"
+          required: false
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "Wishes list"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedWishes"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /wishes/{productId}/lines:
+    get:
+      tags:
+        - "SearchWishes"
+      summary: "Get wishes lines from product"
+      operationId: "getWishesLines"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        204:
+          description: "Wishes lines"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/WishLine'
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    post:
+      tags:
+        - "ManageWishes"
+      summary: "Create wish line from scratch"
+      operationId: "createWishLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Wish line to create"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishLineCreation"
+      responses:
+        204:
+          description: "Wish created"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /wishes/{productId}/lines/{wishLineId}:
+    patch:
+      tags:
+        - "ManageWishes"
+      summary: "Update wish line for a user"
+      operationId: "updateWishLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "productId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "path"
+          name: "wishLineId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      requestBody:
+        description: "Wish line to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishLineCreation"
+      responses:
+        204:
+          description: "Wish updated"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Wish not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    PaginatedWishes:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Wish"
+
+    Wish:
+      type: object
+      properties:
+        id:
+          description: "Wish ID"
+          type: "integer"
+          format: "int64"
+        productIdentifier:
+          $ref: '#/components/schemas/ProductIdentifier'
+        date:
+          description: "Date of the last demand"
+          type: "string"
+        rebate:
+          description: "Max rebate amount in percent"
+          type: "string"
+        quantity:
+          description: "Total quantity"
+          type: "integer"
+        wishesLines:
+          type: "array"
+          items:
+            $ref: '#/components/schemas/WishLine'
+
+    ProductIdentifier:
+      type: object
+      properties:
+        name:
+          description: "Product name"
+          type: "string"
+        id:
+          description: "Product Id"
+          type: "integer"
+          format: "int64"
+        barcode:
+          description: "Product bar code"
+          type: "string"
+
+    WishLine:
+      type: object
+      properties:
+        id:
+          description: "Wish line ID"
+          type: "integer"
+          format: "int64"
+        date:
+          description: "Date of the demand"
+          type: "string"
+        rebate:
+          description: "Rebate amount in percent"
+          type: "string"
+        quantity:
+          description: "Associated quantity"
+          type: "integer"
+        status:
+          description: "Wish status"
+          type: "string"
+
+    WishLineCreation:
+      type: object
+      properties:
+        quantity:
+          type: "integer"
+        sellerId:
+          type: "integer"
+          format: "int64"
+        rebate:
+          type: "integer"
+        status:
+          type: "string"
+          enum:
+            - ACTIVE
+            - ARCHIVED
+            - WAITING_FOR_VALIDATION
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
