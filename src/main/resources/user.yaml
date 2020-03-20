@@ -1313,10 +1313,10 @@ components:
       in: "path"
       name: "documentType"
       required: true
-      description: Type of the document to upload
+      description: Type of the document to upload (GMP = Good Manufacturing Practice)
       schema:
         type: string
-        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV"]
+        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV", "GMP"]
 
   schemas:
     UserCreationParameters:
@@ -1618,6 +1618,10 @@ components:
             type: string
             enum: ["KYC_SUCCEEDED", "KYC_FAILED", "VALIDATION_ASKED"]
             description: 'If mangopay document : Status of the document. If not : null'
+          documentLapsing:
+            type: string
+            description: "Is filed when document is an perishable document"
+
 
     UserBankAccountLink:
       allOf:
