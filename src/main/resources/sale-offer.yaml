@@ -191,6 +191,8 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+        capabilities:
+          - PHARMDESTOCK_READ
       parameters:
       - in: "query"
         name: "from"
@@ -326,6 +328,8 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+        capabilities:
+          - PHARMDESTOCK_READ
       parameters:
       - in: path
         name: saleOfferReference
