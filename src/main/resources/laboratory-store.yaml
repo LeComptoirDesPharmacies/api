@@ -131,8 +131,8 @@ paths:
     put:
       tags:
         - "ManageLaboratories"
-      summary: "Toggle laboratory favorite"
-      operationId: "toggleLaboratoryFavorite"
+      summary: "Set laboratory is favorite or not"
+      operationId: "setLaboratoryFavorite"
       security:
         - bearerAuth: []
       x-restrict:
@@ -151,6 +151,11 @@ paths:
           schema:
             type: "integer"
             format: "int64"
+        - in: "query"
+          name: "isFavorite"
+          required: true
+          schema:
+            type: "boolean"
       responses:
         200:
           description: ""
