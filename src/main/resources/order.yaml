@@ -41,6 +41,8 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+        capabilities:
+          - PHARMDESTOCK_READ
       requestBody:
         required: true
         content:
@@ -567,6 +569,8 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - BUYER
+        capabilities:
+          - PHARMDESTOCK_READ
       parameters:
         - in: path
           name: orderReference

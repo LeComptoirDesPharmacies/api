@@ -40,6 +40,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - LABORATORY_READ
       parameters:
         - in: "query"
           name: "q"
@@ -112,6 +114,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - LABORATORY_READ
       parameters:
         - in: "path"
           name: "laboratoryId"
@@ -144,6 +148,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - LABORATORY_READ
       parameters:
         - in: "path"
           name: "laboratoryId"
@@ -176,6 +182,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - LABORATORY_READ
       parameters:
         - in: "path"
           name: "laboratoryId"
@@ -220,6 +228,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - LABORATORY_READ
       parameters:
         - in: path
           name: laboratoryId
