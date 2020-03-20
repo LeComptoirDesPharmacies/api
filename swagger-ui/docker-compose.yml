@@ -12,9 +12,11 @@ services:
       URLS: "[{url: \"http://localhost:8081/api/auth.yaml\", name: \"auth\"},
               {url: \"http://localhost:8081/api/content.yaml\", name: \"content\"},
               {url: \"http://localhost:8081/api/enriched-sale-offer.yaml\", name: \"enriched-sale-offer\"},
+              {url: \"http://localhost:8081/api/geo.yaml\", name: \"geo\"},
               {url: \"http://localhost:8081/api/inventory.yaml\", name: \"inventory\"},
               {url: \"http://localhost:8081/api/invoice.yaml\", name: \"invoice\"},
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},
+              {url: \"http://localhost:8081/api/laboratory-store.yaml\", name: \"laboratory-store\"},
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
               {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
               {url: \"http://localhost:8081/api/notification.yaml\", name: \"notification\"},
@@ -27,4 +29,6 @@ services:
               {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
               {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
               {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"},
+              {url: \"http://localhost:8081/api/ubo.yaml\", name: \"ubo\"},
+              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"},
               {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"}]"
