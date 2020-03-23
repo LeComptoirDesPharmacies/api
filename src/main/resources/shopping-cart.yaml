@@ -113,7 +113,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
+                type: array
                 items:
                   $ref: '#/components/schemas/CartSubCart'
         4XX:
@@ -241,7 +241,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
+                type: array
                 items:
                   $ref: '#/components/schemas/CartSubCartLine'
         4XX:
@@ -457,27 +457,27 @@ paths:
 components:
   schemas:
     Cart:
-      type: "object"
+      type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         lineCount:
-          type: "integer"
-          format: "int32"
+          type: integer
+          format: int32
         subCarts:
-          type: "array"
+          type: array
           items:
             $ref: "common.yaml#/components/schemas/HttpLink"
 
     CartSubCart:
-      type: "object"
+      type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         transport:
-          type: 'object'
+          type: object
           properties:
             totalSPHT:
               type: number
@@ -488,8 +488,8 @@ components:
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
-          type: "integer"
-          format: "int32"
+          type: integer
+          format: int32
         lines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalCommissionBuyerHT:
@@ -500,13 +500,13 @@ components:
           description: "Total HT price of the cart"
 
     CartSubCartLine:
-      type: "object"
+      type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         quantity:
-          type: "integer"
+          type: integer
           description: "Quantity desired by the buyer"
         product:
           $ref: '#/components/schemas/ProductLink'
@@ -539,7 +539,7 @@ components:
               type: string
               description: "Sale offer rebate"
             soldBy:
-              type: "integer"
+              type: integer
               description: "Sale offer can be sold at least by this number and only by {sold by} multiples"
             discountedPrice:
               type: number
@@ -560,8 +560,8 @@ components:
               type: string
               description: "User nickname"
             identifier:
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
               description: "Unique identifier of the seller"
 
     ProductLink:
@@ -570,8 +570,8 @@ components:
         - type: object
           properties:
             identifier:
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
               description: "Database Identifier of the product"
             barcode:
               type: string
@@ -587,8 +587,8 @@ components:
       type: object
       properties:
         distributedRangeId:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
           description: "Identifier of the distributed range to change in cart line"
           default: null
         quantity:
@@ -604,8 +604,8 @@ components:
           type: string
           description: "Reference of the sale offer"
         distributedRangeId:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
           description: "Identifier of picked distributed range"
           default: null
         quantity:
