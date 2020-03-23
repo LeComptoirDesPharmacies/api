@@ -1176,7 +1176,6 @@ paths:
         403:
           description: "Access denied"
 
-
   /users/{userId}/thirdParty:
     put:
       tags:
@@ -1687,7 +1686,7 @@ components:
         id:
           type: string
           description: Id of the third party to link to a user
-	  
+
     UserDocumentLink:
      description: "Document of a given user"
      allOf:
