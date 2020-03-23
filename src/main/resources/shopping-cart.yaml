@@ -260,6 +260,9 @@ paths:
       tags:
         - "ManageCartSubCartLine"
       summary: "Create or update a cart line if its already exist"
+      description: |
+        If Sale Offer from 'offerReference' is a distribution type 'RANGE', then distributedRangeId should not be null.
+        In any case, 'quantity' field should be >= 0
       operationId: "createOrUpdateCurrentCartSubCartLines"
       parameters:
         - name: subCartId
