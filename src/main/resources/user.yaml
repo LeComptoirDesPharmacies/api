@@ -1395,6 +1395,8 @@ components:
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
+        cipPharma:
+          type: string
         thirdParty:
           $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
@@ -1422,6 +1424,9 @@ components:
         phone:
           type: string
           description: Pharmacy phone number
+        cipPharma:
+          type: string
+          description: Pharma CIP
         intercommunityVat:
           type: string
           description: Pharmacy VAT number
