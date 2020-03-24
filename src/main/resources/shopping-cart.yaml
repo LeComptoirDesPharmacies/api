@@ -482,12 +482,12 @@ components:
         transport:
           type: object
           properties:
-            totalSPHT:
+            totalShippingFeesExcludingTaxes:
               type: number
-              description: "Total shipping fees price HT of the sub cart"
-            threshold:
+              description: "Total shipping fees price of the sub cart excluding taxes"
+            freeCarriageThreshold:
               type: number
-              description: "Limit in euro (totalHT) to achieve to have free sheeping fees"
+              description: "Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees"
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
@@ -495,12 +495,12 @@ components:
           format: int32
         lines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        totalCommissionBuyerHT:
+        totalBuyerCommissionExcludingTaxes:
           type: number
           description: "Total buyer commission for this sub cart"
-        totalHT:
+        totalExcludingTaxes:
           type: number
-          description: "Total HT price of the cart"
+          description: "Total price of the cart excluding taxes"
 
     CartSubCartLine:
       type: object
@@ -521,36 +521,28 @@ components:
         goodQuantity:
           type: boolean
           description: "Indicate if the line has a good quantity"
-        distributionRange:
-          $ref: 'sale-offer.yaml#/components/schemas/IdentifiedDistributionRange'
+        distributionRangeId:
+          type: integer
+          format: int64
+        totalExcludingTaxes:
+          type: number
+          description: "Total price of the line excluding taxes"
 
     SaleOfferLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            type:
-              type: string
-              enum: ["UNITARY","RANGE","QUOTATION"]
-              description: "type of the sale offer (range, unit, quotation..)"
             reference:
               type: string
               description: "Sale offer reference"
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
-            rebate:
+            bestRebate:
               type: string
-              description: "Sale offer rebate"
-            soldBy:
-              type: integer
-              description: "Sale offer can be sold at least by this number and only by {sold by} multiples"
-            discountedPrice:
-              type: number
-              description: "Discounted price"
-            distributionRanges:
-              type: array
-              items:
-                $ref: 'sale-offer.yaml#/components/schemas/IdentifiedDistributionRange'
+              description: "Best Rebate for this sale offer"
+            distributionMode:
+              $ref: "sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode"
           required:
             - reference
 
