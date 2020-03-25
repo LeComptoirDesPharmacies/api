@@ -189,6 +189,13 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - in: "query"
+          name: "o[eq]"
+          description: "Invoice owner should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
         - $ref: "#/components/parameters/InvoiceTypeParameter"
         - in: query
           name: "q"
@@ -332,27 +339,13 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      parameters:
-        - in: "query"
-          name: "userId"
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: "query"
-          name: "date[gte]"
-          description: "Start date to retrieve invoices (format YYYY-MM-DD)"
-          required: true
-          schema:
-            type: string
-            format: date
-        - in: "query"
-          name: "date[lte]"
-          description: "End date to retrieve invoices (format YYYY-MM-DD)"
-          required: true
-          schema:
-            type: string
-            format: date
+      requestBody:
+        description: "Invoice summary creation parameters"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceSummaryCreationParameters"
       responses:
         204:
           description: "Success"
@@ -427,6 +420,10 @@ components:
       properties:
         reference:
           type: string
+        buyer:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        seller:
+          $ref: "common.yaml#/components/schemas/HttpLink"
         date:
           type: string
           format: date
@@ -448,6 +445,8 @@ components:
           type: string
         reference:
           type: string
+        owner:
+          $ref: "common.yaml#/components/schemas/HttpLink"
         description:
           type: string
         date:
@@ -456,6 +455,21 @@ components:
         amount:
           type: number
 
+    InvoiceSummaryCreationParameters:
+      type: object
+      properties:
+        userId:
+          description: "User Id to create summary for"
+          type: integer
+          format: int64
+        fromDate:
+          description: "Start date to retrieve invoices (format YYYY-MM-DD)"
+          type: string
+          format: date
+        toDate:
+          description: "End date to retrieve invoices (format YYYY-MM-DD)"
+          type: string
+          format: date
 
   securitySchemes:
     bearerAuth:
