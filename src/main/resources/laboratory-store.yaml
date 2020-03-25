@@ -45,12 +45,12 @@ paths:
           name: "q"
           description: "Laboratory name contains q"
           schema:
-            type: "string"
+            type: string
         - in: "query"
           name: "category"
           description: "Laboratory category"
           schema:
-            type: "string"
+            type: string
             enum:
               - MEDICAMENT
               - PARAPHARMACIE
@@ -70,7 +70,7 @@ paths:
         - in: "query"
           name: "pp"
           schema:
-            type: "integer"
+            type: integer
             minimum: 1
             maximum: 50
             default: 50
@@ -83,7 +83,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Laboratory"
+                  $ref: "#/components/schemas/LaboratoryStore"
         403:
           description: "Access denied"
         404:
@@ -125,7 +125,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Laboratory'
+                $ref: '#/components/schemas/LaboratoryStore'
 
   /laboratories-stores/{laboratoryId}/isFavorite:
     put:
@@ -164,7 +164,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Laboratory'
+                $ref: '#/components/schemas/LaboratoryStore'
 
   /laboratories-stores/{laboratoryId}/images/{imageTag}:
     put:
@@ -258,26 +258,26 @@ components:
     # Entities
     ########################
 
-    Laboratory:
+    LaboratoryStore:
       type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         name:
-          type: "string"
+          type: string
         description:
-          type: "string"
+          type: string
         category:
-          type: "string"
+          type: string
         isFeatured:
-          type: "boolean"
+          type: boolean
         isFavorite:
-          type: "boolean"
+          type: boolean
         imageLogoURL:
-          type: "string"
+          type: string
         imageCoverURL:
-          type: "string"
+          type: string
 
     ImageCreationParameters:
       type: object
@@ -293,11 +293,11 @@ components:
         - type: object
           properties:
             id:
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
               description: "Image identifier"
             active:
-              type: "boolean"
+              type: boolean
               description: "Image is active"
 
   securitySchemes:

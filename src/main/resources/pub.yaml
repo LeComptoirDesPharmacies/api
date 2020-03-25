@@ -23,7 +23,7 @@ paths:
   /pubs:
     get:
       tags:
-        - "Search Pub"
+        - "SearchPub"
       summary: "Retrieve pub list to display on a website location"
       operationId: "getPubs"
       security:
@@ -71,7 +71,7 @@ paths:
   /pubs/{pubId}:
     get:
       tags:
-        - "Search Pub"
+        - "SearchPub"
       summary: "Retrieve a pub with ID"
       operationId: "getPub"
       security:
@@ -116,7 +116,7 @@ paths:
   /pubs/{pubId}/tracking:
     post:
       tags:
-        - "Track Pub"
+        - "ManagePub"
       summary: "Tracking clicks on pubs"
       operationId: "createPubTracking"
       security:
