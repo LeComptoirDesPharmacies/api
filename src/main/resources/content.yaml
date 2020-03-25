@@ -116,15 +116,6 @@ components:
           type: integer
           description: Current version number
 
-    ContentCreationUpdateParameters:
-      type: object
-      properties:
-        slug:
-          type: string
-          description: Unique name identifying this content
-        text:
-          type: string
-          description: Text of this Content
 
   securitySchemes:
     bearerAuth:

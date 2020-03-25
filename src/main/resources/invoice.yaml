@@ -385,10 +385,19 @@ components:
       name: invoiceType
       required: true
       schema:
-        $ref: "#/components/schemas/InvoiceType"
+        type: string
+        enum:
+          - COMMISSION_BUYER
+          - COMMISSION_SELLER
+          - SUBSCRIPTION
+          - SERVICE
+          - CREDIT_NOTE_DESTOCK_BUYER
+          - CREDIT_NOTE_DESTOCK_SELLER
+          - CREDIT_NOTE_BUYER
+          - CREDIT_NOTE_SELLER
+          - DESTOCK
 
   schemas:
-
     ########################
     # Entities
     ########################
@@ -435,7 +444,8 @@ components:
       type: object
       properties:
         type:
-          $ref: "#/components/schemas/InvoiceType"
+          description: "See #InvoiceTypeParameter for possible values"
+          type: string
         reference:
           type: string
         description:
@@ -446,18 +456,6 @@ components:
         amount:
           type: number
 
-    InvoiceType:
-      type: string
-      enum:
-        - COMMISSION_BUYER
-        - COMMISSION_SELLER
-        - SUBSCRIPTION
-        - SERVICE
-        - CREDIT_NOTE_DESTOCK_BUYER
-        - CREDIT_NOTE_DESTOCK_SELLER
-        - CREDIT_NOTE_BUYER
-        - CREDIT_NOTE_SELLER
-        - DESTOCK
 
   securitySchemes:
     bearerAuth:

@@ -1532,7 +1532,7 @@ components:
             description: "User id that is linked to this document"
           documentType:
             type: string
-            description: "Type of the document"
+            description: "Type of the document. See #DocumentTypeParameter for possible values"
           documentStatus:
             type: string
             enum: ["KYC_SUCCEEDED", "KYC_FAILED", "VALIDATION_ASKED"]
