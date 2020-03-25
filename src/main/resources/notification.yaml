@@ -207,8 +207,6 @@ paths:
 
 components:
   schemas:
-
-
     ClientNotification:
       type: "object"
       properties:
