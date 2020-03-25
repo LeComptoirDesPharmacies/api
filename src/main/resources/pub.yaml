@@ -14,9 +14,9 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Search Pub"
+- name: "SearchPub"
   description: "Get available pubs"
-- name: "Track Pub"
+- name: "ManagePub"
   description: "Tracking clicks on pubs"
 paths:
 
@@ -25,7 +25,7 @@ paths:
       tags:
         - "Search Pub"
       summary: "Retrieve pub list to display on a website location"
-      operationId: "getPubToDisplayOnLocation"
+      operationId: "getPubs"
       security:
         - bearerAuth: []
       x-restrict:
@@ -41,7 +41,7 @@ paths:
       parameters:
         - in: "query"
           required: true
-          name: "location"
+          name: "location[eq]"
           description: "Pub location"
           schema:
             type: "string"
@@ -73,7 +73,7 @@ paths:
       tags:
         - "Search Pub"
       summary: "Retrieve a pub with ID"
-      operationId: "getSpecificPub"
+      operationId: "getPub"
       security:
         - bearerAuth: []
       x-restrict:
@@ -118,7 +118,7 @@ paths:
       tags:
         - "Track Pub"
       summary: "Tracking clicks on pubs"
-      operationId: "trackingClicksOnPubs"
+      operationId: "createPubTracking"
       security:
         - bearerAuth: []
       x-restrict:
