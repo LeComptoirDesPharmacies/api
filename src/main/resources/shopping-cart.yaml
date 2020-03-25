@@ -551,13 +551,13 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            nickname:
-              type: string
-              description: "User nickname"
-            identifier:
+            id:
               type: integer
               format: int64
               description: "Unique identifier of the seller"
+            nickname:
+              type: string
+              description: "User nickname"
 
     ProductLink:
       allOf:
