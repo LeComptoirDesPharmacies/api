@@ -39,6 +39,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
       - in: "query"
         name: "filter"
@@ -99,6 +101,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
       - in: "query"
         name: "filter"
@@ -155,6 +159,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
       - in: "query"
         name: "filter"
@@ -213,6 +219,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: productId
@@ -252,6 +260,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: query
           name: startWith
@@ -316,6 +326,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       requestBody:
         description: "Product to add"
         required: true
@@ -345,6 +357,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
@@ -385,6 +399,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
@@ -450,6 +466,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
