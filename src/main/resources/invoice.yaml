@@ -203,7 +203,7 @@ paths:
           schema:
             type: string
         - in: query
-          name: "invoiceDate[gte]"
+          name: "date[gte]"
           description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
