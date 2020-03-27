@@ -1,0 +1,144 @@
+# Auth Based on OAuth 2.0
+# https://tools.ietf.org/html/rfc6749
+
+openapi: "3.0.0"
+servers:
+  - url: "https://lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://localhost:8080/api/v1"
+  - url: "http://localhost:9000/api/v1"
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "manageMessage"
+    description: "Manage message"
+  - name: "searchMessage"
+    description: "Search message"
+paths:
+
+  /message:
+    get:
+      tags:
+        - "searchMessage"
+      summary: "Return current message"
+      description: ""
+      operationId: "getMessage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    put:
+      tags:
+        - "manageMessage"
+      summary: "Update current message and replace by the new one"
+      description: ""
+      operationId: "setMessage"
+      requestBody:
+        description: "Credentials to use in order to create the session"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Message"
+            example:
+              title: "message title"
+              content: "message à afficher en front"
+              enabled: true
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    patch:
+      tags:
+        - "manageMessage"
+      summary: "Update message viewed"
+      description: ""
+      operationId: "updateMessageViewed"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+components:
+  schemas:
+
+    Message:
+      type: object
+      required:
+        - title
+        - content
+        - enabled
+      properties:
+        title:
+          type: string
+          description: "Message title"
+        content:
+          type: string
+          description: "Content of the message"
+        enabled:
+          type: boolean
+          description: "Message enabled or not"
+        viewNumber:
+          type: integer
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
