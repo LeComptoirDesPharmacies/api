@@ -23,7 +23,7 @@ tags:
     description: "Search message"
 paths:
 
-  /message:
+  /messages:
     get:
       tags:
         - "searchMessage"
