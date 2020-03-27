@@ -424,6 +424,9 @@ paths:
       tags:
         - manageUser
       summary: 'Set user holiday mode'
+      description: |
+        Preconditions :
+         - User with userId should be from role 'ADMINISTRATOR'
       operationId: setCurrentUserHolidayModeEnabled
       security:
         - bearerAuth: []
@@ -456,6 +459,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
+        412:
+          description: "Precondition failed"
 
   /users/{userId}/holidayModeEnabled:
     put:
@@ -923,6 +928,9 @@ paths:
       tags:
         - manageUserRole
       summary: "Update user role"
+      description: |
+        Preconditions :
+         - User with userId should be from role 'ADMINISTRATOR'
       operationId: "updateUserRole"
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
@@ -953,6 +961,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
+        412:
+          description: "Precondition failed"
 
   /users/me/alerts:
     get:
