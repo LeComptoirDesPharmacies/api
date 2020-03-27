@@ -419,12 +419,12 @@ paths:
         404:
           description: User not found
 
-  /users/me/holidays:
-    post:
+  /users/me/holidaysActive:
+    put:
       tags:
-        - manageUserRole
-      summary: 'Create current user holidays'
-      operationId: createCurrentUserHolidays
+        - manageUser
+      summary: 'Set user holidays active field'
+      operationId: setCurrentUserHolidaysActive
       security:
         - bearerAuth: []
       x-restrict:
@@ -438,46 +438,16 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: boolean
+              description: "New value for holidays active field"
       responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: Not found
-    delete:
-      tags:
-        - manageUserRole
-      summary: 'Delete current user holidays'
-      operationId: deleteCurrentUserHolidays
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
-      responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
+        204:
+          description: successful operation
         4XX:
           description: Rest error
           content:
@@ -487,12 +457,12 @@ paths:
         404:
           description: Not found
 
-  /users/{userId}/holidays:
-    post:
+  /users/{userId}/holidaysActive:
+    put:
       tags:
-        - manageUserRole
-      summary: 'Create user holidays'
-      operationId: createUserHolidays
+        - manageUser
+      summary: 'Set user holidays active field'
+      operationId: setUserHolidaysActive
       security:
         - bearerAuth: []
       x-restrict:
@@ -500,40 +470,14 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
+        content:
+          application/json:
+            schema:
+              type: boolean
+              description: "New value for holidays active field"
       responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: Not found
-    delete:
-      tags:
-        - manageUserRole
-      summary: 'Delete user holidays'
-      operationId: deleteUserHolidays
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
+        204:
+          description: successful operation
         4XX:
           description: Rest error
           content:
@@ -1337,6 +1281,9 @@ components:
           description: Id of the user
         role:
           $ref: "#/components/schemas/UserRole"
+        holidaysActive:
+          type: boolean
+          description: "True if user is in holidays, False if not"
         nickname:
           type: string
           description: User nickname
