@@ -54,6 +54,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "not message available"
 
     put:
       tags:
@@ -78,7 +80,7 @@ paths:
         roles:
           - ADMINISTRATOR
       responses:
-        200:
+        204:
           description: "successful operation"
         403:
           description: "Access denied"
@@ -105,7 +107,7 @@ paths:
           - UNPAID
           - LITIGATION
       responses:
-        200:
+        204:
           description: "successful operation"
         403:
           description: "Access denied"
