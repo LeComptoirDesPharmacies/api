@@ -39,8 +39,7 @@ paths:
         - in: "query"
           name: "active[eq]"
           schema:
-            type: "integer"
-            format: "int64"
+            type: "boolean"
         - in: "query"
           name: "orderBy"
           schema:
