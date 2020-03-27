@@ -419,12 +419,15 @@ paths:
         404:
           description: User not found
 
-  /users/me/holidays:
-    post:
+  /users/me/holidayModeEnabled:
+    put:
       tags:
-        - manageUserRole
-      summary: 'Create current user holidays'
-      operationId: createCurrentUserHolidays
+        - manageUser
+      summary: 'Set user holiday mode'
+      description: |
+        Preconditions :
+         - User with userId should be from role 'ADMINISTRATOR'
+      operationId: setCurrentUserHolidayModeEnabled
       security:
         - bearerAuth: []
       x-restrict:
@@ -438,13 +441,16 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: boolean
+              description: "New value for holiday mode"
       responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
+        204:
+          description: successful operation
         4XX:
           description: Rest error
           content:
@@ -453,46 +459,15 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
-    delete:
-      tags:
-        - manageUserRole
-      summary: 'Delete current user holidays'
-      operationId: deleteCurrentUserHolidays
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
-      responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: Not found
+        412:
+          description: "Precondition failed"
 
-  /users/{userId}/holidays:
-    post:
+  /users/{userId}/holidayModeEnabled:
+    put:
       tags:
-        - manageUserRole
-      summary: 'Create user holidays'
-      operationId: createUserHolidays
+        - manageUser
+      summary: 'Set user holiday mode'
+      operationId: setUserHolidayModeEnabled
       security:
         - bearerAuth: []
       x-restrict:
@@ -500,40 +475,16 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: boolean
+              description: "New value for holidays mode"
       responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: Not found
-    delete:
-      tags:
-        - manageUserRole
-      summary: 'Delete user holidays'
-      operationId: deleteUserHolidays
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      responses:
-        200:
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
+        204:
+          description: successful operation
         4XX:
           description: Rest error
           content:
@@ -977,6 +928,9 @@ paths:
       tags:
         - manageUserRole
       summary: "Update user role"
+      description: |
+        Preconditions :
+         - User with userId should be from role 'ADMINISTRATOR'
       operationId: "updateUserRole"
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
@@ -1007,6 +961,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
+        412:
+          description: "Precondition failed"
 
   /users/me/alerts:
     get:
@@ -1337,6 +1293,9 @@ components:
           description: Id of the user
         role:
           $ref: "#/components/schemas/UserRole"
+        holidayModeEnabled:
+          type: boolean
+          description: "True if user have holiday mode enabled, False if not"
         nickname:
           type: string
           description: User nickname
