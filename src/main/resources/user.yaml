@@ -419,12 +419,12 @@ paths:
         404:
           description: User not found
 
-  /users/me/holidaysActive:
+  /users/me/holidayModeEnabled:
     put:
       tags:
         - manageUser
-      summary: 'Set user holidays active field'
-      operationId: setCurrentUserHolidaysActive
+      summary: 'Set user holiday mode'
+      operationId: setCurrentUserHolidayModeEnabled
       security:
         - bearerAuth: []
       x-restrict:
@@ -444,7 +444,7 @@ paths:
           application/json:
             schema:
               type: boolean
-              description: "New value for holidays active field"
+              description: "New value for holiday mode"
       responses:
         204:
           description: successful operation
@@ -457,12 +457,12 @@ paths:
         404:
           description: Not found
 
-  /users/{userId}/holidaysActive:
+  /users/{userId}/holidayModeEnabled:
     put:
       tags:
         - manageUser
-      summary: 'Set user holidays active field'
-      operationId: setUserHolidaysActive
+      summary: 'Set user holiday mode'
+      operationId: setUserHolidayModeEnabled
       security:
         - bearerAuth: []
       x-restrict:
@@ -470,11 +470,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        required: true
         content:
           application/json:
             schema:
               type: boolean
-              description: "New value for holidays active field"
+              description: "New value for holidays mode"
       responses:
         204:
           description: successful operation
@@ -1281,9 +1283,9 @@ components:
           description: Id of the user
         role:
           $ref: "#/components/schemas/UserRole"
-        holidaysActive:
+        holidayModeEnabled:
           type: boolean
-          description: "True if user is in holidays, False if not"
+          description: "True if user have holiday mode enabled, False if not"
         nickname:
           type: string
           description: User nickname
