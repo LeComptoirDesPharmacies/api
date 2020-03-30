@@ -1482,12 +1482,12 @@ components:
         description: "Type of the document"
       status:
         type: string
-        enum: ["KYC_SUCCEEDED", "KYC_FAILED", "VALIDATION_ASKED"]
+        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED"]
         description: "Status of the document"
       statusReason:
         type: string
         enum: ["DOCUMENT_MISSING", "DOCUMENT_UNREADABLE", "DOCUMENT_NOT_ACCEPTED", "DOCUMENT_HAS_EXPIRED", "DOCUMENT_INCOMPLETE", "DOCUMENT_DO_NOT_MATCH_USER_DATA", "DOCUMENT_DO_NOT_MATCH_ACCOUNT_DATA", "SPECIFIC_CASE"]
-        description: "If documentStatus is KYC_FAILED, this field give the cause"
+        description: "If documentStatus is REFUSED, this field give the cause"
 
     UserBankAccountLink:
       allOf:
