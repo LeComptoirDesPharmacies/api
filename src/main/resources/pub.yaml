@@ -198,6 +198,10 @@ components:
           type: integer
           format: int64
           description: Id of the user that have clicked
+        createdAt:
+          type: string
+          format: date
+          description: Creation date of this click
 
     PubClickCreationParameters:
       type: object
@@ -206,6 +210,8 @@ components:
           type: integer
           format: int64
           description: Id of the user that have clicked
+      required:
+        - userId
 
   securitySchemes:
     bearerAuth:
