@@ -74,38 +74,92 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "not message available"
+    post:
+      tags:
+        - "manageMessage"
+      summary: "Create new message"
+      description: ""
+      operationId: "createMessage"
+      requestBody:
+        description: "Credentials to use in order to create the session"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessageCreation"
+            example:
+              title: "message title"
+              content: "message à afficher en front"
+              enabled: true
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
-#    put:
-#      tags:
-#        - "manageMessage"
-#      summary: "Update current message and replace by the new one"
-#      description: ""
-#      operationId: "setMessage"
-#      requestBody:
-#        description: "Credentials to use in order to create the session"
-#        required: true
-#        content:
-#          application/json:
-#            schema:
-#              $ref: "#/components/schemas/Message"
-#            example:
-#              title: "message title"
-#              content: "message à afficher en front"
-#              enabled: true
-#      security:
-#        - bearerAuth: []
-#      x-restrict:
-#        roles:
-#          - ADMINISTRATOR
-#      responses:
-#        204:
-#          description: "successful operation"
-#        403:
-#          description: "Access denied"
-#          content:
-#            application/json:
-#              schema:
-#                $ref: "common.yaml#/components/schemas/RestError"
+  /messages/{id}:
+    patch:
+      tags:
+        - "manageMessage"
+      summary: "Update selected message"
+      description: ""
+      operationId: "setMessage"
+      requestBody:
+        description: "Credentials to use in order to create the session"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessagePartialCreation"
+            example:
+              title: "message title"
+              content: "message à afficher en front"
+              enabled: true
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    delete:
+      tags:
+        - "manageMessage"
+      summary: "Delete selected message"
+      description: ""
+      operationId: "deleteMessage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 
   /messages/{id}/viewers:
     post:
@@ -156,22 +210,35 @@ components:
               items:
                 $ref: "#/components/schemas/Message"
 
-#    MessageCreation:
-#      type: object
-#      required:
-#        - title
-#        - content
-#        - enabled
-#      properties:
-#        title:
-#          type: string
-#          description: "Message title"
-#        content:
-#          type: string
-#          description: "Content of the message"
-#        active:
-#          type: boolean
-#          description: "Message active or not"
+    MessageCreation:
+      type: object
+      required:
+        - title
+        - content
+        - enabled
+      properties:
+        title:
+          type: string
+          description: "Message title"
+        content:
+          type: string
+          description: "Content of the message"
+        active:
+          type: boolean
+          description: "Message active or not"
+
+    MessagePartialCreation:
+      type: object
+      properties:
+        title:
+          type: string
+          description: "Message title"
+        content:
+          type: string
+          description: "Content of the message"
+        active:
+          type: boolean
+          description: "Message active or not"
 
     Message:
       type: object
