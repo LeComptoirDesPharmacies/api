@@ -126,8 +126,9 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "query"
-          name: "userId"
+        - in: "path"
+          name: "id"
+          required: true
           schema:
             type: "integer"
             format: "int64"
@@ -181,9 +182,9 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-              id:
-                type: integer
-                format: int64
+            id:
+              type: integer
+              format: int64
             nickname:
               type: string
               description: "User nickname"
