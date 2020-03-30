@@ -156,13 +156,29 @@ components:
               items:
                 $ref: "#/components/schemas/Message"
 
+#    MessageCreation:
+#      type: object
+#      required:
+#        - title
+#        - content
+#        - enabled
+#      properties:
+#        title:
+#          type: string
+#          description: "Message title"
+#        content:
+#          type: string
+#          description: "Content of the message"
+#        active:
+#          type: boolean
+#          description: "Message active or not"
+
     Message:
       type: object
-      required:
-        - title
-        - content
-        - enabled
       properties:
+        id:
+          type: integer
+          format: int64
         title:
           type: string
           description: "Message title"
