@@ -18,12 +18,12 @@ tags:
     description: "List outrages messages"
 paths:
 
-  /outrages-messages:
+  /outrage-messages:
     get:
       tags:
         - "searchOutrageMessage"
       summary: "Get outrages messages"
-      operationId: "getOutragesMessages"
+      operationId: "getOutrageMessages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -59,7 +59,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedOutrageMessage"
+                $ref: "#/components/schemas/PaginatedOutrageMessages"
         403:
           description: "Access denied"
           content:
@@ -71,7 +71,7 @@ paths:
 components:
   schemas:
 
-    PaginatedOutrageMessage:
+    PaginatedOutrageMessages:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
@@ -85,16 +85,16 @@ components:
       type: "object"
       properties:
         text:
-          type: "string"
+          type: string
           description: "Outrage message content"
         active:
-          type: "boolean"
+          type: boolean
         createdAt:
-          type: "string"
-          format: "date"
+          type: string
+          format: date
         updatedAt:
-          type: "string"
-          format: "date"
+          type: string
+          format: date
 
   securitySchemes:
     bearerAuth:
