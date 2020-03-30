@@ -618,11 +618,13 @@ paths:
     post:
       tags:
         - manageUserBankAccount
-      summary: |
+      summary: Create a bank account for user.
+      description: |
         Create a bank account for user.
           A user can only have one bank account at a time.
           Creating bank account on user that already have a bank account will replace the previous one.
-      description: ""
+        Preconditions :
+          - User profile pharmacyAddress is completed
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []
@@ -644,22 +646,28 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Client error
+        400:
+          description: Wrong request parameters
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE_011
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        4XX:
+          description: Client error
 
   /users/{userId}/bank-account:
     post:
       tags:
         - manageUserBankAccount
-      summary: |
+      summary: Create a bank account for user.
+      description: |
         Create a bank account for user.
           A user can only have one bank account at a time.
           Creating bank account on user that already have a bank account will replace the previous one.
-      description: ""
       operationId: "createOrUpdateUserBankAccount"
       security:
         - bearerAuth: []
@@ -677,12 +685,18 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Client error
+        400:
+          description: Wrong request parameters
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE_011
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        4XX:
+          description: Client error
 
   /users/me/documents:
     get:
@@ -712,14 +726,10 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/UserDocumentLink'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Documents not found
+        4XX:
+          description: Rest error
 
   /users/{userId}/documents:
     get:
@@ -1440,9 +1450,11 @@ components:
       properties:
         bic:
           type: string
+          pattern: ^[a-zA-Z]{6}\w{2}(\w{3})?$
           description: bic
         iban:
           type: string
+          pattern: ^[a-zA-Z]{2}\d{2}\s*(\w{4}\s*){2,7}\w{1,4}\s*$
           description: iban
 
     UserDocumentCreationParameters:
