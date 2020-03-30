@@ -20,7 +20,7 @@ services:
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
               {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
               {url: \"http://localhost:8081/api/notification.yaml\", name: \"notification\"},
-              {url: \"http://localhost:8081/api/outrage-messages.yaml\", name: \"outrage-message\"},
+              {url: \"http://localhost:8081/api/outrage-messages.yaml\", name: \"outrage-messages\"},
               {url: \"http://localhost:8081/api/product.yaml\", name: \"product\"},
               {url: \"http://localhost:8081/api/product-provider.yaml\", name: \"product-provider\"},
               {url: \"http://localhost:8081/api/pub.yaml\", name: \"pub\"},
