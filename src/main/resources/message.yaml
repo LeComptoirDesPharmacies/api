@@ -113,6 +113,13 @@ paths:
       summary: "Update selected message"
       description: ""
       operationId: "setMessage"
+      parameters:
+        - in: "path"
+          name: "id"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
       requestBody:
         description: "Credentials to use in order to create the session"
         required: true
@@ -145,6 +152,13 @@ paths:
       summary: "Delete selected message"
       description: ""
       operationId: "deleteMessage"
+      parameters:
+        - in: "path"
+          name: "id"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
       security:
         - bearerAuth: []
       x-restrict:
