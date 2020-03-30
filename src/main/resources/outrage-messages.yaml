@@ -44,7 +44,7 @@ paths:
           name: "orderBy"
           schema:
             type: "string"
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATE_AT:desc"]
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
         - in: "query"
           name: "p"
           schema:
