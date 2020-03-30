@@ -34,7 +34,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
       parameters:
       - in: "query"
         name: "ldate[gte]"

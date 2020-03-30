@@ -50,7 +50,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -166,7 +166,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -259,7 +259,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -292,7 +292,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -332,7 +332,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -363,7 +363,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -434,7 +434,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -632,7 +631,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -710,7 +709,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -775,7 +774,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -823,7 +822,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -986,7 +985,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -1022,7 +1020,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -1066,14 +1063,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -1104,14 +1093,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -1436,7 +1417,6 @@ components:
       - WAITING
       - TEST
       - SELLER_BUYER
-      - BUYER
       - UNPAID
       - LITIGATION
       - ARCHIVED
