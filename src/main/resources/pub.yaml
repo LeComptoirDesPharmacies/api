@@ -117,12 +117,12 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 
-  /pubs/{pubId}/tracking:
+  /pubs/{pubId}/clicks:
     post:
       tags:
         - "ManagePub"
       summary: "Tracking clicks on pubs"
-      operationId: "createPubTracking"
+      operationId: "createPubClick"
       security:
         - bearerAuth: []
       x-restrict:
@@ -145,6 +145,13 @@ paths:
           schema:
             type: "integer"
             format: "int64"
+      requestBody:
+        description: Click creation parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PubClickCreationParameters"
       responses:
         204:
           description: "Success"
@@ -175,13 +182,36 @@ components:
           description: Pub's ID
           type: integer
           format: int64
-        image_url:
+        image:
           $ref: "common.yaml#/components/schemas/HttpLink"
-        tracking_url:
+        target:
           $ref: "common.yaml#/components/schemas/HttpLink"
-        clicksNumber:
-          description: "Number of clicks to the pub (only for Admin)"
-          type: "integer"
+        clicks:
+          type: array
+          items:
+            $ref: '#/components/schemas/PubClick'
+
+    PubClick:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: Id of the user that have clicked
+        createdAt:
+          type: string
+          format: date
+          description: Creation date of this click
+
+    PubClickCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: Id of the user that have clicked
+      required:
+        - userId
 
   securitySchemes:
     bearerAuth:
