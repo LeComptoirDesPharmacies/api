@@ -29,7 +29,7 @@ paths:
         - "searchMessage"
       summary: "Return current message"
       description: ""
-      operationId: "getMessage"
+      operationId: "getMessages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -41,13 +41,31 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      parameters:
+        - in: "query"
+          name: "active[eq]"
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "orderBy"
+          schema:
+            type: "string"
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+        - in: "query"
+          name: "p"
+          schema:
+            type: "integer"
+        - in: "query"
+          name: "pp"
+          schema:
+            type: "integer"
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Message"
+                $ref: "#/components/schemas/PaginatedMessages"
         403:
           description: "Access denied"
           content:
@@ -57,39 +75,40 @@ paths:
         404:
           description: "not message available"
 
-    put:
-      tags:
-        - "manageMessage"
-      summary: "Update current message and replace by the new one"
-      description: ""
-      operationId: "setMessage"
-      requestBody:
-        description: "Credentials to use in order to create the session"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Message"
-            example:
-              title: "message title"
-              content: "message à afficher en front"
-              enabled: true
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+#    put:
+#      tags:
+#        - "manageMessage"
+#      summary: "Update current message and replace by the new one"
+#      description: ""
+#      operationId: "setMessage"
+#      requestBody:
+#        description: "Credentials to use in order to create the session"
+#        required: true
+#        content:
+#          application/json:
+#            schema:
+#              $ref: "#/components/schemas/Message"
+#            example:
+#              title: "message title"
+#              content: "message à afficher en front"
+#              enabled: true
+#      security:
+#        - bearerAuth: []
+#      x-restrict:
+#        roles:
+#          - ADMINISTRATOR
+#      responses:
+#        204:
+#          description: "successful operation"
+#        403:
+#          description: "Access denied"
+#          content:
+#            application/json:
+#              schema:
+#                $ref: "common.yaml#/components/schemas/RestError"
 
-    patch:
+  /messages/{id}/viewers:
+    post:
       tags:
         - "manageMessage"
       summary: "Update message viewed"
@@ -106,6 +125,12 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId"
+          schema:
+            type: "integer"
+            format: "int64"
       responses:
         204:
           description: "successful operation"
@@ -120,6 +145,16 @@ paths:
 components:
   schemas:
 
+    PaginatedMessages:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Message"
+
     Message:
       type: object
       required:
@@ -133,11 +168,25 @@ components:
         content:
           type: string
           description: "Content of the message"
-        enabled:
+        active:
           type: boolean
-          description: "Message enabled or not"
-        viewNumber:
-          type: integer
+          description: "Message active or not"
+        viewers:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserLink'
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+              id:
+                type: integer
+                format: int64
+            nickname:
+              type: string
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:
