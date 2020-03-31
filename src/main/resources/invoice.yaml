@@ -17,7 +17,7 @@ tags:
 - name: "ManageJob"
   description: "Manage jobs"
 - name: "ManageInvoicesSummary"
-  description: "Send PDF by mail with orders of the month selected"
+  description: "Send PDF by mail with invoices selected"
 - name: "SearchInvoice"
   description: "Search invoices."
 - name: "SearchOrderTally"
@@ -114,7 +114,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /orders-tallies/{orderReference}/invoices:
+  /order-tallies/{orderReference}/invoices:
     get:
       tags:
         - "SearchOrderTally"
