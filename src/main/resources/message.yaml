@@ -27,7 +27,7 @@ paths:
     get:
       tags:
         - "searchMessage"
-      summary: "Return current message"
+      summary: "Return availables messages"
       description: ""
       operationId: "getMessages"
       security:
@@ -44,6 +44,10 @@ paths:
       parameters:
         - in: "query"
           name: "active[eq]"
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "viewed"
           schema:
             type: "boolean"
         - in: "query"
@@ -90,7 +94,7 @@ paths:
             example:
               title: "message title"
               content: "message à afficher en front"
-              enabled: true
+              active: true
       security:
         - bearerAuth: []
       x-restrict:
@@ -112,7 +116,7 @@ paths:
         - "manageMessage"
       summary: "Update selected message"
       description: ""
-      operationId: "setMessage"
+      operationId: "updateMessage"
       parameters:
         - in: "path"
           name: "id"
@@ -130,7 +134,7 @@ paths:
             example:
               title: "message title"
               content: "message à afficher en front"
-              enabled: true
+              active: true
       security:
         - bearerAuth: []
       x-restrict:
@@ -179,9 +183,9 @@ paths:
     post:
       tags:
         - "manageMessage"
-      summary: "Update message viewed"
+      summary: "Update message viewed by client or not"
       description: ""
-      operationId: "updateMessageViewed"
+      operationId: "setClientViewed"
       security:
         - bearerAuth: []
       x-restrict:
@@ -200,6 +204,11 @@ paths:
           schema:
             type: "integer"
             format: "int64"
+        - in: "query"
+          name: "viewed"
+          required: true
+          schema:
+            type: "boolean"
       responses:
         204:
           description: "successful operation"
@@ -229,7 +238,7 @@ components:
       required:
         - title
         - content
-        - enabled
+        - active
       properties:
         title:
           type: string
