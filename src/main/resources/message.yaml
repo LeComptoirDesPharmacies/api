@@ -230,7 +230,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
       responses:
-        204:
+        200:
           description: "successful operation"
           content:
             application/json:
@@ -269,12 +269,6 @@ paths:
       responses:
         204:
           description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/UserLink'
         403:
           description: "Access denied"
 
@@ -350,16 +344,7 @@ components:
           type: boolean
           description: "Message active or not"
         viewers:
-          $ref: '#/components/schemas/MessageViewersLink'
-
-    MessageViewersLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            messageId:
-              type: integer
-              format: int64
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     UserLink:
       allOf:
