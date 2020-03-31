@@ -1301,7 +1301,8 @@ components:
           type: string
           description: User lastname
         birthdate:
-          type: number
+          type: string
+          format: date
           description: Date of birth
         email:
           type: string
@@ -1313,8 +1314,6 @@ components:
           type: string
         pharmacyAddress:
           $ref: "#/components/schemas/Address"
-        turnover:
-          type: string
         numberEmployees:
           type: string
         location:
@@ -1337,24 +1336,11 @@ components:
           type: string
         bankAccount:
           $ref: '#/components/schemas/UserBankAccountLink'
-        identity:
-          type: string
-          description: REST API URL to retrieve the document
-        organizationStatus:
-          type: string
-          description: REST API URL to retrieve the document
-        kbis:
-          type: string
-          description: REST API URL to retrieve the document
-        shareHolder:
-          type: string
-          description: REST API URL to retrieve the document
         lastLogin:
-          type: number
+          type: string
+          format: date-time
           description: Last login date
         cgvAccepted:
-          type: boolean
-        mandatAccepted:
           type: boolean
         kycLevel:
           type: string
@@ -1376,6 +1362,8 @@ components:
             description: other emails
         documents:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        delegatedServices:
+          $ref: '#/components/schemas/UserDelegatedServices'
 
     UserSocialNetwork:
       type: object
@@ -1401,6 +1389,23 @@ components:
         youtube:
           type: string
           description: youtube link
+
+    UserDelegatedServices:
+      type: object
+      description: >
+        Service delegated by the client to lcdp.
+        TRUE : Client use LCDP service
+        FALSE : Client use its own service
+      properties:
+        transport:
+          description: 'Parcel shipping'
+          type: boolean
+        billing:
+          description: 'Invoice edition'
+          type: boolean
+        payment:
+          description: 'Order payment'
+          type: boolean
 
     PaginatedUsers:
       allOf:
