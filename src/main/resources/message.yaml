@@ -27,7 +27,7 @@ paths:
     get:
       tags:
         - "searchMessage"
-      summary: "Return availables messages"
+      summary: "Get availables messages"
       description: ""
       operationId: "getMessages"
       security:
@@ -44,23 +44,29 @@ paths:
       parameters:
         - in: "query"
           name: "active[eq]"
+          description: "Message active or not"
           schema:
             type: "boolean"
         - in: "query"
           name: "viewed"
+          description: "Message already viewed or not by connected client"
           schema:
             type: "boolean"
         - in: "query"
           name: "orderBy"
+          description: "Sort by"
           schema:
             type: "string"
             enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+            default: "CREATED_AT"
         - in: "query"
           name: "p"
+          description: "Page number"
           schema:
             type: "integer"
         - in: "query"
           name: "pp"
+          description: "Items per page"
           schema:
             type: "integer"
       responses:
@@ -90,7 +96,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MessageCreation"
+              $ref: "#/components/schemas/MessageCreationParameters"
             example:
               title: "message title"
               content: "message à afficher en front"
@@ -101,8 +107,12 @@ paths:
         roles:
           - ADMINISTRATOR
       responses:
-        204:
+        200:
           description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
         403:
           description: "Access denied"
           content:
@@ -110,27 +120,54 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /messages/{id}:
+  /messages/{messageId}:
+    get:
+      tags:
+        - "searchMessage"
+      summary: "Get message details"
+      operationId: "getMessage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/MessageIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
     patch:
       tags:
         - "manageMessage"
-      summary: "Update selected message"
+      summary: "Update partial selected message"
       description: ""
       operationId: "updateMessage"
       parameters:
-        - in: "path"
-          name: "id"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
+        - $ref: '#/components/parameters/MessageIdParameter'
       requestBody:
         description: "Credentials to use in order to create the session"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MessagePartialCreation"
+              $ref: "#/components/schemas/MessagePartialCreationParameters"
             example:
               title: "message title"
               content: "message à afficher en front"
@@ -141,8 +178,12 @@ paths:
         roles:
           - ADMINISTRATOR
       responses:
-        204:
+        200:
           description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
         403:
           description: "Access denied"
           content:
@@ -157,12 +198,7 @@ paths:
       description: ""
       operationId: "deleteMessage"
       parameters:
-        - in: "path"
-          name: "id"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
+        - $ref: '#/components/parameters/MessageIdParameter'
       security:
         - bearerAuth: []
       x-restrict:
@@ -179,13 +215,38 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 
-  /messages/{id}/viewers:
+  /messages/{messageId}/viewers:
+    get:
+      tags:
+        - "searchMessage"
+      summary: "Get message viewers"
+      description: ""
+      operationId: "getMessageViewers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/MessageIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserLink'
+        403:
+          description: "Access denied"
+
     post:
       tags:
         - "manageMessage"
-      summary: "Update message viewed by client or not"
+      summary: "Create message viewed by client or not"
       description: ""
-      operationId: "setClientViewed"
+      operationId: "createMessageViewer"
       security:
         - bearerAuth: []
       x-restrict:
@@ -198,29 +259,39 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "id"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
+        - $ref: '#/components/parameters/MessageIdParameter'
         - in: "query"
           name: "viewed"
           required: true
+          description: "Message viewed or not"
           schema:
             type: "boolean"
       responses:
         204:
           description: "successful operation"
-        403:
-          description: "Access denied"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserLink'
+        403:
+          description: "Access denied"
 
 
 components:
+
+  parameters:
+
+    MessageIdParameter:
+      in: "path"
+      name: "messageId"
+      required: true
+      description: The id of the message concerned by the request
+      schema:
+        type: "integer"
+        format: "int64"
+
   schemas:
 
     PaginatedMessages:
@@ -233,7 +304,7 @@ components:
               items:
                 $ref: "#/components/schemas/Message"
 
-    MessageCreation:
+    MessageCreationParameters:
       type: object
       required:
         - title
@@ -250,7 +321,7 @@ components:
           type: boolean
           description: "Message active or not"
 
-    MessagePartialCreation:
+    MessagePartialCreationParameters:
       type: object
       properties:
         title:
@@ -266,7 +337,7 @@ components:
     Message:
       type: object
       properties:
-        id:
+        messageId:
           type: integer
           format: int64
         title:
@@ -279,9 +350,16 @@ components:
           type: boolean
           description: "Message active or not"
         viewers:
-          type: array
-          items:
-            $ref: '#/components/schemas/UserLink'
+          $ref: '#/components/schemas/MessageViewersLink'
+
+    MessageViewersLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            messageId:
+              type: integer
+              format: int64
 
     UserLink:
       allOf:
