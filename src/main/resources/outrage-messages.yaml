@@ -38,13 +38,16 @@ paths:
       parameters:
         - in: "query"
           name: "active[eq]"
+          description: "Active outrage message or not"
           schema:
             type: "boolean"
         - in: "query"
           name: "orderBy"
+          description: "Sort outrage message by"
           schema:
             type: "string"
             enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+            default: "CREATED_AT:asc"
         - in: "query"
           name: "p"
           schema:
@@ -62,10 +65,6 @@ paths:
                 $ref: "#/components/schemas/PaginatedOutrageMessages"
         403:
           description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
 
 components:
@@ -89,12 +88,15 @@ components:
           description: "Outrage message content"
         active:
           type: boolean
+          description: "Outrage message is active or not"
         createdAt:
           type: string
           format: date
+          description: "Date of creation"
         updatedAt:
           type: string
           format: date
+          description: "Date of update"
 
   securitySchemes:
     bearerAuth:
