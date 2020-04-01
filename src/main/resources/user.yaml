@@ -1170,10 +1170,10 @@ components:
       in: "path"
       name: "documentType"
       required: true
-      description: Type of the document to upload
+      description: Type of the document to upload (GMP = Good Manufacturing Practice)
       schema:
         type: string
-        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV"]
+        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV", "GMP"]
 
     UserIdParameter:
       in: "path"
@@ -1496,6 +1496,11 @@ components:
                "DOCUMENT_DO_NOT_MATCH_ACCOUNT_DATA", "DOCUMENT_FALSIFIED",
                "UNDERAGE_PERSON", "SPECIFIC_CASE"]
         description: "If documentStatus is REFUSED, this field give the cause"
+      documentLapsing:
+        type: string
+        format: date
+        description: "Is filed when document is an perishable document"
+
 
     UserBankAccountLink:
       allOf:
