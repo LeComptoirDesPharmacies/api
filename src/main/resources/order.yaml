@@ -40,7 +40,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
         capabilities:
           - PHARMDESTOCK_READ
       requestBody:
@@ -95,7 +94,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
       parameters:
       - in: path
         name: "metaOrderId"
@@ -149,7 +147,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - LABORATORY
       parameters:
       - in: path
@@ -209,7 +206,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
       parameters:
       - in: path
         name: "orderReference"
@@ -265,7 +261,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - LABORATORY
       parameters:
       - in: path
@@ -313,7 +308,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - LABORATORY
       parameters:
       - in: "query"
@@ -477,7 +471,6 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
       parameters:
       - in: path
         name: orderReference
@@ -521,7 +514,7 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
       parameters:
       - in: path
         name: orderReference
@@ -568,7 +561,7 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
         capabilities:
           - PHARMDESTOCK_READ
       parameters:
@@ -622,7 +615,7 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
       parameters:
       - in: path
         name: orderReference
