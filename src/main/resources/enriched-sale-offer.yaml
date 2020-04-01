@@ -70,6 +70,22 @@ paths:
             type: integer
             format: int64
       - in: "query"
+        name: "st[eq]"
+        description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
+      - in: "query"
+        name: "st[neq]"
+        description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
+      - in: "query"
         name: "q"
         description: "Keyword to search on"
         required: false
@@ -138,9 +154,7 @@ components:
           type: string
           description: "Unique identifier for this enriched sale offer"
         status:
-          type: string
-          enum: ["UNKNOWN", "ENABLED", "WAITING"]
-          description: "Is this sale offer enabled or not"
+          $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
         type:
           type: string
           enum: ["PRODUCT", "PHARMACY"]
