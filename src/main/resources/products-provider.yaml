@@ -14,30 +14,31 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Vidal"
-  description: "The vidal product"
+- name: "searchProductsProviderProducts"
+  description: "Search for products"
 paths:
 
   # Product
   # GET 	/products-providers/vidal/{cip}		getVidalPackage(string cip)
-  /products-providers/vidal/{cip}:
+  /products-providers/{productsProviderId}/products/{cip}:
     get:
       tags:
-        - "Vidal"
+        - "searchProductsProviderProducts"
       summary: "Return product package from vidal"
-      operationId: "getVidalPackage"
+      operationId: "getProductsProviderProduct"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
+        - $ref: '#/components/parameters/ProductsProviderIdParameter'
         - in: path
           name: "cip"
           required: true
@@ -50,7 +51,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Package"
+                $ref: "#/components/schemas/Product"
         403:
           description: "Access denied"
         404:
@@ -63,28 +64,29 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
   # GET 	/products-providers/vidal		getVidalPackages(String query)
-  /products-providers/vidal/products:
+  /products-providers/{productsProviderId}/products:
     get:
       tags:
-      - "Vidal"
+      - "searchProductsProviderProducts"
       summary: "Search list of vidal packages corresponding to the query (CIP or Package name)"
       description: ""
-      operationId: "getVidalPackages"
+      operationId: "getProductsProviderProducts"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
+        - $ref: '#/components/parameters/ProductsProviderIdParameter'
         - in: query
-          name: "query"
-          description: "CIP or Package name"
+          name: "q"
+          description: "Keyword to search on (CIP or Package name)"
           schema:
             type: "string"
       responses:
@@ -93,8 +95,9 @@ paths:
           content:
             application/json:
               schema:
+                type: array
                 items:
-                  $ref: "#/components/schemas/Package"
+                  $ref: "#/components/schemas/Product"
         403:
           description: "Access denied"
         4XX:
@@ -105,13 +108,23 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 components:
+  parameters:
+    ProductsProviderIdParameter:
+      in: "path"
+      name: "productsProviderId"
+      required: true
+      description: Id of the products provider
+      schema:
+        type: string
+        enum: ["vidal"]
+
   schemas:
 
     ########################
     # Entities
     ########################
 
-    Package:
+    Product:
       type: "object"
       properties:
         name:
