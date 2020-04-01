@@ -1,0 +1,43 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+paths:
+
+components:
+  schemas:
+    ThirdParty:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier of this third party
+        isWhiteMark:
+          type: boolean
+          description: True if the website should be displayed as a white mark, False if not
+        isRestrictionsInheritanceOptional:
+          type: boolean
+          description: True if user linked to this third party can bypass restriction inheritance, False if not
+        restrictionsInheritanceSubscriptionText:
+          type: string
+          description: Text to display on user subscription to describe restriction bypass
+        restrictionsInheritanceProfileText:
+          type: string
+          description: Text to display on user profile to describe restriction bypass
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
