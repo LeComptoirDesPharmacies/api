@@ -19,6 +19,7 @@ components:
             * `CODE008` - Invalid Mangopay Mandate
             * `CODE009` - Invalid Object Status
             * `CODE010` - Empty Meta-Order on creation
+            * `CODE011` - Empty User Address
           enum:
             - CODE000
             - CODE001
@@ -31,6 +32,7 @@ components:
             - CODE008
             - CODE009
             - CODE010
+            - CODE011
         message:
           type: string
           description: >
@@ -46,6 +48,7 @@ components:
             * `MESSAGE008` - Invalid Mangopay Mandate
             * `MESSAGE009` - Invalid Object Status
             * `MESSAGE010` - Empty Meta-Order on creation
+            * `MESSAGE011` - Empty User Address
           enum:
             - 'Internal server error'
             - 'Login failed'
@@ -58,6 +61,7 @@ components:
             - 'Invalid Mangopay Mandate'
             - 'Invalid Object Status'
             - 'Empty Meta-Order on creation'
+            - 'Empty User Address'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -70,6 +74,7 @@ components:
             - MESSAGE008
             - MESSAGE009
             - MESSAGE010
+            - MESSAGE011
       required:
         - code
         - message

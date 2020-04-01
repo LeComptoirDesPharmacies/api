@@ -34,11 +34,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
       - in: "query"
         name: "filter"
@@ -94,11 +95,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
       - in: "query"
         name: "filter"
@@ -150,11 +152,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
       - in: "query"
         name: "filter"
@@ -208,11 +211,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: productId
@@ -247,11 +251,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: query
           name: startWith
@@ -311,11 +316,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       requestBody:
         description: "Product to add"
         required: true
@@ -345,6 +351,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
@@ -385,6 +393,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
@@ -450,6 +460,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId

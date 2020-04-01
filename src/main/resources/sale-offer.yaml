@@ -36,7 +36,7 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
       parameters:
       - in: "query"
         name: "lab[eq]"
@@ -190,7 +190,9 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
       parameters:
       - in: "query"
         name: "from"
@@ -240,7 +242,7 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
       parameters:
       - in: path
         name: saleOfferReference
@@ -279,7 +281,7 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
       parameters:
       - in: path
         name: saleOfferReference
@@ -321,7 +323,9 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
       parameters:
       - in: path
         name: saleOfferReference
