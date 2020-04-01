@@ -48,10 +48,11 @@ paths:
           schema:
             type: "boolean"
         - in: "query"
-          name: "viewed"
-          description: "Message already viewed or not by connected client"
+          name: "viewers[contains]"
+          description: "Filter messages seen by user"
           schema:
-            type: "boolean"
+            type: "integer"
+            format: "int64"
         - in: "query"
           name: "orderBy"
           description: "Sort by"
@@ -91,7 +92,7 @@ paths:
       description: ""
       operationId: "createMessage"
       requestBody:
-        description: "Credentials to use in order to create the session"
+        description: "Object to use in order to create the message"
         required: true
         content:
           application/json:
@@ -162,7 +163,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
       requestBody:
-        description: "Credentials to use in order to create the session"
+        description: "Object to use in order to update the message"
         required: true
         content:
           application/json:
@@ -244,7 +245,7 @@ paths:
     post:
       tags:
         - "manageMessage"
-      summary: "Create message viewed by client or not"
+      summary: "Create message viewed by client"
       description: ""
       operationId: "createMessageViewer"
       security:
@@ -261,17 +262,49 @@ paths:
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
         - in: "query"
-          name: "viewed"
+          name: "userId"
           required: true
-          description: "Message viewed or not"
+          description: "User have view the message"
           schema:
-            type: "boolean"
+            type: "integer"
+            format: "int64"
       responses:
         204:
           description: "successful operation"
         403:
           description: "Access denied"
 
+    delete:
+      tags:
+        - "manageMessage"
+      summary: "Delete message viewed by client"
+      description: ""
+      operationId: "deleteMessageViewer"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/MessageIdParameter'
+        - in: "query"
+          name: "userId"
+          required: true
+          description: "User dont have view the message"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
 
 components:
 
