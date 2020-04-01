@@ -79,12 +79,6 @@ paths:
                 $ref: "#/components/schemas/PaginatedMessages"
         403:
           description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: "not message available"
     post:
       tags:
         - "manageMessage"
@@ -116,10 +110,6 @@ paths:
                 $ref: '#/components/schemas/Message'
         403:
           description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /messages/{messageId}:
     get:
@@ -149,10 +139,8 @@ paths:
                 $ref: '#/components/schemas/Message'
         403:
           description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "message not found"
 
     patch:
       tags:
@@ -187,10 +175,8 @@ paths:
                 $ref: '#/components/schemas/Message'
         403:
           description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "message not found"
 
     delete:
       tags:
@@ -210,10 +196,8 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "message not found"
 
 
   /messages/{messageId}/viewers:
@@ -241,6 +225,8 @@ paths:
                   $ref: '#/components/schemas/UserLink'
         403:
           description: "Access denied"
+        404:
+          description: "message not found"
 
     post:
       tags:
@@ -273,6 +259,8 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
+        409:
+          description: "message already viewed"
 
     delete:
       tags:
@@ -305,6 +293,8 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
+        404:
+          description: "message not found"
 
 components:
 
