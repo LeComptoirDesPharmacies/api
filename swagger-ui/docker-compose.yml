@@ -10,6 +10,7 @@ services:
     environment:
       DISPLAY_OPERATION_ID: "true"
       URLS: "[{url: \"http://localhost:8081/api/auth.yaml\", name: \"auth\"},
+              {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
               {url: \"http://localhost:8081/api/content.yaml\", name: \"content\"},
               {url: \"http://localhost:8081/api/enriched-sale-offer.yaml\", name: \"enriched-sale-offer\"},
               {url: \"http://localhost:8081/api/geo.yaml\", name: \"geo\"},
@@ -19,6 +20,7 @@ services:
               {url: \"http://localhost:8081/api/laboratory-store.yaml\", name: \"laboratory-store\"},
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
               {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
+              {url: \"http://localhost:8081/api/mandate.yaml\", name: \"mandate\"},
               {url: \"http://localhost:8081/api/notification.yaml\", name: \"notification\"},
               {url: \"http://localhost:8081/api/outrage-messages.yaml\", name: \"outrage-messages\"},
               {url: \"http://localhost:8081/api/product.yaml\", name: \"product\"},
@@ -26,10 +28,9 @@ services:
               {url: \"http://localhost:8081/api/pub.yaml\", name: \"pub\"},
               {url: \"http://localhost:8081/api/rfx.yaml\", name: \"rfx\"},
               {url: \"http://localhost:8081/api/sale-offer.yaml\", name: \"sale-offer\"},
-              {url: \"http://localhost:8081/api/mandate.yaml\", name: \"mandate\"},
-              {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
-              {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
               {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"},
+              {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
+	      {url: \"http://localhost:8081/api/third-party.yaml\", name: \"third-party\"},
               {url: \"http://localhost:8081/api/ubo.yaml\", name: \"ubo\"},
-              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"},
-              {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"}]"
+	      {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
+              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"}]"

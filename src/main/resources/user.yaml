@@ -144,6 +144,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        404:
+          description: A key reference a non existent object (ex. Third Party)
         409:
           description: User already exists
           content:
@@ -1121,6 +1123,142 @@ paths:
         403:
           description: "Access denied"
 
+  /users/{userId}/thirdParty:
+    put:
+      tags:
+      - manageUser
+      summary: "Link third party to a user"
+      description: |
+        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
+      operationId: "linkUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+      responses:
+        200:
+          description: Third party linked
+        404:
+          description: Third party not found
+
+    get:
+      tags:
+      - searchUser
+      summary: "Get the third party of a user"
+      description: ""
+      operationId: "getUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
+        404:
+          description: Third party not found
+
+  /users/me/thirdParty:
+    put:
+      tags:
+      - manageUser
+      summary: "Link third party to current user"
+      description: |
+        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
+      operationId: "linkCurrentUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+      responses:
+        200:
+          description: Third party linked
+        404:
+          description: Third party not found
+
+    get:
+      tags:
+      - searchUser
+      summary: "Get the third party of current user"
+      description: ""
+      operationId: "getCurrentUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
+        404:
+          description: Third party not found
+
   /users/password:
     post:
       tags:
@@ -1203,6 +1341,10 @@ components:
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
+        cipPharma:
+          type: string
+        thirdParty:
+          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
         - firstname
         - lastname
@@ -1228,6 +1370,9 @@ components:
         phone:
           type: string
           description: Pharmacy phone number
+        cipPharma:
+          type: string
+          description: Pharma CIP
         intercommunityVat:
           type: string
           description: Pharmacy VAT number
@@ -1242,6 +1387,19 @@ components:
           items:
             type: string
             description: other emails
+
+    UserCreationThirdPartyParameters:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the third party of this user
+        inheritRestrictions:
+          type: boolean
+          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
+          default: true
+      required:
+        - id
 
     PasswordResetCreationParameters:
       type: object
@@ -1348,6 +1506,8 @@ components:
           description: Kyc level for this user. User can sell only if it is REGULAR.
         comment:
           type: string
+        thirdParty:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
@@ -1478,13 +1638,20 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
+    UserThirdPartyAssociationParameters:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Id of the third party to link to a user
+
     UserDocument:
      description: "Document of a given user"
      type: object
      properties:
       type:
         type: string
-        description: "Type of the document"
+        description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
         type: string
         enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED"]
