@@ -932,6 +932,28 @@ paths:
         404:
           description: User or Document not found
 
+  /users/forbiddensellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers of user"
+      description: ""
+      operationId: "getUserForbiddenSellers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserForbiddenSellers"
+        403:
+          description: "Access denied"
+
   /users/{userId}/role:
     put:
       tags:
@@ -1516,6 +1538,11 @@ components:
         newPassword:
           description: "User new password"
           type: string
+    UserForbiddenSellers:
+      description: 'List of user forbidden sellers id'
+      type: array
+      items:
+        type: integer
 
   securitySchemes:
     bearerAuth:
