@@ -85,18 +85,18 @@ components:
       properties:
         text:
           type: string
-          description: "Outrage message content"
+          description: Outrage message content
         active:
           type: boolean
-          description: "Outrage message is active or not"
+          description: Outrage message is active or not
         createdAt:
           type: string
-          format: date
-          description: "Date of creation"
-        updatedAt:
+          format: date-time
+          description: Creation date of this message
+        udpatedAt:
           type: string
-          format: date
-          description: "Date of update"
+          format: date-time
+          description: Last update date of this message
 
   securitySchemes:
     bearerAuth:
