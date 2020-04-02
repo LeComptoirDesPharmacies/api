@@ -93,7 +93,7 @@ components:
           type: string
           format: date-time
           description: Creation date of this message
-        udpatedAt:
+        updatedAt:
           type: string
           format: date-time
           description: Last update date of this message
