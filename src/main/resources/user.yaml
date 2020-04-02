@@ -1651,7 +1651,7 @@ components:
      properties:
       type:
         type: string
-        description: "Type of the document"
+        description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
         type: string
         enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED"]
