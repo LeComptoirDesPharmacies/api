@@ -479,7 +479,8 @@ components:
         - type: object
           properties:
             id:
-              type: string
+              type: integer
+              format: int64
               description: "Identifier of the laboratory"
             name:
               type: string

@@ -127,7 +127,7 @@ components:
         tasks:
           $ref: "#/components/schemas/Tasks"
       required:
-        - identifier
+        - id
         - lastSalary
         - tasks
 
