@@ -248,8 +248,8 @@ components:
           description: "Wish ID"
           type: "integer"
           format: "int64"
-        productIdentifier:
-          $ref: '#/components/schemas/ProductIdentifier'
+        product:
+          $ref: '#/components/schemas/ProductLink'
         date:
           description: "Date of the last demand"
           type: "string"
@@ -264,19 +264,21 @@ components:
           items:
             $ref: '#/components/schemas/WishLine'
 
-    ProductIdentifier:
-      type: object
-      properties:
-        name:
-          description: "Product name"
-          type: "string"
-        id:
-          description: "Product Id"
-          type: "integer"
-          format: "int64"
-        barcode:
-          description: "Product bar code"
-          type: "string"
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              description: "Product Id"
+              type: "integer"
+              format: "int64"
+            name:
+              description: "Product name"
+              type: "string"
+            barcode:
+              description: "Product bar code"
+              type: "string"
 
     WishLine:
       type: object

@@ -894,7 +894,7 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            identifier:
+            id:
               type: integer
               format: int64
               description: "Identifier of the product"

@@ -108,7 +108,7 @@ components:
     Servant:
       type: object
       properties:
-        identifier:
+        id:
           type: string
           format: uuid
           description: "Unique identifier for this servant"

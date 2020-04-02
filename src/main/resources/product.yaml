@@ -478,7 +478,7 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            identifier:
+            id:
               type: string
               description: "Identifier of the laboratory"
             name:
