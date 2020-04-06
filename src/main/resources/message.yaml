@@ -48,6 +48,14 @@ paths:
           schema:
             type: "boolean"
         - in: "query"
+          name: "includeId[eq]"
+          description: "Filter messages by ids"
+          schema:
+            type: "array"
+            items:
+              type: "integer"
+              format: "int64"
+        - in: "query"
           name: "viewers[contains]"
           description: "Filter messages seen by user"
           schema:
