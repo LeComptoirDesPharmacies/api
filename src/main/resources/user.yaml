@@ -944,6 +944,13 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
       responses:
         200:
           description: successful operation
