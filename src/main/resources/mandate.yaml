@@ -119,6 +119,7 @@ paths:
       summary: |
         Create mandate challenge for a given client bank account
         The user should be redirect at the url receive in response of this request.
+        Then call createCurrentUserMandate to create user mandate
       tags:
         - manageMandates
       operationId: createMandateChallenge

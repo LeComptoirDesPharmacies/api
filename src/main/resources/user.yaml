@@ -645,7 +645,7 @@ paths:
             schema:
               $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
-        200:
+        201:
           description: Return created bank account
           content:
             application/json:
@@ -688,7 +688,7 @@ paths:
             schema:
               $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
-        200:
+        201:
           description: Return created bank account
           content:
             application/json:
