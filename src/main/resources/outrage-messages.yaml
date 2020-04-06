@@ -1,0 +1,105 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "searchOutrageMessage"
+    description: "List outrages messages"
+paths:
+
+  /outrage-messages:
+    get:
+      tags:
+        - "searchOutrageMessage"
+      summary: "Get outrages messages"
+      operationId: "getOutrageMessages"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "active[eq]"
+          description: "Active outrage message or not"
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "orderBy"
+          description: "Sort outrage message by"
+          schema:
+            type: "string"
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+            default: "CREATED_AT:asc"
+        - in: "query"
+          name: "p"
+          schema:
+            type: "integer"
+        - in: "query"
+          name: "pp"
+          schema:
+            type: "integer"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedOutrageMessages"
+        403:
+          description: "Access denied"
+
+
+components:
+  schemas:
+
+    PaginatedOutrageMessages:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/OutrageMessage"
+
+    OutrageMessage:
+      type: "object"
+      properties:
+        text:
+          type: string
+          description: Outrage message content
+        active:
+          type: boolean
+          description: Outrage message is active or not
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this message
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this message
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
