@@ -117,7 +117,7 @@ paths:
   /mandate-challenges:
     post:
       summary: |
-        Create mandate challenge for a given client
+        Create mandate challenge for a given client bank account
         The user should be redirect at the url receive in response of this request.
       tags:
         - manageMandates
@@ -134,7 +134,7 @@ paths:
           - LITIGATION
       requestBody:
         required: true
-        description: 'Create a mandate challenge for a specific user'
+        description: 'Create a mandate challenge for a specific client bank account'
         content:
           application/json:
             schema:
@@ -170,8 +170,8 @@ components:
     MandateChallengeCreationParameters:
       type: object
       properties:
-        clientId:
-          description: "Id of the user to create the challenge for"
+        mangopayBankAccountId:
+          description: "Mangopay bank account Id to create the challenge for"
           type: integer
           format: int64
       required:

@@ -645,8 +645,12 @@ paths:
             schema:
               $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
-        204:
-          description: successful operation
+        200:
+          description: Return created bank account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBankAccountLink'
         400:
           description: Wrong request parameters
         412:
@@ -684,8 +688,12 @@ paths:
             schema:
               $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
-        204:
-          description: successful operation
+        200:
+          description: Return created bank account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBankAccountLink'
         400:
           description: Wrong request parameters
         412:
