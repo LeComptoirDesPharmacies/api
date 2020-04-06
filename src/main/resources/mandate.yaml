@@ -171,11 +171,10 @@ components:
       type: object
       properties:
         mangopayBankAccountId:
-          description: "Mangopay bank account Id to create the challenge for"
-          type: integer
-          format: int64
+          type: string
+          description: "Mangopay bank account id"
       required:
-        - clientId
+        - mangopayBankAccountId
 
     MandateChallenge:
       allOf:
