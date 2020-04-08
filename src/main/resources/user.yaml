@@ -864,6 +864,36 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Document not found
+    head:
+      tags:
+      - searchUserDocument
+      summary: "Get metadata of document associated to current user"
+      description: ""
+      operationId: "getCurrentUserDocumentMetadata"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        204:
+          description: successful operation
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Document not found
 
   /users/{userId}/documents/{documentType}:
     put:
@@ -918,6 +948,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -933,6 +969,37 @@ paths:
               schema:
                 type: string
                 format: binary
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User or Document not found
+    head:
+      tags:
+      - searchUserDocument
+      summary: "Get metadata of document associated to given user"
+      description: ""
+      operationId: "getUserDocumentMetadata"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        204:
+          description: successful operation
         400:
           description: Invalid ID or document type supplied
           content:
