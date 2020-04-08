@@ -16,10 +16,35 @@ info:
 tags:
 - name: "ManageVariable"
   description: ""
+- name: "SearchVariable"
+  description: ""
 paths:
 
 
   /variables/{name}:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: ""
+      operationId: "getVariable"
+      parameters:
+        - in: path
+          name: name
+          required: true
+          description: Variable name
+          schema:
+            type: string
+            enum: ["BUYER_COMMISSION", "SELLER_COMMISSION", "SUBSCRIPTION_AMOUNT", "VAT1", "VAT2", "VAT3", "VAT4", "NOTIFICATION_EXPIRATION_DAYS", "INVOICE_NUMBER_BY_DAYS", "DELAY_BEFORE_NEXT_INVOICE", "PROBABILITY_INVOICE_ADS_CREATION"]
+      responses:
+        204:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: number
+                format: float
+        403:
+          description: "Access denied"
     put:
       tags:
         - "ManageVariable"
@@ -46,6 +71,29 @@ paths:
           description: "Access denied"
 
   /variables/SHIPPING_FEES/{index}:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: ""
+      operationId: "getShippingFees"
+      parameters:
+        - in: path
+          name: index
+          required: true
+          description: shipping fees array index to get [0,8]
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 8
+      responses:
+        204:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShippingFee'
+        403:
+          description: "Access denied"
     put:
       tags:
         - "ManageVariable"
@@ -82,9 +130,24 @@ paths:
 
 components:
 
+  schemas:
+
     ########################
     # Entities
     ########################
+
+    ShippingFee:
+      type: object
+      properties:
+        threshold:
+          description: threshold value
+          type: number
+          format: float
+        rate:
+          description: rate value
+          type: number
+          format: float
+
 
 
 
