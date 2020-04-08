@@ -1663,7 +1663,7 @@ components:
                "DOCUMENT_DO_NOT_MATCH_ACCOUNT_DATA", "DOCUMENT_FALSIFIED",
                "UNDERAGE_PERSON", "SPECIFIC_CASE"]
         description: "If documentStatus is REFUSED, this field give the cause"
-      documentLapsing:
+      lapsingDate:
         type: string
         format: date
         description: "Is filed when document is an perishable document"
