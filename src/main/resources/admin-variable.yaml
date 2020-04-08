@@ -1,0 +1,95 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "ManageVariable"
+  description: ""
+paths:
+
+
+  /variables/{name}:
+    put:
+      tags:
+        - "ManageVariable"
+      summary: ""
+      operationId: "updateVariable"
+      parameters:
+        - in: path
+          name: name
+          required: true
+          description: Variable name
+          schema:
+            type: string
+            enum: ["BUYER_COMMISSION", "SELLER_COMMISSION", "SUBSCRIPTION_AMOUNT", "VAT1", "VAT2", "VAT3", "VAT4", "NOTIFICATION_EXPIRATION_DAYS", "INVOICE_NUMBER_BY_DAYS", "DELAY_BEFORE_NEXT_INVOICE", "PROBABILITY_INVOICE_ADS_CREATION"]
+        - in: query
+          name: value
+          description: Variable value
+          schema:
+            type: number
+            format: float
+      responses:
+        204:
+          description: "Successed"
+        403:
+          description: "Access denied"
+
+  /variables/SHIPPING_FEES/{index}:
+    put:
+      tags:
+        - "ManageVariable"
+      summary: ""
+      operationId: "updateShippingFees"
+      parameters:
+        - in: path
+          name: index
+          required: true
+          description: shipping fees array index to update [0,8]
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 8
+        - in: query
+          name: threshold
+          description: threshold value
+          schema:
+            type: number
+            format: float
+        - in: query
+          name: rate
+          description: rate value
+          schema:
+            type: number
+            format: float
+      responses:
+        204:
+          description: "Successed"
+        403:
+          description: "Access denied"
+
+
+
+components:
+
+    ########################
+    # Entities
+    ########################
+
+
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
