@@ -79,8 +79,12 @@ paths:
           schema:
             type: number
       responses:
-        204:
+        200:
           description: "Successed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vat'
         403:
           description: "Access denied"
         404:
@@ -149,7 +153,7 @@ paths:
         roles:
           - ADMINISTRATOR
       requestBody:
-        description: "Invoice summary creation parameters"
+        description: "Vat creation parameters"
         required: true
         content:
           application/json:
@@ -161,9 +165,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Vat'
+                $ref: '#/components/schemas/Vat'
         403:
           description: "Access denied"
         400:
@@ -208,9 +210,10 @@ paths:
             application/json:
               schema:
                 type: number
-                format: float
         403:
           description: "Access denied"
+        404:
+          description: "Variable name not found"
     put:
       tags:
         - "ManageVariable"
@@ -234,12 +237,18 @@ paths:
           description: Variable value
           schema:
             type: number
-            format: float
       responses:
         204:
           description: "Successed"
         403:
           description: "Access denied"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 
   /shipping-fees/{shippingFeeId}:
     get:
@@ -296,18 +305,26 @@ paths:
           description: threshold value
           schema:
             type: number
-            format: float
         - in: query
           name: rate
           description: rate value
           schema:
             type: number
-            format: float
       responses:
-        204:
+        200:
           description: "Successed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShippingFee'
         403:
           description: "Access denied"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 
 
