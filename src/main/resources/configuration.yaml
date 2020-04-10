@@ -1,0 +1,364 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:9000/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "ManageVariable"
+  description: ""
+- name: "SearchVariable"
+  description: ""
+paths:
+
+  /vats/vatId:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get a specific VAT value"
+      operationId: "getVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: vatId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+
+    put:
+      tags:
+        - "ManageVariable"
+      summary: "Update specific VAT value"
+      operationId: "updateVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: vatId
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: value
+          required: true
+          schema:
+            type: number
+      responses:
+        204:
+          description: "Successed"
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+
+    delete:
+      tags:
+        - "ManageVariable"
+      summary: "Delete existing Vat"
+      operationId: "deleteVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: vatId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        204:
+          description: "Successed"
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+  /vats:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get all vats"
+      operationId: "getVats"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+    post:
+      tags:
+        - "ManageVariable"
+      summary: "Create new Vat"
+      operationId: "createVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Invoice summary creation parameters"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VatCreationParameters"
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+
+
+  /variables/{variableName}:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get variable value"
+      operationId: "getVariable"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: variableName
+          required: true
+          description: Variable name
+          schema:
+            type: string
+            enum: ["BUYER_COMMISSION", "SELLER_COMMISSION", "SUBSCRIPTION_AMOUNT", "NOTIFICATION_EXPIRATION_DAYS", "INVOICE_NUMBER_BY_DAYS", "DELAY_BEFORE_NEXT_INVOICE", "PROBABILITY_INVOICE_ADS_CREATION"]
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: number
+                format: float
+        403:
+          description: "Access denied"
+    put:
+      tags:
+        - "ManageVariable"
+      summary: "Update variable value"
+      operationId: "updateVariable"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: variableName
+          required: true
+          description: Variable name
+          schema:
+            type: string
+            enum: ["BUYER_COMMISSION", "SELLER_COMMISSION", "SUBSCRIPTION_AMOUNT", "NOTIFICATION_EXPIRATION_DAYS", "INVOICE_NUMBER_BY_DAYS", "DELAY_BEFORE_NEXT_INVOICE", "PROBABILITY_INVOICE_ADS_CREATION"]
+        - in: query
+          name: value
+          description: Variable value
+          schema:
+            type: number
+            format: float
+      responses:
+        204:
+          description: "Successed"
+        403:
+          description: "Access denied"
+
+  /shipping-fees/{shippingFeeId}:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get shippingFee by Id"
+      operationId: "getShippingFee"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: shippingFeeId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        204:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShippingFee'
+        403:
+          description: "Access denied"
+    put:
+      tags:
+        - "ManageVariable"
+      summary: "Update existing shipping fee"
+      operationId: "updateShippingFees"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: shippingFeeId
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: threshold
+          description: threshold value
+          schema:
+            type: number
+            format: float
+        - in: query
+          name: rate
+          description: rate value
+          schema:
+            type: number
+            format: float
+      responses:
+        204:
+          description: "Successed"
+        403:
+          description: "Access denied"
+
+
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    ShippingFee:
+      type: object
+      properties:
+        threshold:
+          description: threshold value
+          type: number
+        rate:
+          description: rate value
+          type: number
+
+    Vat:
+      type: object
+      properties:
+        id:
+          description: "Vat Id"
+          type: integer
+          format: int64
+        machineName:
+          description: "Vat machine name identifier"
+          type: string
+        value:
+          description: "Vat value"
+          type: number
+
+    VatCreationParameters:
+      type: object
+      properties:
+        machineName:
+          description: "Vat machine name identifier"
+          type: string
+        value:
+          description: "Vat value"
+          type: number
+      required:
+        - machineName
+        - value
+
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
