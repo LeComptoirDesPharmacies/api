@@ -419,6 +419,10 @@ components:
     ShippingFee:
       type: object
       properties:
+        id:
+          description: shipping fee id
+          type: integer
+          format: int64
         threshold:
           description: threshold value
           type: number
