@@ -72,6 +72,8 @@ paths:
           description: "Successed"
         403:
           description: "Access denied"
+        404:
+          description: "Variable not found"
         400:
           description: "Bad request"
           content:
@@ -145,6 +147,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Vat'
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
@@ -174,6 +182,7 @@ paths:
           description: "Access denied"
         404:
           description: "Vat not found"
+
   /vats:
     get:
       tags:
@@ -235,6 +244,35 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /shipping-fees:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get all shippingFees"
+      operationId: "getShippingFees"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        204:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/ShippingFee'
+        403:
+          description: "Access denied"
+
   /shipping-fees/{shippingFeeId}:
     get:
       tags:
@@ -268,6 +306,8 @@ paths:
                 $ref: '#/components/schemas/ShippingFee'
         403:
           description: "Access denied"
+        404:
+          description: "ShippingFee not found"
     put:
       tags:
         - "ManageVariable"
@@ -304,6 +344,8 @@ paths:
                 $ref: '#/components/schemas/ShippingFee'
         403:
           description: "Access denied"
+        404:
+          description: "Shipping fee not found"
         400:
           description: "Bad request"
           content:
