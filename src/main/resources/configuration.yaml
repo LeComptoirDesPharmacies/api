@@ -80,7 +80,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 
-  /vats/vatId:
+  /vats/{vatId}:
     get:
       tags:
         - "SearchVariable"
