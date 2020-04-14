@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: "http://localhost:9000/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -289,38 +289,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
-  /jobs/invoice-zip/build:
-    post:
-      tags:
-        - "ManageJob"
-      summary: "Build invoice zip and send it to client by mail"
-      operationId: "createInvoiceZipBuild"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "query"
-          name: "nbProcessed"
-          required: true
-          schema:
-            type: integer
-      responses:
-        204:
-          description: "Success"
-        403:
-          description: "Access denied"
-        400:
-          description: "Bad request"
-
 
   /invoices-summaries:
     post:

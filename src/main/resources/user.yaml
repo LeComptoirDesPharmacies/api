@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -864,6 +864,36 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Document not found
+    head:
+      tags:
+      - searchUserDocument
+      summary: "Get metadata of document associated to current user"
+      description: ""
+      operationId: "getCurrentUserDocumentMetadata"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        204:
+          description: successful operation
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Document not found
 
   /users/{userId}/documents/{documentType}:
     put:
@@ -918,6 +948,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -933,6 +969,37 @@ paths:
               schema:
                 type: string
                 format: binary
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User or Document not found
+    head:
+      tags:
+      - searchUserDocument
+      summary: "Get metadata of document associated to given user"
+      description: ""
+      operationId: "getUserDocumentMetadata"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        204:
+          description: successful operation
         400:
           description: Invalid ID or document type supplied
           content:
@@ -1316,10 +1383,10 @@ components:
       in: "path"
       name: "documentType"
       required: true
-      description: Type of the document to upload
+      description: Type of the document to upload (GMP = Good Manufacturing Practice)
       schema:
         type: string
-        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV"]
+        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV", "GMP"]
 
     UserIdParameter:
       in: "path"
@@ -1671,6 +1738,11 @@ components:
                "DOCUMENT_DO_NOT_MATCH_ACCOUNT_DATA", "DOCUMENT_FALSIFIED",
                "UNDERAGE_PERSON", "SPECIFIC_CASE"]
         description: "If documentStatus is REFUSED, this field give the cause"
+      lapsingDate:
+        type: string
+        format: date
+        description: "Is filed when document is an perishable document"
+
 
     UserBankAccountLink:
       allOf:
