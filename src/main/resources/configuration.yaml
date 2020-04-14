@@ -390,7 +390,7 @@ components:
                NOTIFICATION_FROM,
                META_TAG_KEYWORDS,
                META_TAG_DESCRIPTION,
-               META_TITLE(,
+               META_TITLE,
                EXPIRATION_NOTIFICATION_DELAY,
                NOTIFICATION_MANGOPAY_MAIL,
                SHIPPING_FEES,
