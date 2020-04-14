@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -19,6 +19,36 @@ tags:
 - name: "SearchVariable"
   description: ""
 paths:
+
+  /variables:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get all variables"
+      operationId: "getVariablesValues"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Variable'
+        403:
+          description: "Access denied"
+
 
   /variables/{variableName}:
     get:
@@ -81,6 +111,66 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /vats:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get all vats"
+      operationId: "getVats"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+    post:
+      tags:
+        - "ManageVariable"
+      summary: "Create new Vat"
+      operationId: "createVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Vat creation parameters"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VatCreationParameters"
+      responses:
+        200:
+          description: "Successed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /vats/{vatId}:
     get:
@@ -182,67 +272,6 @@ paths:
           description: "Access denied"
         404:
           description: "Vat not found"
-
-  /vats:
-    get:
-      tags:
-        - "SearchVariable"
-      summary: "Get all vats"
-      operationId: "getVats"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Successed"
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Vat'
-        403:
-          description: "Access denied"
-    post:
-      tags:
-        - "ManageVariable"
-      summary: "Create new Vat"
-      operationId: "createVat"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      requestBody:
-        description: "Vat creation parameters"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/VatCreationParameters"
-      responses:
-        200:
-          description: "Successed"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Vat'
-        403:
-          description: "Access denied"
-        400:
-          description: "Bad request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /shipping-fees:
     get:
@@ -415,6 +444,16 @@ components:
     ########################
     # Entities
     ########################
+
+    Variable:
+      type: object
+      properties:
+        name:
+          description: variable name
+          type: string
+        value:
+          description: variable value
+          type: string
 
     ShippingFee:
       type: object
