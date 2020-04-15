@@ -20,6 +20,7 @@ components:
             * `CODE009` - Invalid Object Status
             * `CODE010` - Empty Meta-Order on creation
             * `CODE011` - Empty User Address
+            * `CODE012` - Empty User Legal Name
           enum:
             - CODE000
             - CODE001
@@ -33,6 +34,7 @@ components:
             - CODE009
             - CODE010
             - CODE011
+            - CODE012
         message:
           type: string
           description: >
@@ -49,6 +51,7 @@ components:
             * `MESSAGE009` - Invalid Object Status
             * `MESSAGE010` - Empty Meta-Order on creation
             * `MESSAGE011` - Empty User Address
+            * `MESSAGE012` - Empty User Legal Name
           enum:
             - 'Internal server error'
             - 'Login failed'
@@ -62,6 +65,7 @@ components:
             - 'Invalid Object Status'
             - 'Empty Meta-Order on creation'
             - 'Empty User Address'
+            - 'Empty User Legal Name'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -75,6 +79,7 @@ components:
             - MESSAGE009
             - MESSAGE010
             - MESSAGE011
+            - MESSAGE012
       required:
         - code
         - message

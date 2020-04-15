@@ -625,7 +625,8 @@ paths:
           A user can only have one bank account at a time.
           Creating bank account on user that already have a bank account will replace the previous one.
         Preconditions :
-          - User profile pharmacyAddress is completed
+          - User profile 'pharmacyAddress' is completed
+          - User profile legal name ('firstname', 'lastname' and 'pharmacyName') is completed
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []
@@ -656,7 +657,8 @@ paths:
         412:
           description: |
             Precondition failed with values :
-             - CODE_011
+             - CODE011
+             - CODE012
           content:
             application/json:
               schema:
