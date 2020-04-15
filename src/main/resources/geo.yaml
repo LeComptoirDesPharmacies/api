@@ -22,8 +22,8 @@ paths:
     get:
       tags:
         - "SearchCountry"
-      summary: "Search countries by name"
-      operationId: "searchCountryByName"
+      summary: "Search countries"
+      operationId: "getCountries"
       security:
         - bearerAuth: []
       x-restrict:
