@@ -64,7 +64,7 @@ paths:
               type: "integer"
               format: "int64"
         - in: "query"
-          name: "viewers[nc]"
+          name: "viewers[nco]"
           description: "Filter messages not seen by user"
           schema:
             type: "array"
