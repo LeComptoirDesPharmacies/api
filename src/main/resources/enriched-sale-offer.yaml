@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -75,10 +75,9 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
       parameters:
       - in: "query"
-        name: "sldate"
+        name: "ldate[gte]"
         description: "Retrieve sale offers from this lapsing date (RFC 3339, section 5.6)"
         required: false
         schema:
@@ -111,6 +110,22 @@ paths:
           items:
             type: integer
             format: int64
+      - in: "query"
+        name: "st[eq]"
+        description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
+      - in: "query"
+        name: "st[neq]"
+        description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
       - in: "query"
         name: "q"
         description: "Keyword to search on"
@@ -180,9 +195,7 @@ components:
           type: string
           description: "Unique identifier for this enriched sale offer"
         status:
-          type: string
-          enum: ["UNKNOWN", "ENABLED", "WAITING"]
-          description: "Is this sale offer enabled or not"
+          $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
         type:
           type: string
           enum: ["PRODUCT", "PHARMACY"]

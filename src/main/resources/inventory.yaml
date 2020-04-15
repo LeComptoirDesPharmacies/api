@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: "http://localhost:9000/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -24,181 +24,185 @@ tags:
   description: "Manage auto update products for user"
 
 paths:
+  /in-stock-products:
+    get:
+      tags:
+      - "List Inventory"
+      summary: "Request all product in stock"
+      description: ""
+      operationId: "getInStockProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
+      parameters:
+      - in: "query"
+        name: "filter"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "number"
+        description: "Number of products"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 50.0
+          minimum: 1.0
+          format: "int64"
+      - in: "query"
+        name: "page"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/InStockProduct"
+        400:
+          description: "Invalid ID supplied"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        405:
+          description: "Product not found"
+  /overstock-products:
+    get:
+      tags:
+      - "List Inventory"
+      summary: "Request all product in overstock"
+      description: ""
+      operationId: "getOverstockProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
+      parameters:
+      - in: "query"
+        name: "filter"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "number"
+        description: "Number of products"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 50.0
+          minimum: 1.0
+          format: "int64"
+      - in: "query"
+        name: "page"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/OverstockProduct"
+        400:
+          description: "Invalid ID supplied"
+        403:
+          description: "Access denied"
+        405:
+          description: "Product not found"
+  /unsold-products:
+    get:
+      tags:
+      - "List Inventory"
+      summary: "Request all product unsold"
+      description: ""
+      operationId: "getUnsoldProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
+      parameters:
+      - in: "query"
+        name: "filter"
+        required: false
+        schema:
+          type: "string"
+      - in: "query"
+        name: "number"
+        description: "Number of products"
+        required: false
+        schema:
+          type: "integer"
+          maximum: 50.0
+          minimum: 1.0
+          format: "int64"
+      - in: "query"
+        name: "page"
+        description: "Page number to search for"
+        required: false
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/UnsoldProduct"
+        400:
+          description: "Invalid ID supplied"
+        403:
+          description: "Access denied"
+        405:
+          description: "Product not found"
 
-#  /in-stock-products:
-#    get:
-#      tags:
-#      - "ListInventory"
-#      summary: "Request all product in stock"
-#      description: ""
-#      operationId: "getInStockProducts"
-#      security:
-#        - bearerAuth: []
-#      x-restrict:
-#        roles:
-#          - ADMINISTRATOR
-#          - SELLER_BUYER
-#          - BUYER
-#          - TEST
-#          - HOLLIDAYS
-#          - UNPAID
-#          - LITIGATION
-#      parameters:
-#      - in: "query"
-#        name: "filter"
-#        required: false
-#        schema:
-#          type: "string"
-#      - in: "query"
-#        name: "number"
-#        description: "Number of products"
-#        required: false
-#        schema:
-#          type: "integer"
-#          maximum: 50.0
-#          minimum: 1.0
-#          format: "int64"
-#      - in: "query"
-#        name: "page"
-#        description: "Page number to search for"
-#        required: false
-#        schema:
-#          type: "integer"
-#          format: "int64"
-#          minimum: 0
-#      responses:
-#        200:
-#          description: "successful operation"
-#          content:
-#            application/json:
-#              schema:
-#                type: "array"
-#                items:
-#                  $ref: "#/components/schemas/InStockProduct"
-#        400:
-#          description: "Invalid ID supplied"
-#        403:
-#          description: "Access denied"
-#          content:
-#            application/json:
-#              schema:
-#                $ref: "common.yaml#/components/schemas/RestError"
-#        405:
-#          description: "Product not found"
-#  /overstock-products:
-#    get:
-#      tags:
-#      - "ListInventory"
-#      summary: "Request all product in overstock"
-#      description: ""
-#      operationId: "getOverstockProducts"
-#      security:
-#        - bearerAuth: []
-#      x-restrict:
-#        roles:
-#          - ADMINISTRATOR
-#          - SELLER_BUYER
-#          - BUYER
-#          - TEST
-#          - HOLLIDAYS
-#          - UNPAID
-#          - LITIGATION
-#      parameters:
-#      - in: "query"
-#        name: "filter"
-#        required: false
-#        schema:
-#          type: "string"
-#      - in: "query"
-#        name: "number"
-#        description: "Number of products"
-#        required: false
-#        schema:
-#          type: "integer"
-#          maximum: 50.0
-#          minimum: 1.0
-#          format: "int64"
-#      - in: "query"
-#        name: "page"
-#        description: "Page number to search for"
-#        required: false
-#        schema:
-#          type: "integer"
-#          format: "int64"
-#          minimum: 0
-#      responses:
-#        200:
-#          description: "successful operation"
-#          content:
-#            application/json:
-#              schema:
-#                type: "array"
-#                items:
-#                  $ref: "#/components/schemas/OverstockProduct"
-#        400:
-#          description: "Invalid ID supplied"
-#        403:
-#          description: "Access denied"
-#        405:
-#          description: "Product not found"
-#  /unsold-products:
-#    get:
-#      tags:
-#      - "ListInventory"
-#      summary: "Request all product unsold"
-#      description: ""
-#      operationId: "getUnsoldProducts"
-#      security:
-#        - bearerAuth: []
-#      x-restrict:
-#        roles:
-#          - ADMINISTRATOR
-#          - SELLER_BUYER
-#          - BUYER
-#          - TEST
-#          - HOLLIDAYS
-#          - UNPAID
-#          - LITIGATION
-#      parameters:
-#      - in: "query"
-#        name: "filter"
-#        required: false
-#        schema:
-#          type: "string"
-#      - in: "query"
-#        name: "number"
-#        description: "Number of products"
-#        required: false
-#        schema:
-#          type: "integer"
-#          maximum: 50.0
-#          minimum: 1.0
-#          format: "int64"
-#      - in: "query"
-#        name: "page"
-#        description: "Page number to search for"
-#        required: false
-#        schema:
-#          type: "integer"
-#          format: "int64"
-#          minimum: 0
-#      responses:
-#        200:
-#          description: "successful operation"
-#          content:
-#            application/json:
-#              schema:
-#                type: "array"
-#                items:
-#                  $ref: "#/components/schemas/UnsoldProduct"
-#        400:
-#          description: "Invalid ID supplied"
-#        403:
-#          description: "Access denied"
-#        405:
-#          description: "Product not found"
-
-  /inventories/me/auto-updates/products/{productId}:
+  # AutoUpdate:
+  # PUT /auto-updates/me/products/{idProduct} Enabled
+  /auto-updates/me/products/{productId}:
     put:
       tags:
         - "ManageAutoUpdate"
@@ -210,11 +214,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: productId
@@ -249,11 +254,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: query
           name: startWith
@@ -300,6 +306,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+
     put:
       tags:
         - "ManageAutoUpdate"
@@ -311,11 +318,12 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - TEST
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       requestBody:
         description: "Product to add"
         required: true
@@ -344,6 +352,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
@@ -384,6 +394,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
@@ -437,6 +449,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+
     put:
       tags:
         - "ManageAutoUpdate"
@@ -447,6 +460,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId

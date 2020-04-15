@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of Magic basket"
   version: "1.0.0"
@@ -23,8 +23,17 @@ paths:
         - "create"
       summary: "Create magic ad basket"
       description: ""
-#      security:
-#        - bearerAuth: []
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORYs
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       requestBody:
         description: "Needs of the clients"
         required: true
@@ -52,6 +61,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/MagicAdBus"
+        403:
+          description: "Access denied"
 
 components:
   schemas:
