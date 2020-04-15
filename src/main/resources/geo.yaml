@@ -37,9 +37,10 @@ paths:
       parameters:
         - in: query
           required: true
-          name: "name[ilike]"
+          name: "name[ili]"
           schema:
             type: "string"
+            description: "Check if country name 'ilike' this value"
       responses:
         200:
           description: "Countries found"
