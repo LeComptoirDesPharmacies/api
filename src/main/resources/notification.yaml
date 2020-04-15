@@ -132,7 +132,7 @@ paths:
           items:
             $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "res[contains]"
+        name: "res[co]"
         description: "Filter on recipients in this value"
         required: false
         schema:
@@ -214,7 +214,7 @@ paths:
           items:
             $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "res[contains]"
+        name: "res[co]"
         description: "Filter on recipients in this value"
         required: false
         schema:
