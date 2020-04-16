@@ -14,8 +14,8 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "AdvicesResume"
-  description: "Get advices resume"
+- name: "AdvicesStatistics"
+  description: "Get advices statistics"
 - name: "ListInventory"
   description: "Show inventory with different criteria"
 - name: "ManageInventory"
@@ -27,7 +27,7 @@ paths:
   /in-stock-products:
     get:
       tags:
-      - "List Inventory"
+      - "ListInventory"
       summary: "Request all product in stock"
       description: ""
       operationId: "getInStockProducts"
@@ -74,7 +74,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/InStockProduct"
+                  $ref: "#/components/schemas/InStockProductLink"
         400:
           description: "Invalid ID supplied"
         403:
@@ -88,7 +88,7 @@ paths:
   /overstock-products:
     get:
       tags:
-      - "List Inventory"
+      - "ListInventory"
       summary: "Request all product in overstock"
       description: ""
       operationId: "getOverstockProducts"
@@ -135,7 +135,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/OverstockProduct"
+                  $ref: "#/components/schemas/OverstockProductLink"
         400:
           description: "Invalid ID supplied"
         403:
@@ -145,7 +145,7 @@ paths:
   /unsold-products:
     get:
       tags:
-      - "List Inventory"
+      - "ListInventory"
       summary: "Request all product unsold"
       description: ""
       operationId: "getUnsoldProducts"
@@ -192,7 +192,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/UnsoldProduct"
+                  $ref: "#/components/schemas/UnsoldProductLink"
         400:
           description: "Invalid ID supplied"
         403:
@@ -200,49 +200,7 @@ paths:
         405:
           description: "Product not found"
 
-  # AutoUpdate:
-  # PUT /auto-updates/me/products/{idProduct} Enabled
-  /auto-updates/me/products/{productId}:
-    put:
-      tags:
-        - "ManageAutoUpdate"
-      summary: "Allows user to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForCurrentUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-        - in: path
-          name: productId
-          description: "Product's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: enabled
-          required: true
-          description: "Enable auto-update if true, Disable auto-update if false"
-          schema:
-            type: "boolean"
-      responses:
-        200:
-          description: "successful operation"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
-  /inventories/me/auto-updates:
+  /inventories/me/active-products:
     get:
       tags:
         - "ListInventory"
@@ -297,7 +255,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedAutoUpdateProduct"
+                $ref: "#/components/schemas/PaginatedActiveProducts"
         400:
           description: "Bad Request"
           content:
@@ -306,8 +264,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
-    put:
+    patch:
       tags:
         - "ManageAutoUpdate"
       summary: "Allows user to enable / disable automatic update on products"
@@ -324,15 +281,20 @@ paths:
           - LITIGATION
         capabilities:
           - PHARMAIDE_READ
+      parameters:
+        - in: query
+          name: productId
+          description: "Product's ID"
+          schema:
+            type: "integer"
+            format: "int64"
       requestBody:
         description: "Product to add"
         required: true
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: "#/components/schemas/AutoUpdateParameters"
+              $ref: "#/components/schemas/InventoryActiveProductUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -341,49 +303,7 @@ paths:
         404:
           description: "No product found"
 
-  /inventories/{userId}/auto-updates/products/{productId}:
-    put:
-      tags:
-        - "ManageAutoUpdate"
-      summary: "Allows admin to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForSpecificUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-        - in: path
-          name: userId
-          description: "User's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: path
-          name: productId
-          description: "Product's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: enabled
-          required: true
-          description: "Enable auto-update if true, Disable auto-update if false"
-          schema:
-            type: "boolean"
-      responses:
-        200:
-          description: "successful operation"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
-  /inventories/{userId}/auto-updates:
+  /inventories/{userId}/active-products:
     get:
       tags:
         - "ListInventory"
@@ -440,7 +360,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedAutoUpdateProduct"
+                $ref: "#/components/schemas/PaginatedActiveProducts"
         400:
           description: "Bad Request"
           content:
@@ -449,8 +369,7 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
-    put:
+    patch:
       tags:
         - "ManageAutoUpdate"
       summary: "Allows admin to enable / disable automatic update on products"
@@ -470,15 +389,19 @@ paths:
           schema:
             type: "integer"
             format: "int64"
+        - in: query
+          name: productId
+          description: "Product's ID"
+          schema:
+            type: "integer"
+            format: "int64"
       requestBody:
         description: "Product to add"
         required: true
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: "#/components/schemas/AutoUpdateParameters"
+              $ref: "#/components/schemas/InventoryActiveProductUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -487,7 +410,7 @@ paths:
         404:
           description: "No product found"
 
-  /inventories/me/destock-advices:
+  /inventories/me/overstock-products:
     get:
       tags:
         - "ListInventory"
@@ -544,7 +467,46 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedDestockAdvice"
+                $ref: "#/components/schemas/PaginatedOverstockProducts"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    put:
+      tags:
+        - "ManageInventory"
+      summary: "Add product to black list"
+      operationId: "addProductToBlackListForCurrentUser"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "productId"
+          schema:
+            type: "integer"
+            format: "int64"
+      requestBody:
+        description: "Product to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryOverstockProductUpdateParameters"
+      responses:
+        204:
+          description: "Product added to black list"
         400:
           description: "Bad Request"
           content:
@@ -554,7 +516,7 @@ paths:
         403:
           description: "Access denied"
 
-  /inventories/{userId}/destock-advices:
+  /inventories/{userId}/overstock-products:
     get:
       tags:
         - "ListInventory"
@@ -612,7 +574,52 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedDestockAdvice"
+                $ref: "#/components/schemas/PaginatedOverstockProducts"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    put:
+      tags:
+        - "ManageInventory"
+      summary: "Add product to black list"
+      operationId: "addProductToBlackList"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "productId"
+          schema:
+            type: "integer"
+            format: "int64"
+      requestBody:
+        description: "Product to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryOverstockProductUpdateParameters"
+      responses:
+        204:
+          description: "Product added to black list"
         400:
           description: "Bad Request"
           content:
@@ -622,7 +629,7 @@ paths:
         403:
           description: "Access denied"
 
-  /inventories/me/need-assistance-products:
+  /inventories/me/misaligned-products:
     get:
       tags:
         - "ListInventory"
@@ -670,7 +677,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedNeedAssistanceProduct'
+                $ref: '#/components/schemas/PaginatedMisalignedProducts'
         400:
           description: "Bad Request"
           content:
@@ -680,7 +687,7 @@ paths:
         403:
           description: "Access denied"
 
-  /inventories/{userId}/need-assistance-products:
+  /inventories/{userId}/misaligned-products:
     get:
       tags:
         - "ListInventory"
@@ -729,7 +736,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedNeedAssistanceProduct'
+                $ref: '#/components/schemas/PaginatedMisalignedProducts'
         400:
           description: "Bad Request"
           content:
@@ -739,209 +746,12 @@ paths:
         403:
           description: "Access denied"
 
-  /inventories/{userId}/blacklist/{productId}:
-    put:
-      tags:
-        - "ManageInventory"
-      summary: "Add product to black list"
-      operationId: "addProductToBlackList"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: "path"
-          name: "productId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        204:
-          description: "Product added to black list"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-    delete:
-      tags:
-        - "ManageInventory"
-      summary: "Remove product from black list"
-      operationId: "removeProductFromBlackList"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: "path"
-          name: "productId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        204:
-          description: "Product removed from black list"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /advices/{userId}/auto-update:
+  /inventories/{userId}/statistics:
     get:
       tags:
-        - "AdvicesResume"
-      summary: "Get advice auto-update"
-      operationId: "getAutoUpdateInfos"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AdviceAutoUpdate'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /advices/{userId}/need-assistance:
-    get:
-      tags:
-        - "AdvicesResume"
-      summary: "Get advice need assistance"
-      operationId: "getNeedAssistanceInfos"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AdviceNeedAssistance'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /advices/{userId}/should-destock:
-    get:
-      tags:
-        - "AdvicesResume"
-      summary: "Get advice should destock"
-      operationId: "getShouldDestockInfos"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AdviceShouldDestock'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-  /advices/{userId}:
-    get:
-      tags:
-        - "AdvicesResume"
-      summary: "Get advices resume"
-      operationId: "getAdvicesResume"
+        - "AdvicesStatistics"
+      summary: "Get advices statistics"
+      operationId: "getAdvicesStatistics"
       security:
         - bearerAuth: []
       x-restrict:
@@ -965,7 +775,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AdvicesResume'
+                $ref: '#/components/schemas/InventoryStatistics'
         400:
           description: "Bad Request"
           content:
@@ -979,7 +789,7 @@ paths:
 components:
   schemas:
 
-    PaginatedAutoUpdateProduct:
+    PaginatedActiveProducts:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -987,9 +797,9 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/AutoUpdateProduct"
+                $ref: "#/components/schemas/ActiveProduct"
 
-    PaginatedDestockAdvice:
+    PaginatedOverstockProducts:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -997,9 +807,9 @@ components:
             records:
               type: array
               items:
-                $ref: '#/components/schemas/DestockAdvice'
+                $ref: '#/components/schemas/OverstockProduct'
 
-    PaginatedNeedAssistanceProduct:
+    PaginatedMisalignedProducts:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -1007,33 +817,21 @@ components:
             records:
               type: "array"
               items:
-                $ref: '#/components/schemas/NeedAssistanceProduct'
+                $ref: '#/components/schemas/MisalignedProducts'
 
-    AutoUpdateProduct:
+    InventoryActiveProductUpdateParameters:
       type: "object"
       properties:
-        productId:
-          type: "integer"
-          format: "int64"
-          description: ""
-        adsNumber:
-          type: "integer"
-          description: ""
-        totalQuantity:
-          type: "integer"
-        hasAutoUpdate:
+        synchronized:
           type: "boolean"
+          description: "Product synchronization is enabled or not"
 
-    AutoUpdateParameters:
+    InventoryOverstockProductUpdateParameters:
       type: "object"
       properties:
-        productId:
-          type: "integer"
-          format: "int64"
-          description: "Product's ID"
-        enabled:
+        blacklisted :
           type: "boolean"
-          description: "Product auto-update is enabled or not"
+          description: "Product need to be blacklisted or not"
 
     ProductOffisante:
       type: "object"
@@ -1074,7 +872,22 @@ components:
       discriminator:
         propertyName: product_type
 
-    DestockAdvice:
+    ActiveProduct:
+      type: "object"
+      properties:
+        productId:
+          type: "integer"
+          format: "int64"
+          description: ""
+        adsNumber:
+          type: "integer"
+          description: ""
+        totalQuantity:
+          type: "integer"
+        synchronized:
+          type: "boolean"
+
+    OverstockProduct:
       type: object
       properties:
         productLink:
@@ -1086,8 +899,10 @@ components:
           type: "integer"
         shoudDestockStock:
           type: "integer"
+        blacklisted:
+          type: "boolean"
 
-    NeedAssistanceProduct:
+    MisalignedProducts:
       type: "object"
       properties:
         productLink:
@@ -1099,34 +914,34 @@ components:
         pharmacyStock:
           type: "integer"
 
-    AdvicesResume:
+    InventoryStatistics:
       type: object
       properties:
-        adviceAutoUpdate:
-          $ref: '#/components/schemas/AdviceAutoUpdate'
-        adviceNeedAssistance:
-          $ref: '#/components/schemas/AdviceNeedAssistance'
-        adviceShouldDestock:
-          $ref: '#/components/schemas/AdviceShouldDestock'
-
-    AdviceAutoUpdate:
-      type: "object"
-      properties:
         activeProducts:
-          type: integer
-        autoUpdatedProducts:
-          type: integer
+          $ref: '#/components/schemas/InventoryStatisticsActiveProducts'
+        misalignedProducts:
+          $ref: '#/components/schemas/InventoryStatisticsMisalignedProducts'
+        overstockProducts:
+          $ref: '#/components/schemas/InventoryStatisticsOverstockProducts'
 
-    AdviceNeedAssistance:
+    InventoryStatisticsActiveProducts:
       type: "object"
       properties:
-        needAssistAds:
+        totalActive:
+          type: integer
+        totalSynchronized:
           type: integer
 
-    AdviceShouldDestock:
+    InventoryStatisticsMisalignedProducts:
       type: "object"
       properties:
-        destockAmount:
+        totalMisalignedAds:
+          type: integer
+
+    InventoryStatisticsOverstockProducts:
+      type: "object"
+      properties:
+        opportunity:
           type: string
 
     ProductLink:
@@ -1141,7 +956,7 @@ components:
               type: string
               description: "Name of the product"
 
-    InStockProduct:
+    InStockProductLink:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: "object"
@@ -1152,7 +967,7 @@ components:
             productType:
               type: "string"
 
-    OverstockProduct:
+    OverstockProductLink:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: "object"
@@ -1160,7 +975,7 @@ components:
             forecast:
               type: "integer"
 
-    UnsoldProduct:
+    UnsoldProductLink:
       allOf:
         - $ref: '#/components/schemas/ProductOffisante'
         - type: "object"
