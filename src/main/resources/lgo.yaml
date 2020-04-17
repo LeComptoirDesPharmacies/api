@@ -36,7 +36,7 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "softName[sw]"
+          name: "name[sw]"
           required: true
           schema:
             type: "string"
@@ -76,7 +76,7 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "groupName[sw]"
+          name: "name[sw]"
           required: true
           schema:
             type: "string"
@@ -132,45 +132,6 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacy/informations:
-    get:
-      tags:
-        - "Search LGO"
-      summary: "Get pharmacy information"
-      operationId: "searchPharmacyInformation"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "query"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PharmacyInformation"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
 components:
 
   schemas:
@@ -183,7 +144,7 @@ components:
       type: object
       properties:
         id:
-          description: Software's ID
+          description: Software's ID (is the machineName)
           type: integer
           format: int64
         name:
@@ -194,7 +155,7 @@ components:
       type: object
       properties:
         id:
-          description: Group's ID
+          description: Group's ID (is the machineName)
           type: integer
           format: int64
         name:
@@ -205,31 +166,12 @@ components:
       type: object
       properties:
         id:
-          description: Location's ID
+          description: Location's ID (is the machineName)
           type: integer
           format: int64
         name:
           description: Location's name
           type: string
-
-    PharmacyInformation:
-      type: object
-      properties:
-        clientId:
-          type: integer
-          format: int64
-        cip:
-          type: string
-        finess:
-          type: string
-        software:
-          type: string
-        locationType:
-          type: string
-        group:
-          type: string
-        hasOffisante:
-          type: boolean
 
   securitySchemes:
     bearerAuth:

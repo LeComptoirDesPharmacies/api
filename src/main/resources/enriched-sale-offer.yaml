@@ -18,46 +18,6 @@ tags:
   description: "Search Enriched Sale Offers"
 paths:
 
-  /enriched-sale-offers/{reference}:
-    get:
-      tags:
-        - "searchEnrichedSaleOffer"
-      summary: "Get enriched sale offer from reference"
-      operationId: "getEnrichedSaleOffer"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - in: "path"
-          name: "reference"
-          required: true
-          schema:
-            type: "string"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/EnrichedSaleOffer"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-
-
   /enriched-sale-offers:
     get:
       tags:

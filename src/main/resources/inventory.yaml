@@ -929,26 +929,33 @@ components:
       properties:
         totalActive:
           type: integer
+          description: Nombre de produits pour lesquelles des annonces du client sont actives.
         totalSynchronized:
           type: integer
+          description: Nombre de produit pour lesquels la mise à jour automatique est activée
 
     InventoryStatisticsMisalignedProducts:
       type: "object"
       properties:
         totalMisalignedAds:
           type: integer
+          description: Nombre de produit qui requiert une décision utilisateur
 
     InventoryStatisticsOverstockProducts:
       type: "object"
       properties:
         opportunity:
           type: string
+          description: Capacité totale potentiel de destockage
 
     ProductLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
+            id:
+              type: integer
+              format: int64
             barcode:
               type: string
               description: "Identifier of the product"
