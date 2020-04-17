@@ -20,7 +20,108 @@ tags:
     description: ""
 paths:
 
-  /subscriptions/{userId}:
+  /subscriptions/plans:
+    get:
+      tags:
+        - "SearchSubscriptionMetadata"
+      summary: "Get subscription plan"
+      operationId: "getSubscriptionPlan"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["POSITION:asc", "POSITION:desc"]
+            default: "POSITION:asc"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubscriptionPlan'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /subscriptions:
+    get:
+      tags:
+        - "SearchSubscriptionMetadata"
+      summary: "Get subscription"
+      operationId: "getUserSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["POSITION:asc", "POSITION:desc"]
+            default: "POSITION:asc"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of user per page"
+          required: true
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
     post:
       tags:
         - "ManageSubscriptionPlan"
@@ -36,25 +137,17 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: "query"
-          name: "planId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: "query"
-          name: "isTestPlan"
-          required: true
-          schema:
-            type: "boolean"
-            default: false
+      requestBody:
+        description: "User has seen the message"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionCreationParameters'
+            example:
+              subscriberId: 113
+              planId: "BLUE"
+              isTestPlan: true
       responses:
         200:
           description: "Success"
@@ -70,48 +163,34 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        409:
+          description: "Trial already used"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
-    get:
-      tags:
-        - "SearchSubscriptionMetadata"
-      summary: "Get current user subscription"
-      operationId: "getCurrentUserSubscription"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "Success"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Subscription'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
 
 components:
 
   schemas:
+
+    SubscriptionCreationParameters:
+      type: object
+      required:
+        - subscriberId
+        - planId
+        - isTrial
+      properties:
+        subscriberId:
+          type: "integer"
+          format: "int64"
+        planId:
+          type: "integer"
+          format: "int64"
+        isTrial:
+          type: "boolean"
+          default: false
 
     ########################
     # Entities
@@ -120,39 +199,48 @@ components:
     SubscriptionPlan:
       type: object
       properties:
-        machineName:
-          type: "string"
-        readableName:
-          type: "string"
+        id:
+          type: string
+          description: "Is the machine name of the subscription plan ie: BLUE, ORANGE, RED"
+        name:
+          type: string
         description:
-          type: "string"
-        defaultPrice:
-          type: "number"
+          type: string
+        price:
+          type: number
         features:
           type: array
           items:
             $ref: '#/components/schemas/SubscriptionPlanFeature'
         active:
           type: boolean
+        position:
+          type: integer
 
     SubscriptionPlanFeature:
       type: object
       properties:
-        name:
+        id:
           type: string
-        readableName:
+          description: "Is the machine name "
+        name:
           type: string
         description:
           type: string
+        position:
+          type: integer
 
 
     Subscription:
       type: object
       properties:
+        id:
+          type: "integer"
+          format: "int64"
         user:
-          $ref: "#/components/schemas/UserLink"
+          $ref: "#/components/schemas/SubscriberLink"
         plan:
-          $ref: '#/components/schemas/SubscriptionPlan'
+          $ref: '#/components/schemas/SubscriptionPlanLink'
         billingPrice:
           type: "number"
         validFrom:
@@ -164,20 +252,31 @@ components:
         nextBillingDate:
           type: "string"
           format: "date"
-        test:
+        isTrial:
           type: "boolean"
-          description: "Subscribe to a subscription test"
+          description: "True if this subscription is a trial, False if not"
 
-    UserLink:
-      description: "User link"
+    SubscriberLink:
+      description: "Subscriber link"
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            userId:
+            id:
               type: integer
               format: int64
               description: "User id"
+
+    SubscriptionPlanLink:
+      description: "Subscription plan link"
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Plan id"
 
   securitySchemes:
     bearerAuth:
