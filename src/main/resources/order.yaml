@@ -410,8 +410,8 @@ paths:
         schema:
           type: boolean
       - in: "query"
-        name: "ref[like]"
-        description: "Filter on reference to include in the search"
+        name: "ref[li]"
+        description: "Filter on reference 'like' this value"
         required: false
         schema:
           type: string

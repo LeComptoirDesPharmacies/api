@@ -392,6 +392,8 @@ components:
           type: "string"
         name:
           type: "string"
+        dci:
+          type: "string"
         unitWeight:
           type: "number"
         unitPrice:
