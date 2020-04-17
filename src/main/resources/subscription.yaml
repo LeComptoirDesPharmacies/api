@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -20,12 +20,53 @@ tags:
     description: ""
 paths:
 
-  /subscriptions/plans:
+  /subscriptions/{planName}:
     get:
       tags:
         - "SearchSubscriptionMetadata"
       summary: "Get subscription plan"
       operationId: "getSubscriptionPlan"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "planName"
+          required: true
+          description: "Name of the plan (BLUE, ORANGE, RED)"
+          schema:
+            type: string
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlan'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Plan not found"
+
+  /subscriptions/plans:
+    get:
+      tags:
+        - "SearchSubscriptionMetadata"
+      summary: "Get subscription plans"
+      operationId: "getSubscriptionPlans"
       security:
         - bearerAuth: []
       x-restrict:
@@ -66,8 +107,8 @@ paths:
     get:
       tags:
         - "SearchSubscriptionMetadata"
-      summary: "Get subscription"
-      operationId: "getUserSubscription"
+      summary: "Get user subscriptions"
+      operationId: "getUserSubscriptions"
       security:
         - bearerAuth: []
       x-restrict:
@@ -112,7 +153,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Subscription'
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/Subscription'
         400:
           description: "Bad Request"
           content:
@@ -227,8 +270,6 @@ components:
           type: string
         description:
           type: string
-        position:
-          type: integer
 
 
     Subscription:
@@ -274,9 +315,8 @@ components:
         - type: object
           properties:
             id:
-              type: integer
-              format: int64
-              description: "Plan id"
+              type: string
+              description: "Plan Id who represent machine name"
 
   securitySchemes:
     bearerAuth:
