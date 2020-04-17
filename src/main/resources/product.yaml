@@ -398,7 +398,7 @@ components:
           type: "number"
         unitPrice:
           type: "number"
-        productType:
+        type:
           $ref: "#/components/schemas/ProductType"
         laboratory:
           $ref: "#/components/schemas/LaboratoryLink"
@@ -429,7 +429,7 @@ components:
           type: "number"
         manufacturerPrice:
           type: "number"
-        productType:
+        type:
           type: "string"
           description: "Must be a valid product type"
         refundRate:
