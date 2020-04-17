@@ -383,21 +383,21 @@ components:
 
 
     Product:
-      type: "object"
+      type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         barcode:
-          type: "string"
+          type: string
         name:
-          type: "string"
+          type: string
         dci:
-          type: "string"
+          type: string
         unitWeight:
-          type: "number"
+          type: number
         unitPrice:
-          type: "number"
+          type: number
         type:
           $ref: "#/components/schemas/ProductType"
         laboratory:
@@ -406,12 +406,14 @@ components:
           $ref: "#/components/schemas/Vat"
 
     ProductType:
-      type: "object"
+      type: object
       properties:
-        readableName:
-          type: "string"
-        machineName:
-          type: "string"
+        id:
+          type: string
+          description: "Id of the product type"
+        name:
+          type: string
+          description: "Readable name for display"
 
     ProductCreationParameters:
       type: "object"
@@ -429,18 +431,18 @@ components:
           type: "number"
         manufacturerPrice:
           type: "number"
-        type:
+        typeId:
           type: "string"
-          description: "Must be a valid product type"
+          description: "Product Type Identifier"
         refundRate:
           type: "string"
-        laboratory:
+        laboratoryId:
           type: "integer"
           format: "int64"
           description: "Laboratory ID"
-        vat:
+        vatId:
           type: "string"
-          description: "VAT Machine name"
+          description: "VAT identifier"
         narcoticPrescription:
           type: "boolean"
         storageType:
