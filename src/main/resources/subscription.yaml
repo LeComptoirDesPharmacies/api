@@ -130,8 +130,8 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["POSITION:asc", "POSITION:desc"]
-            default: "POSITION:asc"
+            enum: ["VALID_FROM:ASC", "VALID_FROM:DESC", "END_DATE:ASC", "END_DATE:DESC", "NEXT_BILLING_DATE:ASC", "NEXT_BILLING_DATE:DESC", "PLAN_ID:ASC", "PLAN_ID:DESC"]
+            default: "VALID_FROM:ASC"
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -188,7 +188,7 @@ paths:
             example:
               subscriberId: 113
               planId: "BLUE"
-              isTestPlan: true
+              isTrial: true
       responses:
         200:
           description: "Success"
@@ -227,8 +227,7 @@ components:
           type: "integer"
           format: "int64"
         planId:
-          type: "integer"
-          format: "int64"
+          type: "string"
         isTrial:
           type: "boolean"
           default: false
