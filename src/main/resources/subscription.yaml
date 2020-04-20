@@ -20,7 +20,7 @@ tags:
     description: ""
 paths:
 
-  /subscriptions-plans/{planName}:
+  /subscriptions/plans/{subscriptionPlanId}:
     get:
       tags:
         - "SearchSubscriptionMetadata"
@@ -38,7 +38,7 @@ paths:
           - LITIGATION
       parameters:
         - in: "path"
-          name: "planName"
+          name: "subscriptionPlanId"
           required: true
           description: "Name of the plan (BLUE, ORANGE, RED)"
           schema:
@@ -61,7 +61,7 @@ paths:
         404:
           description: "Plan not found"
 
-  /subscriptions-plans:
+  /subscriptions/plans:
     get:
       tags:
         - "SearchSubscriptionMetadata"
@@ -101,46 +101,6 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
-          description: "Access denied"
-
-  /subscriptions/{userId}:
-    get:
-      tags:
-        - "SearchSubscriptionMetadata"
-      summary: "Get user subscriptions"
-      operationId: "getUserSubscription"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "path"
-          name: "userId"
-          schema:
-            type: "integer"
-            format: "int64"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Subscription"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-        404:
           description: "Access denied"
 
   /subscriptions:
