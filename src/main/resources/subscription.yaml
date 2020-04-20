@@ -20,7 +20,7 @@ tags:
     description: ""
 paths:
 
-  /subscriptions/{planName}:
+  /subscriptions-plans/{planName}:
     get:
       tags:
         - "SearchSubscriptionMetadata"
@@ -61,11 +61,11 @@ paths:
         404:
           description: "Plan not found"
 
-  /subscriptions/plans:
+  /subscriptions-plans:
     get:
       tags:
         - "SearchSubscriptionMetadata"
-      summary: "Get subscription plans"
+      summary: "Get all subscription plans"
       operationId: "getSubscriptionPlans"
       security:
         - bearerAuth: []
@@ -103,12 +103,52 @@ paths:
         403:
           description: "Access denied"
 
-  /subscriptions:
+  /subscriptions/{userId}:
     get:
       tags:
         - "SearchSubscriptionMetadata"
       summary: "Get user subscriptions"
-      operationId: "getUserSubscriptions"
+      operationId: "getUserSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "userId"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Access denied"
+
+  /subscriptions:
+    get:
+      tags:
+        - "SearchSubscriptionMetadata"
+      summary: "Get all subscriptions"
+      operationId: "getAllSubscriptions"
       security:
         - bearerAuth: []
       x-restrict:
@@ -149,13 +189,11 @@ paths:
             minimum: 1
       responses:
         200:
-          description: "Success"
+          description: "successful operation"
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/Subscription'
+                $ref: "#/components/schemas/PaginatedSubscriptions"
         400:
           description: "Bad Request"
           content:
@@ -271,6 +309,15 @@ components:
         description:
           type: string
 
+    PaginatedSubscriptions:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Subscription"
 
     Subscription:
       type: object
