@@ -936,9 +936,9 @@ paths:
     get:
       tags:
         - searchUser
-      summary: "Get forbidden sellers of user"
+      summary: "Get forbidden sellers ids of user"
       description: ""
-      operationId: "getUserForbiddenSellers"
+      operationId: "getSelfForbiddenSellersLink"
       security:
         - bearerAuth: []
       x-restrict:
@@ -957,7 +957,35 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserForbiddenSellers"
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellersLink'
+        403:
+          description: "Access denied"
+
+  /users/{userId}/forbiddensellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers of user"
+      description: ""
+      operationId: "getUserForbiddenSellersLink"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellersLink'
         403:
           description: "Access denied"
 
@@ -1545,11 +1573,15 @@ components:
         newPassword:
           description: "User new password"
           type: string
-    UserForbiddenSellers:
-      description: 'List of user forbidden sellers id'
-      type: array
-      items:
-        type: integer
+
+    UserForbiddenSellersLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              description: "Forbidden seller id"
 
   securitySchemes:
     bearerAuth:
