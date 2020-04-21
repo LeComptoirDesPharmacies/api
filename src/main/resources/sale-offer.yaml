@@ -101,7 +101,7 @@ paths:
             type: string
       - in: "query"
         name: "ref[neq]"
-        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"e
+        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
         schema:
           type: array
           items:
