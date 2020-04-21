@@ -27,7 +27,6 @@ tags:
 paths:
 
   # Product
-  # GET 	/products/{productId}  			getProduct(Long)
   /products/{productId}:
     get:
       tags:
@@ -46,14 +45,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          required: true
-          # @todo un ID produit est un Identifier métier ici. Il ne faudrait pas utiliser l'Id Db
-          name: "productId"
-          description: "Products id"
-          schema:
-            type: "integer"
-            format: "int64"
+        - $ref: '#/components/parameters/ProductIdParameter'
       responses:
         200:
           description: "Product found"
@@ -71,8 +63,50 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+    patch:
+      tags:
+      - "ManageProduct"
+      summary: "Update product from product form"
+      description: ""
+      operationId: "updateProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        description: "Modifications to apply"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
-  # GET 	/products   			product.getProducts(string, bool, bool)
   /products:
     get:
       tags:
@@ -93,18 +127,29 @@ paths:
       parameters:
         - in: query
           name: "q"
-          description: "Products name start with"
+          description: "Any field in the product contains 'q'"
           schema:
-            type: "string"
+            type: string
         - in: query
-          name: "productStatus"
-          description: "Status of the product"
+          name: "st[eq]"
+          description: "Status of the product equal this one"
           schema:
-            enum:
-              - VALIDATED
-              - WAITING_FOR_VALIDATION
-              - ARCHIVED
-              - UNIT_PRICE_UPDATED
+            $ref: '#/components/schemas/ProductStatus'
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of user per page"
+          required: true
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
       responses:
         200:
           description: "Product's list found"
@@ -123,7 +168,6 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # POST 	/products				product.createProduct(ProductCreationParameters)
     post:
       tags:
       - "ManageProduct"
@@ -147,7 +191,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ProductCreationParameters"
+              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -167,52 +211,6 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-
-  # PUT 	/products	            product.updateProduct(ProductCreationParameters)
-    patch:
-      tags:
-      - "ManageProduct"
-      summary: "Update product from product form"
-      description: ""
-      operationId: "updateProduct"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      requestBody:
-        description: "Product to update"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ProductCreationParameters"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Product'
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  # ManageImages:
-  # GET		/products/{productId}/images     getProductImages(Long productId)
   /products/{productId}/images:
     get:
       tags:
@@ -226,13 +224,7 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product to retrieve
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
       responses:
         200:
           description: "successful operation"
@@ -264,13 +256,7 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product associated to images
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
       requestBody:
         content:
           multipart/form-data:
@@ -297,20 +283,8 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product to retrieve
-        schema:
-          type: integer
-          format: int64
-      - in: path
-        name: imageId
-        required: true
-        description: The id of the image to retrieve
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
       responses:
         200:
           description: "successful operation"
@@ -345,20 +319,8 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product
-        schema:
-          type: integer
-          format: int64
-      - in: path
-        name: imageId
-        required: true
-        description: The id of the image to retrieve
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
       responses:
         204:
           description: "successful operation"
@@ -406,6 +368,24 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 components:
+  parameters:
+    ProductIdParameter:
+      in: "path"
+      name: "productId"
+      required: true
+      description: The id of the product concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+    ImageIdParameter:
+      in: "path"
+      name: "imageId"
+      required: true
+      description: The id of the product image concerned by the request
+      schema:
+        type: integer
+        format: int64
 
   schemas:
 
@@ -444,6 +424,8 @@ components:
           type: boolean
         storageType:
           type: string
+        status:
+          $ref: '#/components/schemas/ProductStatus'
         marketStatus:
           $ref: '#/components/schemas/ProductMarketStatus'
         dispensationPlace:
@@ -474,6 +456,10 @@ components:
         name:
           type: string
           description: "Readable name for display"
+
+    ProductStatus:
+      type: string
+      enum: ['VALIDATED', 'WAITING_FOR_VALIDATION', 'ARCHIVED', 'UNIT_PRICE_UPDATED']
 
     ProductMarketStatus:
       type: string
@@ -507,7 +493,7 @@ components:
           type: boolean
           description: "Image is active"
 
-    ProductCreationParameters:
+    ProductCreationOrUpdateParameters:
       type: object
       properties:
         barcodes:
