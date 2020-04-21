@@ -104,13 +104,11 @@ paths:
       parameters:
       - in: "query"
         name: "filter"
-        required: false
         schema:
           type: "string"
       - in: "query"
         name: "number"
         description: "Number of products"
-        required: false
         schema:
           type: "integer"
           maximum: 50.0
@@ -119,7 +117,6 @@ paths:
       - in: "query"
         name: "page"
         description: "Page number to search for"
-        required: false
         schema:
           type: "integer"
           format: "int64"

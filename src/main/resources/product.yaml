@@ -138,14 +138,12 @@ paths:
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
-          required: true
           schema:
             type: integer
             minimum: 0
         - in: "query"
           name: "pp"
           description: "Number of user per page"
-          required: true
           schema:
             type: integer
             maximum: 50
