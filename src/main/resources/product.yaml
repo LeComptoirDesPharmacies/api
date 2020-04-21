@@ -156,9 +156,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Product"
+                $ref: "#/components/schemas/PaginatedProducts"
         403:
           description: "Access denied"
         4XX:
@@ -392,6 +390,16 @@ components:
     ########################
     # Entities
     ########################
+
+    PaginatedProducts:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Product"
 
     Product:
       type: object
