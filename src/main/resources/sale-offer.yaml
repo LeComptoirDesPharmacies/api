@@ -575,8 +575,8 @@ components:
             name:
               type: string
               description: "Name of the product"
-            barcode:
-              type: string
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
 
     OwnerLink:
       allOf:

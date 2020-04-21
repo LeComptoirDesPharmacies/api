@@ -59,7 +59,7 @@ paths:
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODE:ASC", "BARCODE:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODES_CIP:ASC", "BARCODES_CIP:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -276,9 +276,8 @@ components:
             name:
               description: "Product name"
               type: "string"
-            barcode:
-              description: "Product bar code"
-              type: "string"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
 
     WishLine:
       type: object

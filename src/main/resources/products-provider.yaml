@@ -116,7 +116,7 @@ components:
       description: Id of the products provider
       schema:
         type: string
-        enum: ["vidal"]
+        enum: ["VIDAL"]
 
   schemas:
 
