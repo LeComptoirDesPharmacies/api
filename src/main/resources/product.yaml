@@ -405,11 +405,8 @@ components:
         id:
           type: integer
           format: int64
-        externalProvider:
-          type: string
-          description: "Cf. products-provider.yaml#/components/parameters/ProductsProviderIdParameter"
-        externalId:
-          type: string
+        externalIds:
+          $ref: "#/components/schemas/ProductExternalIds"
         barcodes:
           $ref: '#/components/schemas/ProductBarcodes'
         name:
@@ -442,6 +439,14 @@ components:
           type: boolean
         images:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    ProductExternalIds:
+      type: object
+      properties:
+        vidalId:
+          type: integer
+          format: int64
+          description: "Id from where product was created. Empty if created from scratch."
 
     ProductBarcodes:
       type: object
