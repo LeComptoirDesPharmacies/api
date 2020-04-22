@@ -84,17 +84,6 @@ components:
         - code
         - message
 
-    KeyValueAssociation:
-      description: Object who contain a key value association
-      type: object
-      properties:
-        name:
-          description: key name
-          type: string
-        value:
-          description: value to associate
-          type: string
-
 
     HttpLink:
       description: A base type of objects representing links to resources.

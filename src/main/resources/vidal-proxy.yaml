@@ -108,9 +108,9 @@ components:
         name:
           type: string
         dispensationPlace:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageDispensationPlace"
         itemType:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageItemType"
         cip:
           type: string
         cip13:
@@ -137,9 +137,9 @@ components:
         ucd:
           type: string
         marketStatus:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageMarketStatus"
         company:
-          $ref: "#/components/schemas/PackageCompany"
+          $ref: "#/components/schemas/VidalPackageCompany"
         refundRate:
           type: string
         lppr:
@@ -147,13 +147,43 @@ components:
         storages:
           type: array
           items:
-            $ref: "#/components/schemas/PackageStorage"
+            $ref: "#/components/schemas/VidalPackageStorage"
         ammType:
           type: string
         manufacturerPrice:
           type: number
 
-    PackageCompany:
+    VidalPackageDispensationPlace:
+      type: object
+      properties:
+        name:
+          description: Name of the place
+          type: string
+        value:
+          description: Value for this place
+          type: string
+
+    VidalPackageItemType:
+      type: object
+      properties:
+        name:
+          description: Name of the item type
+          type: string
+        value:
+          description: Value for this item type
+          type: string
+
+    VidalPackageMarketStatus:
+      type: object
+      properties:
+        name:
+          description: Name of the market status
+          type: string
+        value:
+          description: Value for this market status
+          type: string
+
+    VidalPackageCompany:
       type: object
       properties:
         vidalId:
@@ -164,7 +194,7 @@ components:
         name:
           type: string
 
-    PackageStorage:
+    VidalPackageStorage:
       type: object
       properties:
         duration:
