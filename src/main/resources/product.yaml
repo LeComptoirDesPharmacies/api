@@ -20,12 +20,13 @@ tags:
   description: "The product reader"
 - name: "ManageProduct"
   description: "The product update"
-- name: "ManageImages"
-  description: "Product's images"
+- name: "SearchProductImage"
+  description: "Search products images"
+- name: "ManageProductImage"
+  description: "Modify products images"
 paths:
 
   # Product
-  # GET 	/products/{productId}  			getProduct(Long)
   /products/{productId}:
     get:
       tags:
@@ -44,14 +45,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          required: true
-          # @todo un ID produit est un Identifier métier ici. Il ne faudrait pas utiliser l'Id Db
-          name: "productId"
-          description: "Products id"
-          schema:
-            type: "integer"
-            format: "int64"
+        - $ref: '#/components/parameters/ProductIdParameter'
       responses:
         200:
           description: "Product found"
@@ -69,8 +63,50 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+    patch:
+      tags:
+      - "ManageProduct"
+      summary: "Update product from product form"
+      description: ""
+      operationId: "updateProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        description: "Modifications to apply"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
-  # GET 	/products   			product.getProducts(string, bool, bool)
   /products:
     get:
       tags:
@@ -91,27 +127,34 @@ paths:
       parameters:
         - in: query
           name: "q"
-          description: "Products name start with"
+          description: "Any field in the product contains 'q'"
           schema:
-            type: "string"
+            type: string
         - in: query
-          name: "productStatus"
-          description: "Status of the product"
+          name: "st[eq]"
+          description: "Status of the product equal this one"
           schema:
-            enum:
-              - VALIDATED
-              - WAITING_FOR_VALIDATION
-              - ARCHIVED
-              - UNIT_PRICE_UPDATED
+            $ref: '#/components/schemas/ProductStatus'
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of user per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
       responses:
         200:
           description: "Product's list found"
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Product"
+                $ref: "#/components/schemas/PaginatedProducts"
         403:
           description: "Access denied"
         4XX:
@@ -121,7 +164,6 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # POST 	/products				product.createProduct(ProductCreationParameters)
     post:
       tags:
       - "ManageProduct"
@@ -145,7 +187,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ProductCreationParameters"
+              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -165,56 +207,10 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-
-  # PUT 	/products	            product.updateProduct(ProductCreationParameters)
-    patch:
-      tags:
-      - "ManageProduct"
-      summary: "Update product from product form"
-      description: ""
-      operationId: "updateProduct"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      requestBody:
-        description: "Product to update"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ProductCreationParameters"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Product'
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  # ManageImages:
-  # GET		/products/{productId}/images     getProductImages(Long productId)
   /products/{productId}/images:
     get:
       tags:
-        - "ManageImages"
+        - "SearchProductImage"
       summary: "Return product's images"
       operationId: "getProductImages"
       security:
@@ -224,13 +220,7 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product to retrieve
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
       responses:
         200:
           description: "successful operation"
@@ -239,7 +229,69 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/Image"
+                  $ref: "#/components/schemas/ProductImage"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - "ManageProductImage"
+      summary: "Upload one or more images"
+      operationId: "createProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ProductImageCreationParameters"
+      responses:
+        204:
+          description: "successful operation"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
+
+  /products/{productId}/images/{imageId}:
+    get:
+      tags:
+        - "SearchProductImage"
+      summary: "Return product's images"
+      operationId: "getProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductImage"
+            img/jpeg:
+              schema:
+                type: string
+                format: binary
         403:
           description: "Access denied"
         404:
@@ -251,12 +303,11 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # DELETE	/products/{productId}/images     deleteImage(Long productId, String tag)
     delete:
       tags:
-        - "ManageImages"
+        - "ManageProductImage"
       summary: "Remove product's image"
-      operationId: "deleteImage"
+      operationId: "deleteProductImage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -264,21 +315,10 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
       parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product
-        schema:
-          type: integer
-          format: int64
-      - in: query
-        name: tag
-        required: true
-        description: The tag of the product's image
-        schema:
-          type: string
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
       responses:
-        200:
+        204:
           description: "successful operation"
         404:
           description: "No product found"
@@ -286,46 +326,6 @@ paths:
           description: "Access denied"
         4XX:
           description: "Bad Request"
-
-  # POST    /products/{productId}/images/{imageType}    uploadImages(productId)
-    post:
-      tags:
-        - "ManageImages"
-      summary: "Upload one or more images"
-      operationId: "uploadImages"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-      parameters:
-      - in: path
-        name: productId
-        required: true
-        description: The id of the product associated to images
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        content:
-          multipart/form-data:
-            schema:
-              $ref: "#/components/schemas/ProductImageCreationParameters"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                description: "URL of the image"
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/Image'
-        404:
-          description: "No product found"
-        403:
-          description: "Bad request"
 
   # Product Types
   /products/types:
@@ -364,6 +364,24 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 components:
+  parameters:
+    ProductIdParameter:
+      in: "path"
+      name: "productId"
+      required: true
+      description: The id of the product concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+    ImageIdParameter:
+      in: "path"
+      name: "imageId"
+      required: true
+      description: The id of the product image concerned by the request
+      schema:
+        type: integer
+        format: int64
 
   schemas:
 
@@ -371,16 +389,15 @@ components:
     # Entities
     ########################
 
-    ProductImageCreationParameters:
-      type: object
-      properties:
-        productImage:
-          description: File to upload related to image type
-          type: array
-          items:
-            type: string
-            format: binary
-
+    PaginatedProducts:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Product"
 
     Product:
       type: object
@@ -388,8 +405,10 @@ components:
         id:
           type: integer
           format: int64
-        barcode:
-          type: string
+        externalIds:
+          $ref: "#/components/schemas/ProductExternalIds"
+        barcodes:
+          $ref: '#/components/schemas/ProductBarcodes'
         name:
           type: string
         dci:
@@ -404,6 +423,40 @@ components:
           $ref: "#/components/schemas/LaboratoryLink"
         vat:
           $ref: "#/components/schemas/Vat"
+        narcoticPrescription:
+          type: boolean
+        storageType:
+          type: string
+        status:
+          $ref: '#/components/schemas/ProductStatus'
+        marketStatus:
+          $ref: '#/components/schemas/ProductMarketStatus'
+        dispensationPlace:
+          $ref: '#/components/schemas/ProductDispensationPlace'
+        isOtc:
+          type: boolean
+        isDrugInSport:
+          type: boolean
+        images:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    ProductExternalIds:
+      type: object
+      properties:
+        vidalId:
+          type: integer
+          format: int64
+          description: "Id from where product was created. Empty if created from scratch."
+
+    ProductBarcodes:
+      type: object
+      properties:
+        cip:
+          type: string
+        cip13:
+          type: string
+        ean:
+          type: string
 
     ProductType:
       type: object
@@ -415,64 +468,101 @@ components:
           type: string
           description: "Readable name for display"
 
-    ProductCreationParameters:
-      type: "object"
-      properties:
-        barcode:
-          description: "Product identifier, can be CIP, CIP13 or EAN"
-          type: "string"
-        name:
-          type: "string"
-        shortName:
-          type: "string"
-        unitWeight:
-          type: "number"
-        unitPrice:
-          type: "number"
-        manufacturerPrice:
-          type: "number"
-        typeId:
-          type: "string"
-          description: "Product Type Identifier"
-        refundRate:
-          type: "string"
-        laboratoryId:
-          type: "integer"
-          format: "int64"
-          description: "Laboratory ID"
-        vatId:
-          type: "string"
-          description: "VAT identifier"
-        narcoticPrescription:
-          type: "boolean"
-        storageType:
-          type: "string"
+    ProductStatus:
+      type: string
+      enum: ['VALIDATED', 'WAITING_FOR_VALIDATION', 'ARCHIVED', 'UNIT_PRICE_UPDATED']
+
+    ProductMarketStatus:
+      type: string
+      enum: ['AVAILABLE', 'DELETED', 'PHARMACO', 'NEW', 'DELETED_ONEYEAR', 'PHARMACO_ONEYEAR']
+
+    ProductDispensationPlace:
+      type: string
+      enum: ['PHARMACY', 'HOSPITAL']
 
     Vat:
-      type: "object"
+      type: object
       properties:
         id:
-          type: "string"
+          type: string
           description: "Identifier of the VAT (machine name)"
         name:
-          type: "string"
+          type: string
           description: "readable name of the VAT"
         value:
-          type: "number"
+          type: number
           description: "value for the VAT"
 
-    Image:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: "integer"
-              format: "int64"
-              description: "Image identifier"
-            active:
-              type: "boolean"
-              description: "Image is active"
+    ProductImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: "Image identifier"
+        active:
+          type: boolean
+          description: "Image is active"
+
+    ProductCreationOrUpdateParameters:
+      type: object
+      properties:
+        barcodes:
+          $ref: '#/components/schemas/ProductBarcodes'
+        name:
+          type: string
+        shortName:
+          type: string
+        unitWeight:
+          type: number
+        unitPrice:
+          type: number
+        manufacturerPrice:
+          type: number
+        typeId:
+          type: string
+          description: "Product Type Identifier"
+        refundRate:
+          type: string
+        laboratoryId:
+          type: integer
+          format: int64
+          description: "Laboratory ID"
+        vatId:
+          type: string
+          description: "VAT identifier"
+        narcoticPrescription:
+          type: boolean
+        storageType:
+          type: string
+        marketStatus:
+          $ref: '#/components/schemas/ProductMarketStatus'
+        dispensationPlace:
+          $ref: '#/components/schemas/ProductDispensationPlace'
+        isOtc:
+          type: boolean
+        isDrugInSport:
+          type: boolean
+      required:
+        - name
+        - barcodes
+        - dci
+        - laboratoryId
+        - unitWeight
+        - vatId
+        - unitPrice
+        - typeId
+
+    ProductImageCreationParameters:
+      type: object
+      properties:
+        upload:
+          description: File to upload related to image type
+          type: array
+          items:
+            type: string
+            format: binary
+
 
     ########################
     # Links
