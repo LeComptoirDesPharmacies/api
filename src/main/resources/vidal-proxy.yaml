@@ -202,7 +202,17 @@ components:
         unpacked:
           type: boolean
         type:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageStorageType"
+
+    VidalPackageStorageType:
+      type: object
+      properties:
+        name:
+          description: Name of the storage type
+          type: string
+        value:
+          description: Value for this storage type
+          type: string
 
   securitySchemes:
     bearerAuth:
