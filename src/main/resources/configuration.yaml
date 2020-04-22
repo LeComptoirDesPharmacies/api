@@ -142,7 +142,7 @@ paths:
           - LITIGATION
       responses:
         200:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -155,7 +155,7 @@ paths:
   /vats/{vatId}:
     get:
       tags:
-        - "ManageVat"
+        - "SearchVat"
       summary: "Get a specific VAT"
       operationId: "getVat"
       security:
@@ -435,8 +435,8 @@ components:
         threshold:
           description: threshold value
           type: number
-        rate:
-          description: rate value
+        discount:
+          description: discount value
           type: number
 
     Vat:
@@ -458,8 +458,8 @@ components:
         threshold:
           description: threshold value
           type: number
-        rate:
-          description: rate value
+        discount:
+          description: discount value
           type: number
 
   securitySchemes:
