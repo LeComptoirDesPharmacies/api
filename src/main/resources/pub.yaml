@@ -68,7 +68,7 @@ paths:
           schema:
             type: "string"
             default: "RANDOM"
-            enum: ["RANDOM", "NAME:asc", "NAME:desc", "TAG:ASC", "TAG:DESC", "LOCATION:ASC", "LOCATION:DESC", "ACTIVE:ASC", "ACTIVE:DESC", "ENABLED_DATE:ASC", "ENABLED_DATE:DESC", "DISABLED_DATE:ASC", "DISABLED_DATE:DESC"]
+            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:ASC", "TAG:DESC", "LOCATION:ASC", "LOCATION:DESC", "ACTIVE:ASC", "ACTIVE:DESC", "ENABLED_DATE:ASC", "ENABLED_DATE:DESC", "DISABLED_DATE:ASC", "DISABLED_DATE:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -383,7 +383,6 @@ components:
             - DASHBOARD
         pubImage:
           description: File to upload related to image type
-          type: array
           items:
             type: string
             format: binary
@@ -424,6 +423,10 @@ components:
         clicksCount:
           type: integer
           description: Total click count
+        lastClickDate:
+          type: string
+          format: date
+          description: Last date of click by a user
         enabledDate:
           type: string
           format: date
@@ -450,6 +453,8 @@ components:
           type: integer
           format: int64
           description: Id of the user that have clicked
+        userLink:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         clicksCount:
           type: integer
           description: Click count for this user
