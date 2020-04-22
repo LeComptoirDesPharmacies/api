@@ -8,10 +8,10 @@ components:
           type: string
           description: >
             Unique code to identify an error :
-            * `CODE000` - Internal server error
+            * `CODE000` - FREE - PLEASE USE THIS SLOT
             * `CODE001` - Login failed
             * `CODE002` - Cannot renew token
-            * `CODE003` - Bad request
+            * `CODE003` - FREE - PLEASE USE THIS SLOT
             * `CODE004` - Resource already exists
             * `CODE005` - File size exceeded
             * `CODE006` - File type forbidden
@@ -39,10 +39,10 @@ components:
           type: string
           description: >
             Unique code to identify an error :
-            * `MESSAGE000` - Internal server error
+            * `MESSAGE000` - FREE - PLEASE USE THIS SLOT
             * `MESSAGE001` - Login failed
             * `MESSAGE002` - Cannot renew token
-            * `MESSAGE003` - Bad request
+            * `MESSAGE003` - FREE - PLEASE USE THIS SLOT
             * `MESSAGE004` - Resource already exists
             * `MESSAGE005` - File size exceeded
             * `MESSAGE006` - File type forbidden
@@ -53,10 +53,10 @@ components:
             * `MESSAGE011` - Empty User Address
             * `MESSAGE012` - Empty User Legal Name
           enum:
-            - 'Internal server error'
+            - 'FREE - PLEASE USE THIS SLOT'
             - 'Login failed'
             - 'Cannot renew token'
-            - 'Bad request'
+            - 'FREE - PLEASE USE THIS SLOT'
             - 'Resource already exists'
             - 'File size exceeded'
             - 'File type forbidden'
