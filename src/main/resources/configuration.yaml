@@ -15,9 +15,17 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
 - name: "ManageVariable"
-  description: ""
+  description: "Modify variables"
 - name: "SearchVariable"
-  description: ""
+  description: "Get variables"
+- name: "ManageVat"
+  description: "Modify Vats"
+- name: "SearchVat"
+  description: "Get Vats"
+- name: "ManageShippingFee"
+  description: "Modify shipping fees"
+- name: "SearchShippingFee"
+  description: "Get shipping fees"
 paths:
 
   /variables:
@@ -25,7 +33,7 @@ paths:
       tags:
         - "SearchVariable"
       summary: "Get all variables"
-      operationId: "getVariablesValues"
+      operationId: "getVariables"
       security:
         - bearerAuth: []
       x-restrict:
@@ -39,7 +47,7 @@ paths:
           - LITIGATION
       responses:
         200:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -50,12 +58,12 @@ paths:
           description: "Access denied"
 
 
-  /variables/{variableName}:
+  /variables/{variableId}:
     get:
       tags:
         - "SearchVariable"
       summary: "Get variable value"
-      operationId: "getVariableValue"
+      operationId: "getVariable"
       security:
         - bearerAuth: []
       x-restrict:
@@ -68,38 +76,42 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/VariableTypeNameParameter'
+        - $ref: '#/components/parameters/VariableIdParameter'
       responses:
         200:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
-                type: string
+                $ref: '#/components/schemas/Variable'
         403:
           description: "Access denied"
         404:
           description: "Variable name not found"
+
+  /variables/{variableId}/value:
     put:
       tags:
         - "ManageVariable"
       summary: "Update variable value"
-      operationId: "updateVariableValue"
+      operationId: "setVariableValue"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/VariableTypeNameParameter'
-        - in: query
-          name: value
-          description: Variable value
-          schema:
-            type: string
+        - $ref: '#/components/parameters/VariableIdParameter'
+      requestBody:
+        description: "New variable value"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
       responses:
         204:
-          description: "Successed"
+          description: "Succeed"
         403:
           description: "Access denied"
         404:
@@ -114,7 +126,7 @@ paths:
   /vats:
     get:
       tags:
-        - "SearchVariable"
+        - "SearchVat"
       summary: "Get all vats"
       operationId: "getVats"
       security:
@@ -139,44 +151,12 @@ paths:
                   $ref: '#/components/schemas/Vat'
         403:
           description: "Access denied"
-    post:
-      tags:
-        - "ManageVariable"
-      summary: "Create new Vat"
-      operationId: "createVat"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      requestBody:
-        description: "Vat creation parameters"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/VatCreationParameters"
-      responses:
-        200:
-          description: "Successed"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Vat'
-        403:
-          description: "Access denied"
-        400:
-          description: "Bad request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /vats/{vatId}:
     get:
       tags:
-        - "SearchVariable"
-      summary: "Get a specific VAT value"
+        - "ManageVat"
+      summary: "Get a specific VAT"
       operationId: "getVat"
       security:
         - bearerAuth: []
@@ -190,15 +170,10 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: vatId
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/VatIdParameter'
       responses:
         200:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -207,32 +182,49 @@ paths:
           description: "Access denied"
         404:
           description: "Vat not found"
-
-    put:
+    delete:
       tags:
-        - "ManageVariable"
-      summary: "Update specific VAT value"
-      operationId: "updateVat"
+        - "ManageVat"
+      summary: "Delete existing Vat"
+      operationId: "deleteVat"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-        - in: path
-          name: vatId
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: query
-          name: value
-          required: true
-          schema:
-            type: number
+        - $ref: '#/components/parameters/VatIdParameter'
+      responses:
+        204:
+          description: "Succeed"
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+
+  /vats/{vatId}/value:
+    put:
+      tags:
+        - "ManageVat"
+      summary: "Update specific VAT value"
+      operationId: "setVatValue"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/VatIdParameter'
+      requestBody:
+        description: "New Vat value"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: number
       responses:
         200:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -248,35 +240,10 @@ paths:
         404:
           description: "Vat not found"
 
-    delete:
-      tags:
-        - "ManageVariable"
-      summary: "Delete existing Vat"
-      operationId: "deleteVat"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - in: path
-          name: vatId
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        204:
-          description: "Successed"
-        403:
-          description: "Access denied"
-        404:
-          description: "Vat not found"
-
   /shipping-fees:
     get:
       tags:
-        - "SearchVariable"
+        - "SearchShippingFee"
       summary: "Get all shippingFees"
       operationId: "getShippingFees"
       security:
@@ -291,8 +258,8 @@ paths:
           - UNPAID
           - LITIGATION
       responses:
-        204:
-          description: "Successed"
+        200:
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -305,7 +272,7 @@ paths:
   /shipping-fees/{shippingFeeId}:
     get:
       tags:
-        - "SearchVariable"
+        - "SearchShippingFee"
       summary: "Get shippingFee by Id"
       operationId: "getShippingFee"
       security:
@@ -320,15 +287,10 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: shippingFeeId
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/SheepingFeeIdParameter'
       responses:
         204:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -337,36 +299,28 @@ paths:
           description: "Access denied"
         404:
           description: "ShippingFee not found"
-    put:
+    patch:
       tags:
-        - "ManageVariable"
+        - "ManageShippingFee"
       summary: "Update existing shipping fee"
-      operationId: "updateShippingFees"
+      operationId: "updateShippingFee"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-        - in: path
-          name: shippingFeeId
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: query
-          name: threshold
-          description: threshold value
-          schema:
-            type: number
-        - in: query
-          name: rate
-          description: rate value
-          schema:
-            type: number
+        - $ref: '#/components/parameters/SheepingFeeIdParameter'
+      requestBody:
+        description: "Informations to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShippingFeeUpdateParameters"
       responses:
         200:
-          description: "Successed"
+          description: "Succeed"
           content:
             application/json:
               schema:
@@ -386,12 +340,11 @@ paths:
 
 components:
   parameters:
-
-    VariableTypeNameParameter:
+    VariableIdParameter:
       in: path
-      name: variableName
+      name: variableId
       required: true
-      description: Variable name
+      description: Variable identifier
       schema:
         type: string
         enum: [CHRONOPOST_ACCOUNT_NUMBER,
@@ -439,6 +392,23 @@ components:
                LINKEDIN_URL,
                ELASTIC_QUEUE_SIZE]
 
+    VatIdParameter:
+      in: path
+      name: vatId
+      required: true
+      description: Vat identifier
+      schema:
+        type: string
+
+    SheepingFeeIdParameter:
+      in: path
+      name: shippingFeeId
+      required: true
+      description: Shipping fee identifier
+      schema:
+        type: integer
+        format: int64
+
   schemas:
 
     ########################
@@ -448,8 +418,8 @@ components:
     Variable:
       type: object
       properties:
-        name:
-          description: variable name
+        id:
+          description: variable identifier
           type: string
         value:
           description: variable value
@@ -474,27 +444,23 @@ components:
       properties:
         id:
           description: Vat Id
-          type: integer
-          format: int64
-        machineName:
-          description: Vat machine name identifier
+          type: string
+        name:
+          description: Vat name
           type: string
         value:
           description: Vat value
           type: number
 
-    VatCreationParameters:
+    ShippingFeeUpdateParameters:
       type: object
       properties:
-        machineName:
-          description: Vat machine name identifier
-          type: string
-        value:
-          description: Vat value
+        threshold:
+          description: threshold value
           type: number
-      required:
-        - machineName
-        - value
+        rate:
+          description: rate value
+          type: number
 
   securitySchemes:
     bearerAuth:
