@@ -99,6 +99,7 @@ components:
       description: Id of the package
       schema:
         type: number
+        format: int64
 
   schemas:
 
@@ -186,7 +187,7 @@ components:
     VidalPackageCompany:
       type: object
       properties:
-        vidalId:
+        id:
           type: integer
           format: int64
         type:
