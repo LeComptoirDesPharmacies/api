@@ -422,7 +422,7 @@ components:
         laboratory:
           $ref: "#/components/schemas/LaboratoryLink"
         vat:
-          $ref: "#/components/schemas/Vat"
+          $ref: "configuration.yaml#/components/schemas/Vat"
         narcoticPrescription:
           type: boolean
         storageType:
@@ -479,19 +479,6 @@ components:
     ProductDispensationPlace:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
-
-    Vat:
-      type: object
-      properties:
-        id:
-          type: string
-          description: "Identifier of the VAT (machine name)"
-        name:
-          type: string
-          description: "readable name of the VAT"
-        value:
-          type: number
-          description: "value for the VAT"
 
     ProductImage:
       type: object
