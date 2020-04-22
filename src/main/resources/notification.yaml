@@ -126,22 +126,19 @@ paths:
       - in: "query"
         name: "n[eq]"
         description: "Filter on notification names"
-        required: false
         schema:
           type: array
           items:
             $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "res[contains]"
+        name: "res[co]"
         description: "Filter on recipients in this value"
-        required: false
         schema:
           type: integer
           format: int64
       - in: "query"
         name: "isr[eq]"
         description: "Filter on isRead equals this value"
-        required: false
         schema:
           type: boolean
       - in: "query"
@@ -154,14 +151,12 @@ paths:
       - in: "query"
         name: "p"
         description: "Page number to search for"
-        required: false
         schema:
           type: integer
           minimum: 0
       - in: "query"
         name: "pp"
         description: "Number of notifications per page"
-        required: false
         schema:
           type: integer
           minimum: 1
@@ -169,7 +164,6 @@ paths:
       - in: "query"
         name: "format"
         description: "FULL : Return all informations. METADATA : Do not return records"
-        required: false
         schema:
           type: string
           enum: ["FULL", "METADATA"]
@@ -214,7 +208,7 @@ paths:
           items:
             $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "res[contains]"
+        name: "res[co]"
         description: "Filter on recipients in this value"
         required: false
         schema:
