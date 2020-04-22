@@ -1394,8 +1394,8 @@ components:
       required: true
       description: The id of the user concerned by the request
       schema:
-          type: integer
-          format: int64
+        type: integer
+        format: int64
 
   schemas:
     UserCreationParameters:

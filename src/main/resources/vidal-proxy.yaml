@@ -22,7 +22,7 @@ paths:
       tags:
         - "searchVidalPackage"
       summary: "Return product package from vidal"
-      operationId: "getPackage"
+      operationId: "getVidalPackage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -60,7 +60,7 @@ paths:
       - "searchVidalPackage"
       summary: "Search list of vidal packages corresponding to the query (CIP or Package name)"
       description: ""
-      operationId: "getPackages"
+      operationId: "getVidalPackages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -72,6 +72,12 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION'
+      parameters:
+        - in: query
+          name: "q"
+          description: "Keyword to search on (CIP or Package name)"
+          schema:
+            type: string
       responses:
         200:
           description: "Product's packages found"
@@ -98,7 +104,7 @@ components:
       required: true
       description: Id of the package
       schema:
-        type: number
+        type: integer
         format: int64
 
   schemas:

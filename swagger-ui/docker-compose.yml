@@ -26,7 +26,6 @@ services:
               {url: \"http://localhost:8081/api/order.yaml\", name: \"order\"},
               {url: \"http://localhost:8081/api/outrage-message.yaml\", name: \"outrage-message\"},
               {url: \"http://localhost:8081/api/product.yaml\", name: \"product\"},
-              {url: \"http://localhost:8081/api/product-provider.yaml\", name: \"product-provider\"},
               {url: \"http://localhost:8081/api/pub.yaml\", name: \"pub\"},
               {url: \"http://localhost:8081/api/rfx.yaml\", name: \"rfx\"},
               {url: \"http://localhost:8081/api/sale-offer.yaml\", name: \"sale-offer\"},
@@ -35,4 +34,5 @@ services:
 	            {url: \"http://localhost:8081/api/third-party.yaml\", name: \"third-party\"},
               {url: \"http://localhost:8081/api/ubo.yaml\", name: \"ubo\"},
 	            {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
+              {url: \"http://localhost:8081/api/vidal-proxy.yaml\", name: \"vidal-proxy\"},
               {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"}]"
