@@ -19,7 +19,7 @@ services:
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},
               {url: \"http://localhost:8081/api/laboratory-store.yaml\", name: \"laboratory-store\"},
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
-              {url: \"http://localhost:8081/api/lgo.yaml\", name: \"lgo\"},
+              {url: \"http://localhost:8081/api/lexicon.yaml\", name: \"lexicon\"},
               {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
               {url: \"http://localhost:8081/api/mandate.yaml\", name: \"mandate\"},
               {url: \"http://localhost:8081/api/message.yaml\", name: \"message\"},
