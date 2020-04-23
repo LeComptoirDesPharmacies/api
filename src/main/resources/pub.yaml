@@ -383,9 +383,8 @@ components:
             - DASHBOARD
         pubImage:
           description: File to upload related to image type
-          items:
-            type: string
-            format: binary
+          type: string
+          format: binary
 
     PaginatedPubs:
       allOf:
