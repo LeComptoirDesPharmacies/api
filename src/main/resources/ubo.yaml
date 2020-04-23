@@ -143,9 +143,9 @@ components:
         ubos:
           type: array
           items:
-            $ref: '#/components/schemas/UboDeclarationUbo'
+            $ref: '#/components/schemas/Ubo'
 
-    UboDeclarationUbo:
+    Ubo:
       type: object
       properties:
         mangoPayId:
@@ -155,14 +155,14 @@ components:
         lastname:
           type: string
         address:
-          $ref: '#/components/schemas/UboDeclarationUboAddress'
+          $ref: '#/components/schemas/Address'
         nationality:
-          $ref: '#/components/schemas/UboDeclarationUboCountry'
+          $ref: '#/components/schemas/Country'
         birthday:
           type: string
           format: date
         birthplace:
-          $ref: '#/components/schemas/UboDeclarationUboAddress'
+          $ref: '#/components/schemas/Address'
       required:
         - mangoPayId
         - firstname
@@ -172,7 +172,7 @@ components:
         - birthday
         - birthplace
 
-    UboDeclarationUboAddress:
+    Address:
       type: object
       properties:
         street:
@@ -187,7 +187,7 @@ components:
         region:
           type: string
         country:
-          $ref: '#/components/schemas/UboDeclarationUboCountry'
+          $ref: '#/components/schemas/Country'
       required:
         - street
         - city
@@ -195,7 +195,7 @@ components:
         - region
         - country
 
-    UboDeclarationUboCountry:
+    Country:
       type: object
       properties:
         name:
@@ -212,7 +212,7 @@ components:
         ubos:
           type: array
           items:
-            $ref: '#/components/schemas/UboDeclarationUbo'
+            $ref: '#/components/schemas/Ubo'
 
   securitySchemes:
     bearerAuth:
