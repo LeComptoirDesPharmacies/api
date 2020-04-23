@@ -92,7 +92,7 @@ paths:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Fields to use for ubo creation"
+        description: "Fields to use for ubo creation. WARNING: most fields are required"
         required: false
         content:
           application/json:
@@ -143,9 +143,9 @@ components:
         ubos:
           type: array
           items:
-            $ref: '#/components/schemas/Ubo'
+            $ref: '#/components/schemas/UboDeclarationUbo'
 
-    Ubo:
+    UboDeclarationUbo:
       type: object
       properties:
         mangoPayId:
@@ -155,16 +155,24 @@ components:
         lastname:
           type: string
         address:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/UboDeclarationUboAddress'
         nationality:
-          $ref: '#/components/schemas/Country'
+          $ref: '#/components/schemas/UboDeclarationUboCountry'
         birthday:
           type: string
           format: date
         birthplace:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/UboDeclarationUboAddress'
+      required:
+        - mangoPayId
+        - firstname
+        - lastname
+        - address
+        - nationality
+        - birthday
+        - birthplace
 
-    Address:
+    UboDeclarationUboAddress:
       type: object
       properties:
         street:
@@ -175,18 +183,28 @@ components:
           type: string
         zipcode:
           type: string
+          pattern: ^[0-9]{5,5}$
         region:
           type: string
         country:
-          $ref: '#/components/schemas/Country'
+          $ref: '#/components/schemas/UboDeclarationUboCountry'
+      required:
+        - street
+        - city
+        - zipcode
+        - region
+        - country
 
-    Country:
+    UboDeclarationUboCountry:
       type: object
       properties:
         name:
           type: string
         iso:
           type: string
+      required:
+        - name
+        - iso
 
     UboDeclarationCreationOrUpdateParameters:
       type: object
@@ -194,7 +212,7 @@ components:
         ubos:
           type: array
           items:
-            $ref: '#/components/schemas/Ubo'
+            $ref: '#/components/schemas/UboDeclarationUbo'
 
   securitySchemes:
     bearerAuth:
