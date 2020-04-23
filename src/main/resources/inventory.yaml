@@ -569,7 +569,7 @@ paths:
       tags:
         - "SearchInventory"
       summary: "Get advices statistics"
-      operationId: "getInventoryStatistics"
+      operationId: "getCurrentInventoryStatistics"
       security:
         - bearerAuth: []
       x-restrict:
