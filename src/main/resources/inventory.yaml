@@ -14,8 +14,8 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ListInventory"
-  description: "Show inventory with different criteria"
+- name: "SearchInventory"
+  description: "Search in inventory with different criteria"
 - name: "ManageInventory"
   description: "Manage user inventory"
 - name: "ManageAutoUpdate"
@@ -26,7 +26,7 @@ paths:
   /inventories/me/active-products:
     get:
       tags:
-        - "ListInventory"
+        - "SearchInventory"
       summary: "Search products with params for a user"
       operationId: "getAutoUpdateProductsForCurrentUser"
       security:
@@ -43,22 +43,23 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - in: query
-          name: startWith
+          name: q[sw]
           description: "Product's name, cip, cip13 or ean start with"
           schema:
             type: "string"
         - in: query
-          name: laboratory
+          name: lab[eq]
           description: "Laboratory name provider of the product"
           schema:
-            type: "string"
+            type: "integer"
+            format: "int64"
         - in: query
           name: orderBy
           description: "Sort by"
           schema:
             type: "string"
-            default: "NAME:asc"
-            enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
+            default: "PRODUCT_NAME:asc"
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
@@ -129,7 +130,7 @@ paths:
   /inventories/{userId}/active-products:
     get:
       tags:
-        - "ListInventory"
+        - "SearchInventory"
       summary: "Search products with params for an Admin"
       operationId: "getAutoUpdateProductsForSpecificUser"
       security:
@@ -237,7 +238,7 @@ paths:
   /inventories/me/overstock-products:
     get:
       tags:
-        - "ListInventory"
+        - "SearchInventory"
       summary: "Get products that the pharmacian should destock"
       operationId: "getCurrentInventoryOverstockProducts"
       security:
@@ -339,7 +340,7 @@ paths:
   /inventories/{userId}/overstock-products:
     get:
       tags:
-        - "ListInventory"
+        - "SearchInventory"
       summary: "Get products that the pharmacian should destock"
       operationId: "getInventoryOverstockProducts"
       security:
@@ -607,11 +608,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: path
           name: userId
