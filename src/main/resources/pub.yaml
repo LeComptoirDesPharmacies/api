@@ -425,7 +425,7 @@ components:
           description: Total click count
         lastClickDate:
           type: string
-          format: date
+          format: date-time
           description: Last date of click by a user
         enabledDate:
           type: string
@@ -460,7 +460,7 @@ components:
           description: Click count for this user
         lastClickDate:
           type: string
-          format: date
+          format: date-time
           description: Last date of click for this user
 
     PubClickCreationParameters:
