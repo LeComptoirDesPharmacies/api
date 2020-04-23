@@ -932,13 +932,13 @@ paths:
         404:
           description: User or Document not found
 
-  /users/forbiddensellers:
+  /users/me/forbiddensellers:
     get:
       tags:
         - searchUser
-      summary: "Get forbidden sellers ids of user"
-      description: ""
-      operationId: "getSelfForbiddenSellersLink"
+      summary: "Get forbidden sellers ids of current user"
+      description: "Get forbidden sellers ids of current user"
+      operationId: "getCurrentUserForbiddenSellers"
       security:
         - bearerAuth: []
       x-restrict:
@@ -967,9 +967,9 @@ paths:
     get:
       tags:
         - searchUser
-      summary: "Get forbidden sellers of user"
-      description: ""
-      operationId: "getUserForbiddenSellersLink"
+      summary: "Get forbidden sellers of a user"
+      description: "Get forbidden sellers of a user"
+      operationId: "getUserForbiddenSellers"
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       security:
