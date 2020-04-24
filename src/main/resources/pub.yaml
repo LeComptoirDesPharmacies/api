@@ -101,7 +101,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     post:
       tags:
         - "ManagePub"
@@ -128,66 +127,8 @@ paths:
                 $ref: "#/components/schemas/Pub"
         403:
           description: "Access denied"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  /pubs/{pubTag}/statistics:
-    get:
-      tags:
-        - "SearchPub"
-      summary: "Get detailed stats for this pub"
-      operationId: "getPubStatistics"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-        capabilities:
-          - PUB_READ
-      parameters:
-        - in: path
-          required: true
-          name: "pubTag"
-          description: "Pub tag"
-          schema:
-            type: "string"
-        - in: "query"
-          name: "orderBy"
-          description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-          schema:
-            type: "string"
-            default: "CLICKS_COUNT:DESC"
-            enum: ["CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc"]
-        - in: "query"
-          name: "p"
-          description: "Page number to search for (start at 0)"
-          required: false
-          schema:
-            type: "integer"
-            minimum: 0
-        - in: "query"
-          name: "pp"
-          description: "Number of items per page"
-          required: false
-          schema:
-            type: "integer"
-            maximum: 50
-            minimum: 1
-      responses:
-        200:
-          description: "Pub clicks stats"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedPubStatistics'
-        403:
-          description: "Access denied"
         404:
-          description: "Pub not found"
+          description: "Location not found"
         405:
           description: "Bad Request"
           content:
@@ -261,7 +202,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/PubCreationParameters"
+              $ref: "#/components/schemas/PubUpdateParameters"
       responses:
         200:
           description: "Pub creation successful"
@@ -301,6 +242,66 @@ paths:
       responses:
         204:
           description: "Pub deletion successful"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /pubs/{pubTag}/statistics:
+    get:
+      tags:
+        - "SearchPub"
+      summary: "Get detailed stats for this pub"
+      operationId: "getPubStatistics"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: "pubTag"
+          description: "Pub tag"
+          schema:
+            type: "string"
+        - in: "query"
+          name: "orderBy"
+          description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: "string"
+            default: "CLICKS_COUNT:DESC"
+            enum: ["CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of items per page"
+          required: false
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "Pub clicks stats"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPubStatistics'
         403:
           description: "Access denied"
         404:
@@ -381,10 +382,49 @@ components:
           type: string
           enum:
             - DASHBOARD
+        active:
+          type: boolean
+          description: Pub is active or not
         pubImage:
           description: File to upload related to image type
           type: string
           format: binary
+      required:
+        - name
+        - target
+        - location
+        - active
+
+    PubUpdateParameters:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Pub name
+        target:
+          type: string
+          description: Target URL
+        location:
+          type: string
+          enum:
+            - DASHBOARD
+        active:
+          type: boolean
+          description: Pub is active or not
+        pubImage:
+          description: File to upload related to image type
+          type: string
+          format: binary
+
+    PubClickCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: Id of the user that have clicked
+      required:
+        - userId
 
     PaginatedPubs:
       allOf:
@@ -395,6 +435,16 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Pub"
+
+    PaginatedPubStatistics:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/PubStatistics"
 
     Pub:
       type: object
@@ -435,16 +485,6 @@ components:
         statistics:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
-    PaginatedPubStatistics:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
-        - type: object
-          properties:
-            records:
-              type: array
-              items:
-                $ref: "#/components/schemas/PubStatistics"
-
     PubStatistics:
       type: object
       properties:
@@ -461,16 +501,6 @@ components:
           type: string
           format: date-time
           description: Last date of click for this user
-
-    PubClickCreationParameters:
-      type: object
-      properties:
-        userId:
-          type: integer
-          format: int64
-          description: Id of the user that have clicked
-      required:
-        - userId
 
   securitySchemes:
     bearerAuth:
