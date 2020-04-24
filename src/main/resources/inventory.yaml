@@ -18,8 +18,6 @@ tags:
   description: "Search in inventory with different criteria"
 - name: "ManageInventory"
   description: "Manage user inventory"
-- name: "ManageAutoUpdate"
-  description: "Manage auto update products for user"
 
 paths:
 
@@ -90,7 +88,7 @@ paths:
           description: "Access denied"
     patch:
       tags:
-        - "ManageAutoUpdate"
+        - "ManageInventory"
       summary: "Allows user to enable / disable automatic update on products"
       operationId: "changeProductsAutoUpdateStatusForCurrentUser"
       security:
@@ -196,7 +194,7 @@ paths:
           description: "Access denied"
     patch:
       tags:
-        - "ManageAutoUpdate"
+        - "ManageInventory"
       summary: "Allows admin to enable / disable automatic update on products"
       operationId: "changeProductsAutoUpdateStatusForSpecificUser"
       security:
