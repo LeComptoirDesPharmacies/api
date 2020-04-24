@@ -131,6 +131,12 @@ paths:
           schema:
             type: string
         - in: query
+          name: "vidalId[eq]"
+          description: "Vidal id equal  this one"
+          schema:
+            type: integer
+            format: int64
+        - in: query
           name: "st[eq]"
           description: "Status of the product equal this one"
           schema:
@@ -168,7 +174,19 @@ paths:
       tags:
       - "ManageProduct"
       summary: "Create product from product form"
-      description: ""
+      description: |
+        Required parameters for creation of vidal synchronized product :
+         - vidalId
+
+        Required parameters for creation of product from scratch :
+         - name
+         - barcodes
+         - dci
+         - laboratoryId
+         - unitWeight
+         - vatId
+         - unitPrice
+         - typeId
       operationId: "createProduct"
       security:
         - bearerAuth: []
@@ -200,6 +218,45 @@ paths:
           description: "Access denied"
         409:
           description: "Product already exist"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/{productId}/vidalId:
+    put:
+      tags:
+        - "ManageProduct"
+      summary: "Synchronize product against vidal id"
+      operationId: "setProductVidalId"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: integer
+              format: int64
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
         4XX:
           description: "Bad Request"
           content:
@@ -327,7 +384,6 @@ paths:
         4XX:
           description: "Bad Request"
 
-  # Product Types
   /products/types:
     get:
       tags:
@@ -354,6 +410,41 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/ProductType"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/secondary-types:
+    get:
+      tags:
+        - "SearchProductMetadata"
+      summary: "Get product secondary types"
+      operationId: "getProductSecondaryTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/ProductSecondaryType"
         403:
           description: "Access denied"
         4XX:
@@ -405,11 +496,15 @@ components:
         id:
           type: integer
           format: int64
-        externalIds:
-          $ref: "#/components/schemas/ProductExternalIds"
+        vidalId:
+          type: integer
+          format: int64
+          description: "Id from where product was created. Empty if created from scratch."
         barcodes:
           $ref: '#/components/schemas/ProductBarcodes'
         name:
+          type: string
+        shortName:
           type: string
         dci:
           type: string
@@ -419,6 +514,8 @@ components:
           type: number
         type:
           $ref: "#/components/schemas/ProductType"
+        secondaryType:
+          $ref: "#/components/schemas/ProductSecondaryType"
         laboratory:
           $ref: "#/components/schemas/LaboratoryLink"
         vat:
@@ -440,13 +537,6 @@ components:
         images:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
-    ProductExternalIds:
-      type: object
-      properties:
-        vidalId:
-          type: integer
-          format: int64
-          description: "Id from where product was created. Empty if created from scratch."
 
     ProductBarcodes:
       type: object
@@ -463,7 +553,17 @@ components:
       properties:
         id:
           type: string
-          description: "Id of the product type"
+          description: "Id of the product type (machine name)"
+        name:
+          type: string
+          description: "Readable name for display"
+
+    ProductSecondaryType:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Id of the product secondary type"
         name:
           type: string
           description: "Readable name for display"
@@ -493,12 +593,22 @@ components:
 
     ProductCreationOrUpdateParameters:
       type: object
+      description: |
+        If vidalId is set, product will be created from vidal data.
+        If you add more fields (with vidalId), you will override the data.
+        If no vidalId given product is created from scratch.
       properties:
+        vidalId:
+          type: integer
+          format: int64
+          description: "Set a value if this product is synchronized with vidal"
         barcodes:
           $ref: '#/components/schemas/ProductBarcodes'
         name:
           type: string
         shortName:
+          type: string
+        dci:
           type: string
         unitWeight:
           type: number
@@ -509,6 +619,9 @@ components:
         typeId:
           type: string
           description: "Product Type Identifier"
+        secondaryTypeId:
+          type: string
+          description: "Product Secondary Type Identifier"
         refundRate:
           type: string
         laboratoryId:
@@ -530,15 +643,6 @@ components:
           type: boolean
         isDrugInSport:
           type: boolean
-      required:
-        - name
-        - barcodes
-        - dci
-        - laboratoryId
-        - unitWeight
-        - vatId
-        - unitPrice
-        - typeId
 
     ProductImageCreationParameters:
       type: object

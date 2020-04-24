@@ -76,6 +76,7 @@ paths:
         - in: query
           name: "q"
           description: "Keyword to search on (CIP or Package name)"
+          required: true
           schema:
             type: string
       responses:
