@@ -16,14 +16,14 @@ info:
 tags:
   - name: "ManageSubscriptionPlan"
     description: "Manage subscription plan"
-  - name: "SearchSubscriptionMetadata"
+  - name: "SearchSubscription"
     description: ""
 paths:
 
   /subscriptions/plans/{subscriptionPlanId}:
     get:
       tags:
-        - "SearchSubscriptionMetadata"
+        - "SearchSubscription"
       summary: "Get subscription plan"
       operationId: "getSubscriptionPlan"
       security:
@@ -37,12 +37,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "subscriptionPlanId"
-          required: true
-          description: "Name of the plan (BLUE, ORANGE, RED)"
-          schema:
-            type: string
+        - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
       responses:
         200:
           description: "Success"
@@ -64,7 +59,7 @@ paths:
   /subscriptions/plans:
     get:
       tags:
-        - "SearchSubscriptionMetadata"
+        - "SearchSubscription"
       summary: "Get all subscription plans"
       operationId: "getSubscriptionPlans"
       security:
@@ -106,9 +101,9 @@ paths:
   /subscriptions:
     get:
       tags:
-        - "SearchSubscriptionMetadata"
-      summary: "Get all subscriptions"
-      operationId: "getAllSubscriptions"
+        - "SearchSubscription"
+      summary: "Get subscriptions"
+      operationId: "getSubscriptions"
       security:
         - bearerAuth: []
       x-restrict:
@@ -121,16 +116,29 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "userId"
+          name: "s[eq]"
+          description: "Filter on subscriber id equal to this id"
           schema:
             type: "integer"
             format: "int64"
+        - in: "query"
+          name: "validFrom[gte]"
+          description: "Subscription date Greater than or equal"
+          schema:
+            type: "string"
+            format: "date"
+        - in: "query"
+          name: "validTo[lte]"
+          description: "Subscription date Less than or equal (null value is considered by the last possible date)"
+          schema:
+            type: "string"
+            format: "date"
         - in: "query"
           name: "orderBy"
           description: Sort by
           schema:
             type: string
-            enum: ["VALID_FROM:ASC", "VALID_FROM:DESC", "END_DATE:ASC", "END_DATE:DESC", "NEXT_BILLING_DATE:ASC", "NEXT_BILLING_DATE:DESC", "PLAN_ID:ASC", "PLAN_ID:DESC"]
+            enum: ["VALID_FROM:ASC", "VALID_FROM:DESC", "VALID_TO:ASC", "VALID_TO:DESC", "NEXT_BILLING_DATE:ASC", "NEXT_BILLING_DATE:DESC", "PLAN_ID:ASC", "PLAN_ID:DESC"]
             default: "VALID_FROM:ASC"
         - in: "query"
           name: "p"
@@ -167,7 +175,7 @@ paths:
       tags:
         - "ManageSubscriptionPlan"
       summary: "Subscribe to a plan"
-      operationId: "subscribePlan"
+      operationId: "createSubscription"
       security:
         - bearerAuth: []
       x-restrict:
@@ -179,7 +187,7 @@ paths:
           - UNPAID
           - LITIGATION
       requestBody:
-        description: "User has seen the message"
+        description: "Informations about new subscription"
         required: true
         content:
           application/json:
@@ -214,6 +222,18 @@ paths:
 
 components:
 
+  parameters:
+
+    SubscriptionPlanIdParameter:
+      in: "path"
+      name: "subscriptionPlanId"
+      required: true
+      description: "Id of the plan (BLUE, ORANGE, RED)"
+      schema:
+        type: string
+        enum: ["BLUE", "ORANGE", "RED"]
+
+
   schemas:
 
     SubscriptionCreationParameters:
@@ -230,7 +250,6 @@ components:
           type: "string"
         isTrial:
           type: "boolean"
-          default: false
 
     ########################
     # Entities
@@ -284,7 +303,7 @@ components:
         id:
           type: "integer"
           format: "int64"
-        user:
+        subscriber:
           $ref: "#/components/schemas/SubscriberLink"
         plan:
           $ref: '#/components/schemas/SubscriptionPlanLink'

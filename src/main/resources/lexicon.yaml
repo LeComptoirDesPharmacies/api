@@ -14,16 +14,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "Search LGO"
+  - name: "SearchLexicon"
     description: "Search informations about pharmacy"
 paths:
 
-  /lgos/pharmacy-softwares:
+  /pharmacy-softwares:
     get:
       tags:
-        - "Search LGO"
+        - "SearchLexicon"
       summary: "List all availables softwares"
-      operationId: "searchPharmacySoftwares"
+      operationId: "getPharmacySoftwares"
       security:
         - bearerAuth: []
       x-restrict:
@@ -58,12 +58,12 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmaceutical-groups:
+  /pharmacy-groups:
     get:
       tags:
-        - "Search LGO"
+        - "SearchLexicon"
       summary: "List all availables groups"
-      operationId: "searchPharmacyGroups"
+      operationId: "getPharmacyGroups"
       security:
         - bearerAuth: []
       x-restrict:
@@ -98,12 +98,12 @@ paths:
         403:
           description: "Access denied"
 
-  /lgos/pharmacy-locations:
+  /pharmacy-locations:
     get:
       tags:
-        - "Search LGO"
+        - "SearchLexicon"
       summary: "List all availables location"
-      operationId: "searchPharmacyLocations"
+      operationId: "getPharmacyLocations"
       security:
         - bearerAuth: []
       x-restrict:
@@ -145,8 +145,7 @@ components:
       properties:
         id:
           description: Software's ID (is the machineName)
-          type: integer
-          format: int64
+          type: string
         name:
           description: Software's name
           type: string
@@ -156,8 +155,7 @@ components:
       properties:
         id:
           description: Group's ID (is the machineName)
-          type: integer
-          format: int64
+          type: string
         name:
           description: Group's name
           type: string
@@ -167,8 +165,7 @@ components:
       properties:
         id:
           description: Location's ID (is the machineName)
-          type: integer
-          format: int64
+          type: string
         name:
           description: Location's name
           type: string
