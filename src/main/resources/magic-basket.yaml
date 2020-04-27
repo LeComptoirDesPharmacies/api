@@ -17,24 +17,26 @@ tags:
   - name: "create"
     description: "Create a basket from a list of product or an existing shopping cart"
 paths:
-  /magic-baskets:
+  /magic-carts:
     post:
       tags:
         - "create"
       summary: "Create magic ad basket"
       description: ""
-#      security:
-#        - bearerAuth: []
+      security:
+        - bearerAuth: []
       requestBody:
         description: "Needs of the clients"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MagicProductBus"
+              oneOf:
+                - $ref: "#/components/schemas/MagicProductBusCart"
+                - $ref: "#/components/schemas/MagicProductBusNeed"
             example:
-              forbiddenSellers: [421, 2000, 3000]
               complexity: "hard"
+              wishFrom: "need"
               needs:
                 - productVidalId: 1
                   quantity : 23
@@ -59,27 +61,42 @@ components:
       type: "object"
       description: "Payload who contain the wish of the client"
       properties:
-        forbiddenSellers:
-          description: "Client that cannot be insert in the response"
-          type: array
-          items:
-            type: integer
         complexity:
           description: "Complexity of the request"
           type: string
-        needs:
-          description: "Products needed by the client"
-          type: array
-          items:
-            $ref: '#/components/schemas/MagicWish'
+        wishFrom:
+          type: string
+          description: "The way client ask for magic-basket"
+          pattern: "^(cart|need)$"
+      required:
+        - complexity
+        - wishFrom
+
+    MagicProductBusCart:
+      allOf:
+        - $ref: "#/components/schemas/MagicProductBus"
+        - type: "object"
+      description: "Payload who contain the wish of the client from his cart"
+      properties:
         cart:
           description: "Shopping cart created by the client"
           type: array
           items:
             $ref: "#/components/schemas/MagicProposal"
       required:
-        - forbiddenSellers
-        - complexity
+        - cart
+
+    MagicProductBusNeed:
+      allOf:
+        - $ref: "#/components/schemas/MagicProductBus"
+      description: "Payload who contain the wish of the client"
+      properties:
+        needs:
+          description: "Products needed by the client"
+          type: array
+          items:
+            $ref: '#/components/schemas/MagicWish'
+      required:
         - needs
 
     MagicAdBus:
