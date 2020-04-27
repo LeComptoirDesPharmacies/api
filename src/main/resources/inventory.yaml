@@ -26,7 +26,7 @@ paths:
       tags:
         - "SearchInventory"
       summary: "Search products with params for a user"
-      operationId: "getAutoUpdateProductsForCurrentUser"
+      operationId: "getCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -41,7 +41,7 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - in: query
-          name: q[sw]
+          name: q
           description: "Product's name, cip, cip13 or ean start with"
           schema:
             type: "string"
@@ -90,7 +90,7 @@ paths:
       tags:
         - "ManageInventory"
       summary: "Allows user to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForCurrentUser"
+      operationId: "updateCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -105,18 +105,18 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - in: query
-          name: productId
-          description: "Product's ID"
+          name: p[eq]
+          description: "Product equals to this id"
           schema:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Product to add"
+        description: "Information about product update"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActiveProductUpdateParameters"
+              $ref: "#/components/schemas/ActiveProductsUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -125,12 +125,12 @@ paths:
         404:
           description: "No product found"
 
-  /inventories/{userId}/active-products:
+  /inventories/{inventoryId}/active-products:
     get:
       tags:
         - "SearchInventory"
       summary: "Search products with params for an Admin"
-      operationId: "getAutoUpdateProductsForSpecificUser"
+      operationId: "getInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -140,14 +140,14 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - in: path
-          name: userId
+          name: inventoryId
           description: "User's ID"
           required: true
           schema:
             type: "integer"
             format: "int64"
         - in: query
-          name: q[sw]
+          name: q
           description: "Product's name, cip, cip13 or ean start with"
           schema:
             type: "string"
@@ -196,7 +196,7 @@ paths:
       tags:
         - "ManageInventory"
       summary: "Allows admin to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForSpecificUser"
+      operationId: "updateInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -206,25 +206,25 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - in: path
-          name: userId
+          name: inventoryId
           description: "User's ID"
           required: true
           schema:
             type: "integer"
             format: "int64"
         - in: query
-          name: productId
-          description: "Product's ID"
+          name: p[eq]
+          description: "Product equals to this id"
           schema:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Product to add"
+        description: "Information about product update"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActiveProductUpdateParameters"
+              $ref: "#/components/schemas/ActiveProductsUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -251,7 +251,7 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "q[sw]"
+          name: "q"
           schema:
             type: "string"
         - in: query
@@ -312,12 +312,13 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "productId"
+          name: "p[eq]"
+          description: "Product equals to this id"
           schema:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Product to update"
+        description: "Information about product update"
         required: true
         content:
           application/json:
@@ -335,7 +336,7 @@ paths:
         403:
           description: "Access denied"
 
-  /inventories/{userId}/overstock-products:
+  /inventories/{inventoryId}/overstock-products:
     get:
       tags:
         - "SearchInventory"
@@ -348,13 +349,14 @@ paths:
           - ADMINISTRATOR
       parameters:
         - in: path
-          name: "userId"
+          name: "inventoryId"
+          description: "User's ID"
           required: true
           schema:
             type: "integer"
             format: "int64"
         - in: query
-          name: "q[sw]"
+          name: "q"
           schema:
             type: "string"
         - in: query
@@ -415,18 +417,20 @@ paths:
           - LITIGATION
       parameters:
         - in: "path"
-          name: "userId"
+          name: "inventoryId"
+          description: "User's Id"
           required: true
           schema:
             type: "integer"
             format: "int64"
         - in: "query"
-          name: "productId"
+          name: "p[eq]"
+          description: "Product equals to this id"
           schema:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Product to update"
+        description: "Information about product update"
         required: true
         content:
           application/json:
@@ -503,7 +507,7 @@ paths:
         403:
           description: "Access denied"
 
-  /inventories/{userId}/misaligned-products:
+  /inventories/{inventoryId}/misaligned-products:
     get:
       tags:
         - "SearchInventory"
@@ -516,13 +520,14 @@ paths:
           - ADMINISTRATOR
       parameters:
         - in: path
-          name: "userId"
+          name: "inventoryId"
+          description: "User's Id"
           required: true
           schema:
             type: "integer"
             format: "int64"
         - in: query
-          name: "q[sw]"
+          name: "q"
           schema:
             type: string
         - in: query
@@ -661,9 +666,9 @@ components:
             records:
               type: "array"
               items:
-                $ref: '#/components/schemas/MisalignedProducts'
+                $ref: '#/components/schemas/MisalignedProduct'
 
-    ActiveProductUpdateParameters:
+    ActiveProductsUpdateParameters:
       type: "object"
       properties:
         synchronized:
@@ -736,7 +741,7 @@ components:
           $ref: '#/components/schemas/ProductLink'
         type:
           type: "string"
-          default: "Duration, example: Invendus (1 an), 4 mois de surstock, ..."
+          default: "Duration (sentence in French)"
         currentStock:
           type: "integer"
         currentOverstock:
@@ -744,7 +749,7 @@ components:
         blacklisted:
           type: "boolean"
 
-    MisalignedProducts:
+    MisalignedProduct:
       type: "object"
       properties:
         product:
@@ -771,24 +776,24 @@ components:
       properties:
         totalActive:
           type: integer
-          description: Nombre de produits pour lesquelles des annonces du client sont actives.
+          description: Number of products for which customer ads are active
         totalSynchronized:
           type: integer
-          description: Nombre de produit pour lesquels la mise à jour automatique est activée
+          description: Number of products for which automatic updating is activated
 
     InventoryStatisticsMisalignedProducts:
       type: "object"
       properties:
         totalMisalignedAds:
           type: integer
-          description: Nombre de produit qui requiert une décision utilisateur
+          description: Number of products that require a user decision
 
     InventoryStatisticsOverstockProducts:
       type: "object"
       properties:
         opportunity:
           type: string
-          description: Capacité totale potentiel de destockage
+          description: Total potential destocking capacity
 
     ProductLink:
       allOf:
@@ -798,9 +803,8 @@ components:
             id:
               type: integer
               format: int64
-            barcode:
-              type: string
-              description: "Identifier of the product"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
             name:
               type: string
               description: "Name of the product"
