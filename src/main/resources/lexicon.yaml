@@ -144,8 +144,9 @@ components:
       type: object
       properties:
         id:
-          description: Software's ID (is the machineName)
-          type: string
+          description: Software's ID
+          type: integer
+          format: int64
         name:
           description: Software's name
           type: string
@@ -154,8 +155,9 @@ components:
       type: object
       properties:
         id:
-          description: Group's ID (is the machineName)
-          type: string
+          description: Group's ID
+          type: integer
+          format: int64
         name:
           description: Group's name
           type: string
@@ -164,8 +166,9 @@ components:
       type: object
       properties:
         id:
-          description: Location's ID (is the machineName)
-          type: string
+          description: Location's ID
+          type: integer
+          format: int64
         name:
           description: Location's name
           type: string
