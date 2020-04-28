@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:9000/api/v1'
 info:
-  description: "This is the REST API of Magic basket"
+  description: "This is the REST API of Magic cart"
   version: "1.0.0"
   title: "lcdp-magic-basket"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -15,16 +15,17 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
   - name: "create"
-    description: "Create a basket from a list of product or an existing shopping cart"
+    description: "Create a cart from a list of product or an existing shopping cart"
 paths:
   /magic-carts:
     post:
       tags:
         - "create"
-      summary: "Create magic ad basket"
+      summary: "Create magic ad cart"
       description: ""
-      security:
-        - bearerAuth: []
+      operationId: api.server.magic_basket.post
+#      security:
+#        - bearerAuth: []
       requestBody:
         description: "Needs of the clients"
         required: true
@@ -49,7 +50,7 @@ paths:
                   monthsBeforeLapsing: 3
       responses:
         200:
-          description: "Magic basket compute by the algorithm"
+          description: "Magic cart compute by the algorithm"
           content:
             application/json:
               schema:
@@ -66,7 +67,7 @@ components:
           type: string
         wishFrom:
           type: string
-          description: "The way client ask for magic-basket"
+          description: "The way client ask for magic cart"
           pattern: "^(cart|need)$"
       required:
         - complexity
@@ -101,7 +102,7 @@ components:
 
     MagicAdBus:
       type: "object"
-      description: "The basket send to the client"
+      description: "The cart send to the client"
       properties:
         magicBasket:
           type: array
@@ -168,4 +169,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      x-bearerInfoFunc: api.token.decode_jwt
+      x-bearerInfoFunc: api.token.server.decode_jwt
