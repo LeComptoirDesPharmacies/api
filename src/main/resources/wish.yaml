@@ -50,7 +50,7 @@ paths:
             type: "integer"
             format: "int64"
         - in: "query"
-          name: "p[sw]"
+          name: "q"
           description: "Product name (start with) to found in wishes list"
           schema:
             type: "string"
@@ -106,8 +106,9 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
+        - in: "path"
+          name: "productId"
+          description: "Product associated to whishes"
           required: true
           schema:
             type: integer
@@ -146,19 +147,20 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
+        - in: "path"
+          name: "productId"
+          description: "Product associated to whishes"
           required: true
           schema:
-            type: integer
-            format: int64
+            type: "integer"
+            format: "int64"
       requestBody:
         description: "Wish line to create"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WishLineCreation"
+              $ref: "#/components/schemas/WishLineCreationParameters"
       responses:
         204:
           description: "Wish created"
@@ -190,26 +192,72 @@ paths:
       parameters:
         - in: "path"
           name: "productId"
+          description: "Product associated to whishes"
           required: true
           schema:
             type: "integer"
             format: "int64"
         - in: "path"
           name: "wishLineId"
+          description: "Wish line to update"
           required: true
           schema:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Wish line to update"
+        description: "New values for the Wish line"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WishLineCreation"
+              $ref: "#/components/schemas/WishLineUpdateParameters"
       responses:
         204:
           description: "Wish updated"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Wish not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    delete:
+      tags:
+        - "ManageWishes"
+      summary: "Delete wish line for a user"
+      operationId: "deleteWishLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "productId"
+          description: "Product associated to whishes"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "path"
+          name: "wishLineId"
+          description: "Wish line to delete"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "Wish deleted"
         403:
           description: "Access denied"
         404:
@@ -297,22 +345,41 @@ components:
           description: "Wish status"
           type: "string"
 
-    WishLineCreation:
+    WishLineCreationParameters:
       type: object
       properties:
         quantity:
           type: "integer"
+          description: "Asked quantity"
         sellerId:
           type: "integer"
+          description: "Prefered seller"
           format: "int64"
         rebate:
           type: "integer"
+          description: "Rebate amount"
+      required:
+        - quantity
+        - rebate
+
+    WishLineUpdateParameters:
+      type: object
+      properties:
+        quantity:
+          type: "integer"
+          description: "Asked quantity"
+        sellerId:
+          type: "integer"
+          description: "Prefered seller"
+          format: "int64"
+        rebate:
+          type: "integer"
+          description: "Rebate amount"
         status:
           type: "string"
+          description: "Wish status"
           enum:
-            - ACTIVE
             - ARCHIVED
-            - WAITING_FOR_VALIDATION
 
   securitySchemes:
     bearerAuth:
