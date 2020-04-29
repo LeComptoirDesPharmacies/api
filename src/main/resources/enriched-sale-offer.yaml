@@ -146,6 +146,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/EnrichedSaleOffer"
+          required:
+            - records
 
     EnrichedSaleOffer:
       type: object

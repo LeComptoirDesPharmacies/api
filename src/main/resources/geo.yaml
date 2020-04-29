@@ -70,6 +70,9 @@ components:
           type: string
         iso:
           type: string
+      required:
+        - name
+        - iso
 
   securitySchemes:
     bearerAuth:

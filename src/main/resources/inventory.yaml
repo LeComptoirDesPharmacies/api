@@ -496,6 +496,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/AutoUpdateProduct"
+          required:
+            - records
 
     AutoUpdateProduct:
       type: "object"

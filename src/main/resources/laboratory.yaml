@@ -176,6 +176,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Laboratory"
+          required:
+            - records
 
     Laboratory:
       type: "object"

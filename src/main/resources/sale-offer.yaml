@@ -371,6 +371,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/SaleOffer"
+          required:
+            - records
 
     SaleOffer:
       type: object
@@ -426,6 +428,7 @@ components:
       required:
         - quantity
         - unitPrice
+        - freeUnits
 
     IdentifiedDistributionRange:
       allOf:
@@ -590,20 +593,30 @@ components:
           type: integer
           format: int64
           description: "Id of the product to create ad on."
+          nullable: true
         stock:
-          $ref: "#/components/schemas/Stock"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/SaleOfferCreationOrUpdateStockParameters"
         distributionMode:
-          $ref: "#/components/schemas/AnyDistributionMode"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyDistributionMode"
         scannerUsed:
           type: boolean
+          nullable: true
           description: "Is this ad was created using the scanner"
         description:
           type: string
+          nullable: true
           description: "Free text to describe this ad"
         images:
-          $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
+          nullable: true
+          allOf:
+           - $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
         rank:
           type: integer
+          nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
 
     SaleOfferCreationImagesParameters:
@@ -611,26 +624,49 @@ components:
       description: "Tagged images for a sale offer"
       properties:
         photo_1:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
+          nullable: true
           description: "Image id to display as sale offer first photo"
         photo_2:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
+          nullable: true
           description: "Image id to display as sale offer secondary photo"
         photo_3:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
+          nullable: true
           description: "Image id to display as sale offer third photo"
 
     SaleOfferUpdateParameters:
       type: object
       properties:
         stock:
-          $ref: "#/components/schemas/Stock"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/SaleOfferCreationOrUpdateStockParameters"
         distributionMode:
-          $ref: "#/components/schemas/AnyDistributionMode"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyDistributionMode"
 
+    SaleOfferCreationOrUpdateStockParameters:
+      type: object
+      properties:
+        remainingQuantity:
+          type: integer
+          nullable: true
+          description: "Number of element in the quantity"
+        lapsingDate:
+          type: string
+          format: date
+          nullable: true
+          description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
+        batch:
+          type: string
+          nullable: true
+          description: "Name of this stock batch"
 
   securitySchemes:
     bearerAuth:

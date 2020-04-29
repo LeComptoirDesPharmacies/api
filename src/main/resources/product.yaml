@@ -489,6 +489,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Product"
+          required:
+            - records
 
     Product:
       type: object
