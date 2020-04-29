@@ -1828,6 +1828,7 @@ components:
           properties:
             id:
               type: integer
+              format: "int64"
               description: "Forbidden seller id"
 
   securitySchemes:
