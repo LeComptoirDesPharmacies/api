@@ -395,9 +395,12 @@ components:
           description: "Indicate if this item can be duplicated"
         description:
           type: string
+          nullable: true
           description: "Description of the sale offer"
         distributionMode:
-          $ref: "#/components/schemas/AnyIdentifiedDistributionMode"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyIdentifiedDistributionMode"
         minimalUnitPrice:
           type: number
           description: "The minimal unit price for this sale offer."
@@ -412,6 +415,10 @@ components:
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
           $ref: "#/components/schemas/TaggedImageLinks"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
 
     DistributionRange:
       type: object
@@ -532,13 +539,16 @@ components:
       properties:
         remainingQuantity:
           type: integer
+          nullable: true
           description: "Number of element in the quantity"
         lapsingDate:
           type: string
           format: date
+          nullable: true
           description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
         batch:
           type: string
+          nullable: true
           description: "Name of this stock batch"
 
     TaggedImageLinks:
@@ -546,11 +556,17 @@ components:
       description: "Tagged images for a sale offer"
       properties:
         photo_1:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          nullable: true
+          allOf:
+            - $ref: "common.yaml#/components/schemas/HttpLink"
         photo_2:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          nullable: true
+          allOf:
+            - $ref: "common.yaml#/components/schemas/HttpLink"
         photo_3:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          nullable: true
+          allOf:
+            - $ref: "common.yaml#/components/schemas/HttpLink"
 
     ProductLink:
       allOf:
@@ -565,7 +581,7 @@ components:
               type: string
               description: "Name of the product"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
 
     OwnerLink:
       allOf:
@@ -593,27 +609,21 @@ components:
           type: integer
           format: int64
           description: "Id of the product to create ad on."
-          nullable: true
         stock:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/SaleOfferCreationOrUpdateStockParameters"
+          $ref: "#/components/schemas/Stock"
         distributionMode:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
         scannerUsed:
           type: boolean
-          nullable: true
           description: "Is this ad was created using the scanner"
         description:
           type: string
           nullable: true
           description: "Free text to describe this ad"
         images:
-          nullable: true
-          allOf:
-           - $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
+           $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
         rank:
           type: integer
           nullable: true
@@ -643,30 +653,11 @@ components:
       type: object
       properties:
         stock:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/SaleOfferCreationOrUpdateStockParameters"
+          $ref: "#/components/schemas/Stock"
         distributionMode:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
-
-    SaleOfferCreationOrUpdateStockParameters:
-      type: object
-      properties:
-        remainingQuantity:
-          type: integer
-          nullable: true
-          description: "Number of element in the quantity"
-        lapsingDate:
-          type: string
-          format: date
-          nullable: true
-          description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
-        batch:
-          type: string
-          nullable: true
-          description: "Name of this stock batch"
 
   securitySchemes:
     bearerAuth:

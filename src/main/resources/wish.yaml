@@ -277,7 +277,7 @@ components:
               description: "Product name"
               type: "string"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
 
     WishLine:
       type: object

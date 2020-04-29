@@ -501,46 +501,68 @@ components:
         vidalId:
           type: integer
           format: int64
+          nullable: true
           description: "Id from where product was created. Empty if created from scratch."
         barcodes:
-          $ref: '#/components/schemas/ProductBarcodes'
+          $ref: '#/components/schemas/Barcodes'
         name:
           type: string
         shortName:
           type: string
+          nullable: true
         dci:
           type: string
+          nullable: true
         unitWeight:
           type: number
+          nullable: true
         unitPrice:
           type: number
+          nullable: true
         type:
-          $ref: "#/components/schemas/ProductType"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ProductType"
         secondaryType:
-          $ref: "#/components/schemas/ProductSecondaryType"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ProductSecondaryType"
         laboratory:
-          $ref: "#/components/schemas/LaboratoryLink"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/LaboratoryLink"
         vat:
-          $ref: "configuration.yaml#/components/schemas/Vat"
+          nullable: true
+          allOf:
+            - $ref: "configuration.yaml#/components/schemas/Vat"
         narcoticPrescription:
           type: boolean
+          nullable: true
         storageType:
           type: string
+          nullable: true
         status:
-          $ref: '#/components/schemas/ProductStatus'
+          nullable: true
+          allOf:
+             - $ref: '#/components/schemas/ProductStatus'
         marketStatus:
-          $ref: '#/components/schemas/ProductMarketStatus'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductMarketStatus'
         dispensationPlace:
-          $ref: '#/components/schemas/ProductDispensationPlace'
+          nullable: true
+          allOf:
+             - $ref: '#/components/schemas/ProductDispensationPlace'
         isOtc:
           type: boolean
         isDrugInSport:
           type: boolean
+          nullable: true
         images:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
 
-    ProductBarcodes:
+    Barcodes:
       type: object
       properties:
         cip:
@@ -603,48 +625,79 @@ components:
         vidalId:
           type: integer
           format: int64
+          nullable: true
           description: "Set a value if this product is synchronized with vidal"
         barcodes:
-          $ref: '#/components/schemas/ProductBarcodes'
+          $ref: '#/components/schemas/ProductCreationOrUpdateBarcodesParameters'
         name:
           type: string
         shortName:
           type: string
+          nullable: true
         dci:
           type: string
+          nullable: true
         unitWeight:
           type: number
+          nullable: true
         unitPrice:
           type: number
+          nullable: true
         manufacturerPrice:
           type: number
+          nullable: true
         typeId:
           type: string
+          nullable: true
           description: "Product Type Identifier"
         secondaryTypeId:
           type: string
+          nullable: true
           description: "Product Secondary Type Identifier"
         refundRate:
           type: string
+          nullable: true
         laboratoryId:
           type: integer
           format: int64
+          nullable: true
           description: "Laboratory ID"
         vatId:
           type: string
+          nullable: true
           description: "VAT identifier"
         narcoticPrescription:
           type: boolean
+          nullable: true
         storageType:
           type: string
+          nullable: true
         marketStatus:
-          $ref: '#/components/schemas/ProductMarketStatus'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductMarketStatus'
         dispensationPlace:
-          $ref: '#/components/schemas/ProductDispensationPlace'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductDispensationPlace'
         isOtc:
           type: boolean
         isDrugInSport:
           type: boolean
+          nullable: true
+
+    ProductCreationOrUpdateBarcodesParameters:
+      type: object
+      properties:
+        cip:
+          type: string
+          nullable: true
+        cip13:
+          type: string
+          nullable: true
+        ean:
+          type: string
+          nullable: true
 
     ProductImageCreationParameters:
       type: object

@@ -569,7 +569,7 @@ components:
               format: int64
               description: "Database Identifier of the product"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
               description: "Name of the product"
