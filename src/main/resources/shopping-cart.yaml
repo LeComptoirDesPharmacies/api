@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -564,13 +564,12 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            identifier:
+            id:
               type: integer
               format: int64
               description: "Database Identifier of the product"
-            barcode:
-              type: string
-              description: "CIP/EAN/ACL of the product"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
             name:
               type: string
               description: "Name of the product"

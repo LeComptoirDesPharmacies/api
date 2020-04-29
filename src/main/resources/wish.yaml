@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -59,18 +59,16 @@ paths:
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODE:ASC", "BARCODE:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODES_CIP:ASC", "BARCODES_CIP:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
-          required: false
           schema:
             type: "integer"
             minimum: 0
         - in: "query"
           name: "pp"
           description: "Number of wishes per page"
-          required: false
           schema:
             type: "integer"
             maximum: 50
@@ -248,8 +246,8 @@ components:
           description: "Wish ID"
           type: "integer"
           format: "int64"
-        productIdentifier:
-          $ref: '#/components/schemas/ProductIdentifier'
+        product:
+          $ref: '#/components/schemas/ProductLink'
         date:
           description: "Date of the last demand"
           type: "string"
@@ -264,19 +262,20 @@ components:
           items:
             $ref: '#/components/schemas/WishLine'
 
-    ProductIdentifier:
-      type: object
-      properties:
-        name:
-          description: "Product name"
-          type: "string"
-        id:
-          description: "Product Id"
-          type: "integer"
-          format: "int64"
-        barcode:
-          description: "Product bar code"
-          type: "string"
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              description: "Product Id"
+              type: "integer"
+              format: "int64"
+            name:
+              description: "Product name"
+              type: "string"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
 
     WishLine:
       type: object

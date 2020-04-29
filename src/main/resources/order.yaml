@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP orders"
   version: "1.0.0"
@@ -313,7 +313,6 @@ paths:
       - in: "query"
         name: "bors[eq]"
         description: "Filter on buyer/seller id to include in the search (can be given multiple time which result in a OR condition)"
-        required: false
         schema:
           type: array
           items:
@@ -322,7 +321,6 @@ paths:
       - in: "query"
         name: "b[eq]"
         description: "Filter on buyer id to include in the search (can be given multiple time which result in a OR condition)"
-        required: false
         schema:
           type: array
           items:
@@ -331,7 +329,6 @@ paths:
       - in: "query"
         name: "b[neq]"
         description: "Filter on buyer id to exclude from the search (can be given multiple time which result in a AND condition)"
-        required: false
         schema:
           type: array
           items:
@@ -340,7 +337,6 @@ paths:
       - in: "query"
         name: "s[eq]"
         description: "Filter on seller id to include in the search (can be given multiple time which result in a OR condition)"
-        required: false
         schema:
           type: array
           items:
@@ -349,7 +345,6 @@ paths:
       - in: "query"
         name: "s[neq]"
         description: "Filter on seller id to exclude from the search (can be given multiple time which result in a AND condition)"
-        required: false
         schema:
           type: array
           items:
@@ -358,7 +353,6 @@ paths:
       - in: "query"
         name: "st[eq]"
         description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
-        required: false
         schema:
           type: array
           items:
@@ -366,7 +360,6 @@ paths:
       - in: "query"
         name: "st[neq]"
         description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
-        required: false
         schema:
           type: array
           items:
@@ -374,7 +367,6 @@ paths:
       - in: "query"
         name: "pid[eq]"
         description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
-        required: false
         schema:
           type: array
           items:
@@ -383,7 +375,6 @@ paths:
       - in: "query"
         name: "pid[neq]"
         description: "Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)"
-        required: false
         schema:
           type: array
           items:
@@ -392,47 +383,40 @@ paths:
       - in: "query"
         name: "cdate[gte]"
         description: "Filter on creation date greater than (equals) to this date"
-        required: false
         schema:
           type: string
           format: date
       - in: "query"
         name: "cdate[lte]"
         description: "Filter on creation date lesser than (equals) to this date"
-        required: false
         schema:
           type: string
           format: date
       - in: "query"
         name: "dc[eq]"
         description: "Filter orders where deliveryConfirmed property equals this"
-        required: false
         schema:
           type: boolean
       - in: "query"
-        name: "ref[like]"
-        description: "Filter on reference to include in the search"
-        required: false
+        name: "ref[li]"
+        description: "Filter on reference 'like' this value"
         schema:
           type: string
       - in: "query"
         name: "orderBy"
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-        required: false
         schema:
           type: string
           enum: ["REFERENCE:asc", "REFERENCE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "SELLER_NICKNAME:asc", "SELLER_NICKNAME:desc", "PAYOUT_DATE:asc", "PAYOUT_DATE:desc", "STATUS:asc", "STATUS:desc"]
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
-        required: false
         schema:
           type: integer
           minimum: 0
       - in: "query"
         name: "pp"
         description: "Number of orders per page"
-        required: false
         schema:
           type: integer
           maximum: 50
@@ -885,6 +869,10 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
             nickname:
               type: string
               description: "User nickname"
@@ -894,7 +882,7 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            identifier:
+            id:
               type: integer
               format: int64
               description: "Identifier of the product"

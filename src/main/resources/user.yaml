@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -96,14 +96,12 @@ paths:
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
-        required: true
         schema:
           type: integer
           minimum: 0
       - in: "query"
         name: "pp"
         description: "Number of user per page"
-        required: true
         schema:
           type: integer
           maximum: 50
@@ -144,6 +142,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        404:
+          description: A key reference a non existent object (ex. Third Party)
         409:
           description: User already exists
           content:
@@ -623,7 +623,8 @@ paths:
           A user can only have one bank account at a time.
           Creating bank account on user that already have a bank account will replace the previous one.
         Preconditions :
-          - User profile pharmacyAddress is completed
+          - User profile 'pharmacyAddress' is completed
+          - User profile legal name ('firstname', 'lastname' and 'pharmacyName') is completed
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []
@@ -643,14 +644,19 @@ paths:
             schema:
               $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
-        204:
-          description: successful operation
+        201:
+          description: Return created bank account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBankAccountLink'
         400:
           description: Wrong request parameters
         412:
           description: |
             Precondition failed with values :
-             - CODE_011
+             - CODE011
+             - CODE012
           content:
             application/json:
               schema:
@@ -682,8 +688,12 @@ paths:
             schema:
               $ref: "#/components/schemas/UserBankAccountCreationParameters"
       responses:
-        204:
-          description: successful operation
+        201:
+          description: Return created bank account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBankAccountLink'
         400:
           description: Wrong request parameters
         412:
@@ -854,6 +864,36 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Document not found
+    head:
+      tags:
+      - searchUserDocument
+      summary: "Get metadata of document associated to current user"
+      description: ""
+      operationId: "getCurrentUserDocumentMetadata"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        204:
+          description: successful operation
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: Document not found
 
   /users/{userId}/documents/{documentType}:
     put:
@@ -908,6 +948,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -923,6 +969,37 @@ paths:
               schema:
                 type: string
                 format: binary
+        400:
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User or Document not found
+    head:
+      tags:
+      - searchUserDocument
+      summary: "Get metadata of document associated to given user"
+      description: ""
+      operationId: "getUserDocumentMetadata"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        204:
+          description: successful operation
         400:
           description: Invalid ID or document type supplied
           content:
@@ -1178,6 +1255,142 @@ paths:
         403:
           description: "Access denied"
 
+  /users/{userId}/thirdParty:
+    put:
+      tags:
+      - manageUser
+      summary: "Link third party to a user"
+      description: |
+        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
+      operationId: "linkUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+      responses:
+        200:
+          description: Third party linked
+        404:
+          description: Third party not found
+
+    get:
+      tags:
+      - searchUser
+      summary: "Get the third party of a user"
+      description: ""
+      operationId: "getUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "path"
+        name: "userId"
+        required: true
+        description: The id of the user to retrieve.
+        schema:
+          type: integer
+          format: int64
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
+        404:
+          description: Third party not found
+
+  /users/me/thirdParty:
+    put:
+      tags:
+      - manageUser
+      summary: "Link third party to current user"
+      description: |
+        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
+      operationId: "linkCurrentUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+      responses:
+        200:
+          description: Third party linked
+        404:
+          description: Third party not found
+
+    get:
+      tags:
+      - searchUser
+      summary: "Get the third party of current user"
+      description: ""
+      operationId: "getCurrentUserThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
+        400:
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
+        404:
+          description: Third party not found
+
   /users/password:
     post:
       tags:
@@ -1227,10 +1440,10 @@ components:
       in: "path"
       name: "documentType"
       required: true
-      description: Type of the document to upload
+      description: Type of the document to upload (GMP = Good Manufacturing Practice)
       schema:
         type: string
-        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV"]
+        enum: ["KBIS", "ID", "SHARE_HOLDER", "STATUS", "CGV", "GMP"]
 
     UserIdParameter:
       in: "path"
@@ -1238,8 +1451,8 @@ components:
       required: true
       description: The id of the user concerned by the request
       schema:
-          type: integer
-          format: int64
+        type: integer
+        format: int64
 
   schemas:
     UserCreationParameters:
@@ -1260,6 +1473,10 @@ components:
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
+        cipPharma:
+          type: string
+        thirdParty:
+          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
         - firstname
         - lastname
@@ -1285,6 +1502,9 @@ components:
         phone:
           type: string
           description: Pharmacy phone number
+        cipPharma:
+          type: string
+          description: Pharma CIP
         intercommunityVat:
           type: string
           description: Pharmacy VAT number
@@ -1299,6 +1519,19 @@ components:
           items:
             type: string
             description: other emails
+
+    UserCreationThirdPartyParameters:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the third party of this user
+        inheritRestrictions:
+          type: boolean
+          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
+          default: true
+      required:
+        - id
 
     PasswordResetCreationParameters:
       type: object
@@ -1405,6 +1638,8 @@ components:
           description: Kyc level for this user. User can sell only if it is REGULAR.
         comment:
           type: string
+        thirdParty:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
@@ -1535,13 +1770,20 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
+    UserThirdPartyAssociationParameters:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Id of the third party to link to a user
+
     UserDocument:
      description: "Document of a given user"
      type: object
      properties:
       type:
         type: string
-        description: "Type of the document"
+        description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
         type: string
         enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED"]
@@ -1553,6 +1795,11 @@ components:
                "DOCUMENT_DO_NOT_MATCH_ACCOUNT_DATA", "DOCUMENT_FALSIFIED",
                "UNDERAGE_PERSON", "SPECIFIC_CASE"]
         description: "If documentStatus is REFUSED, this field give the cause"
+      lapsingDate:
+        type: string
+        format: date
+        description: "Is filed when document is an perishable document"
+
 
     UserBankAccountLink:
       allOf:

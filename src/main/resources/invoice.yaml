@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: "http://localhost:9000/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -14,21 +14,168 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Jobs"
-  description: "Build jobs"
-- name: "Print Invoices"
-  description: "Allow user to print invoices"
-- name: "Search a Monthly Invoices"
-  description: "Send PDF by mail with orders of the month selected"
-- name: "Search Invoices"
-  description: "Search invoices with Product CIP, order's date and invoice type."
+- name: "ManageJob"
+  description: "Manage jobs"
+- name: "ManageInvoicesSummary"
+  description: "Send PDF by mail with invoices selected"
+- name: "SearchInvoice"
+  description: "Search invoices."
+- name: "SearchOrderTally"
+  description: "Search order tallies."
 
 paths:
-  /invoices:
+  /order-tallies:
     get:
       tags:
-        - "Print Invoices"
-      summary: "Get invoices from order reference, json format or PDF"
+        - "SearchOrderTally"
+      summary: "Get invoices from order reference"
+      operationId: "getOrderTallies"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "ref[eq]"
+          description: "Order reference should be equal to this"
+          required: false
+          schema:
+            type: string
+        - in: "query"
+          name: "bors[eq]"
+          description: "Order buyer OR seller should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "b[eq]"
+          description: "Order buyer should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "s[eq]"
+          description: "Order seller should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: "q"
+          description: "Product identifier (name, CIP, CIP13, EAN)"
+          schema:
+            type: string
+        - in: query
+          name: "invoiceDate[gte]"
+          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            default: "DATE:desc"
+            type: string
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedOrderTallies"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /order-tallies/{orderReference}/invoices:
+    get:
+      tags:
+        - "SearchOrderTally"
+      summary: "Get invoices from order reference"
+      operationId: "getOrderTallyInvoices"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: orderReference
+          required: true
+          description: The ref of the order to modify.
+          schema:
+            type: string
+      responses:
+        200:
+          description: "Success"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Invoice"
+            application/pdf:
+              schema:
+                description: "Merged invoices in one PDF"
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /invoices/{invoiceType}:
+    get:
+      tags:
+        - "SearchInvoice"
+      summary: "Get invoices for service"
+      description: |
+        Allow to get invoices.
+        Currently, invoiceType only support two values :
+          - SERVICE
+          - SUBSCRIPTION
       operationId: "getInvoices"
       security:
         - bearerAuth: []
@@ -43,38 +190,49 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "orderReference"
-          description: "Invoice reference"
-          required: true
+          name: "o[eq]"
+          description: "Invoice owner should be equal to this"
+          required: false
           schema:
-            type: "string"
+            type: integer
+            format: int64
+        - $ref: "#/components/parameters/InvoiceTypeParameter"
+        - in: query
+          name: "q"
+          description: "Keyword to search on"
+          schema:
+            type: string
+        - in: query
+          name: "date[gte]"
+          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
         - in: "query"
-          name: "clientType"
-          description: ""
-          required: true
+          name: "orderBy"
+          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            type: "string"
-            description: "Only for ADMIN ! Can get seller or buyer invoice"
-            enum:
-              - BUYER
-              - SELLER
+            default: "DATE:desc"
+            type: string
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
       responses:
         200:
           description: "Success"
-          headers:
-            Content-Disposition:
-              schema:
-                type: "string"
-                example: "attachment; filename=myFile.pdf"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/InvoiceGroup"
-            application/pdf:
-              schema:
-                type: "string"
-                description: "Merged invoices in one PDF"
-                format: "binary"
+                $ref: "#/components/schemas/PaginatedInvoices"
         403:
           description: "Access denied"
         400:
@@ -87,9 +245,9 @@ paths:
   /invoices/{invoiceType}/{reference}:
     get:
       tags:
-        - "Print Invoices"
+        - "SearchInvoice"
       summary: "Get PDF related to invoice type and reference"
-      operationId: "getInvoiceByType"
+      operationId: "getInvoice"
       security:
         - bearerAuth: []
       x-restrict:
@@ -102,40 +260,27 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: invoiceType
-          required: true
-          schema:
-            type: "string"
-            enum:
-              - COMMISSION_BUYER
-              - COMMISSION_SELLER
-              - SUBSCRIPTION
-              - SERVICE
-              - CREDIT_NOTE_DESTOCK
-              - CREDIT_NOTE_BUYER
-              - CREDIT_NOTE_SELLER
-              - DESTOCK
+        - $ref: "#/components/parameters/InvoiceTypeParameter"
         - in: path
           name: "reference"
           required: true
           description: "Invoice reference or ID"
           schema:
-            type: "string"
+            type: string
       responses:
         200:
           description: "Success"
           headers:
             Content-Disposition:
               schema:
-                type: "string"
+                type: string
                 example: "attachment; filename=myFile.pdf"
           content:
             application/pdf:
               schema:
-                type: "string"
                 description: "Merged invoices in one PDF"
-                format: "binary"
+                type: string
+                format: binary
         403:
           description: "Access denied"
         400:
@@ -145,44 +290,12 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /jobs/invoice-zip/build:
+  /invoices-summaries:
     post:
       tags:
-        - "Jobs"
-      summary: "Build invoice zip and send it to client by mail"
-      operationId: "buildInvoicesZip"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: "query"
-          name: "nbProcessed"
-          required: true
-          schema:
-            type: "integer"
-      responses:
-        200:
-          description: "Success"
-        403:
-          description: "Access denied"
-        400:
-          description: "Bad request"
-
-
-  /invoices-summary:
-    post:
-      tags:
-        - "Search a Monthly Invoices"
+        - "ManageInvoicesSummary"
       summary: "Activate monthly invoices for specific user"
-      operationId: "searchMonthlyInvoicesSpecificUser"
+      operationId: "createInvoicesSummary"
       security:
         - bearerAuth: []
       x-restrict:
@@ -194,27 +307,13 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      parameters:
-        - in: "query"
-          name: "userId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: "query"
-          name: "date[gte]"
-          description: "Start date to retrieve invoices (format YYYY-MM-DD)"
-          required: true
-          schema:
-            type: "string"
-            format: "date"
-        - in: "query"
-          name: "date[lte]"
-          description: "End date to retrieve invoices (format YYYY-MM-DD)"
-          required: true
-          schema:
-            type: "string"
-            format: "date"
+      requestBody:
+        description: "Invoice summary creation parameters"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceSummaryCreationParameters"
       responses:
         204:
           description: "Success"
@@ -240,95 +339,29 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 
-  /invoices/{invoiceType}:
-    get:
-      tags:
-        - "Search Invoices"
-      summary: "Search invoices for specific user"
-      operationId: "searchInvoicesSpecificUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: query
-          name: userId
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: path
-          name: invoiceType
-          required: true
-          schema:
-            type: "string"
-            enum:
-              - DESTOCK_BUYER
-              - DESTOCK_SELLER
-              - SUBSCRIPTION
-              - SERVICE
-        - in: query
-          name: "q"
-          description: "Product identifier (name, CIP, CIP13, EAN)"
-          schema:
-            type: "string"
-        - in: query
-          name: "invoiceDate[gte]"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
-          schema:
-            type: "string"
-            format: "date"
-        - in: "query"
-          name: "orderBy"
-          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-          schema:
-            default: "DATE:desc"
-            type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
-        - in: query
-          name: "p"
-          schema:
-            type: "integer"
-            default: 0
-            minimum: 0
-        - in: query
-          name: "pp"
-          schema:
-            type: "integer"
-            default: 25
-            minimum: 1
-            maximum: 50
-      responses:
-        200:
-          description: "Invoices found"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PaginatedInvoices"
-        403:
-          description: "Access denied"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
 components:
+  parameters:
+    InvoiceTypeParameter:
+      in: path
+      name: invoiceType
+      required: true
+      schema:
+        type: string
+        enum:
+          - COMMISSION_BUYER
+          - COMMISSION_SELLER
+          - SUBSCRIPTION
+          - SERVICE
+          - CREDIT_NOTE_DESTOCK_BUYER
+          - CREDIT_NOTE_DESTOCK_SELLER
+          - CREDIT_NOTE_BUYER
+          - CREDIT_NOTE_SELLER
+          - DESTOCK
 
   schemas:
-
     ########################
     # Entities
     ########################
-
 
     PaginatedInvoices:
       allOf:
@@ -338,42 +371,73 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/InvoiceGroup"
+                $ref: "#/components/schemas/Invoice"
 
-    InvoiceGroup:
-      type: "object"
+    PaginatedOrderTallies:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/OrderTally"
+
+    OrderTally:
+      type: object
       properties:
         reference:
-          type: "string"
-        date:
-          type: "string"
-        payment_date:
-          type: "string"
-        amount:
-          type: "string"
-        print_url:
+          type: string
+        buyer:
           $ref: "common.yaml#/components/schemas/HttpLink"
+        seller:
+          $ref: "common.yaml#/components/schemas/HttpLink"
+        date:
+          type: string
+          format: date
+        paymentDate:
+          type: string
+          format: date
+        amount:
+          type: string
         invoices:
             type: array
             items:
               $ref: '#/components/schemas/Invoice'
 
     Invoice:
-      type: "object"
+      type: object
       properties:
-        id:
-          type: "integer"
-          format: "int64"
-        description:
-          type: "string"
+        type:
+          description: "See #InvoiceTypeParameter for possible values"
+          type: string
         reference:
-          type: "string"
-        date:
-          type: "string"
-        amount:
-          type: "number"
-        print_url:
+          type: string
+        owner:
           $ref: "common.yaml#/components/schemas/HttpLink"
+        description:
+          type: string
+        date:
+          type: string
+          format: date
+        amount:
+          type: number
+
+    InvoiceSummaryCreationParameters:
+      type: object
+      properties:
+        userId:
+          description: "User Id to create summary for"
+          type: integer
+          format: int64
+        fromDate:
+          description: "Start date to retrieve invoices (format YYYY-MM-DD)"
+          type: string
+          format: date
+        toDate:
+          description: "End date to retrieve invoices (format YYYY-MM-DD)"
+          type: string
+          format: date
 
   securitySchemes:
     bearerAuth:

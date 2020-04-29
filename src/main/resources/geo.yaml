@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -22,8 +22,8 @@ paths:
     get:
       tags:
         - "SearchCountry"
-      summary: "Search countries by name"
-      operationId: "searchCountryByName"
+      summary: "Search countries"
+      operationId: "getCountries"
       security:
         - bearerAuth: []
       x-restrict:
@@ -37,9 +37,10 @@ paths:
       parameters:
         - in: query
           required: true
-          name: "name[ilike]"
+          name: "name[ili]"
           schema:
             type: "string"
+            description: "Check if country name 'ilike' this value"
       responses:
         200:
           description: "Countries found"
