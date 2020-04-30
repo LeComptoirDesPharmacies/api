@@ -567,10 +567,13 @@ components:
       properties:
         cip:
           type: string
+          nullable: true
         cip13:
           type: string
+          nullable: true
         ean:
           type: string
+          nullable: true
 
     ProductType:
       type: object
@@ -628,7 +631,7 @@ components:
           nullable: true
           description: "Set a value if this product is synchronized with vidal"
         barcodes:
-          $ref: '#/components/schemas/ProductCreationOrUpdateBarcodesParameters'
+          $ref: '#/components/schemas/Barcodes'
         name:
           type: string
         shortName:
@@ -684,19 +687,6 @@ components:
           type: boolean
         isDrugInSport:
           type: boolean
-          nullable: true
-
-    ProductCreationOrUpdateBarcodesParameters:
-      type: object
-      properties:
-        cip:
-          type: string
-          nullable: true
-        cip13:
-          type: string
-          nullable: true
-        ean:
-          type: string
           nullable: true
 
     ProductImageCreationParameters:
