@@ -1,0 +1,115 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+info:
+  description: "This is the REST API of LCDP delivery"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: ManageDelivery
+  description: Manage delivery
+paths:
+
+  /delivery-notes:
+    post:
+      tags:
+        - "ManageDelivery"
+      summary: "Create delivery note"
+      operationId: "createDeliveryNote"
+      requestBody:
+        description: "Object to use in order to create the message"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeliveryNoteCreationParameters"
+            example:
+              senderId: 123
+              recipientId: 256
+              deliveryNotesNumber: 2
+              customReference: "AZE-f456456"
+              askForPickup: true
+              desiredPickupDate: "2020-04-30"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryNote'
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+
+
+
+components:
+
+  schemas:
+
+    DeliveryNoteCreationParameters:
+      type: object
+      required:
+        - senderId
+        - recipientId
+        - deliveryNotesNumber
+        - customReference
+        - askForPickup
+      properties:
+        senderId:
+          description: Sender Id equal
+          type: integer
+          format: int64
+        recipientId:
+          description: Recipient Id equal
+          type: integer
+          format: int64
+        deliveryNotesNumber:
+          description: Delivery note number to generate
+          type: integer
+        customReference:
+          description: Custom reference for this delivery note
+          type: string
+        askForPickup:
+          description: Ask for a pickup
+          type: boolean
+        desiredPickupDate:
+          description: If asked for a pickup is true, this value must be specified
+          type: string
+          format: date
+
+    DeliveryNote:
+      type: object
+      properties:
+        pickupDateTime:
+          type: string
+          format: date-time
+          description: Pickup date and time
+        trackingURL:
+          type: string
+          description: Tracking URL for this delivery
+
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
