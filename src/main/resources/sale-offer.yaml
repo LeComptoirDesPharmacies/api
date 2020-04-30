@@ -77,7 +77,7 @@ paths:
           items:
             $ref: "#/components/schemas/SaleOfferStatus"
       - in: "query"
-        name: "pid[eq]"
+        name: "p[eq]"
         description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
         schema:
           type: array
@@ -85,7 +85,7 @@ paths:
             type: integer
             format: int64
       - in: "query"
-        name: "pid[neq]"
+        name: "p[neq]"
         description: "Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)"
         schema:
           type: array
@@ -112,7 +112,7 @@ paths:
         schema:
           type: string
       - in: "query"
-        name: "pt"
+        name: "pt[eq]"
         description: "Product type to search on"
         schema:
           type: string
