@@ -41,9 +41,7 @@ paths:
         content:
           application/json:
             schema:
-              oneOf:
-                - $ref: "#/components/schemas/MagicProductBusCart"
-                - $ref: "#/components/schemas/MagicProductBusNeed"
+              $ref: "#/components/schemas/AnyMagicProductBus"
             example:
               complexity: "hard"
               wishFrom: "need"
@@ -69,6 +67,16 @@ paths:
 
 components:
   schemas:
+    AnyMagicProductBus:
+      oneOf:
+        - $ref: "#/components/schemas/MagicProductBusCart"
+        - $ref: "#/components/schemas/MagicProductBusNeed"
+      discriminator:
+        propertyName: wishFrom
+        mapping:
+          cart: "#/components/schemas/MagicProductBusCart"
+          need: "#/components/schemas/MagicProductBusNeed"
+
     MagicProductBus:
       type: "object"
       description: "Payload who contain the wish of the client"
