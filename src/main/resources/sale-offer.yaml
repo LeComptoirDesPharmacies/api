@@ -39,6 +39,11 @@ paths:
           - LABORATORY
       parameters:
       - in: "query"
+        name: "q"
+        description: "Keyword to search on"
+        schema:
+          type: string
+      - in: "query"
         name: "lab[eq]"
         description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
         schema:
@@ -106,11 +111,6 @@ paths:
           type: array
           items:
             type: string
-      - in: "query"
-        name: "q"
-        description: "Keyword to search on"
-        schema:
-          type: string
       - in: "query"
         name: "pt[eq]"
         description: "Product type to search on"
