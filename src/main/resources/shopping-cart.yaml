@@ -389,7 +389,7 @@ paths:
         required: true
         description: "Line to update by the client"
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/CartSubCartLineUpdateParameters"
       responses:

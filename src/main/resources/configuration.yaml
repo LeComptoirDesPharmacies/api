@@ -315,7 +315,7 @@ paths:
         description: "Informations to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/ShippingFeeUpdateParameters"
       responses:

@@ -158,7 +158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WishLineCreation"
+              $ref: "#/components/schemas/WishLineCreationOrUpdateParameters"
       responses:
         204:
           description: "Wish created"
@@ -204,9 +204,9 @@ paths:
         description: "Wish line to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/WishLineCreation"
+              $ref: "#/components/schemas/WishLineCreationOrUpdateParameters"
       responses:
         204:
           description: "Wish updated"
@@ -299,7 +299,7 @@ components:
           description: "Wish status"
           type: "string"
 
-    WishLineCreation:
+    WishLineCreationOrUpdateParameters:
       type: object
       properties:
         quantity:

@@ -172,7 +172,7 @@ paths:
         description: "Object to use in order to update the message"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/MessageUpdateParameters"
             example:
