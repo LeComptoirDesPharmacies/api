@@ -164,7 +164,6 @@ components:
         birthplace:
           $ref: '#/components/schemas/Address'
       required:
-        - mangoPayId
         - firstname
         - lastname
         - address
