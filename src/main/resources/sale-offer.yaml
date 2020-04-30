@@ -52,16 +52,16 @@ paths:
             type: integer
             format: int64
       - in: "query"
-        name: "s[eq]"
-        description: "Filter on seller id to include in the search (can be given multiple time which result in a OR condition)"
+        name: "o[eq]"
+        description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
         schema:
           type: array
           items:
             type: integer
             format: int64
       - in: "query"
-        name: "s[neq]"
-        description: "Filter on seller id to exclude from the search (can be given multiple time which result in a AND condition)"
+        name: "o[neq]"
+        description: "Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)"
         schema:
           type: array
           items:
