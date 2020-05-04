@@ -23,7 +23,7 @@ paths:
         - "create"
       summary: "Create magic ad cart"
       description: ""
-      operationId: api.server.magic_carts.post
+      operationId: api.server.magicCarts.createMagicCart
       security:
         - bearerAuth: []
       x-restrict:
