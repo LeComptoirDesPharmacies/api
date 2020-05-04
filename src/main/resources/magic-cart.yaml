@@ -46,13 +46,13 @@ paths:
               complexity: "hard"
               wishFrom: "need"
               needs:
-                - productVidalId: 1
+                - productId: 1
                   quantity : 23
                   monthsBeforeLapsing: 3
-                - productVidalId: 3
+                - productId: 3
                   quantity : 2
                   monthsBeforeLapsing: 3
-                - productVidalId: 5
+                - productId: 5
                   quantity : 1
                   monthsBeforeLapsing: 3
       responses:
@@ -123,7 +123,7 @@ components:
       type: "object"
       description: "The cart proposal send to the client"
       properties:
-        magicBasket:
+        magicProposal:
           type: array
           items:
             $ref: "#/components/schemas/MagicProposal"
@@ -136,7 +136,7 @@ components:
       type: "object"
       description: "Ad found by the algorithm"
       properties:
-        productVidalId:
+        productId:
           type: integer
           description: "Unique identifier of the product"
         quantity:
@@ -146,7 +146,7 @@ components:
           type: integer
           description: "Unique identifier of the proposal ad"
       required:
-        - productVidalId
+        - productId
         - quantity
         - adId
 
@@ -169,7 +169,7 @@ components:
       type: "object"
       description: "Product wished by the client"
       properties:
-        productVidalId:
+        productId:
           type: integer
           description: "Unique identifier of the product"
         quantity:
@@ -179,7 +179,7 @@ components:
           type: integer
           description: "Acceptable month before lapsing"
       required:
-        - productVidalId
+        - productId
         - quantity
         - monthsBeforeLapsing
 
