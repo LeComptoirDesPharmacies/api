@@ -36,6 +36,10 @@ tags:
   description: Retrieve users alerts
 - name: manageUserAlerts
   description: Manage users alerts
+- name: searchUserRule
+  description: Search users rule
+- name: manageUserRule
+  description: Manage users rule
 paths:
   /users:
     get:
@@ -1377,6 +1381,94 @@ paths:
           description: successful operation
         404:
           description: Password Reset not found
+
+  /users/{userId}/rules:
+    get:
+      tags:
+        - searchUserRule
+      summary: "Get user rules"
+      operationId: "getUserRules"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserRule'
+        403:
+          description: "Access denied"
+        405:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - manageUserRule
+      summary: "Create new user rule"
+      operationId: "createUserRule"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Object to use in order to create the rule"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRuleCreationParameters"
+            example:
+              actionId: "BLOCKED"
+              attributeId: "ZIP_CODE"
+              comparatorId: "EQUAL"
+              value: 31200
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRule'
+        403:
+          description: "Access denied"
+
+  /users/{userId}/rules/{ruleId}:
+    delete:
+      tags:
+        - manageUserRule
+      summary: "Delete existing user rule"
+      operationId: "deleteUserRule"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/RuleIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Rule not found"
+
+
 components:
   parameters:
     DocumentTypeParameter:
@@ -1393,6 +1485,15 @@ components:
       name: "userId"
       required: true
       description: The id of the user concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+    RuleIdParameter:
+      in: "path"
+      name: "ruleId"
+      required: true
+      description: The id of the rule concerned by the request
       schema:
         type: integer
         format: int64
@@ -1763,6 +1864,52 @@ components:
         newPassword:
           description: "User new password"
           type: string
+
+    UserRule:
+       type: object
+       description: 'Rule description'
+       properties:
+         id:
+           description: "User rule Id"
+           type: integer
+           format: int64
+         actionId:
+           description: "Rule action Id"
+           type: string
+         attributeId:
+           description: "Rule attribute Id"
+           type: string
+         comparatorId:
+           description: "Rule comparator Id"
+           type: string
+         value:
+           description: "Rule value"
+           type: string
+
+    UserRuleCreationParameters:
+      type: object
+      description: 'Fields to create user rule'
+      properties:
+        actionId:
+          description: 'Action associated'
+          type: string
+          enum: ["BLOCKED"]
+        attributeId:
+          description: 'Attribute associated'
+          type: string
+          enum: ["ZIP_CODE", "CLIENT"]
+        comparatorId:
+          description: 'Comparator associated'
+          type: string
+          enum: ["EQUAL", "START_WITH"]
+        value:
+          description: 'Value associated'
+          type: string
+      required:
+        - actionId
+        - attributeId
+        - comparatorId
+        - value
 
   securitySchemes:
     bearerAuth:
