@@ -116,7 +116,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActiveProductsUpdateParameters"
+              $ref: "#/components/schemas/ActiveProductUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -224,7 +224,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActiveProductsUpdateParameters"
+              $ref: "#/components/schemas/ActiveProductUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -323,7 +323,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverstockProductsUpdateParameters"
+              $ref: "#/components/schemas/OverstockProductUpdateParameters"
       responses:
         204:
           description: "Product added to black list"
@@ -435,7 +435,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverstockProductsUpdateParameters"
+              $ref: "#/components/schemas/OverstockProductUpdateParameters"
       responses:
         204:
           description: "Product added to black list"
@@ -668,14 +668,14 @@ components:
               items:
                 $ref: '#/components/schemas/MisalignedProduct'
 
-    ActiveProductsUpdateParameters:
+    ActiveProductUpdateParameters:
       type: "object"
       properties:
         synchronized:
           type: "boolean"
           description: "Product synchronization is enabled or not"
 
-    OverstockProductsUpdateParameters:
+    OverstockProductUpdateParameters:
       type: "object"
       properties:
         blacklisted :
