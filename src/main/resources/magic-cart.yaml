@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:7072/api/v1'
+  - url: 'http://localhost:7073/api/v1'
 info:
   description: "This is the REST API of Magic cart"
   version: "1.0.0"
@@ -14,7 +14,7 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "create"
+  - name: "manageMagicCart"
     description: "Create a cart from a list of product or an existing shopping cart"
 paths:
   /magic-carts:
@@ -41,7 +41,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnyMagicProductBus"
+              $ref: "#/components/schemas/AnyMagicCartCreationParameters"
             example:
               complexity: "hard"
               wishFrom: "need"
@@ -61,21 +61,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/MagicAdBus"
+                $ref: "#/components/schemas/MagicCart"
         403:
           description: "Access denied"
 
 components:
   schemas:
-    AnyMagicProductBus:
+    AnyMagicCartCreationParameters:
       oneOf:
-        - $ref: "#/components/schemas/MagicProductBusCart"
-        - $ref: "#/components/schemas/MagicProductBusNeed"
+        - $ref: "#/components/schemas/MagicCartWithInitialCreationParameters"
+        - $ref: "#/components/schemas/MagicCartWithNeedCreationParameters"
       discriminator:
         propertyName: wishFrom
         mapping:
-          cart: "#/components/schemas/MagicProductBusCart"
-          need: "#/components/schemas/MagicProductBusNeed"
+          cart: "#/components/schemas/MagicCartWithInitialCreationParameters"
+          need: "#/components/schemas/MagicCartWithNeedCreationParameters"
 
     MagicProductBus:
       type: "object"
@@ -92,7 +92,7 @@ components:
         - complexity
         - wishFrom
 
-    MagicProductBusCart:
+    MagicCartWithInitialCreationParameters:
       allOf:
         - $ref: "#/components/schemas/MagicProductBus"
         - type: "object"
@@ -106,7 +106,7 @@ components:
       required:
         - cart
 
-    MagicProductBusNeed:
+    MagicCartWithNeedCreationParameters:
       allOf:
         - $ref: "#/components/schemas/MagicProductBus"
       description: "Payload who contain the wish of the client"
@@ -119,9 +119,9 @@ components:
       required:
         - needs
 
-    MagicAdBus:
+    MagicCart:
       type: "object"
-      description: "The cart send to the client"
+      description: "The cart proposal send to the client"
       properties:
         magicBasket:
           type: array

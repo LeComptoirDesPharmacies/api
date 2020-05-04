@@ -1009,7 +1009,7 @@ paths:
         404:
           description: User or Document not found
 
-  /users/me/forbiddensellers:
+  /users/me/forbidden-sellers:
     get:
       tags:
         - searchUser
@@ -1036,11 +1036,11 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/UserForbiddenSellersLink'
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
         403:
           description: "Access denied"
 
-  /users/{userId}/forbiddensellers:
+  /users/{userId}/forbidden-sellers:
     get:
       tags:
         - searchUser
@@ -1062,7 +1062,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/UserForbiddenSellersLink'
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
         403:
           description: "Access denied"
 
@@ -1656,6 +1656,8 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        forbiddenSellers:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     UserSocialNetwork:
       type: object
@@ -1821,7 +1823,7 @@ components:
           description: "User new password"
           type: string
 
-    UserForbiddenSellersLink:
+    UserForbiddenSellerLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
