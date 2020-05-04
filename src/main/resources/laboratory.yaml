@@ -119,14 +119,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Laboratory"
-        205:
-          description: "Laboratory already exist, here is the object found"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Laboratory"
         403:
           description: "Access denied"
+        409:
+          description: "Laboratory already exist"
 
   /laboratories/{laboratoryId}:
     get:
