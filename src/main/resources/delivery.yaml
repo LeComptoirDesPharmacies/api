@@ -22,8 +22,8 @@ paths:
     post:
       tags:
         - "ManageDelivery"
-      summary: "Create delivery note"
-      operationId: "createDeliveryNote"
+      summary: "Create multi parcels shipping"
+      operationId: "createMultiParcelsShipping"
       requestBody:
         description: "Object to use in order to create the message"
         required: true
@@ -59,9 +59,46 @@ paths:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
 
-
+  /delivery-notes/{parcelId}:
+    delete:
+      tags:
+        - "ManageDelivery"
+      summary: "CancelParcelDelivery"
+      operationId: "cancelParcelDelivery"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ParcelIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CancelParcelResponse"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
 
 components:
+
+  parameters:
+
+    ParcelIdParameter:
+      in: path
+      name: parcelId
+      required: true
+      description: The parcel Id
+      schema:
+        type: string
 
   schemas:
 
@@ -99,13 +136,35 @@ components:
     DeliveryNote:
       type: object
       properties:
+        reservationNumber:
+          type: string
         pickupDateTime:
           type: string
           format: date-time
           description: Pickup date and time
         trackingURL:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        parcels:
+          type: array
+          items:
+            $ref: '#/components/schemas/Parcel'
+
+    Parcel:
+      type: object
+      properties:
+        parcelId:
           type: string
-          description: Tracking URL for this delivery
+
+    CancelParcelResponse:
+      type: object
+      properties:
+        errorCode:
+          type: integer
+        errorMessage:
+          type: string
+        statusCode:
+          type: integer
+
 
 
   securitySchemes:
