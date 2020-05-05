@@ -753,6 +753,9 @@ components:
           type: string
           format: date
           description: "Order shall be shipped before this date"
+        maxParcelQuantity:
+          type: integer
+          description: "Max parcel quantity per shipment"
         prices:
           $ref: '#/components/schemas/OrderPrices'
         items:
