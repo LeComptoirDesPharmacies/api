@@ -91,12 +91,9 @@ paths:
                   $ref: "#/components/schemas/PaginatedLaboratoryStores"
         403:
           description: "Access denied"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Not found"
+
 
   /laboratories-stores/{laboratoryId}:
     get:
@@ -131,6 +128,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
 
   /laboratories-stores/{laboratoryId}/isFavorite:
     put:
@@ -166,12 +167,13 @@ paths:
             schema:
               type: boolean
       responses:
-        200:
-          description: "IsFavorite field set"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/LaboratoryStore'
+        204:
+          description: "Operation successfull"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
+
 
   /laboratories-stores/{laboratoryId}/images/{imageTag}:
     put:
@@ -219,6 +221,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Image"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
+
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -258,6 +271,16 @@ paths:
       responses:
         204:
           description: "Image deleted"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
 
 
 components:
@@ -317,6 +340,8 @@ components:
           description: File to upload related to image type
           type: string
           format: binary
+      required:
+        - productImage
 
     Image:
       allOf:
