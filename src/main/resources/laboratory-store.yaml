@@ -105,10 +105,6 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/LaboratoryStoreCreationParameters"
-            example:
-              title: "message title"
-              content: "message à afficher en front"
-              active: true
       security:
         - bearerAuth: []
       x-restrict:
@@ -123,6 +119,40 @@ paths:
                 $ref: '#/components/schemas/LaboratoryStore'
         403:
           description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    patch:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Update partial selected laboratory store"
+      operationId: "updateLaboratoryStore"
+      requestBody:
+        description: "Object to use in order to update the laboratory store"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryStoreUpdateParameters"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory page not found"
 
 
   /laboratories-stores/{laboratoryPageId}:
@@ -157,36 +187,6 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory not found"
-
-    patch:
-      tags:
-        - "ManageLaboratoryStore"
-      summary: "Update partial selected laboratory store"
-      operationId: "updateLaboratoryStore"
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-      requestBody:
-        description: "Object to use in order to update the laboratory store"
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/LaboratoryStoreUpdateParameters"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/LaboratoryStore'
-        403:
-          description: "Access denied"
-        404:
-          description: "message not found"
 
   /laboratories-stores/{laboratoryPageId}/isFavorite:
     put:
@@ -343,25 +343,18 @@ components:
     # Entities
     ########################
 
+    LaboratoryStoreCreationParameters:
+      allOf:
+        - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
+      required:
+        - name
+        - tradeName
+        - functionalCategory
+        - productCategory
+        - salesCommissionRate
+        - active
 
     LaboratoryStoreUpdateParameters:
-      allOf:
-        - $ref: '#/components/schemas/LaboratoryStoreCreationParameters'
-        - type: object
-          properties:
-            displayType:
-              type: string
-              enum: ["LIST", "PICTURE"]
-            contactButtonActive:
-              type: boolean
-            contactBtnText:
-              type: string
-            spanCustomText:
-              type: string
-            featured:
-              type: boolean
-
-    LaboratoryStoreCreationParameters:
       type: object
       properties:
         ownerId:
@@ -388,13 +381,28 @@ components:
         active:
           type: boolean
           description: "Laboratory is active or not"
-      required:
-        - name
-        - tradeName
-        - functionalCategory
-        - productCategory
-        - salesCommissionRate
-        - active
+        description:
+          type: string
+          description: "Public description"
+        laboratoryType:
+          type: string
+          enum: ["MEDICAMENT", "PARAPHARMACIE", "VETERINAIRE", "COMPLEMENT", "DM"]
+        displayType:
+          type: string
+          enum: ["LIST", "PICTURE"]
+        contactButtonActive:
+          type: boolean
+          description: "Active the contact button"
+        contactBtnText:
+          type: string
+          description: "Text on contact button"
+        spanCustomText:
+          type: string
+          description: "Custom text"
+        featured:
+          type: boolean
+          description: "If true, will be displayed first"
+
 
     PaginatedLaboratoryStores:
       allOf:
@@ -413,6 +421,10 @@ components:
           type: integer
           format: int64
           description: "Laboratory store id"
+        ownerId:
+          type: integer
+          format: int64
+          description: "Owner id"
         name:
           type: string
           description: "Public name"
@@ -434,6 +446,19 @@ components:
         imageCoverURL:
           type: string
           description: "Laboratory page cover image"
+        displayType:
+          type: string
+          enum: ["LIST", "PICTURE"]
+          description: "Display type"
+        contactButtonActive:
+          type: boolean
+          description: "Active the contact button"
+        contactBtnText:
+          type: string
+          description: "Text on contact button"
+        spanCustomText:
+          type: string
+          description: "Custom text"
         active:
           type: boolean
           description: "Activated or not"
