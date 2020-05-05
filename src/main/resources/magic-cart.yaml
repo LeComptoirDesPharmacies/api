@@ -30,7 +30,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - LABORATORYs
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
