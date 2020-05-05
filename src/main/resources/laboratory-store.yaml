@@ -94,8 +94,38 @@ paths:
         404:
           description: "Not found"
 
+    post:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Create new laboratory store"
+      operationId: "createLaboratoryStore"
+      requestBody:
+        description: "Object to use in order to create the laboratory store"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryStoreCreationParameters"
+            example:
+              title: "message title"
+              content: "message à afficher en front"
+              active: true
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
 
-  /laboratories-stores/{laboratoryId}:
+
+  /laboratories-stores/{laboratoryPageId}:
     get:
       tags:
         - "SearchLaboratoryStore"
@@ -115,12 +145,7 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: "path"
-          name: "laboratoryId"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       responses:
         200:
           description: "Laboratory returned"
@@ -133,7 +158,37 @@ paths:
         404:
           description: "Laboratory not found"
 
-  /laboratories-stores/{laboratoryId}/isFavorite:
+    patch:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Update partial selected laboratory store"
+      operationId: "updateLaboratoryStore"
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      requestBody:
+        description: "Object to use in order to update the laboratory store"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryStoreUpdateParameters"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        404:
+          description: "message not found"
+
+  /laboratories-stores/{laboratoryPageId}/isFavorite:
     put:
       tags:
         - "ManageLaboratoryStore"
@@ -153,12 +208,7 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: "path"
-          name: "laboratoryId"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       requestBody:
         description: "New value for isFavorite"
         required: true
@@ -175,7 +225,7 @@ paths:
           description: "Laboratory not found"
 
 
-  /laboratories-stores/{laboratoryId}/images/{imageTag}:
+  /laboratories-stores/{laboratoryPageId}/images/{imageTag}:
     put:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -195,12 +245,7 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: "path"
-          name: "laboratoryId"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - in: "path"
           name: "imageTag"
           required: true
@@ -251,12 +296,7 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: path
-          name: laboratoryId
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - in: "path"
           name: "imageTag"
           required: true
@@ -285,11 +325,76 @@ paths:
 
 components:
 
+  parameters:
+
+
+    LaboratoryStoreIdParameter:
+      in: "path"
+      name: "laboratoryPageId"
+      required: true
+      description: The id of the laboratory page concerned by the request
+      schema:
+        type: "integer"
+        format: "int64"
+
   schemas:
 
     ########################
     # Entities
     ########################
+
+
+    LaboratoryStoreUpdateParameters:
+      allOf:
+        - $ref: '#/components/schemas/LaboratoryStoreCreationParameters'
+        - type: object
+          properties:
+            displayType:
+              type: string
+              enum: ["LIST", "PICTURE"]
+            contactButtonActive:
+              type: boolean
+            contactBtnText:
+              type: string
+            spanCustomText:
+              type: string
+            featured:
+              type: boolean
+
+    LaboratoryStoreCreationParameters:
+      type: object
+      properties:
+        ownerId:
+          type: integer
+          format: int64
+          description: "Client owner of the laboratory page"
+        name:
+          type: string
+          description: "Public name"
+        tradeName:
+          type: string
+          description: "Commercial name"
+        functionalCategory:
+          type: string
+          description: "Functional category"
+          enum: ["TRANSPORT_AND_BILLING", "PAYMENT_AND_BILLING", "NOTHING", "PAYMENT"]
+        productCategory:
+          type: string
+          description: "Product's category"
+          enum: ["MEDICINE", "OTHER"]
+        salesCommissionRate:
+          type: number
+          description: "Sales commission rate"
+        active:
+          type: boolean
+          description: "Laboratory is active or not"
+      required:
+        - name
+        - tradeName
+        - functionalCategory
+        - productCategory
+        - salesCommissionRate
+        - active
 
     PaginatedLaboratoryStores:
       allOf:
@@ -355,6 +460,7 @@ components:
             active:
               type: boolean
               description: "Image is active"
+
 
 
 
