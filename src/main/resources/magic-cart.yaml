@@ -142,13 +142,13 @@ components:
         quantity:
           type: integer
           description: "Quantity found"
-        adId:
+        enrichedSaleOfferId:
           type: integer
           description: "Unique identifier of the proposal ad"
       required:
         - productId
         - quantity
-        - adId
+        - enrichedSaleOfferId
 
     Trace:
       type: "object"
