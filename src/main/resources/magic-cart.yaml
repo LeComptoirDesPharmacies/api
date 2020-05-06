@@ -115,7 +115,7 @@ components:
           description: "Products needed by the client"
           type: array
           items:
-            $ref: '#/components/schemas/MagicWish'
+            $ref: '#/components/schemas/MagicNeed'
       required:
         - needs
 
@@ -165,7 +165,7 @@ components:
             - type: number
             - type: boolean
 
-    MagicWish:
+    MagicNeed:
       type: "object"
       description: "Product wished by the client"
       properties:
