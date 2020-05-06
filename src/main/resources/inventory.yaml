@@ -78,12 +78,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedActiveProducts"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
     patch:
@@ -120,10 +116,12 @@ paths:
       responses:
         200:
           description: "successful operation"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Bad request"
+          description: "Access denied"
         404:
-          description: "No product found"
+          description: "User or product not found"
 
   /inventories/{inventoryId}/active-products:
     get:
@@ -184,14 +182,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedActiveProducts"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
     patch:
       tags:
         - "ManageInventory"
@@ -228,10 +224,12 @@ paths:
       responses:
         200:
           description: "successful operation"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Bad request"
+          description: "Access denied"
         404:
-          description: "No product found"
+          description: "User or product not found"
 
   /inventories/me/overstock-products:
     get:
@@ -293,8 +291,12 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
     patch:
       tags:
         - "ManageInventory"
@@ -327,14 +329,12 @@ paths:
       responses:
         204:
           description: "Product added to black list"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
 
   /inventories/{inventoryId}/overstock-products:
     get:
@@ -398,8 +398,12 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
     patch:
       tags:
         - "ManageInventory"
@@ -439,14 +443,12 @@ paths:
       responses:
         204:
           description: "Product added to black list"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
 
   /inventories/me/misaligned-products:
     get:
@@ -498,14 +500,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedMisalignedProducts'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
 
   /inventories/{inventoryId}/misaligned-products:
     get:
@@ -559,14 +559,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedMisalignedProducts'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
+        404:
+          description: "User or product not found"
 
   /inventories/me/statistics:
     get:
@@ -591,12 +589,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InventoryStatistics'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -625,14 +617,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InventoryStatistics'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        404:
+          description: "User not found"
 
 
 components:

@@ -45,12 +45,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubscriptionPlan'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
@@ -89,12 +83,6 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/SubscriptionPlan'
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -162,12 +150,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedSubscriptions"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -212,6 +194,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        404:
+          description: "Plan not found"
         409:
           description: "Trial already used"
           content:
