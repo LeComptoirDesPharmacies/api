@@ -344,8 +344,6 @@ components:
     ########################
 
     LaboratoryStoreCreationParameters:
-      allOf:
-        - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
       required:
         - name
         - tradeName
@@ -353,9 +351,13 @@ components:
         - productCategory
         - salesCommissionRate
         - active
+      allOf:
+        - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
 
     LaboratoryStoreUpdateParameters:
       type: object
+      required:
+        - ownerId
       properties:
         ownerId:
           type: integer
