@@ -172,7 +172,7 @@ paths:
         description: "Object to use in order to update the message"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/MessageUpdateParameters"
             example:
@@ -269,7 +269,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MessageViewerParameters'
+              $ref: '#/components/schemas/MessageViewerCreationParameters'
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
       responses:
@@ -297,8 +297,8 @@ paths:
         - in: "path"
           name: viewerId
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
             description: "User interact with the message"
       responses:
         204:
@@ -318,20 +318,9 @@ components:
       required: true
       description: The id of the message concerned by the request
       schema:
-        type: "integer"
-        format: "int64"
-
-
+        type: integer
+        format: int64
   schemas:
-
-    MessageViewerParameters:
-      type: "object"
-      properties:
-        viewerId:
-          type: "integer"
-          format: "int64"
-          description: User interact with the message
-
     PaginatedMessages:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
@@ -341,13 +330,11 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Message"
+          required:
+            - records
 
     MessageCreationParameters:
       type: object
-      required:
-        - title
-        - content
-        - active
       properties:
         title:
           type: string
@@ -358,6 +345,10 @@ components:
         active:
           type: boolean
           description: "Message active or not"
+      required:
+        - title
+        - content
+        - active
 
     MessageUpdateParameters:
       type: object
@@ -371,6 +362,14 @@ components:
         active:
           type: boolean
           description: "Message active or not"
+
+    MessageViewerCreationParameters:
+      type: object
+      properties:
+        viewerId:
+          type: integer
+          format: int64
+          description: User interact with the message
 
     Message:
       type: object
@@ -389,6 +388,12 @@ components:
           description: "Message active or not"
         viewers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+      required:
+        - id
+        - title
+        - content
+        - active
+        - viewers
 
     ViewerLink:
       allOf:
@@ -401,6 +406,9 @@ components:
             nickname:
               type: string
               description: "User nickname"
+          required:
+            - id
+            - nickname
 
   securitySchemes:
     bearerAuth:
