@@ -500,6 +500,18 @@ components:
           type: integer
           format: int64
           description: "Image identifier"
+        productId:
+          type: integer
+          format: int64
+          description: "Product identifier"
+        name:
+          type: string
+          description: "Image name"
+        tag:
+          type: string
+          description: "Image tag"
+        url:
+          $ref: "#/components/schemas/ImageLink"
         active:
           type: boolean
           description: "Image is active"
@@ -579,6 +591,10 @@ components:
             name:
               type: string
               description: "Name of the laboratory"
+
+    ImageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
 
   securitySchemes:
     bearerAuth:
