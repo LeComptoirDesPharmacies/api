@@ -638,6 +638,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Order"
+          required:
+            - records
 
     MetaOrderWithWarnings:
       type: object

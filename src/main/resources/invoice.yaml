@@ -372,6 +372,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Invoice"
+          required:
+            - records
 
     PaginatedOrderTallies:
       allOf:
@@ -382,6 +384,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/OrderTally"
+          required:
+            - records
 
     OrderTally:
       type: object
@@ -404,6 +408,14 @@ components:
             type: array
             items:
               $ref: '#/components/schemas/Invoice'
+      required:
+        - reference
+        - buyer
+        - seller
+        - date
+        - paymentDate
+        - amount
+        - invoices
 
     Invoice:
       type: object
@@ -422,6 +434,13 @@ components:
           format: date
         amount:
           type: number
+      required:
+        - type
+        - reference
+        - owner
+        - description
+        - date
+        - amount
 
     InvoiceSummaryCreationParameters:
       type: object
@@ -438,6 +457,10 @@ components:
           description: "End date to retrieve invoices (format YYYY-MM-DD)"
           type: string
           format: date
+      required:
+        - userId
+        - fromDate
+        - toDate
 
   securitySchemes:
     bearerAuth:
