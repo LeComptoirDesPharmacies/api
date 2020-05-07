@@ -73,7 +73,7 @@ paths:
         Preconditions :
         # All :
          - Ubo declaration can be created/updated only if status is in ('CREATED', 'INCOMPLETE', 'VALIDATED', 'REFUSED')
-         - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangoPayId should be in the request (+ potential new ones).
+         - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangopayId should be in the request (+ potential new ones).
         # Non-Admin :
          - You can only put on ubo declaration id mapping your user id
       operationId: "createOrUpdateUboDeclaration"
@@ -145,7 +145,7 @@ components:
           description: UBO's ID
           type: integer
           format: int64
-        mangoPayId:
+        mangopayId:
           type: string
         reason:
           type: string
@@ -162,7 +162,7 @@ components:
     Ubo:
       type: object
       properties:
-        mangoPayId:
+        mangopayId:
           type: string
         firstname:
           type: string
