@@ -71,7 +71,11 @@ paths:
       summary: "Create or update UBO declaration"
       description: |
         Preconditions :
-         - You can only put on ubo declaration id mapping your user id (except admin)
+        # All :
+         - Ubo declaration can be created/updated only if status is in ('CREATED', 'INCOMPLETE', 'VALIDATED', 'REFUSED')
+         - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangoPayId should be in the request (+ potential new ones).
+        # Non-Admin :
+         - You can only put on ubo declaration id mapping your user id
       operationId: "createOrUpdateUboDeclaration"
       security:
         - bearerAuth: []
@@ -110,7 +114,17 @@ paths:
         404:
           description: "User not found"
         405:
-          description: "Bad Request"
+          description: |
+            Bad request failed with potential values :
+             - CODE000
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE009
           content:
             application/json:
               schema:
@@ -137,7 +151,7 @@ components:
           type: string
         message:
           type: string
-        uboState:
+        status:
           type: string
           enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "INCOMPLETE"]
         ubos:
