@@ -44,31 +44,31 @@ paths:
           name: q
           description: "Product's name, cip, cip13 or ean start with"
           schema:
-            type: "string"
+            type: string
         - in: query
           name: lab[eq]
           description: "Laboratory name provider of the product"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: orderBy
           description: "Sort by"
           schema:
-            type: "string"
+            type: string
             default: "PRODUCT_NAME:asc"
             enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
           name: pp
           description: "Number of products per page"
           schema:
-            type: "integer"
+            type: integer
             maximum: 50
             minimum: 1
       responses:
@@ -104,8 +104,8 @@ paths:
           name: p[eq]
           description: "Product equals to this id"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       requestBody:
         description: "Information about product update"
         required: true
@@ -142,37 +142,37 @@ paths:
           description: "User's ID"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: q
           description: "Product's name, cip, cip13 or ean start with"
           schema:
-            type: "string"
+            type: string
         - in: query
           name: lab[eq]
           description: "Laboratory Id provider of the product"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: orderBy
           description: "Sort by"
           schema:
-            type: "string"
+            type: string
             default: "PRODUCT_NAME:asc"
             enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
           name: pp
           description: "Number of products per page"
           schema:
-            type: "integer"
+            type: integer
             maximum: 50
             minimum: 1
       responses:
@@ -206,14 +206,14 @@ paths:
           description: "User's ID"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: p[eq]
           description: "Product equals to this id"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       requestBody:
         description: "Information about product update"
         required: true
@@ -251,31 +251,31 @@ paths:
         - in: query
           name: "q"
           schema:
-            type: "string"
+            type: string
         - in: query
           name: "lab[eq]"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: "pt[eq]"
           schema:
-            type: "string"
+            type: string
         - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
-            type: "string"
+            type: string
             enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC"]
         - in: query
           name: "p"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
           name: "pp"
           schema:
-            type: "integer"
+            type: integer
             minimum: 1
             maximum: 50
       responses:
@@ -317,8 +317,8 @@ paths:
           name: "p[eq]"
           description: "Product equals to this id"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       requestBody:
         description: "Information about product update"
         required: true
@@ -353,36 +353,36 @@ paths:
           description: "User's ID"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: "q"
           schema:
-            type: "string"
+            type: string
         - in: query
           name: "lab[eq]"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: "pt[eq]"
           schema:
-            type: "string"
+            type: string
         - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
-            type: "string"
+            type: string
             enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC"]
         - in: query
           name: "p"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
           name: "pp"
           schema:
-            type: "integer"
+            type: integer
             minimum: 1
             maximum: 50
       responses:
@@ -425,14 +425,14 @@ paths:
           description: "User's Id"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: "query"
           name: "p[eq]"
           description: "Product equals to this id"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       requestBody:
         description: "Information about product update"
         required: true
@@ -474,23 +474,23 @@ paths:
         - in: query
           name: "lab[eq]"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: "orderBy"
           schema:
-            type: "string"
+            type: string
             default: "PRODUCT_NAME:ASC"
             enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_ADS:ASC", "TOTAL_ACTIVE_ADS:DESC"]
         - in: query
           name: "p"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
           name: "pp"
           schema:
-            type: "integer"
+            type: integer
             minimum: 1
             maximum: 50
       responses:
@@ -524,8 +524,8 @@ paths:
           description: "User's Id"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: query
           name: "q"
           schema:
@@ -538,18 +538,18 @@ paths:
         - in: query
           name: "orderBy"
           schema:
-            type: "string"
+            type: string
             default: "PRODUCT_NAME:ASC"
             enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_ADS:ASC", "TOTAL_ACTIVE_ADS:DESC"]
         - in: query
           name: "p"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
           name: "pp"
           schema:
-            type: "integer"
+            type: integer
             minimum: 1
             maximum: 50
       responses:
@@ -652,102 +652,63 @@ components:
         - type: object
           properties:
             records:
-              type: "array"
+              type: array
               items:
                 $ref: '#/components/schemas/MisalignedProduct'
 
     ActiveProductUpdateParameters:
-      type: "object"
+      type: object
       properties:
         synchronized:
-          type: "boolean"
+          type: boolean
           description: "Product synchronization is enabled or not"
 
     OverstockProductUpdateParameters:
-      type: "object"
+      type: object
       properties:
         blacklisted :
-          type: "boolean"
+          type: boolean
           description: "Product need to be blacklisted or not"
 
-    ProductOffisante:
-      type: "object"
-      properties:
-        offisanteId:
-          type: "integer"
-          format: "int64"
-          description: "Id offisante product"
-        productId:
-          type: "integer"
-          format: "int64"
-        clientId:
-          type: "integer"
-          format: "int64"
-        cip7:
-          type: "string"
-          description: "cip7"
-        code13:
-          type: "string"
-          description: "cip13"
-        label:
-          type: "string"
-          description: "cip7"
-        quantity:
-          type: "integer"
-          description: "stock available"
-        unitPrice:
-          type: "number"
-          format: "float"
-        time:
-          type: "integer"
-          format: "int64"
-        ads:
-          type: "array"
-          description: "List of external url to retrieve the associated ads"
-          items:
-            $ref: "common.yaml#/components/schemas/HttpLink"
-      discriminator:
-        propertyName: product_type
-
     ActiveProduct:
-      type: "object"
+      type: object
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
         totalActiveAds:
-          type: "integer"
+          type: integer
           description: ""
         totalActive:
-          type: "integer"
+          type: integer
         synchronized:
-          type: "boolean"
+          type: boolean
 
     OverstockProduct:
       type: object
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
-        type:
-          type: "string"
-          default: "Duration (sentence in French)"
+        details:
+          type: string
+          description: "Details about overstock (in French)"
         currentStock:
-          type: "integer"
+          type: integer
         currentOverstock:
-          type: "integer"
+          type: integer
         blacklisted:
-          type: "boolean"
+          type: boolean
 
     MisalignedProduct:
-      type: "object"
+      type: object
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
         totalActiveAds:
-          type: "integer"
+          type: integer
         activeStock:
-          type: "integer"
+          type: integer
         currentStock:
-          type: "integer"
+          type: integer
 
     InventoryStatistics:
       type: object
@@ -760,7 +721,7 @@ components:
           $ref: '#/components/schemas/InventoryStatisticsOverstockProducts'
 
     InventoryStatisticsActiveProducts:
-      type: "object"
+      type: object
       properties:
         totalActive:
           type: integer
@@ -770,14 +731,14 @@ components:
           description: Number of products for which automatic updating is activated
 
     InventoryStatisticsMisalignedProducts:
-      type: "object"
+      type: object
       properties:
         totalMisalignedAds:
           type: integer
           description: Number of products that require a user decision
 
     InventoryStatisticsOverstockProducts:
-      type: "object"
+      type: object
       properties:
         opportunity:
           type: string

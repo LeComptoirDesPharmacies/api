@@ -107,20 +107,20 @@ paths:
           name: "s[eq]"
           description: "Filter on subscriber id equal to this id"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: "query"
           name: "validFrom[gte]"
           description: "Subscription date Greater than or equal"
           schema:
-            type: "string"
-            format: "date"
+            type: string
+            format: date
         - in: "query"
           name: "validTo[lte]"
           description: "Subscription date Less than or equal (null value is considered by the last possible date)"
           schema:
-            type: "string"
-            format: "date"
+            type: string
+            format: date
         - in: "query"
           name: "orderBy"
           description: Sort by
@@ -228,12 +228,12 @@ components:
         - isTrial
       properties:
         subscriberId:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         planId:
-          type: "string"
+          type: string
         isTrial:
-          type: "boolean"
+          type: boolean
 
     ########################
     # Entities
@@ -285,25 +285,25 @@ components:
       type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         subscriber:
           $ref: "#/components/schemas/SubscriberLink"
         plan:
           $ref: '#/components/schemas/SubscriptionPlanLink'
         billingPrice:
-          type: "number"
+          type: number
         validFrom:
-          type: "string"
-          format: "date"
+          type: string
+          format: date
         validTo:
-          type: "string"
-          format: "date"
+          type: string
+          format: date
         nextBillingDate:
-          type: "string"
-          format: "date"
+          type: string
+          format: date
         isTrial:
-          type: "boolean"
+          type: boolean
           description: "True if this subscription is a trial, False if not"
 
     SubscriberLink:
