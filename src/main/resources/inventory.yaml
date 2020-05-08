@@ -635,6 +635,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/ActiveProduct"
+          required:
+            - records
 
     PaginatedOverstockProducts:
       allOf:
@@ -645,6 +647,8 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/OverstockProduct'
+          required:
+            - records
 
     PaginatedMisalignedProducts:
       allOf:
@@ -655,6 +659,8 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/MisalignedProduct'
+          required:
+            - records
 
     ActiveProductUpdateParameters:
       type: object
