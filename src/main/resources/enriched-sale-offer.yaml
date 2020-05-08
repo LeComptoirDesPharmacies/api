@@ -17,6 +17,7 @@ tags:
 - name: "searchEnrichedSaleOffer"
   description: "Search Enriched Sale Offers"
 paths:
+
   /enriched-sale-offers:
     get:
       tags:
