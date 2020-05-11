@@ -75,6 +75,11 @@ components:
           type: string
         orderReference:
           type: string
+      required:
+        - userId
+        - title
+        - message
+        - orderReference
 
   securitySchemes:
     bearerAuth:
