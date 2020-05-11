@@ -355,6 +355,7 @@ components:
           type: "integer"
           description: "Prefered seller"
           format: "int64"
+          nullable: true
         rebate:
           type: "integer"
           description: "Rebate amount"
