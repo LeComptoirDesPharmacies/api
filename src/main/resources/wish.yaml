@@ -379,7 +379,9 @@ components:
           type: "string"
           description: "Wish status"
           enum:
+            - ACTIVE
             - ARCHIVED
+            - WAITING_FOR_VALIDATION
 
   securitySchemes:
     bearerAuth:
