@@ -147,13 +147,13 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "productId"
+        - in: path
+          name: productId
           description: "Product associated to whishes"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       requestBody:
         description: "Wish line to create"
         required: true
@@ -190,20 +190,20 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "productId"
+        - in: path
+          name: productId
           description: "Product associated to whishes"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: "path"
-          name: "wishLineId"
+          name: wishLineId
           description: "Wish line to update"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       requestBody:
         description: "New values for the Wish line"
         required: true
@@ -241,20 +241,20 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "productId"
+        - in: path
+          name: productId
           description: "Product associated to whishes"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
-        - in: "path"
-          name: "wishLineId"
+            type: integer
+            format: int64
+        - in: path
+          name: wishLineId
           description: "Wish line to delete"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       responses:
         204:
           description: "Wish deleted"
