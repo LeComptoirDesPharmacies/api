@@ -208,7 +208,7 @@ paths:
         description: "New values for the Wish line"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/WishLineUpdateParameters"
       responses:
@@ -323,7 +323,7 @@ components:
               description: "Product name"
               type: "string"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
 
     WishLine:
       type: object

@@ -67,7 +67,13 @@ paths:
       tags:
       - "ManageProduct"
       summary: "Update product from product form"
-      description: ""
+      description: |
+        Administrator can update every fields (override allowed)
+        Other users can only update the following fields if empty :
+          - unitWeight
+          - vat
+          - unitPrice
+          - type
       operationId: "updateProduct"
       security:
         - bearerAuth: []
@@ -86,7 +92,7 @@ paths:
         description: "Modifications to apply"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
       responses:
@@ -131,6 +137,12 @@ paths:
           schema:
             type: string
         - in: query
+          name: "vidalPackage[eq]"
+          description: "Vidal package equal this one"
+          schema:
+            type: integer
+            format: int64
+        - in: query
           name: "st[eq]"
           description: "Status of the product equal this one"
           schema:
@@ -168,7 +180,19 @@ paths:
       tags:
       - "ManageProduct"
       summary: "Create product from product form"
-      description: ""
+      description: |
+        Required parameters for creation of vidal synchronized product :
+         - vidalPackageId
+
+        Required parameters for creation of product from scratch :
+         - name
+         - barcodes
+         - dci
+         - laboratoryId
+         - unitWeight
+         - vatId
+         - unitPrice
+         - typeId
       operationId: "createProduct"
       security:
         - bearerAuth: []
@@ -200,6 +224,44 @@ paths:
           description: "Access denied"
         409:
           description: "Product already exist"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/{productId}/vidal-package:
+    put:
+      tags:
+        - "ManageProduct"
+      summary: "Synchronize product against vidal id"
+      operationId: "setProductVidalPackage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVidalPackageParameters'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
         4XX:
           description: "Bad Request"
           content:
@@ -327,7 +389,6 @@ paths:
         4XX:
           description: "Bad Request"
 
-  # Product Types
   /products/types:
     get:
       tags:
@@ -354,6 +415,41 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/ProductType"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/secondary-types:
+    get:
+      tags:
+        - "SearchProductMetadata"
+      summary: "Get product secondary types"
+      operationId: "getProductSecondaryTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/ProductSecondaryType"
         403:
           description: "Access denied"
         4XX:
@@ -398,6 +494,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Product"
+          required:
+            - records
 
     Product:
       type: object
@@ -405,65 +503,98 @@ components:
         id:
           type: integer
           format: int64
-        externalIds:
-          $ref: "#/components/schemas/ProductExternalIds"
+        vidalPackage:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/VidalPackageLink"
         barcodes:
-          $ref: '#/components/schemas/ProductBarcodes'
+          $ref: '#/components/schemas/Barcodes'
         name:
           type: string
+        shortName:
+          type: string
+          nullable: true
         dci:
           type: string
+          nullable: true
         unitWeight:
           type: number
+          nullable: true
         unitPrice:
           type: number
+          nullable: true
         type:
-          $ref: "#/components/schemas/ProductType"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ProductType"
+        secondaryType:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ProductSecondaryType"
         laboratory:
-          $ref: "#/components/schemas/LaboratoryLink"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/LaboratoryLink"
         vat:
-          $ref: "#/components/schemas/Vat"
+          nullable: true
+          allOf:
+            - $ref: "configuration.yaml#/components/schemas/Vat"
         narcoticPrescription:
           type: boolean
+          nullable: true
         storageType:
           type: string
+          nullable: true
         status:
-          $ref: '#/components/schemas/ProductStatus'
+          nullable: true
+          allOf:
+             - $ref: '#/components/schemas/ProductStatus'
         marketStatus:
-          $ref: '#/components/schemas/ProductMarketStatus'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductMarketStatus'
         dispensationPlace:
-          $ref: '#/components/schemas/ProductDispensationPlace'
+          nullable: true
+          allOf:
+             - $ref: '#/components/schemas/ProductDispensationPlace'
         isOtc:
           type: boolean
         isDrugInSport:
           type: boolean
+          nullable: true
         images:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
-    ProductExternalIds:
-      type: object
-      properties:
-        vidalId:
-          type: integer
-          format: int64
-          description: "Id from where product was created. Empty if created from scratch."
 
-    ProductBarcodes:
+    Barcodes:
       type: object
       properties:
         cip:
           type: string
+          nullable: true
         cip13:
           type: string
+          nullable: true
         ean:
           type: string
+          nullable: true
 
     ProductType:
       type: object
       properties:
         id:
           type: string
-          description: "Id of the product type"
+          description: "Id of the product type (machine name)"
+        name:
+          type: string
+          description: "Readable name for display"
+
+    ProductSecondaryType:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Id of the product secondary type"
         name:
           type: string
           description: "Readable name for display"
@@ -480,19 +611,6 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    Vat:
-      type: object
-      properties:
-        id:
-          type: string
-          description: "Identifier of the VAT (machine name)"
-        name:
-          type: string
-          description: "readable name of the VAT"
-        value:
-          type: number
-          description: "value for the VAT"
-
     ProductImage:
       type: object
       properties:
@@ -506,52 +624,76 @@ components:
 
     ProductCreationOrUpdateParameters:
       type: object
+      description: |
+        If vidalPackageId is set:
+          - Product will be created/synchronized from vidal data.
+          - More fields can be added to override data (after sync)
+        If vidalPackageId is not set:
+          - Given product is created/updated without vidal sync
       properties:
+        vidalPackageId:
+          type: integer
+          format: int64
+          nullable: true
+          description: "Set a value if this product is synchronized with vidal"
         barcodes:
-          $ref: '#/components/schemas/ProductBarcodes'
+          $ref: '#/components/schemas/Barcodes'
         name:
           type: string
         shortName:
           type: string
+          nullable: true
+        dci:
+          type: string
+          nullable: true
         unitWeight:
           type: number
+          nullable: true
         unitPrice:
           type: number
+          nullable: true
         manufacturerPrice:
           type: number
+          nullable: true
         typeId:
           type: string
+          nullable: true
           description: "Product Type Identifier"
+        secondaryTypeId:
+          type: string
+          nullable: true
+          description: "Product Secondary Type Identifier"
         refundRate:
           type: string
+          nullable: true
         laboratoryId:
           type: integer
           format: int64
+          nullable: true
           description: "Laboratory ID"
         vatId:
           type: string
+          nullable: true
           description: "VAT identifier"
         narcoticPrescription:
           type: boolean
+          nullable: true
         storageType:
           type: string
+          nullable: true
         marketStatus:
-          $ref: '#/components/schemas/ProductMarketStatus'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductMarketStatus'
         dispensationPlace:
-          $ref: '#/components/schemas/ProductDispensationPlace'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductDispensationPlace'
         isOtc:
           type: boolean
         isDrugInSport:
           type: boolean
-      required:
-        - name
-        - barcodes
-        - dci
-        - laboratoryId
-        - unitWeight
-        - vatId
-        - unitPrice
-        - typeId
+          nullable: true
 
     ProductImageCreationParameters:
       type: object
@@ -563,10 +705,27 @@ components:
             type: string
             format: binary
 
+    UpdateVidalPackageParameters:
+      type: object
+      properties:
+        vidalPackageId:
+          type: integer
+          format: int64
+          description: Vidal package to set
 
     ########################
     # Links
     ########################
+    VidalPackageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the vidal package"
+
     LaboratoryLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'

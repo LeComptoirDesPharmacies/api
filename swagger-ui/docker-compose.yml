@@ -19,6 +19,7 @@ services:
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},
               {url: \"http://localhost:8081/api/laboratory-store.yaml\", name: \"laboratory-store\"},
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
+              {url: \"http://localhost:8081/api/lexicon.yaml\", name: \"lexicon\"},
               {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
               {url: \"http://localhost:8081/api/mandate.yaml\", name: \"mandate\"},
               {url: \"http://localhost:8081/api/message.yaml\", name: \"message\"},
@@ -31,8 +32,11 @@ services:
               {url: \"http://localhost:8081/api/sale-offer.yaml\", name: \"sale-offer\"},
               {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"},
               {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
-	            {url: \"http://localhost:8081/api/third-party.yaml\", name: \"third-party\"},
+	          {url: \"http://localhost:8081/api/third-party.yaml\", name: \"third-party\"},
               {url: \"http://localhost:8081/api/ubo.yaml\", name: \"ubo\"},
-	            {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
+	          {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
               {url: \"http://localhost:8081/api/vidal-proxy.yaml\", name: \"vidal-proxy\"},
-              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"}]"
+              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"},
+              {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
+              {url: \"http://localhost:8081/api/subscription.yaml\", name: \"subscription\"},
+              {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"}]"
