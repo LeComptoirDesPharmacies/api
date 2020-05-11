@@ -82,23 +82,20 @@ paths:
           schema:
             type: integer
             format: int64
-        - in: "query"
-          name: "isRead"
-          required: false
-          schema:
-            type: boolean
-        - in: "query"
-          name: "viewed"
-          required: false
-          schema:
-            type: boolean
+      requestBody:
+        description: "Modifications to apply to selected items"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
           description: "successful operation"
         403:
           description: "Access denied"
           content:
-            application/json:
+            application/merge-patch+json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
@@ -218,9 +215,9 @@ paths:
         description: "Modifications to apply to selected items"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/NotificationBatchUpdateParameters'
+              $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
           description: "successful operation"
@@ -309,7 +306,7 @@ components:
         - PHARMAIDE_SB_TEST_EXPIRATION
         - MONTHLY_EMAIL_FOR_ACCOUNTANT
 
-    NotificationBatchUpdateParameters:
+    NotificationUpdateParameters:
       type: object
       properties:
         isRead:

@@ -204,7 +204,7 @@ paths:
         description: "Partial information to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: '#/components/schemas/UserUpdateParameters'
       responses:
@@ -303,7 +303,7 @@ paths:
         description: "Partial information to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: '#/components/schemas/UserUpdateParameters'
       responses:
@@ -1426,7 +1426,7 @@ paths:
         description: Password Reset updated
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/PasswordResetCompletionParameters"
       responses:
@@ -1476,7 +1476,8 @@ components:
         cipPharma:
           type: string
         thirdParty:
-          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
+          allOf:
+            - $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
         - firstname
         - lastname
@@ -1562,6 +1563,7 @@ components:
           type: string
         zipCode:
           type: string
+
     User:
       type: object
       description: |
