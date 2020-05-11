@@ -51,7 +51,7 @@ paths:
             format: "int64"
         - in: "query"
           name: "q"
-          description: "Product name (start with) to found in wishes list"
+          description: "Keyword to search on"
           schema:
             type: "string"
         - in: "query"
