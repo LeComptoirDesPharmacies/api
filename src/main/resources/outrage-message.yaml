@@ -246,7 +246,7 @@ components:
           description: Outrage message active or not
 
     OutrageMessage:
-      type: "object"
+      type: object
       properties:
         id:
           type: integer

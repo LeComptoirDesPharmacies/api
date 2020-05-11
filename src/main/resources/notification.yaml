@@ -82,23 +82,20 @@ paths:
           schema:
             type: integer
             format: int64
-        - in: "query"
-          name: "isRead"
-          required: false
-          schema:
-            type: boolean
-        - in: "query"
-          name: "viewed"
-          required: false
-          schema:
-            type: boolean
+      requestBody:
+        description: "Modifications to apply to selected items"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
           description: "successful operation"
         403:
           description: "Access denied"
           content:
-            application/json:
+            application/merge-patch+json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
@@ -126,22 +123,19 @@ paths:
       - in: "query"
         name: "n[eq]"
         description: "Filter on notification names"
-        required: false
         schema:
           type: array
           items:
             $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "res[contains]"
+        name: "res[co]"
         description: "Filter on recipients in this value"
-        required: false
         schema:
           type: integer
           format: int64
       - in: "query"
         name: "isr[eq]"
         description: "Filter on isRead equals this value"
-        required: false
         schema:
           type: boolean
       - in: "query"
@@ -154,14 +148,12 @@ paths:
       - in: "query"
         name: "p"
         description: "Page number to search for"
-        required: false
         schema:
           type: integer
           minimum: 0
       - in: "query"
         name: "pp"
         description: "Number of notifications per page"
-        required: false
         schema:
           type: integer
           minimum: 1
@@ -169,7 +161,6 @@ paths:
       - in: "query"
         name: "format"
         description: "FULL : Return all informations. METADATA : Do not return records"
-        required: false
         schema:
           type: string
           enum: ["FULL", "METADATA"]
@@ -214,7 +205,7 @@ paths:
           items:
             $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "res[contains]"
+        name: "res[co]"
         description: "Filter on recipients in this value"
         required: false
         schema:
@@ -224,9 +215,9 @@ paths:
         description: "Modifications to apply to selected items"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/NotificationBatchUpdateParameters'
+              $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
           description: "successful operation"
@@ -315,7 +306,7 @@ components:
         - PHARMAIDE_SB_TEST_EXPIRATION
         - MONTHLY_EMAIL_FOR_ACCOUNTANT
 
-    NotificationBatchUpdateParameters:
+    NotificationUpdateParameters:
       type: object
       properties:
         isRead:

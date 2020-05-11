@@ -14,18 +14,21 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "SearchUBO"
+  - name: "SearchUboDeclaration"
     description: "Get UBO"
-  - name: "ManageUBO"
+  - name: "ManageUboDeclaration"
     description: "Update UBO"
 paths:
 
-  /ubo-declarations/{userId}:
+  /ubo-declarations/{uboDeclarationId}:
     get:
       tags:
-        - "SearchUBO"
+        - "SearchUboDeclaration"
       summary: "Retrieve user's UBO"
-      operationId: "getUserUBO"
+      description: |
+        Preconditions :
+         - You can only put on ubo declaration id mapping your user id (except admin)
+      operationId: "getUboDeclaration"
       security:
         - bearerAuth: []
       x-restrict:
@@ -39,8 +42,8 @@ paths:
       parameters:
         - in: path
           required: true
-          name: "userId"
-          description: "User id"
+          name: "uboDeclarationId"
+          description: "UBO declaration id"
           schema:
             type: "integer"
             format: "int64"
@@ -62,12 +65,18 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /ubo-declarations/{userId}/ubos:
     put:
       tags:
-        - "ManageUBO"
-      summary: "Send user UBO"
-      operationId: "sendUserUBO"
+        - "ManageUboDeclaration"
+      summary: "Create or update UBO declaration"
+      description: |
+        Preconditions :
+        # All :
+         - Ubo declaration can be created/updated only if status is in ('CREATED', 'INCOMPLETE', 'VALIDATED', 'REFUSED')
+         - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangopayId should be in the request (+ potential new ones).
+        # Non-Admin :
+         - You can only put on ubo declaration id mapping your user id
+      operationId: "createOrUpdateUboDeclaration"
       security:
         - bearerAuth: []
       x-restrict:
@@ -81,20 +90,18 @@ paths:
       parameters:
         - in: path
           required: true
-          name: "userId"
-          description: "User id"
+          name: "uboDeclarationId"
+          description: "Ubo declaration id"
           schema:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Fields to use for ubo creation"
+        description: "Fields to use for ubo creation. WARNING: most fields are required"
         required: false
         content:
           application/json:
             schema:
-              type: "array"
-              items:
-                $ref: '#/components/schemas/Ubo'
+              $ref: '#/components/schemas/UboDeclarationCreationOrUpdateParameters'
       responses:
         200:
           description: "UBO created"
@@ -107,7 +114,17 @@ paths:
         404:
           description: "User not found"
         405:
-          description: "Bad Request"
+          description: |
+            Bad request failed with potential values :
+             - CODE000
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE009
           content:
             application/json:
               schema:
@@ -128,40 +145,47 @@ components:
           description: UBO's ID
           type: integer
           format: int64
-        mangoPayId:
+        mangopayId:
           type: string
         reason:
           type: string
         message:
           type: string
-        uboState:
+        status:
           type: string
           enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "INCOMPLETE"]
         ubos:
-          type: "array"
+          type: array
           items:
             $ref: '#/components/schemas/Ubo'
 
     Ubo:
       type: object
       properties:
-        mangoPayId:
+        mangopayId:
           type: string
         firstname:
           type: string
         lastname:
           type: string
         address:
-          $ref: '#/components/schemas/UboAddress'
+          $ref: '#/components/schemas/Address'
         nationality:
           $ref: '#/components/schemas/Country'
         birthday:
           type: string
           format: date
         birthplace:
-          $ref: '#/components/schemas/UboAddress'
+          $ref: '#/components/schemas/Address'
+      required:
+        - firstname
+        - lastname
+        - address
+        - nationality
+        - birthday
+        - birthplace
 
-    UboAddress:
+    Address:
       type: object
       properties:
         street:
@@ -172,10 +196,17 @@ components:
           type: string
         zipcode:
           type: string
+          pattern: ^[0-9]{5,5}$
         region:
           type: string
         country:
           $ref: '#/components/schemas/Country'
+      required:
+        - street
+        - city
+        - zipcode
+        - region
+        - country
 
     Country:
       type: object
@@ -184,6 +215,17 @@ components:
           type: string
         iso:
           type: string
+      required:
+        - name
+        - iso
+
+    UboDeclarationCreationOrUpdateParameters:
+      type: object
+      properties:
+        ubos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ubo'
 
   securitySchemes:
     bearerAuth:

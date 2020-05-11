@@ -14,18 +14,15 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "searchProductsProviderProducts"
-  description: "Search for products"
+- name: "searchVidalPackage"
+  description: "Search for vidal packages"
 paths:
-
-  # Product
-  # GET 	/products-providers/vidal/{cip}		getVidalPackage(string cip)
-  /products-providers/{productsProviderId}/products/{cip}:
+  /vidal-packages/{vidalPackageId}:
     get:
       tags:
-        - "searchProductsProviderProducts"
+        - "searchVidalPackage"
       summary: "Return product package from vidal"
-      operationId: "getProductsProviderProduct"
+      operationId: "getVidalPackage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -38,20 +35,14 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/ProductsProviderIdParameter'
-        - in: path
-          name: "cip"
-          required: true
-          description: "CIP of the product to found"
-          schema:
-            type: "string"
+        - $ref: '#/components/parameters/VidalPackageIdParameter'
       responses:
         200:
           description: "Product package found"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Product"
+                $ref: "#/components/schemas/VidalPackage"
         403:
           description: "Access denied"
         404:
@@ -63,14 +54,13 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  # GET 	/products-providers/vidal		getVidalPackages(String query)
-  /products-providers/{productsProviderId}/products:
+  /vidal-packages:
     get:
       tags:
-      - "searchProductsProviderProducts"
+      - "searchVidalPackage"
       summary: "Search list of vidal packages corresponding to the query (CIP or Package name)"
       description: ""
-      operationId: "getProductsProviderProducts"
+      operationId: "getVidalPackages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -81,14 +71,14 @@ paths:
           - TEST
           - HOLLIDAYS
           - UNPAID
-          - LITIGATION
+          - LITIGATION'
       parameters:
-        - $ref: '#/components/parameters/ProductsProviderIdParameter'
         - in: query
           name: "q"
           description: "Keyword to search on (CIP or Package name)"
+          required: true
           schema:
-            type: "string"
+            type: string
       responses:
         200:
           description: "Product's packages found"
@@ -97,7 +87,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Product"
+                  $ref: "#/components/schemas/VidalPackage"
         403:
           description: "Access denied"
         4XX:
@@ -109,92 +99,131 @@ paths:
 
 components:
   parameters:
-    ProductsProviderIdParameter:
+    VidalPackageIdParameter:
       in: "path"
-      name: "productsProviderId"
+      name: "vidalPackageId"
       required: true
-      description: Id of the products provider
+      description: Id of the package
       schema:
-        type: string
-        enum: ["vidal"]
+        type: integer
+        format: int64
 
   schemas:
 
-    ########################
-    # Entities
-    ########################
-
-    Product:
+    VidalPackage:
       type: "object"
       properties:
+        id:
+          type: integer
+          format: int64
         name:
-          type: "string"
+          type: string
         dispensationPlace:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageDispensationPlace"
         itemType:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageItemType"
         cip:
-          type: "string"
+          type: string
         cip13:
-          type: "string"
+          type: string
         ean:
-          type: "string"
+          type: string
         publicPrice:
-          type: "number"
+          type: number
         vatRate:
-          type: "number"
-          format: "float"
+          type: number
+          format: float
         pharmacistPrice:
-          type: "number"
+          type: number
         otc:
-          type: "boolean"
+          type: boolean
         shortLabel:
-          type: "string"
+          type: string
         drugInSport:
-          type: "boolean"
+          type: boolean
         narcoticPrescription:
-          type: "boolean"
+          type: boolean
         vmp:
-          type: "string"
+          type: string
         ucd:
-          type: "string"
+          type: string
         marketStatus:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          $ref: "#/components/schemas/VidalPackageMarketStatus"
         company:
-          $ref: "#/components/schemas/Company"
+          $ref: "#/components/schemas/VidalPackageCompany"
         refundRate:
-          type: "string"
+          type: string
         lppr:
-          type: "string"
+          type: string
         storages:
-          type: "array"
+          type: array
           items:
-            $ref: "#/components/schemas/Storage"
+            $ref: "#/components/schemas/VidalPackageStorage"
         ammType:
-          type: "string"
+          type: string
         manufacturerPrice:
-          type: "number"
+          type: number
 
-    Company:
-      type: "object"
+    VidalPackageDispensationPlace:
+      type: object
       properties:
-        vidalId:
-          type: "integer"
-          format: "int64"
-        type:
-          type: "string"
         name:
-          type: "string"
+          description: Name of the place
+          type: string
+        value:
+          description: Value for this place
+          type: string
 
-    Storage:
-      type: "object"
+    VidalPackageItemType:
+      type: object
+      properties:
+        name:
+          description: Name of the item type
+          type: string
+        value:
+          description: Value for this item type
+          type: string
+
+    VidalPackageMarketStatus:
+      type: object
+      properties:
+        name:
+          description: Name of the market status
+          type: string
+        value:
+          description: Value for this market status
+          type: string
+
+    VidalPackageCompany:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          type: string
+        name:
+          type: string
+
+    VidalPackageStorage:
+      type: object
       properties:
         duration:
-          type: "string"
+          type: string
         unpacked:
-          type: "boolean"
-        storageType:
-          $ref: "common.yaml#/components/schemas/KeyValueAssociation"
+          type: boolean
+        type:
+          $ref: "#/components/schemas/VidalPackageStorageType"
+
+    VidalPackageStorageType:
+      type: object
+      properties:
+        name:
+          description: Name of the storage type
+          type: string
+        value:
+          description: Value for this storage type
+          type: string
 
   securitySchemes:
     bearerAuth:

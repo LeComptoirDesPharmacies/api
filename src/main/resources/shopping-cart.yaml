@@ -389,7 +389,7 @@ paths:
         required: true
         description: "Line to update by the client"
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/CartSubCartLineUpdateParameters"
       responses:
@@ -568,9 +568,8 @@ components:
               type: integer
               format: int64
               description: "Database Identifier of the product"
-            barcode:
-              type: string
-              description: "CIP/EAN/ACL of the product"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
               description: "Name of the product"

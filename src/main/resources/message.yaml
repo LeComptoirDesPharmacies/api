@@ -5,7 +5,7 @@ openapi: "3.0.0"
 servers:
   - url: "https://lecomptoirdespharmacies.fr/api/v1"
   - url: "http://localhost:8080/api/v1"
-  - url: "http://localhost:9000/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -48,7 +48,7 @@ paths:
           schema:
             type: "boolean"
         - in: "query"
-          name: "includeIds[contains]"
+          name: "id[co]"
           description: "Filter messages by ids"
           schema:
             type: "array"
@@ -56,8 +56,16 @@ paths:
               type: "integer"
               format: "int64"
         - in: "query"
-          name: "viewers[contains]"
+          name: "viewers[co]"
           description: "Filter messages seen by user"
+          schema:
+            type: "array"
+            items:
+              type: "integer"
+              format: "int64"
+        - in: "query"
+          name: "viewers[nco]"
+          description: "Filter messages not seen by user"
           schema:
             type: "array"
             items:
@@ -164,7 +172,7 @@ paths:
         description: "Object to use in order to update the message"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/MessageUpdateParameters"
             example:
@@ -261,7 +269,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MessageViewerParameters'
+              $ref: '#/components/schemas/MessageViewerCreationParameters'
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
       responses:
@@ -289,8 +297,8 @@ paths:
         - in: "path"
           name: viewerId
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
             description: "User interact with the message"
       responses:
         204:
@@ -310,20 +318,9 @@ components:
       required: true
       description: The id of the message concerned by the request
       schema:
-        type: "integer"
-        format: "int64"
-
-
+        type: integer
+        format: int64
   schemas:
-
-    MessageViewerParameters:
-      type: "object"
-      properties:
-        viewerId:
-          type: "integer"
-          format: "int64"
-          description: User interact with the message
-
     PaginatedMessages:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
@@ -333,13 +330,11 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Message"
+          required:
+            - records
 
     MessageCreationParameters:
       type: object
-      required:
-        - title
-        - content
-        - active
       properties:
         title:
           type: string
@@ -350,6 +345,10 @@ components:
         active:
           type: boolean
           description: "Message active or not"
+      required:
+        - title
+        - content
+        - active
 
     MessageUpdateParameters:
       type: object
@@ -364,10 +363,18 @@ components:
           type: boolean
           description: "Message active or not"
 
+    MessageViewerCreationParameters:
+      type: object
+      properties:
+        viewerId:
+          type: integer
+          format: int64
+          description: User interact with the message
+
     Message:
       type: object
       properties:
-        messageId:
+        id:
           type: integer
           format: int64
         title:
@@ -381,6 +388,12 @@ components:
           description: "Message active or not"
         viewers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+      required:
+        - id
+        - title
+        - content
+        - active
+        - viewers
 
     ViewerLink:
       allOf:
@@ -393,6 +406,9 @@ components:
             nickname:
               type: string
               description: "User nickname"
+          required:
+            - id
+            - nickname
 
   securitySchemes:
     bearerAuth:
