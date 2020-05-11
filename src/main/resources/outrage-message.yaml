@@ -44,7 +44,7 @@ paths:
           schema:
             type: "boolean"
         - in: "query"
-          name: "includeIds[contains]"
+          name: "id[eq]"
           description: "Filter messages by ids"
           schema:
             type: "array"
@@ -83,6 +83,11 @@ paths:
       summary: "Create new outrage message"
       description: ""
       operationId: "createOutrageMessage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
       requestBody:
         description: "Object used to create the outrage message"
         required: true
@@ -93,13 +98,8 @@ paths:
             example:
               text: "outrage message description"
               active: true
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
       responses:
-        200:
+        201:
           description: "successful operation"
           content:
             application/json:
@@ -145,6 +145,11 @@ paths:
       summary: "Update partial selected outrage message"
       description: ""
       operationId: "updateOutrageMessage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OutrageMessageIdParameter'
       requestBody:
@@ -157,16 +162,11 @@ paths:
             example:
               text: "outrage message à afficher en front"
               active: true
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
       responses:
         200:
           description: "successful operation"
           content:
-            application/json:
+            application/merge-patch+json:
               schema:
                 $ref: '#/components/schemas/OutrageMessage'
         403:
@@ -180,13 +180,13 @@ paths:
       summary: "Delete selected outrage message"
       description: ""
       operationId: "deleteOutrageMessage"
-      parameters:
-        - $ref: '#/components/parameters/OutrageMessageIdParameter'
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OutrageMessageIdParameter'
       responses:
         204:
           description: "successful operation"
@@ -201,13 +201,13 @@ components:
   parameters:
 
     OutrageMessageIdParameter:
-      in: "path"
-      name: "outrageMessageId"
+      in: path
+      name: outrageMessageId
       required: true
       description: The id of the outrage message concerned by the request
       schema:
-        type: "integer"
-        format: "int64"
+        type: integer
+        format: int64
 
 
   schemas:
