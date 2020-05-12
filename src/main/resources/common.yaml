@@ -21,6 +21,7 @@ components:
             * `CODE010` - Empty Meta-Order on creation
             * `CODE011` - Empty User Address
             * `CODE012` - Empty User Legal Name
+            * `CODE013` - Invalid quantities
           enum:
             - CODE000
             - CODE001
@@ -35,6 +36,7 @@ components:
             - CODE010
             - CODE011
             - CODE012
+            - CODE013
         message:
           type: string
           description: >
@@ -52,6 +54,7 @@ components:
             * `MESSAGE010` - Empty Meta-Order on creation
             * `MESSAGE011` - Empty User Address
             * `MESSAGE012` - Empty User Legal Name
+            * `MESSAGE013` - Invalid quantities
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -66,6 +69,7 @@ components:
             - 'Empty Meta-Order on creation'
             - 'Empty User Address'
             - 'Empty User Legal Name'
+            - 'Invalid quantities'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -80,6 +84,7 @@ components:
             - MESSAGE010
             - MESSAGE011
             - MESSAGE012
+            - MESSAGE013
       required:
         - code
         - message
