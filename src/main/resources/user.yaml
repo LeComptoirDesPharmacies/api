@@ -1009,6 +1009,63 @@ paths:
         404:
           description: User or Document not found
 
+  /users/me/forbidden-sellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers ids of current user"
+      description: "Get forbidden sellers ids of current user"
+      operationId: "getCurrentUserForbiddenSellers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        403:
+          description: "Access denied"
+
+  /users/{userId}/forbidden-sellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers of a user"
+      description: "Get forbidden sellers of a user"
+      operationId: "getUserForbiddenSellers"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        403:
+          description: "Access denied"
+
   /users/{userId}/role:
     put:
       tags:
@@ -1601,6 +1658,8 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        forbiddenSellers:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     UserSocialNetwork:
       type: object
@@ -1765,6 +1824,16 @@ components:
         newPassword:
           description: "User new password"
           type: string
+
+    UserForbiddenSellerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: "int64"
+              description: "Forbidden seller id"
 
   securitySchemes:
     bearerAuth:
