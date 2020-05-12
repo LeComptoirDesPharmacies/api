@@ -13,9 +13,85 @@ info:
   license:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: searchThirdParty
+  description: Retrieve search party informations
 paths:
+  /third-parties/{thirdPartyId}:
+    get:
+      tags:
+        - searchThirdParty
+      summary: Search a third party
+      description: Get third party by id
+      operationId: "getThirdParty"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/ThirdPartyIdParameter"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ThirdParty"
+        403:
+          description: "Access denied"
+        404:
+          description: Third party not found
+
+  /third-parties/{thirdPartyId}/logo:
+    get:
+      tags:
+        - searchThirdParty
+      summary: Search a third party
+      description: Get third party by id
+      operationId: "getThirdPartyLogo"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/ThirdPartyIdParameter"
+      responses:
+        200:
+          description: successful operation
+          content:
+            img/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: Third party not found
 
 components:
+  parameters:
+    ThirdPartyIdParameter:
+      in: "path"
+      name: "thirdPartyId"
+      required: true
+      description: The id of the third party concerned by the request
+      schema:
+        type: string
+
   schemas:
     ThirdParty:
       type: object
@@ -35,6 +111,8 @@ components:
         restrictionsInheritanceProfileText:
           type: string
           description: Text to display on user profile to describe restriction bypass
+        logo:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
   securitySchemes:
     bearerAuth:

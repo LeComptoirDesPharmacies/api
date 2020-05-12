@@ -1255,32 +1255,26 @@ paths:
         403:
           description: "Access denied"
 
-  /users/{userId}/thirdParty:
+  /users/{userId}/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to a user"
+      summary: "Set third party for a user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkUserThirdParty"
+      operationId: "setUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
@@ -1299,13 +1293,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
         200:
           description: successful operation
@@ -1324,14 +1312,14 @@ paths:
         404:
           description: Third party not found
 
-  /users/me/thirdParty:
+  /users/me/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to current user"
+      summary: "Set third party for current user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkCurrentUserThirdParty"
+      operationId: "setCurrentUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1349,7 +1337,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
@@ -1774,10 +1762,10 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
-    UserThirdPartyAssociationParameters:
+    UserThirdPartyUpdateParameters:
       type: object
       properties:
-        id:
+        thirdPartyId:
           type: string
           description: Id of the third party to link to a user
 
