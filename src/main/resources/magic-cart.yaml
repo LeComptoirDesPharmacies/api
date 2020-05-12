@@ -35,6 +35,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - MAGIC_CART_READ
       requestBody:
         description: "Needs of the clients"
         required: true
