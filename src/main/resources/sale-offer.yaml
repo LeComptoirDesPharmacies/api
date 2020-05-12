@@ -39,6 +39,11 @@ paths:
           - LABORATORY
       parameters:
       - in: "query"
+        name: "q"
+        description: "Keyword to search on"
+        schema:
+          type: string
+      - in: "query"
         name: "lab[eq]"
         description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
         schema:
@@ -47,16 +52,16 @@ paths:
             type: integer
             format: int64
       - in: "query"
-        name: "s[eq]"
-        description: "Filter on seller id to include in the search (can be given multiple time which result in a OR condition)"
+        name: "o[eq]"
+        description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
         schema:
           type: array
           items:
             type: integer
             format: int64
       - in: "query"
-        name: "s[neq]"
-        description: "Filter on seller id to exclude from the search (can be given multiple time which result in a AND condition)"
+        name: "o[neq]"
+        description: "Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)"
         schema:
           type: array
           items:
@@ -77,7 +82,7 @@ paths:
           items:
             $ref: "#/components/schemas/SaleOfferStatus"
       - in: "query"
-        name: "pid[eq]"
+        name: "p[eq]"
         description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
         schema:
           type: array
@@ -85,7 +90,7 @@ paths:
             type: integer
             format: int64
       - in: "query"
-        name: "pid[neq]"
+        name: "p[neq]"
         description: "Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)"
         schema:
           type: array
@@ -107,12 +112,7 @@ paths:
           items:
             type: string
       - in: "query"
-        name: "q"
-        description: "Keyword to search on"
-        schema:
-          type: string
-      - in: "query"
-        name: "pt"
+        name: "pt[eq]"
         description: "Product type to search on"
         schema:
           type: string
@@ -378,6 +378,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/SaleOffer"
+          required:
+            - records
 
     SaleOffer:
       type: object
@@ -400,9 +402,12 @@ components:
           description: "Indicate if this item can be duplicated"
         description:
           type: string
+          nullable: true
           description: "Description of the sale offer"
         distributionMode:
-          $ref: "#/components/schemas/AnyIdentifiedDistributionMode"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyIdentifiedDistributionMode"
         minimalUnitPrice:
           type: number
           description: "The minimal unit price for this sale offer."
@@ -417,6 +422,10 @@ components:
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
           $ref: "#/components/schemas/TaggedImageLinks"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
 
     DistributionRange:
       type: object
@@ -433,6 +442,7 @@ components:
       required:
         - quantity
         - unitPrice
+        - freeUnits
 
     IdentifiedDistributionRange:
       allOf:
@@ -536,13 +546,16 @@ components:
       properties:
         remainingQuantity:
           type: integer
+          nullable: true
           description: "Number of element in the quantity"
         lapsingDate:
           type: string
           format: date
+          nullable: true
           description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
         batch:
           type: string
+          nullable: true
           description: "Name of this stock batch"
 
     TaggedImageLinks:
@@ -550,11 +563,17 @@ components:
       description: "Tagged images for a sale offer"
       properties:
         photo_1:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          nullable: true
+          allOf:
+            - $ref: "common.yaml#/components/schemas/HttpLink"
         photo_2:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          nullable: true
+          allOf:
+            - $ref: "common.yaml#/components/schemas/HttpLink"
         photo_3:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          nullable: true
+          allOf:
+            - $ref: "common.yaml#/components/schemas/HttpLink"
 
     ProductLink:
       allOf:
@@ -569,7 +588,7 @@ components:
               type: string
               description: "Name of the product"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
 
     OwnerLink:
       allOf:
@@ -600,17 +619,21 @@ components:
         stock:
           $ref: "#/components/schemas/Stock"
         distributionMode:
-          $ref: "#/components/schemas/AnyDistributionMode"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyDistributionMode"
         scannerUsed:
           type: boolean
           description: "Is this ad was created using the scanner"
         description:
           type: string
+          nullable: true
           description: "Free text to describe this ad"
         images:
-          $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
+           $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
         rank:
           type: integer
+          nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
 
     SaleOfferCreationImagesParameters:
@@ -618,16 +641,19 @@ components:
       description: "Tagged images for a sale offer"
       properties:
         photo_1:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
+          nullable: true
           description: "Image id to display as sale offer first photo"
         photo_2:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
+          nullable: true
           description: "Image id to display as sale offer secondary photo"
         photo_3:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
+          nullable: true
           description: "Image id to display as sale offer third photo"
 
     SaleOfferUpdateParameters:
@@ -636,8 +662,9 @@ components:
         stock:
           $ref: "#/components/schemas/Stock"
         distributionMode:
-          $ref: "#/components/schemas/AnyDistributionMode"
-
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyDistributionMode"
 
   securitySchemes:
     bearerAuth:
