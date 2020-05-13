@@ -104,8 +104,14 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "s[eq]"
+          name: "sr[eq]"
           description: "Filter on subscriber id equal to this id"
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "sn[eq]"
+          description: "Filter on subscription id equal to this id"
           schema:
             type: integer
             format: int64
@@ -317,14 +323,11 @@ components:
       properties:
         planId:
           type: string
-          nullable: true
         billingPrice:
           type: number
-          nullable: true
         validFrom:
           type: string
           format: date
-          nullable: true
         validTo:
           type: string
           format: date
@@ -335,7 +338,6 @@ components:
           nullable: true
         isTrial:
           type: boolean
-          nullable: true
 
     ########################
     # Entities
@@ -401,9 +403,11 @@ components:
         validTo:
           type: string
           format: date
+          nullable: true
         nextBillingDate:
           type: string
           format: date
+          nullable: true
         isTrial:
           type: boolean
           description: "True if this subscription is a trial, False if not"
