@@ -203,6 +203,75 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /subscriptions/{subscriptionId}:
+    patch:
+      tags:
+        - "ManageSubscriptionPlan"
+      summary: "Update user subscription"
+      operationId: "updateSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/SubscriptionIdParameter'
+      requestBody:
+        description: "Subscription parameters"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionUpdateParameters"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    delete:
+      tags:
+        - "ManageSubscriptionPlan"
+      summary: "Unsubscribe user from subscription"
+      operationId: "deleteSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/SubscriptionIdParameter'
+      responses:
+        204:
+          description: "Success"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
 
 components:
 
@@ -217,6 +286,14 @@ components:
         type: string
         enum: ["BLUE", "ORANGE", "RED"]
 
+    SubscriptionIdParameter:
+      in: "path"
+      name: "subscriptionId"
+      required: true
+      description: "Id of the subscription"
+      schema:
+        type: integer
+        format: int64
 
   schemas:
 
@@ -234,6 +311,31 @@ components:
           type: string
         isTrial:
           type: boolean
+
+    SubscriptionUpdateParameters:
+      type: object
+      properties:
+        planId:
+          type: string
+          nullable: true
+        billingPrice:
+          type: number
+          nullable: true
+        validFrom:
+          type: string
+          format: date
+          nullable: true
+        validTo:
+          type: string
+          format: date
+          nullable: true
+        nextBillingDate:
+          type: string
+          format: date
+          nullable: true
+        isTrial:
+          type: boolean
+          nullable: true
 
     ########################
     # Entities
