@@ -106,13 +106,13 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "productId"
-          description: "Product associated to whishes"
-          required: true
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - in: "query"
+          name: "st[neq]"
+          description: "Status not equal"
           schema:
-            type: integer
-            format: int64
+            type: string
+            enum: ["WAITING_FOR_VALIDATION", "ACTIVE", "ARCHIVED"]
       responses:
         204:
           description: "Wishes lines"
@@ -147,13 +147,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
-          description: "Product associated to whishes"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
       requestBody:
         description: "Wish line to create"
         required: true
@@ -190,20 +184,8 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
-          description: "Product associated to whishes"
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: "path"
-          name: wishLineId
-          description: "Wish line to update"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/WishLineIdParameter'
       requestBody:
         description: "New values for the Wish line"
         required: true
@@ -241,20 +223,8 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
-          description: "Product associated to whishes"
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: path
-          name: wishLineId
-          description: "Wish line to delete"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/WishLineIdParameter'
       responses:
         204:
           description: "Wish deleted"
@@ -270,6 +240,26 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
 components:
+
+  parameters:
+
+    ProductIdParameter:
+      in: path
+      name: productId
+      description: "Product associated to whishes"
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+    WishLineIdParameter:
+      in: path
+      name: wishLineId
+      description: "Wish line Id"
+      required: true
+      schema:
+        type: integer
+        format: int64
 
   schemas:
 
