@@ -44,7 +44,7 @@ paths:
           schema:
             type: "boolean"
         - in: "query"
-          name: "id[co]"
+          name: "id[eq]"
           description: "Filter messages by ids"
           schema:
             type: "array"
@@ -245,7 +245,6 @@ components:
         active:
           type: boolean
           description: Outrage message active or not
-          nullable: true
 
     OutrageMessage:
       type: object
@@ -256,6 +255,7 @@ components:
         text:
           type: string
           description: Outrage message content
+          nullable: true
         active:
           type: boolean
           description: Outrage message is active or not
