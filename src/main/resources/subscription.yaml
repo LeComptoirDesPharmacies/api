@@ -104,13 +104,13 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "sr[eq]"
+          name: "s[eq]"
           description: "Filter on subscriber id equal to this id"
           schema:
             type: integer
             format: int64
         - in: "query"
-          name: "sn[eq]"
+          name: "id[eq]"
           description: "Filter on subscription id equal to this id"
           schema:
             type: integer
