@@ -59,7 +59,7 @@ paths:
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODES_CIP:ASC", "BARCODES_CIP:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:ASC", "PRODUCT_BARCODES:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -369,7 +369,6 @@ components:
         quantity:
           type: "integer"
           description: "Asked quantity"
-          nullable: true
         sellerId:
           type: "integer"
           description: "Prefered seller"
@@ -378,11 +377,9 @@ components:
         rebate:
           type: "integer"
           description: "Rebate amount"
-          nullable: true
         status:
           type: "string"
           description: "Wish status"
-          nullable: true
           enum:
             - ACTIVE
             - ARCHIVED
