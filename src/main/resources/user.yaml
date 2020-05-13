@@ -1281,37 +1281,6 @@ paths:
         404:
           description: Third party not found
 
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of a user"
-      description: ""
-      operationId: "getUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
-        404:
-          description: Third party not found
-
   /users/me/third-party:
     put:
       tags:
@@ -1341,41 +1310,6 @@ paths:
       responses:
         200:
           description: Third party linked
-        404:
-          description: Third party not found
-
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of current user"
-      description: ""
-      operationId: "getCurrentUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
         404:
           description: Third party not found
 
@@ -1464,8 +1398,7 @@ components:
         cipPharma:
           type: string
         thirdParty:
-          allOf:
-            - $ref: '#/components/schemas/UserCreationThirdPartyParameters'
+          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
         - firstname
         - lastname
@@ -1629,7 +1562,7 @@ components:
         comment:
           type: string
         thirdParty:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          $ref: '#/components/schemas/UserThirdPartyLink'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
@@ -1801,6 +1734,15 @@ components:
             id:
               type: string
               description: "Mangopay bank account id"
+
+    UserThirdPartyLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Identifier of the third party of this user"
 
     UpdatePasswordParameters:
       description: 'Field to update user password'
