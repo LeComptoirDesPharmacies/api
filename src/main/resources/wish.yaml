@@ -111,8 +111,7 @@ paths:
           name: "st[neq]"
           description: "Status not equal"
           schema:
-            type: string
-            enum: ["WAITING_FOR_VALIDATION", "ACTIVE", "ARCHIVED"]
+            $ref: '#/components/schemas/WishLineStatus'
       responses:
         204:
           description: "Wishes lines"
@@ -276,6 +275,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Wish"
+      required:
+        - records
 
     Wish:
       type: object
@@ -368,12 +369,12 @@ components:
           type: "integer"
           description: "Rebate amount"
         status:
-          type: "string"
-          description: "Wish status"
-          enum:
-            - ACTIVE
-            - ARCHIVED
-            - WAITING_FOR_VALIDATION
+          $ref: '#/components/schemas/WishLineStatus'
+
+    WishLineStatus:
+      type: string
+      description: "Wish status"
+      enum: ["WAITING_FOR_VALIDATION", "ACTIVE", "ARCHIVED"]
 
   securitySchemes:
     bearerAuth:
