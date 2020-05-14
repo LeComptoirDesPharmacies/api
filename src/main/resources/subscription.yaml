@@ -116,6 +116,11 @@ paths:
             type: integer
             format: int64
         - in: "query"
+          name: "isTrial[eq]"
+          description: "Filter on subscription is in Trial or not"
+          schema:
+            type: boolean
+        - in: "query"
           name: "validFrom[gte]"
           description: "Subscription date Greater than or equal"
           schema:
