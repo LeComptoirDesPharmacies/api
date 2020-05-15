@@ -112,7 +112,9 @@ components:
           type: string
           description: Text to display on user profile to describe restriction bypass
         logo:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/HttpLink'
 
   securitySchemes:
     bearerAuth:
