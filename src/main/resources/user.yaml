@@ -1562,7 +1562,9 @@ components:
         comment:
           type: string
         thirdParty:
-          $ref: '#/components/schemas/UserThirdPartyLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserThirdPartyLink'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
@@ -1701,6 +1703,7 @@ components:
         thirdPartyId:
           type: string
           description: Id of the third party to link to a user
+          nullable: true
 
     UserDocument:
      description: "Document of a given user"
