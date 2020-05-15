@@ -921,7 +921,7 @@ components:
           type: boolean
           description: "True if you desire POS (Point of Sale display - Akka PLV in french) advertising for this order, False if not"
       required:
-        - sellerId
+        - subCartId
         - posAdvertisingAccepted
 
     OrderShipmentCreationParameters:
