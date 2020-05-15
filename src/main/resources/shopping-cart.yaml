@@ -574,6 +574,8 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            role:
+              $ref: 'user.yaml#/components/schemas/UserRole'
 
     ProductLink:
       allOf:
