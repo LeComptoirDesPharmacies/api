@@ -275,8 +275,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Wish"
-        required:
-          - records
+          required:
+            - records
 
     Wish:
       type: object
