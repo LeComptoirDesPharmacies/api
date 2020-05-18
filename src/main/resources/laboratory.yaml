@@ -14,13 +14,83 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "laboratory"
-  description: "CRUD for laboratories"
+- name: "searchLaboratory"
+  description: "Get laboratories"
+- name: "manageLaboratory"
+  description: "Modify laboratories"
 paths:
   /laboratories:
+    get:
+      tags:
+        - "searchLaboratory"
+      summary: "Search laboratories"
+      description: ""
+      operationId: "getLaboratories"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - in: "query"
+        name: "name[eq]"
+        description: "Name of the laboratory equal to this"
+        schema:
+          type: string
+      - in: "query"
+        name: "name[ili]"
+        description: "Name of the laboratory ilike this"
+        schema:
+          type: string
+      - in: "query"
+        name: "vidalId[eq]"
+        description: "Search laboratory with vidal id equal this"
+        schema:
+          type: integer
+          format: int64
+      - in: "query"
+        name: "orderBy"
+        description: "Order laboratories using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+        schema:
+          type: string
+          enum: ["NAME:asc", "NAME:desc"]
+      - in: "query"
+        name: "p"
+        description: "Page number to search for (start at 0)"
+        schema:
+          type: integer
+          minimum: 0
+      - in: "query"
+        name: "pp"
+        description: "Number of orders per page"
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedLaboratories"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
     post:
       tags:
-        - "laboratory"
+        - "manageLaboratory"
       summary: "Create laboratory with a name"
       description: ""
       operationId: "createLaboratory"
@@ -41,9 +111,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LaboratoryRequest"
-            example:
-              name: "nom du laboratoire"
+              $ref: "#/components/schemas/LaboratoryCreationParameters"
       responses:
         200:
           description: "successful operation"
@@ -51,58 +119,15 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Laboratory"
-        205:
-          description: "Laboratory already exist, here is the object found"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Laboratory"
         403:
           description: "Access denied"
-    get:
-      tags:
-        - "laboratory"
-      summary: "Search laboratories by his name"
-      description: ""
-      operationId: "getLaboratories"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-      - in: "query"
-        name: "q"
-        description: "Name of the laboratory to found"
-        schema:
-          type: "string"
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Laboratory"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
+        409:
+          description: "Laboratory already exist"
+
   /laboratories/{laboratoryId}:
     get:
       tags:
-        - "laboratory"
+        - "searchLaboratory"
       summary: "Get laboratory info with his ID"
       operationId: "getLaboratory"
       security:
@@ -122,8 +147,8 @@ paths:
           required: true
           description: "A Laboratory Id"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
       responses:
         200:
           description: "successful operation"
@@ -138,29 +163,47 @@ paths:
 components:
   schemas:
 
+    PaginatedLaboratories:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Laboratory"
+          required:
+            - records
+
     Laboratory:
       type: "object"
       description: "Laboratory details"
       properties:
         id:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
           description: "Laboratory identifier"
         name:
-          type: "string"
+          type: string
           description: "The laboratory name"
         vidalId:
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
           description: "Laboratory vidal id"
 
-    LaboratoryRequest:
+    LaboratoryCreationParameters:
       type: "object"
       description: "Laboratory object creation"
       properties:
         name:
-          type: "string"
+          type: string
           description: "The laboratory name"
+        vidalId:
+          type: integer
+          format: int64
+          description: "Laboratory vidal id"
+      required:
+        - name
 
   securitySchemes:
     bearerAuth:

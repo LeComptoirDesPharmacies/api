@@ -292,6 +292,14 @@ paths:
       responses:
         200:
           description: "Cart lines created successfully"
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE013
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         4XX:
           description: "Client error"
           content:
@@ -389,7 +397,7 @@ paths:
         required: true
         description: "Line to update by the client"
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/CartSubCartLineUpdateParameters"
       responses:
@@ -399,6 +407,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CartSubCartLine'
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE013
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         4XX:
           description: "Client error"
           content:
@@ -558,6 +574,8 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            role:
+              $ref: 'user.yaml#/components/schemas/UserRole'
 
     ProductLink:
       allOf:
@@ -569,7 +587,7 @@ components:
               format: int64
               description: "Database Identifier of the product"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
               description: "Name of the product"

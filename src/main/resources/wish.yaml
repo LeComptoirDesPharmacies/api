@@ -50,8 +50,8 @@ paths:
             type: "integer"
             format: "int64"
         - in: "query"
-          name: "p[sw]"
-          description: "Product name (start with) to found in wishes list"
+          name: "q"
+          description: "Keyword to search on"
           schema:
             type: "string"
         - in: "query"
@@ -59,7 +59,7 @@ paths:
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "BARCODES_CIP:ASC", "BARCODES_CIP:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:ASC", "PRODUCT_BARCODES:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -106,12 +106,12 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
-          required: true
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - in: "query"
+          name: "st[neq]"
+          description: "Status not equal"
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/WishLineStatus'
       responses:
         204:
           description: "Wishes lines"
@@ -146,19 +146,14 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: path
-          name: productId
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/ProductIdParameter'
       requestBody:
         description: "Wish line to create"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WishLineCreation"
+              $ref: "#/components/schemas/WishLineCreationParameters"
       responses:
         204:
           description: "Wish created"
@@ -188,25 +183,15 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "productId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: "path"
-          name: "wishLineId"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/WishLineIdParameter'
       requestBody:
-        description: "Wish line to update"
+        description: "New values for the Wish line"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/WishLineCreation"
+              $ref: "#/components/schemas/WishLineUpdateParameters"
       responses:
         204:
           description: "Wish updated"
@@ -221,7 +206,59 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+    delete:
+      tags:
+        - "ManageWishes"
+      summary: "Delete wish line for a user"
+      operationId: "deleteWishLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/WishLineIdParameter'
+      responses:
+        204:
+          description: "Wish deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Wish not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 components:
+
+  parameters:
+
+    ProductIdParameter:
+      in: path
+      name: productId
+      description: "Product associated to whishes"
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+    WishLineIdParameter:
+      in: path
+      name: wishLineId
+      description: "Wish line Id"
+      required: true
+      schema:
+        type: integer
+        format: int64
 
   schemas:
 
@@ -238,6 +275,8 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Wish"
+          required:
+            - records
 
     Wish:
       type: object
@@ -275,7 +314,7 @@ components:
               description: "Product name"
               type: "string"
             barcodes:
-              $ref: 'product.yaml#/components/schemas/ProductBarcodes'
+              $ref: 'product.yaml#/components/schemas/Barcodes'
 
     WishLine:
       type: object
@@ -297,22 +336,45 @@ components:
           description: "Wish status"
           type: "string"
 
-    WishLineCreation:
+    WishLineCreationParameters:
       type: object
       properties:
         quantity:
           type: "integer"
+          description: "Asked quantity"
         sellerId:
           type: "integer"
+          description: "Prefered seller"
           format: "int64"
+          nullable: true
         rebate:
           type: "integer"
+          description: "Rebate amount"
+      required:
+        - quantity
+        - rebate
+
+    WishLineUpdateParameters:
+      type: object
+      properties:
+        quantity:
+          type: "integer"
+          description: "Asked quantity"
+        sellerId:
+          type: "integer"
+          description: "Prefered seller"
+          format: "int64"
+          nullable: true
+        rebate:
+          type: "integer"
+          description: "Rebate amount"
         status:
-          type: "string"
-          enum:
-            - ACTIVE
-            - ARCHIVED
-            - WAITING_FOR_VALIDATION
+          $ref: '#/components/schemas/WishLineStatus'
+
+    WishLineStatus:
+      type: string
+      description: "Wish status"
+      enum: ["WAITING_FOR_VALIDATION", "ACTIVE", "ARCHIVED"]
 
   securitySchemes:
     bearerAuth:
