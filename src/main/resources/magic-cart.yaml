@@ -148,21 +148,6 @@ components:
         - quantity
         - enrichedSaleOfferId
 
-    Trace:
-      type: "object"
-      description: "Algorithm stats"
-      properties:
-        name:
-          type: string
-        type:
-          type: string
-        value:
-          anyOf:
-            - type: string
-            - type: integer
-            - type: number
-            - type: boolean
-
     MagicNeed:
       type: "object"
       description: "Product wished by the client"
