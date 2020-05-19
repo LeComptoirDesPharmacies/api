@@ -129,10 +129,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/MagicProposal"
-        traces:
-          type: array
-          items:
-            $ref: "#/components/schemas/Trace"
 
     MagicProposal:
       type: "object"
