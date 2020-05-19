@@ -11,16 +11,18 @@ components:
             * `CODE000` - Using outdated resource
             * `CODE001` - Login failed
             * `CODE002` - Cannot renew token
-            * `CODE003` - FREE - PLEASE USE THIS SLOT
+            * `CODE003` - Invalid User CGV
             * `CODE004` - Resource already exists
             * `CODE005` - File size exceeded
             * `CODE006` - File type forbidden
             * `CODE007` - Wrong Address according CHRONOPOST
             * `CODE008` - Invalid Mangopay Mandate
             * `CODE009` - Invalid Status
-            * `CODE010` - Empty Meta-Order on creation
+            * `CODE010` - Empty Meta-Order
             * `CODE011` - Empty User Address
             * `CODE012` - Empty User Legal Name
+            * `CODE013` - Invalid quantities
+            * `CODE014` - Invalid Meta-Order
           enum:
             - CODE000
             - CODE001
@@ -35,6 +37,8 @@ components:
             - CODE010
             - CODE011
             - CODE012
+            - CODE013
+            - CODE014
         message:
           type: string
           description: >
@@ -42,30 +46,34 @@ components:
             * `MESSAGE000` - Using outdated resource
             * `MESSAGE001` - Login failed
             * `MESSAGE002` - Cannot renew token
-            * `MESSAGE003` - FREE - PLEASE USE THIS SLOT
+            * `MESSAGE003` - Invalid User CGV
             * `MESSAGE004` - Resource already exists
             * `MESSAGE005` - File size exceeded
             * `MESSAGE006` - File type forbidden
             * `MESSAGE007` - Wrong Address according CHRONOPOST
             * `MESSAGE008` - Invalid Mangopay Mandate
             * `MESSAGE009` - Invalid Status
-            * `MESSAGE010` - Empty Meta-Order on creation
+            * `MESSAGE010` - Empty Meta-Order
             * `MESSAGE011` - Empty User Address
             * `MESSAGE012` - Empty User Legal Name
+            * `MESSAGE013` - Invalid quantities
+            * `MESSAGE014` - Invalid Meta-Order
           enum:
             - 'Using outdated resource'
             - 'Login failed'
             - 'Cannot renew token'
-            - 'FREE - PLEASE USE THIS SLOT'
+            - 'Invalid User CGV'
             - 'Resource already exists'
             - 'File size exceeded'
             - 'File type forbidden'
             - 'Wrong Address according CHRONOPOST'
             - 'Invalid Mangopay Mandate'
             - 'Invalid Status'
-            - 'Empty Meta-Order on creation'
+            - 'Empty Meta-Order'
             - 'Empty User Address'
             - 'Empty User Legal Name'
+            - 'Invalid quantities'
+            - 'Invalid Meta-Order'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -80,6 +88,8 @@ components:
             - MESSAGE010
             - MESSAGE011
             - MESSAGE012
+            - MESSAGE013
+            - MESSAGE014
       required:
         - code
         - message

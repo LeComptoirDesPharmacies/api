@@ -46,48 +46,48 @@ paths:
           name: "active[eq]"
           description: "Message active or not"
           schema:
-            type: "boolean"
+            type: boolean
         - in: "query"
-          name: "id[co]"
+          name: "id[eq]"
           description: "Filter messages by ids"
           schema:
-            type: "array"
+            type: array
             items:
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
         - in: "query"
           name: "viewers[co]"
           description: "Filter messages seen by user"
           schema:
-            type: "array"
+            type: array
             items:
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
         - in: "query"
           name: "viewers[nco]"
           description: "Filter messages not seen by user"
           schema:
-            type: "array"
+            type: array
             items:
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
         - in: "query"
           name: "orderBy"
           description: "Sort by"
           schema:
-            type: "string"
+            type: string
             enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
             default: "CREATED_AT:asc"
         - in: "query"
           name: "p"
           description: "Page number"
           schema:
-            type: "integer"
+            type: integer
         - in: "query"
           name: "pp"
           description: "Items per page"
           schema:
-            type: "integer"
+            type: integer
       responses:
         200:
           description: "successful operation"

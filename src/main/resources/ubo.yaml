@@ -109,11 +109,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UboDeclaration"
-        403:
-          description: "Access denied"
-        404:
-          description: "User not found"
-        405:
+        400:
           description: |
             Bad request failed with potential values :
              - CODE000
@@ -121,6 +117,10 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
         412:
           description: |
             Precondition failed with values :

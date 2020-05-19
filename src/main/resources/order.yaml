@@ -66,7 +66,10 @@ paths:
         403:
           description: "Access denied"
         412:
-          description: "Precondition failed if user linked to the shopping cart id do not have a valid Mandate"
+          description: |
+            Precondition failed with values :
+             - CODE008
+             - CODE010
           content:
             application/json:
               schema:
@@ -116,14 +119,23 @@ paths:
           description: "successful operation"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         401:
           description: "Unauthorized"
         403:
           description: "Access denied"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE003
+             - CODE009
+             - CODE010
+             - CODE014
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        501:
+          description: "Not implemented"
 
   /orders/{orderReference}/accepted:
     put:
@@ -921,7 +933,7 @@ components:
           type: boolean
           description: "True if you desire POS (Point of Sale display - Akka PLV in french) advertising for this order, False if not"
       required:
-        - sellerId
+        - subCartId
         - posAdvertisingAccepted
 
     OrderShipmentCreationParameters:
