@@ -175,7 +175,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     post:
       tags:
       - "ManageProduct"
@@ -302,7 +301,7 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    post:
+    put:
       tags:
         - "ManageProductImage"
       summary: "Upload one or more images"
@@ -364,7 +363,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     delete:
       tags:
         - "ManageProductImage"
@@ -704,7 +702,7 @@ components:
     ProductImageCreationParameters:
       type: object
       properties:
-        upload:
+        images:
           description: File to upload related to image type
           type: array
           items:
