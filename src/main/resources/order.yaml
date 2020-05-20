@@ -801,10 +801,13 @@ components:
           $ref: '#/components/schemas/ProductLink'
         quantity:
           type: integer
-          description: "Number of unit in this item"
+          description: "Number of pack to buy"
+        multiplier:
+          type: integer
+          description: "Number of units per pack"
         freeUnits:
           type: integer
-          description: "Number of free units for this item"
+          description: "Total number of free units"
         prices:
           $ref: '#/components/schemas/OrderItemPrices'
 
@@ -906,6 +909,10 @@ components:
             name:
               type: string
               description: "Name of the product"
+            vat:
+              nullable: true
+              allOf:
+                - $ref: "configuration.yaml#/components/schemas/Vat"
 
     MetaOrderCreationParameters:
       type: object
