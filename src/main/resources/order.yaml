@@ -767,7 +767,7 @@ components:
           type: string
           format: date
           description: "Order shall be shipped before this date"
-        maxParcelQuantity:
+        maxParcelPerShipment:
           type: integer
           description: "Max parcel quantity per shipment"
         prices:
@@ -856,6 +856,8 @@ components:
       properties:
         status:
           $ref: '#/components/schemas/OrderShipmentParcelStatus'
+        deliveryStatus:
+          $ref: '#/components/schemas/DeliveryStatus'
         skybill:
           $ref: '#/components/schemas/SkybillLink'
 
@@ -874,13 +876,23 @@ components:
       enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
       description: "Delivery status for a shipment parcel"
 
+    DeliveryStatus:
+      type: object
+      properties:
+        code:
+          type: string
+          description: "Unique identifier of this status"
+        details:
+          type: string
+          description: "Details about delivery status (in French)"
+
     SkybillLink:
       description: Allow to track a parcel
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            skybillNumber:
+            id:
               type: string
               description: "Unique identifier for this skybill"
 
