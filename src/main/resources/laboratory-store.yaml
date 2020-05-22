@@ -18,6 +18,8 @@ tags:
   description: "Get availables laboratory stores"
 - name: "ManageLaboratoryStore"
   description: "Manage laboratory stores"
+- name: "SearchLaboratoryStoreImage"
+  description: "Get laboratory store images"
 - name: "ManageLaboratoryStoreImage"
   description: "Upload or Delete image"
 
@@ -93,7 +95,6 @@ paths:
           description: "Access denied"
         404:
           description: "Not found"
-
     post:
       tags:
         - "ManageLaboratoryStore"
@@ -125,7 +126,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     patch:
       tags:
         - "ManageLaboratoryStore"
@@ -153,7 +153,6 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory page not found"
-
 
   /laboratories-stores/{laboratoryPageId}:
     get:
@@ -224,8 +223,42 @@ paths:
         404:
           description: "Laboratory not found"
 
-
   /laboratories-stores/{laboratoryPageId}/images/{imageTag}:
+    get:
+      tags:
+        - "SearchLaboratoryStoreImage"
+      summary: "Get laboratory store image"
+      operationId: "getLaboratoryStoreImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/ImageTagParameter'
+        - $ref: '#/components/parameters/ImageSizeTypeParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
     put:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -246,14 +279,7 @@ paths:
           - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - in: "path"
-          name: "imageTag"
-          required: true
-          schema:
-            type: string
-            enum:
-              - LOGO
-              - COVER
+        - $ref: '#/components/parameters/ImageTagParameter'
       requestBody:
         content:
           multipart/form-data:
@@ -276,7 +302,6 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory or image tag not found"
-
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -297,17 +322,7 @@ paths:
           - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - in: "path"
-          name: "imageTag"
-          required: true
-          schema:
-            type: string
-            enum:
-              - LOGO
-              - COVER
-              - PHOTO_1
-              - PHOTO_2
-              - PHOTO_3
+        - $ref: '#/components/parameters/ImageTagParameter'
       responses:
         204:
           description: "Image deleted"
@@ -327,21 +342,40 @@ components:
 
   parameters:
 
+    ImageSizeTypeParameter:
+      in: query
+      name: imageSizeType
+      required: true
+      description: The desired image size type
+      schema:
+        $ref: '#/components/schemas/ImageSizeType'
 
     LaboratoryStoreIdParameter:
-      in: "path"
-      name: "laboratoryPageId"
+      in: path
+      name: laboratoryPageId
       required: true
       description: The id of the laboratory page concerned by the request
       schema:
-        type: "integer"
-        format: "int64"
+        type: integer
+        format: int64
+
+    ImageTagParameter:
+      in: path
+      name: imageTag
+      required: true
+      schema:
+        type: string
+        enum: ['LOGO', 'COVER']
 
   schemas:
 
     ########################
     # Entities
     ########################
+
+    ImageSizeType:
+      type: string
+      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     LaboratoryStoreCreationParameters:
       required:
