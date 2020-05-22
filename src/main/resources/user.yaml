@@ -852,7 +852,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -965,7 +965,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary

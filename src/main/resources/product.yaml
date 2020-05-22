@@ -328,41 +328,6 @@ paths:
           description: "Bad request"
 
   /products/{productId}/images/{imageId}:
-    get:
-      tags:
-        - "SearchProductImage"
-      summary: "Return product's images"
-      operationId: "getProductImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
-        - $ref: '#/components/parameters/ImageIdParameter'
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProductImage"
-            img/jpeg:
-              schema:
-                type: string
-                format: binary
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
     delete:
       tags:
         - "ManageProductImage"
@@ -386,6 +351,43 @@ paths:
           description: "Access denied"
         4XX:
           description: "Bad Request"
+
+    get:
+      tags:
+        - "SearchProductImage"
+      summary: "Return product's image"
+      operationId: "getProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
+        - $ref: '#/components/parameters/ImageSizeTypeParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductImage"
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /products/types:
     get:
@@ -460,8 +462,8 @@ paths:
 components:
   parameters:
     ProductIdParameter:
-      in: "path"
-      name: "productId"
+      in: path
+      name: productId
       required: true
       description: The id of the product concerned by the request
       schema:
@@ -469,15 +471,27 @@ components:
         format: int64
 
     ImageIdParameter:
-      in: "path"
-      name: "imageId"
+      in: path
+      name: imageId
       required: true
       description: The id of the product image concerned by the request
       schema:
         type: integer
         format: int64
 
+    ImageSizeTypeParameter:
+      in: query
+      name: imageSizeType
+      required: true
+      description: The desired image size type
+      schema:
+        $ref: '#/components/schemas/ImageSizeType'
+
   schemas:
+
+    ImageSizeType:
+      type: string
+      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     ########################
     # Entities
