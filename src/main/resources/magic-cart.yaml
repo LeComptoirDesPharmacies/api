@@ -129,10 +129,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/MagicProposal"
-        traces:
-          type: array
-          items:
-            $ref: "#/components/schemas/Trace"
 
     MagicProposal:
       type: "object"
@@ -144,28 +140,13 @@ components:
         quantity:
           type: integer
           description: "Quantity found"
-        enrichedSaleOfferId:
-          type: integer
+        enrichedSaleOfferReference:
+          type: string
           description: "Unique identifier of the proposal ad"
       required:
         - productId
         - quantity
-        - enrichedSaleOfferId
-
-    Trace:
-      type: "object"
-      description: "Algorithm stats"
-      properties:
-        name:
-          type: string
-        type:
-          type: string
-        value:
-          anyOf:
-            - type: string
-            - type: integer
-            - type: number
-            - type: boolean
+        - enrichedSaleOfferReference
 
     MagicNeed:
       type: "object"
