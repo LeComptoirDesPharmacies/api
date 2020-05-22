@@ -544,7 +544,7 @@ paths:
       description: |
         # Preconditions :
         - 'paused' property is false
-        - 'remainingShipment' property is > 0
+        - count('order.shipments') < 'order.maxShipment'
         - You are the SELLER
       operationId: "createOrderShipment"
       security:
@@ -760,9 +760,9 @@ components:
           $ref: '#/components/schemas/UserLink'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        remainingShipment:
+        maxShipment:
           type: integer
-          description: "Number of remaining shipment available"
+          description: "Number of maximum shipments available"
         maxShippingDate:
           type: string
           format: date
