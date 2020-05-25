@@ -397,13 +397,13 @@ paths:
         description: "Filter on creation date greater than (equals) to this date"
         schema:
           type: string
-          format: date
+          format: date-time
       - in: "query"
         name: "cdate[lte]"
         description: "Filter on creation date lesser than (equals) to this date"
         schema:
           type: string
-          format: date
+          format: date-time
       - in: "query"
         name: "dc[eq]"
         description: "Filter orders where deliveryConfirmed property equals this"
@@ -737,6 +737,9 @@ components:
           description: "Unique identifier for this order"
         status:
           $ref: '#/components/schemas/OrderStatus'
+        posAdvertisingAccepted:
+          type: boolean
+          description: "True if POS (Point of Sale display - Akka PLV in french) advertising desired for this order, False if not"
         accepted:
           type: boolean
           description: "True if the seller accepted the order, false if not"
@@ -752,7 +755,7 @@ components:
           $ref: '#/components/schemas/PaymentStatus'
         createdAt:
           type: string
-          format: date
+          format: date-time
           description: "Creation date of this order"
         seller:
           $ref: '#/components/schemas/UserLink'

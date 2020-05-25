@@ -197,7 +197,7 @@ components:
           description: Id of the user that have clicked
         createdAt:
           type: string
-          format: date
+          format: date-time
           description: Creation date of this click
 
     PubClickCreationParameters:
