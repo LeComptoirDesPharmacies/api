@@ -425,7 +425,9 @@ components:
           type: number
           description: "The minimal unit price for this sale offer."
         bestRebate:
-          type: string
+          type: number
+          minimum: 0
+          maximum: 1
           description: "Best Rebate for this sale offer"
         owner:
           $ref: "#/components/schemas/OwnerLink"
@@ -467,7 +469,9 @@ components:
               format: int64
               description: "Range id."
             rebate:
-              type: string
+              type: number
+              minimum: 0
+              maximum: 1
               description: "Rebate for this distribution range"
           required:
             - id

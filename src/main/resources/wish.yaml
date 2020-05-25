@@ -291,8 +291,10 @@ components:
           description: "Date of the last demand"
           type: "string"
         rebate:
-          description: "Max rebate amount in percent"
-          type: "string"
+          description: "Max rebate amount"
+          type: "number"
+          minimum: 0
+          maximum: 1
         quantity:
           description: "Total quantity"
           type: "integer"
@@ -327,8 +329,10 @@ components:
           description: "Date of the demand"
           type: "string"
         rebate:
-          description: "Rebate amount in percent"
-          type: "string"
+          description: "Rebate amount"
+          type: "number"
+          minimum: 0
+          maximum: 1
         quantity:
           description: "Associated quantity"
           type: "integer"
@@ -348,7 +352,9 @@ components:
           format: "int64"
           nullable: true
         rebate:
-          type: "integer"
+          type: "number"
+          minimum: 0
+          maximum: 1
           description: "Rebate amount"
       required:
         - quantity
@@ -366,7 +372,9 @@ components:
           format: "int64"
           nullable: true
         rebate:
-          type: "integer"
+          type: "number"
+          minimum: 0
+          maximum: 1
           description: "Rebate amount"
         status:
           $ref: '#/components/schemas/WishLineStatus'

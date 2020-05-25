@@ -555,7 +555,9 @@ components:
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             bestRebate:
-              type: string
+              type: number
+              minimum: 0
+              maximum: 1
               description: "Best Rebate for this sale offer"
             distributionMode:
               $ref: "sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode"
