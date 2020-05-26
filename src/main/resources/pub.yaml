@@ -70,7 +70,7 @@ paths:
           schema:
             type: "string"
             default: "RANDOM"
-            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:ASC", "TAG:DESC", "LOCATION:ASC", "LOCATION:DESC", "ACTIVE:ASC", "ACTIVE:DESC", "ENABLED_DATE:ASC", "ENABLED_DATE:DESC", "DISABLED_DATE:ASC", "DISABLED_DATE:DESC"]
+            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc", "ENABLED_DATE:asc", "ENABLED_DATE:desc", "DISABLED_DATE:asc", "DISABLED_DATE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -366,8 +366,8 @@ paths:
           description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
-            default: "CLICKS_COUNT:DESC"
-            enum: ["CLICKS_COUNT:ASC", "CLICKS_COUNT:DESC", "LAST_CLICK_DATE:ASC", "LAST_CLICK_DATE:DESC"]
+            default: "CLICKS_COUNT:desc"
+            enum: ["CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -474,8 +474,7 @@ components:
           description: Pub name
           nullable: true
         target:
-          type: string
-          description: Target URL
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         location:
           $ref: '#/components/schemas/PubLocationEnum'
         active:
