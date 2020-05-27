@@ -121,6 +121,22 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "ref[eq]"
+        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
+        name: "ref[neq]"
+        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         required: true
