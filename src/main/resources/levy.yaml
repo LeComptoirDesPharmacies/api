@@ -28,9 +28,9 @@ paths:
     get:
       tags:
         - "SearchExceptionalLevy"
-      summary: "Search in exceptionnal levies"
+      summary: "Search in exceptional levies"
       description: ""
-      operationId: "searchExceptionnalLevy"
+      operationId: "searchExceptionalLevy"
       security:
         - bearerAuth: []
       x-restrict:
@@ -43,8 +43,14 @@ paths:
           schema:
             type: string
         - in: query
-          name: user[eq]
-          description: Search by user id eq
+          name: id[eq]
+          description: Filter levies by ids
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: debitedUser[eq]
+          description: Search by debited user id
           schema:
             type: integer
             format: int64
@@ -95,8 +101,8 @@ paths:
     post:
       tags:
         - "ManageExceptionalLevy"
-      summary: "Create exceptionnal levy"
-      operationId:  "createExceptionnalLevy"
+      summary: "Create exceptional levy"
+      operationId:  "createExceptionalLevy"
       security:
         - bearerAuth: []
       x-restrict:
@@ -268,7 +274,7 @@ components:
     LevyCreationParameters:
       type: object
       properties:
-        userId:
+        debitedUserId:
           type: integer
           format: int64
           description: User to charge on
@@ -282,7 +288,7 @@ components:
           type: string
           description: Associated tag
       required:
-        - userId
+        - debitedUserId
         - amount
         - fees
         - tag
