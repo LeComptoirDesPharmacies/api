@@ -1,0 +1,309 @@
+# Auth Based on OAuth 2.0
+# https://tools.ietf.org/html/rfc6749
+
+openapi: "3.0.0"
+servers:
+  - url: "https://lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://localhost:8080/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP Levy"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "ManageExceptionalLevy"
+    description: "Manage Exceptional Levy"
+  - name: "SearchExceptionalLevy"
+    description: "Search Exceptional Levy"
+
+paths:
+
+  /exceptional-levies:
+    get:
+      tags:
+        - "SearchExceptionalLevy"
+      summary: "Search in exceptionnal levies"
+      description: ""
+      operationId: "searchExceptionnalLevy"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: q
+          description: Any field in the levy contains 'q'
+          schema:
+            type: string
+        - in: query
+          name: user[eq]
+          description: Search by user id eq
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: amount[eq]
+          description: Search by amount equal
+          schema:
+            type: number
+        - in: query
+          name: paymentStatus[eq]
+          description: Search by payment status equal
+          schema:
+            $ref: '#/components/schemas/PaymentStatus'
+        - in: query
+          name: levyStatus[eq]
+          description: Search by levy status equal
+          schema:
+            $ref: '#/components/schemas/LevyStatus'
+        - in: query
+          name: orderBy
+          description: Sort by
+          schema:
+            type: string
+            enum: ["USER_NAME:asc", "USER_NAME:desc", "AMOUNT:asc", "AMOUNT:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "LEVY_DONE:asc", "LEVY_DONE:desc", "PAYMENT_DONE:asc", "PAYMENT_DONE:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: "CREATED_AT:asc"
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of user per page
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLevies'
+        403:
+          description: 'Access denied'
+    post:
+      tags:
+        - "ManageExceptionalLevy"
+      summary: "Create exceptionnal levy"
+      operationId:  "createExceptionnalLevy"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LevyCreationParameters'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Levy'
+        403:
+          description: "Access denied"
+
+  /exceptional-levies/{levyId}:
+    get:
+      tags:
+        - "SearchExceptionalLevy"
+      summary: "Get exceptional Levy"
+      operationId: "getExceptionalLevy"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/LevyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Levy'
+        403:
+          description: "Access denied"
+
+    patch:
+      tags:
+        - "ManageExceptionalLevy"
+      summary: "update Levy status"
+      operationId: "updateLevyStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/LevyIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LevyStatusUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Levy'
+        403:
+          description: "Access denied"
+
+components:
+
+  parameters:
+
+    LevyIdParameter:
+      in: path
+      name: levyId
+      required: true
+      description: The id of the levy concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    PaginatedLevies:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/Levy'
+          required:
+            - records
+
+    Levy:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Levy Id
+        debitedClient:
+          $ref: '#/components/schemas/UserLink'
+        creditedClient:
+          $ref: '#/components/schemas/UserLink'
+        paymentId:
+          type: integer
+          format: int64
+          description: Payment Id
+        paymentStatus:
+          $ref: '#/components/schemas/PaymentStatus'
+        status:
+          $ref: '#/components/schemas/LevyStatus'
+        comment:
+          type: string
+          nullable: true
+          description: Comment about Levy status
+        tag:
+          type: string
+          description: Tag associated to levy
+        feesAmount:
+          type: number
+          description: Fees amount
+        debitedAmount:
+          type: number
+          description: Debited amount
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - debitedClient
+        - creditedClient
+        - paymentId
+        - paymentStatus
+        - levyStatus
+        - feesAmount
+        - debitedAmount
+
+    PaymentStatus:
+      type: string
+      description: Payment status values
+      enum:
+        - DONE
+        - FAILED
+        - WAITING_FOR_PAYMENT
+
+    LevyStatus:
+      type: string
+      description: Levy status values
+      enum:
+        - DONE
+        - NOT_DONE
+
+    LevyStatusUpdateParameters:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/LevyStatus'
+        comment:
+          type: string
+          nullable: true
+      required:
+        - levyStatus
+
+    LevyCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: User to charge on
+        amount:
+          type: number
+          description: Amount of the levy
+        fees:
+          type: number
+          description: Fees of the levy
+        tag:
+          type: string
+          description: Associated tag
+      required:
+        - userId
+        - amount
+        - fees
+        - tag
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            nickname:
+              type: string
+              description: User nickname
+          required:
+            - id
+            - nickname
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
