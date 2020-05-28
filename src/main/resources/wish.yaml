@@ -14,18 +14,18 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "SearchWishes"
+- name: "SearchWish"
   description: "Get available wishes"
-- name: "ManageWishes"
+- name: "ManageWish"
   description: "Create / Update a wish"
 paths:
 
   /wishes/:
     get:
       tags:
-        - "SearchWishes"
+        - "SearchWish"
       summary: "Search wish line for connected user or others"
-      operationId: "searchAll"
+      operationId: "getWishes"
       security:
         - bearerAuth: []
       x-restrict:
@@ -92,9 +92,9 @@ paths:
   /wishes/{productId}/lines:
     get:
       tags:
-        - "SearchWishes"
+        - "SearchWish"
       summary: "Get wishes lines from product"
-      operationId: "getWishesLines"
+      operationId: "getWishLines"
       security:
         - bearerAuth: []
       x-restrict:
@@ -132,7 +132,7 @@ paths:
 
     post:
       tags:
-        - "ManageWishes"
+        - "ManageWish"
       summary: "Create wish line from scratch"
       operationId: "createWishLine"
       security:
@@ -169,7 +169,7 @@ paths:
   /wishes/{productId}/lines/{wishLineId}:
     patch:
       tags:
-        - "ManageWishes"
+        - "ManageWish"
       summary: "Update wish line for a user"
       operationId: "updateWishLine"
       security:
@@ -208,7 +208,7 @@ paths:
 
     delete:
       tags:
-        - "ManageWishes"
+        - "ManageWish"
       summary: "Delete wish line for a user"
       operationId: "deleteWishLine"
       security:
