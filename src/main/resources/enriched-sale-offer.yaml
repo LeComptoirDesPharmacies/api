@@ -216,7 +216,9 @@ components:
           type: number
           description: "The minimal unit price for this sale offer."
         bestRebate:
-          type: string
+          type: integer
+          minimum: 0
+          maximum: 100
           description: "Best Rebate for this sale offer"
         owner:
           $ref: "sale-offer.yaml#/components/schemas/OwnerLink"
