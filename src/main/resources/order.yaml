@@ -796,6 +796,9 @@ components:
         totalBuyerCommissionExcludingTaxes:
           type: number
           description: "Total buyer commission excluding taxes for this order"
+        totalBuyerCommissionIncludingTaxes:
+          type: number
+          description: "Total buyer commission including taxes for this order"
 
     OrderItem:
       type: object
