@@ -178,7 +178,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     patch:
       tags:
         - "ManageNotifications"
@@ -228,6 +227,41 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+    put:
+      tags:
+        - "ManageNotifications"
+      summary: "Update notifications weight"
+      operationId: "updateNotificationsWeight"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: "query"
+          name: "n[eq]"
+          description: "Filter on notification names"
+          required: false
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/NotificationName'
+      requestBody:
+        description: "Modifications to apply to selected items"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationWeightUpdateParameters'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
   schemas:
@@ -313,6 +347,14 @@ components:
           type: boolean
         viewed:
           type: boolean
+
+    NotificationWeightUpdateParameters:
+      type: object
+      properties:
+        weight:
+          type: integer
+      required:
+        - weight
 
   securitySchemes:
     bearerAuth:
