@@ -14,13 +14,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ManageNotifications"
-  description: ""
-- name: "SearchNotifications"
-  description: ""
 - name: "ManageNotificationsTypes"
   description: ""
 - name: "SearchNotificationsTypes"
+  description: ""
+- name: "ManageNotifications"
+  description: ""
+- name: "SearchNotifications"
   description: ""
 paths:
 
@@ -301,11 +301,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - in: path
-          name: notificationTypeId
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
       requestBody:
         description: "Modifications to apply"
         required: true
@@ -322,8 +318,122 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Notification type not found"
+
+  /notifications/types/{notificationTypeId}/attachment:
+    post:
+      tags:
+        - "ManageNotificationsTypes"
+      summary: "Upload attachment"
+      operationId: "updateNotificationTypeAttachment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/NotificationTypeAttachmentCreationParameters"
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Notification type not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /notifications/types/{notificationTypeId}/attachment/{attachmentId}:
+    get:
+      tags:
+        - "SearchNotificationsTypes"
+      summary: "Get an attachment"
+      operationId: "getNotificationTypeAttachment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+        - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        404:
+          description: "Notification type not found"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    delete:
+      tags:
+        - "ManageNotificationsTypes"
+      summary: "Delete attachment"
+      operationId: "deleteNotificationTypeAttachment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+        - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        404:
+          description: "Notification type not found"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
+  parameters:
+
+    NotificationTypeIdParameter:
+      in: "path"
+      name: "notificationTypeId"
+      required: true
+      description: The id of the notification type concerned by the request (Must be a NotificationTypeId)
+      schema:
+        type: string
+
+
+    NotificationTypeAttachmentIdParameter:
+      in: "path"
+      name: "attachmentId"
+      required: true
+      description: The id of the attachment concerned by the request
+      schema:
+        type: integer
+        format: int64
+
   schemas:
 
     PaginatedNotifications:
@@ -442,6 +552,13 @@ components:
         weight:
           type: integer
           description: Weight of the alert
+        attachment:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttachmentLink'
+
+    AttachmentLink:
+      $ref: "common.yaml#/components/schemas/HttpLink"
 
     NotificationTypeUpdateParameters:
       type: object
@@ -464,6 +581,16 @@ components:
         weight:
           type: integer
           description: Weight of the alert
+
+    NotificationTypeAttachmentCreationParameters:
+      type: object
+      properties:
+        upload:
+          description: File to upload related to notification type
+          type: array
+          items:
+            type: string
+            format: binary
 
   securitySchemes:
     bearerAuth:
