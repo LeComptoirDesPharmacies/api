@@ -287,16 +287,16 @@ components:
           format: int64
         product:
           $ref: '#/components/schemas/ProductLink'
-        date:
-          description: "Date of the last demand"
+        recentDate:
+          description: "Date of the last demand (createdAt)"
           type: string
           format: date-time
-        rebate:
+        maxRebate:
           description: "Max rebate rate"
           type: integer
           minimum: 0
           maximum: 100
-        quantity:
+        totalQuantity:
           description: "Total quantity"
           type: integer
         wishesLines:
@@ -326,10 +326,14 @@ components:
           description: "Wish line ID"
           type: integer
           format: int64
-        date:
-          description: "Date of the demand"
+        createdAt:
           type: string
           format: date-time
+          description: "Create date of this line"
+        updatedAt:
+          type: string
+          format: date-time
+          description: "Update date of this line"
         owner:
           $ref: "#/components/schemas/OwnerLink"
         rebate:
