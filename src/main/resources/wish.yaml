@@ -283,23 +283,24 @@ components:
       properties:
         id:
           description: "Wish ID"
-          type: "integer"
-          format: "int64"
+          type: intege"
+          format: int64
         product:
           $ref: '#/components/schemas/ProductLink'
         date:
           description: "Date of the last demand"
-          type: "string"
+          type: string
+          format: date-time
         rebate:
           description: "Max rebate rate"
-          type: "integer"
+          type: integer
           minimum: 0
           maximum: 100
         quantity:
           description: "Total quantity"
-          type: "integer"
+          type: integer
         wishesLines:
-          type: "array"
+          type: array
           items:
             $ref: '#/components/schemas/WishLine'
 
@@ -310,11 +311,11 @@ components:
           properties:
             id:
               description: "Product Id"
-              type: "integer"
-              format: "int64"
+              type: integer
+              format: int64
             name:
               description: "Product name"
-              type: "string"
+              type: string
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
 
@@ -323,38 +324,39 @@ components:
       properties:
         id:
           description: "Wish line ID"
-          type: "integer"
-          format: "int64"
+          type: integer
+          format: int64
         date:
           description: "Date of the demand"
-          type: "string"
+          type: string
+          format: date-time
         owner:
           $ref: "#/components/schemas/OwnerLink"
         rebate:
           description: "Rebate rate"
-          type: "integer"
+          type: integer
           minimum: 0
           maximum: 100
         quantity:
           description: "Associated quantity"
-          type: "integer"
+          type: integer
         status:
           description: "Wish status"
-          type: "string"
+          type: string
 
     WishLineCreationParameters:
       type: object
       properties:
         quantity:
-          type: "integer"
+          type: integer
           description: "Asked quantity"
         sellerId:
-          type: "integer"
+          type: integer
           description: "Prefered seller"
-          format: "int64"
+          format: int64
           nullable: true
         rebate:
-          type: "integer"
+          type: integer
           minimum: 0
           maximum: 100
           description: "Rebate rate"
@@ -366,15 +368,15 @@ components:
       type: object
       properties:
         quantity:
-          type: "integer"
+          type: integer
           description: "Asked quantity"
         sellerId:
-          type: "integer"
+          type: integer
           description: "Prefered seller"
-          format: "int64"
+          format: int64
           nullable: true
         rebate:
-          type: "integer"
+          type: integer
           minimum: 0
           maximum: 100
           description: "Rebate rate"
