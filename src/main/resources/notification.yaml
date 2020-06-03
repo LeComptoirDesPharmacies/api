@@ -130,7 +130,7 @@ paths:
         schema:
           type: array
           items:
-            $ref: '#/components/schemas/NotificationName'
+            $ref: '#/components/schemas/NotificationTypeId'
       - in: "query"
         name: "res[co]"
         description: "Filter on recipients in this value"
@@ -206,7 +206,7 @@ paths:
         schema:
           type: array
           items:
-            $ref: '#/components/schemas/NotificationName'
+            $ref: '#/components/schemas/NotificationTypeId'
       - in: "query"
         name: "res[co]"
         description: "Filter on recipients in this value"
@@ -231,7 +231,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /notifications-types:
+  /notifications/types:
     get:
       tags:
         - "SearchNotificationsTypes"
@@ -249,7 +249,7 @@ paths:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/NotificationName'
+              $ref: '#/components/schemas/NotificationTypeId'
         - in: "query"
           name: "enabled"
           description: "Filter on notification enabled"
@@ -289,25 +289,30 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-    put:
+  /notifications/types/{notificationTypeId}:
+    patch:
       tags:
         - "ManageNotificationsTypes"
-      summary: "Update notification type weight"
-      operationId: "updateNotificationsTypesWeight"
+      summary: "Update notification type"
+      operationId: "updateNotificationType"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: notificationTypeId
+          required: true
+          schema:
+            type: string
       requestBody:
-        description: "Modifications to apply to selected items"
+        description: "Modifications to apply"
         required: true
         content:
           application/merge-patch+json:
             schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/NotificationTypeWeightUpdateParameters'
+              $ref: '#/components/schemas/NotificationTypeUpdateParameters'
       responses:
         204:
           description: "successful operation"
@@ -338,7 +343,7 @@ components:
           type: "integer"
           format: "int64"
         name:
-          $ref: '#/components/schemas/NotificationName'
+          $ref: '#/components/schemas/NotificationTypeId'
         recipients:
           type: array
           items:
@@ -352,7 +357,7 @@ components:
         target:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
-    NotificationName:
+    NotificationTypeId:
       type: string
       description: "Notification type name"
       enum:
@@ -418,8 +423,7 @@ components:
       type: object
       properties:
         id:
-          type: string
-          description: Alert name Id
+          $ref: '#/components/schemas/NotificationTypeId'
         name:
           type: string
           description: Readable name
@@ -439,17 +443,27 @@ components:
           type: integer
           description: Weight of the alert
 
-    NotificationTypeWeightUpdateParameters:
+    NotificationTypeUpdateParameters:
       type: object
       properties:
         name:
-          allOf:
-            - $ref: '#/components/schemas/NotificationName'
+          type: string
+          description: Readable name
+        subject:
+          type: string
+          description: Alert email subject
+        content:
+          type: string
+          description: Alert email content
+        enabled:
+          type: boolean
+          description: Alert is enabled
+        daysBeforeRevival:
+          type: integer
+          description: Days before revival
         weight:
           type: integer
-      required:
-        - name
-        - weight
+          description: Weight of the alert
 
   securitySchemes:
     bearerAuth:
