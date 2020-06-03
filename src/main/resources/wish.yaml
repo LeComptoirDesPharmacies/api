@@ -38,14 +38,14 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "b[eq]"
-          description: "Buyer equal"
+          name: "lio[eq]"
+          description: "Wishes where owner is present in lines"
           schema:
             type: "integer"
             format: "int64"
         - in: "query"
-          name: "b[neq]"
-          description: "Buyer not equal"
+          name: "lio[neq]"
+          description: "Wishes where owner is not present in lines"
           schema:
             type: "integer"
             format: "int64"
@@ -328,6 +328,8 @@ components:
         date:
           description: "Date of the demand"
           type: "string"
+        owner:
+          $ref: "#/components/schemas/OwnerLink"
         rebate:
           description: "Rebate rate"
           type: "integer"
@@ -383,6 +385,19 @@ components:
       type: string
       description: "Wish status"
       enum: ["WAITING_FOR_VALIDATION", "ACTIVE", "ARCHIVED"]
+
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:
