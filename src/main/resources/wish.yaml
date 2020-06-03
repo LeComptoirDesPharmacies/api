@@ -41,36 +41,36 @@ paths:
           name: "lio[eq]"
           description: "Wishes where owner is present in lines"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: "query"
           name: "lio[neq]"
           description: "Wishes where owner is not present in lines"
           schema:
-            type: "integer"
-            format: "int64"
+            type: integer
+            format: int64
         - in: "query"
           name: "q"
           description: "Keyword to search on"
           schema:
-            type: "string"
+            type: string
         - in: "query"
           name: "orderBy"
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            type: "string"
+            type: string
             enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:ASC", "PRODUCT_BARCODES:DESC", "DATE:ASC", "DATE:DESC", "REBATE:ASC", "REBATE:DESC", "QUANTITY:ASC", "QUANTITY:DESC"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: "query"
           name: "pp"
           description: "Number of wishes per page"
           schema:
-            type: "integer"
+            type: integer
             maximum: 50
             minimum: 1
       responses:
@@ -118,7 +118,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
+                type: array
                 items:
                   $ref: '#/components/schemas/WishLine'
         403:
@@ -283,7 +283,7 @@ components:
       properties:
         id:
           description: "Wish ID"
-          type: intege"
+          type: integer
           format: int64
         product:
           $ref: '#/components/schemas/ProductLink'
