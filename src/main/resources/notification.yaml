@@ -18,6 +18,10 @@ tags:
   description: ""
 - name: "SearchNotifications"
   description: ""
+- name: "ManageNotificationsTypes"
+  description: ""
+- name: "SearchNotificationsTypes"
+  description: ""
 paths:
 
   /notifications/{notificationId}:
@@ -227,11 +231,12 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-    put:
+  /notifications-types:
+    get:
       tags:
-        - "ManageNotifications"
-      summary: "Update notifications weight"
-      operationId: "updateNotificationsWeight"
+        - "SearchNotificationsTypes"
+      summary: "Search notifications types"
+      operationId: "searchNotificationsTypes"
       security:
         - bearerAuth: []
       x-restrict:
@@ -241,18 +246,68 @@ paths:
         - in: "query"
           name: "n[eq]"
           description: "Filter on notification names"
-          required: false
           schema:
             type: array
             items:
               $ref: '#/components/schemas/NotificationName'
+        - in: "query"
+          name: "enabled"
+          description: "Filter on notification enabled"
+          schema:
+            type: boolean
+        - in: "query"
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["NAME:asc", "NAME:desc", "ENABLED:asc", "ENABLED:desc", "DAYS_BEFORE_REVIVAL:asc", "DAYS_BEFORE_REVIVAL:desc", "WEIGHT:asc", "WEIGHT:desc"]
+            default: "NAME:desc"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of notifications types per page"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedNotificationsTypes"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    put:
+      tags:
+        - "ManageNotificationsTypes"
+      summary: "Update notification type weight"
+      operationId: "updateNotificationsTypesWeight"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
       requestBody:
         description: "Modifications to apply to selected items"
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/NotificationWeightUpdateParameters'
+              type: array
+              items:
+                $ref: '#/components/schemas/NotificationTypeWeightUpdateParameters'
       responses:
         204:
           description: "successful operation"
@@ -265,6 +320,7 @@ paths:
 
 components:
   schemas:
+
     PaginatedNotifications:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -348,12 +404,51 @@ components:
         viewed:
           type: boolean
 
-    NotificationWeightUpdateParameters:
+    PaginatedNotificationsTypes:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/NotificationType"
+
+    NotificationType:
       type: object
       properties:
+        id:
+          type: string
+          description: Alert name Id
+        name:
+          type: string
+          description: Readable name
+        subject:
+          type: string
+          description: Alert email subject
+        content:
+          type: string
+          description: Alert email content
+        enabled:
+          type: boolean
+          description: Alert is enabled
+        daysBeforeRevival:
+          type: integer
+          description: Days before revival
+        weight:
+          type: integer
+          description: Weight of the alert
+
+    NotificationTypeWeightUpdateParameters:
+      type: object
+      properties:
+        name:
+          allOf:
+            - $ref: '#/components/schemas/NotificationName'
         weight:
           type: integer
       required:
+        - name
         - weight
 
   securitySchemes:
