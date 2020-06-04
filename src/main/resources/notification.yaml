@@ -251,7 +251,7 @@ paths:
             items:
               $ref: '#/components/schemas/NotificationTypeId'
         - in: "query"
-          name: "enabled"
+          name: "e[eq]"
           description: "Filter on notification enabled"
           schema:
             type: boolean
