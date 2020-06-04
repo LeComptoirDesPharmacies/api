@@ -1,0 +1,249 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+info:
+  description: "This is the REST API of LCDP groups"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "SearchGroups"
+  description: "Get groups"
+- name: "ManageGroups"
+  description: "Manage groups"
+paths:
+
+  # get lab groups
+  /groups-benefits:
+    get:
+      tags:
+        - "SearchGroups"
+      summary: "Find groups based on type and other parameters"
+      description: ""
+      operationId: "searchBenefitGroups"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: q
+          description: "Group's name, owner name or email, company name"
+          schema:
+            type: string
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "MEMBERS_COUNT:asc", "MEMBERS_COUNT:desc", "GROUP_NAME:asc", "GROUP_NAME:desc", "COMMISSION_RATE:asc", "COMMISSION_RATE:desc"]
+            default: "GROUP_NAME:asc"
+        - in: "query"
+          name: "p"
+          description: "Page number"
+          schema:
+            type: integer
+        - in: "query"
+          name: "pp"
+          description: "Items per page"
+          schema:
+            type: integer
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedBenefitGroups"
+        403:
+          description: "Access denied"
+
+
+      # get pharm groups
+
+  # get pharm groups
+  /groups-constraints:
+    get:
+      tags:
+        - "SearchGroups"
+      summary: "Find groups based on type and other parameters"
+      description: ""
+      operationId: "searchConstraintGroups"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: q
+          description: "Group's name, owner name or email, company name"
+          schema:
+            type: string
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "MEMBERS_COUNT:asc", "MEMBERS_COUNT:desc", "GROUP_NAME:asc", "GROUP_NAME:desc"]
+            default: "GROUP_NAME:asc"
+        - in: "query"
+          name: "p"
+          description: "Page number"
+          schema:
+            type: integer
+        - in: "query"
+          name: "pp"
+          description: "Items per page"
+          schema:
+            type: integer
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedConstraintGroups"
+        403:
+          description: "Access denied"
+
+#  /groups:
+#    post:
+#      # create group
+#
+#  /groups/{groupId}:
+#    delete:
+#      # delete pharm group
+#    patch:
+#      # rename group
+#
+#  /groups/{groupId}/members:
+#    get:
+#      # get group members
+#    post:
+#      # add member
+#
+#  /groups/{groupId}/members/{memberId}:
+#    delete:
+#      # delete member from group
+#
+#  /groups/{groupId}/benefits:
+#    get:
+#      # get benefit group info
+#    patch:
+#      # update commission rate
+#
+#  /groups/{groupId}/constraints:
+#    get:
+#      # get constraints group info
+#
+#  /groups/{groupId}/constraints/rules:
+#    get:
+#      # gel all rules
+#    post:
+#    # create rule
+#
+#  /groups/{groupId}/constraints/rules/{ruleId}:
+#    patch:
+#      # update rule
+#    delete:
+#      # delete rule
+
+
+
+components:
+
+  parameters:
+
+    ProductIdParameter:
+      in: path
+      name: productId
+      description: "Product associated to whishes"
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    PaginatedBenefitGroups:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/BenefitGroup"
+          required:
+            - records
+
+    BenefitGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Group Id
+        name:
+          type: string
+          description: Group name
+        commissionRate:
+          type: number
+          description: Commission rate
+        membersCount:
+          type: integer
+          description: Members count for this group
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this group
+
+
+    PaginatedConstraintGroups:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/ConstraintGroup"
+          required:
+            - records
+
+    ConstraintGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Group Id
+        name:
+          type: string
+          description: Group name
+        membersCount:
+          type: integer
+          description: Members count for this group
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this group
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
