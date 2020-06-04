@@ -39,13 +39,19 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
+          name: "totalQuantity[gt]"
+          description: "Product enthusiasms where total quantity is greater than"
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
           name: "q"
           description: "Keyword to search on"
           schema:
             type: string
         - in: "query"
           name: "orderBy"
-          description: "Order product enthusiasm using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          description: "Product enthusiasms using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: string
             enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "RECENT_DATE:asc", "RECENT_DATE:desc", "MAX_REBATE:asc", "MAX_REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
