@@ -43,7 +43,6 @@ paths:
           description: "Product enthusiasms where total quantity is greater than"
           schema:
             type: integer
-            format: int64
         - in: "query"
           name: "q"
           description: "Keyword to search on"
