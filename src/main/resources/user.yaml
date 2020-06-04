@@ -1674,7 +1674,7 @@ components:
             format: binary
 
     UserAlert:
-      description: 'Object representation of notification'
+      description: 'Object representation of notification,  User can only manage: ORDER_CREATED_BUYER, AD_DAILY_MAIL, ORDER_DAILY_MAIL, AD_WISHLIST_LINE, CLIENT_HAS_A_REQUEST, DAILY_MAIL, ORDER_VALIDATED_SELLER, ORDER_VALIDATED_BUYER, ORDER_CANCELED_BUYER'
       type: object
       properties:
         type:
@@ -1684,18 +1684,7 @@ components:
           type: boolean
 
     UserAlertType:
-      description: 'Enum of alert type user can manage'
-      type: string
-      enum:
-        - ORDER_CREATED_BUYER
-        - AD_DAILY_MAIL
-        - ORDER_DAILY_MAIL
-        - AD_WISHLIST_LINE
-        - CLIENT_HAS_A_REQUEST
-        - DAILY_MAIL
-        - ORDER_VALIDATED_SELLER
-        - ORDER_VALIDATED_BUYER
-        - ORDER_CANCELED_BUYER
+      $ref: "notification.yaml#/components/schemas/NotificationTypeId"
 
     UserThirdPartyUpdateParameters:
       type: object
