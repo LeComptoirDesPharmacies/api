@@ -321,12 +321,12 @@ paths:
         404:
           description: "Notification type not found"
 
-  /notifications/types/{notificationTypeId}/attachment:
+  /notifications/types/{notificationTypeId}/attachments:
     post:
       tags:
         - "ManageNotificationsTypes"
-      summary: "Upload attachment"
-      operationId: "updateNotificationTypeAttachment"
+      summary: "Upload new attachment"
+      operationId: "addNotificationTypeAttachment"
       security:
         - bearerAuth: []
       x-restrict:
@@ -353,7 +353,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /notifications/types/{notificationTypeId}/attachment/{attachmentId}:
+  /notifications/types/{notificationTypeId}/attachments/{attachmentId}:
     get:
       tags:
         - "SearchNotificationsTypes"
