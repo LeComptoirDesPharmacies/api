@@ -15,13 +15,12 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
 - name: "SearchProductEnthusiasm"
-  description: "Get available wishes"
+  description: "Get available product enthusiasms"
 - name: "SearchWish"
   description: "Get available wishes"
 - name: "ManageWish"
   description: "Create / Update a wish"
 paths:
-
   /product-enthusiams:
     get:
       tags:
@@ -332,10 +331,6 @@ components:
         totalQuantity:
           description: "Total quantity"
           type: integer
-        wishes:
-          type: array
-          items:
-            $ref: '#/components/schemas/Wish'
 
     ProductLink:
       allOf:
