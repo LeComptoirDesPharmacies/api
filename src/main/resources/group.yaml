@@ -14,20 +14,24 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "SearchGroups"
-  description: "Get groups"
-- name: "ManageGroups"
-  description: "Manage groups"
+- name: "SearchFavoredGroups"
+  description: "Search in favored groups"
+- name: "ManageFavoredGroups"
+  description: "Manage favored groups"
+- name: "SearchConstraintGroups"
+  description: "Search in constraint groups"
+- name: "ManageConstraintGroups"
+  description: "Manage constraint groups"
 paths:
 
-  # get lab groups
-  /groups-benefits:
+  /favored-groups:
+    # get lab groups
     get:
       tags:
-        - "SearchGroups"
+        - "SearchFavoredGroups"
       summary: "Find groups based on type and other parameters"
       description: ""
-      operationId: "searchBenefitGroups"
+      operationId: "searchFavoredGroups"
       security:
         - bearerAuth: []
       x-restrict:
@@ -62,18 +66,139 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedBenefitGroups"
+                $ref: "#/components/schemas/PaginatedFavoredGroups"
         403:
           description: "Access denied"
 
-
-      # get pharm groups
-
-  # get pharm groups
-  /groups-constraints:
+  /favored-groups/{groupId}:
+    # get Favored group info
     get:
       tags:
-        - "SearchGroups"
+        - "SearchFavoredGroups"
+      summary: "Get Favored group infos"
+      description: ""
+      operationId: "getFavoredGroup"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FavoredGroup"
+        403:
+          description: "Access denied"
+
+    # update Favored group
+    patch:
+      tags:
+        - "ManageFavoredGroups"
+      summary: "Update Favored group"
+      description: ""
+      operationId: "updateFavoredGroup"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FavoredGroupUpdateParameters'
+      responses:
+        200:
+          description: "Favored group updated"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoredGroup'
+
+  /favored-groups/{groupId}/members:
+    # get group members
+    get:
+      tags:
+        - "SearchFavoredGroups"
+      summary: "Get favored group members"
+      description: ""
+      operationId: "getFavoredGroupMembers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      responses:
+        200:
+          description: "Group created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGroupMembers'
+
+    # add member
+    post:
+      tags:
+        - "ManageFavoredGroups"
+      summary: "Add new member to favored group"
+      description: ""
+      operationId: "addFavoredGroupMember"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupMemberCreationParameters'
+      responses:
+        200:
+          description: "Member added to group"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupMembers'
+
+  /favored-groups/{groupId}/members/{memberId}:
+    # delete member from group
+    delete:
+      tags:
+        - "ManageFavoredGroups"
+      summary: "Delete specified member from group"
+      description: ""
+      operationId: "deleteFavoredGroupMember"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+        - $ref: '#/components/parameters/MemberIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+
+  /constraints-groups:
+    # get pharm groups
+    get:
+      tags:
+        - "SearchConstraintGroups"
       summary: "Find groups based on type and other parameters"
       description: ""
       operationId: "searchConstraintGroups"
@@ -115,58 +240,324 @@ paths:
         403:
           description: "Access denied"
 
-#  /groups:
-#    post:
-#      # create group
-#
-#  /groups/{groupId}:
-#    delete:
-#      # delete pharm group
-#    patch:
-#      # rename group
-#
-#  /groups/{groupId}/members:
-#    get:
-#      # get group members
-#    post:
-#      # add member
-#
-#  /groups/{groupId}/members/{memberId}:
-#    delete:
-#      # delete member from group
-#
-#  /groups/{groupId}/benefits:
-#    get:
-#      # get benefit group info
-#    patch:
-#      # update commission rate
-#
-#  /groups/{groupId}/constraints:
-#    get:
-#      # get constraints group info
-#
-#  /groups/{groupId}/constraints/rules:
-#    get:
-#      # gel all rules
-#    post:
-#    # create rule
-#
-#  /groups/{groupId}/constraints/rules/{ruleId}:
-#    patch:
-#      # update rule
-#    delete:
-#      # delete rule
+    # create pharmacy group
+    post:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Create new constraint group"
+      description: ""
+      operationId: "createConstraintGroup"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstraintGroupCreationOrUpdateParameters'
+      responses:
+        200:
+          description: "Group created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstraintGroup'
 
+  /constraints-groups/{groupId}:
+    # get constraints group info
+    get:
+      tags:
+        - "SearchConstraintGroups"
+      summary: "Get constraint group infos"
+      description: ""
+      operationId: "getConstraintGroup"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConstraintGroup"
+        403:
+          description: "Access denied"
+
+    # delete pharm group
+    delete:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Delete specified group"
+      description: ""
+      operationId: "deleteConstraintGroup"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+
+    # rename group
+    patch:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Rename group"
+      description: ""
+      operationId: "updateConstraintGroup"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstraintGroupCreationOrUpdateParameters'
+      responses:
+        200:
+          description: "Group created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstraintGroup'
+
+  /constraints-groups/{groupId}/members:
+    # get group members
+    get:
+      tags:
+        - "SearchConstraintGroups"
+      summary: "Get group members"
+      description: ""
+      operationId: "getConstraintGroupMembers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      responses:
+        200:
+          description: "Group created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGroupMembers'
+
+    # add member
+    post:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Add new member to specified group"
+      description: ""
+      operationId: "addConstraintsGroupMember"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupMemberCreationParameters'
+      responses:
+        200:
+          description: "Member added to group"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupMembers'
+
+  /constraints-groups/{groupId}/members/{memberId}:
+    # delete member from group
+    delete:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Delete specified member from group"
+      description: ""
+      operationId: "deleteConstraintsGroupMember"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+        - $ref: '#/components/parameters/MemberIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+
+  /constraints-groups/{groupId}/rules:
+    # gel all rules
+    get:
+      tags:
+        - "SearchConstraintGroups"
+      summary: "Search in constraint group rules"
+      description: ""
+      operationId: "searchConstraintRules"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+        - in: query
+          name: q
+          description: "Rule name, Product name or product barcode"
+          schema:
+            type: string
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "RULE_NAME:asc", "RULE_NAME:desc", "RULE_VALUE:asc", "RULE_VALUE:desc", "RULE_TYPE:asc", "RULE_TYPE:desc"]
+            default: "RULE_NAME:asc"
+        - in: "query"
+          name: "p"
+          description: "Page number"
+          schema:
+            type: integer
+        - in: "query"
+          name: "pp"
+          description: "Items per page"
+          schema:
+            type: integer
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedConstraintRules"
+        403:
+          description: "Access denied"
+
+    # create rule
+    post:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Create new rule"
+      description: ""
+      operationId: "addConstraintGroupRule"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleCreationParameters'
+      responses:
+        200:
+          description: "Member added to group"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+
+  /constraints-groups/{groupId}/rules/{ruleId}:
+    # update rule
+    patch:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Update existing rule"
+      description: ""
+      operationId: "updateConstraintGroupRule"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+        - $ref: '#/components/parameters/RuleIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleUpdateParameters'
+      responses:
+        200:
+          description: "Rule added to group"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+
+    # delete rule
+    delete:
+      tags:
+        - "ManageConstraintGroups"
+      summary: "Delete existing rule"
+      description: ""
+      operationId: "deleteConstraintGroupRule"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+        - $ref: '#/components/parameters/RuleIdParameter'
+      responses:
+        204:
+          description: "Rule deleted"
 
 
 components:
 
   parameters:
 
-    ProductIdParameter:
+    GroupIdParameter:
       in: path
-      name: productId
-      description: "Product associated to whishes"
+      name: groupId
+      description: Concerned group Id
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+    MemberIdParameter:
+      in: path
+      name: memberId
+      description: Concerned member Id
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+    RuleIdParameter:
+      in: path
+      name: ruleId
+      description: Rule Id
       required: true
       schema:
         type: integer
@@ -178,7 +569,7 @@ components:
     # Entities
     ########################
 
-    PaginatedBenefitGroups:
+    PaginatedFavoredGroups:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -186,11 +577,11 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/BenefitGroup"
+                $ref: "#/components/schemas/FavoredGroup"
           required:
             - records
 
-    BenefitGroup:
+    FavoredGroup:
       type: object
       properties:
         id:
@@ -241,6 +632,141 @@ components:
           type: string
           format: date-time
           description: Creation date of this group
+
+    PaginatedGroupMembers:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/GroupMembers"
+          required:
+            - records
+
+    GroupMembers:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Member Id
+        companyName:
+          type: string
+          description: Member name
+        firstname:
+          type: string
+          description: Member firstname
+        lastname:
+          type: string
+          description: Member lastname
+        city:
+          type: string
+          description: Member city location
+        zip:
+          type: string
+          description: Member zip location
+        status:
+          $ref: 'user.yaml#/components/schemas/UserRole'
+
+    GroupMemberCreationParameters:
+      type: object
+      properties:
+        memberId:
+          type: integer
+          format: int64
+          description: Member id
+
+    FavoredGroupUpdateParameters:
+      type: object
+      properties:
+        commissionRate:
+          type: number
+          description: Commission rate
+        name:
+          type: string
+          description: Group name
+
+    ConstraintGroupCreationOrUpdateParameters:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Group name
+      required:
+        - name
+
+    PaginatedConstraintRules:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Rule"
+          required:
+            - records
+
+    Rule:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Rule Id
+        name:
+          type: string
+          description: Rule name
+        value:
+          type: string
+          description: Rule value
+        type:
+          $ref: '#/components/schemas/RuleType'
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this rule
+
+    RuleType:
+      type: string
+      enum: ["PRODUCT", "SELLER_COMMISSION", "BUYER_COMMISSION"]
+      description: "Rule type enum"
+
+    RuleCreationParameters:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Rule name
+        value:
+          type: string
+          description: Rule value
+        type:
+          $ref: '#/components/schemas/RuleType'
+        productId:
+          type: integer
+          format: int64
+      required:
+        - name
+        - value
+        - type
+
+    RuleUpdateParameters:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Rule name
+        value:
+          type: string
+          description: Rule value
+        type:
+          $ref: '#/components/schemas/RuleType'
+        productId:
+          type: integer
+          format: int64
 
   securitySchemes:
     bearerAuth:
