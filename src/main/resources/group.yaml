@@ -588,6 +588,8 @@ components:
           type: integer
           format: int64
           description: Group Id
+        laboratoryOwner:
+          $ref: '#/components/schemas/LaboratoryLink'
         name:
           type: string
           description: Group name
@@ -767,6 +769,20 @@ components:
         productId:
           type: integer
           format: int64
+
+    LaboratoryLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the laboratory"
+            name:
+              type: string
+              description: "Name of the laboratory"
+
 
   securitySchemes:
     bearerAuth:
