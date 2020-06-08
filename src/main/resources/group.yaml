@@ -137,6 +137,28 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/GroupIdParameter'
+        - in: query
+          name: q
+          description: "Group's name, owner name or email, company name"
+          schema:
+            type: string
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["COMPANY_NAME:asc", "COMPANY_NAME:desc", "CITY:asc", "CITY:desc", "MEMBER_ID:asc", "MEMBER_ID:desc", "MEMBER_NAME:asc", "MEMBER_NAME:desc"]
+            default: "COMPANY_NAME:asc"
+        - in: "query"
+          name: "p"
+          description: "Page number"
+          schema:
+            type: integer
+        - in: "query"
+          name: "pp"
+          description: "Items per page"
+          schema:
+            type: integer
       responses:
         200:
           description: "Group created"
