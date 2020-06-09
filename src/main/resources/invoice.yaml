@@ -392,29 +392,12 @@ components:
       properties:
         reference:
           type: string
-        buyer:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        seller:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        date:
-          type: string
-          format: date
-        paymentDate:
-          type: string
-          format: date
-        amount:
-          type: number
         invoices:
             type: array
             items:
               $ref: '#/components/schemas/Invoice'
       required:
         - reference
-        - buyer
-        - seller
-        - date
-        - paymentDate
-        - amount
         - invoices
 
     Invoice:
