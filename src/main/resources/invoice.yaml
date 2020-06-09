@@ -49,44 +49,12 @@ paths:
           schema:
             type: string
         - in: "query"
-          name: "bors[eq]"
-          description: "Order buyer OR seller should be equal to this"
-          required: false
-          schema:
-            type: integer
-            format: int64
-        - in: "query"
-          name: "b[eq]"
-          description: "Order buyer should be equal to this"
-          required: false
-          schema:
-            type: integer
-            format: int64
-        - in: "query"
-          name: "s[eq]"
-          description: "Order seller should be equal to this"
-          required: false
-          schema:
-            type: integer
-            format: int64
-        - in: query
-          name: "q"
-          description: "Product identifier (name, CIP, CIP13, EAN)"
-          schema:
-            type: string
-        - in: query
-          name: "invoiceDate[gte]"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
-          schema:
-            type: string
-            format: date
-        - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "DATE:desc"
+            default: "REFERENCE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc"]
         - in: query
           name: "p"
           schema:
@@ -203,18 +171,24 @@ paths:
           schema:
             type: string
         - in: query
-          name: "date[gte]"
+          name: "cdate[gte]"
           description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
-            format: date
+            format: date-time
+        - in: query
+          name: "cdate[lte]"
+          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date-time
         - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "DATE:desc"
+            default: "CREATED_AT:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc"]
         - in: query
           name: "p"
           schema:
@@ -412,10 +386,10 @@ components:
           $ref: "common.yaml#/components/schemas/HttpLink"
         description:
           type: string
-        date:
+        createdAt:
           type: string
-          format: date
-        amount:
+          format: date-time
+        totalIncludingTaxes:
           type: number
       required:
         - type
