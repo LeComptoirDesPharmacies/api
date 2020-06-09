@@ -386,9 +386,9 @@ components:
           $ref: "common.yaml#/components/schemas/HttpLink"
         description:
           type: string
-        createdAt:
+        chargeDate:
           type: string
-          format: date-time
+          format: date
         totalIncludingTaxes:
           type: number
       required:
