@@ -753,7 +753,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentStatus:
           $ref: '#/components/schemas/PaymentStatus'
-        paymentDate:
+        payoutDate:
           type: string
           format: date-time
         createdAt:
@@ -802,12 +802,12 @@ components:
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this order"
-        totalSellerCreditIncludingTaxes:
+        sellerCreditIncludingTaxes:
           type: number
-          description: "Total seller credit including taxes for this order"
-        totalBuyerDebitIncludingTaxes:
+          description: "Seller credit including taxes for this order"
+        buyerDebitIncludingTaxes:
           type: number
-          description: "Total buyer credit including taxes for this order"
+          description: "Buyer credit including taxes for this order"
 
     OrderItem:
       type: object
