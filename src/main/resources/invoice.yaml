@@ -403,7 +403,7 @@ components:
           type: string
           format: date
         amount:
-          type: string
+          type: number
         invoices:
             type: array
             items:
