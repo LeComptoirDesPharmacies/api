@@ -802,12 +802,6 @@ components:
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this order"
-        sellerCreditIncludingTaxes:
-          type: number
-          description: "Seller credit including taxes for this order"
-        buyerDebitIncludingTaxes:
-          type: number
-          description: "Buyer credit including taxes for this order"
 
     OrderItem:
       type: object

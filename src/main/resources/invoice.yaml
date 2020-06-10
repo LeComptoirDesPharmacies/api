@@ -49,12 +49,44 @@ paths:
           schema:
             type: string
         - in: "query"
+          name: "bors[eq]"
+          description: "Order buyer OR seller should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "b[eq]"
+          description: "Order buyer should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "s[eq]"
+          description: "Order seller should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: "q"
+          description: "Product identifier (name, CIP, CIP13, EAN)"
+          schema:
+            type: string
+        - in: query
+          name: "invoiceChargeDate[gte]"
+          description: "Invoices charged after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "REFERENCE:desc"
+            default: "ORDER_CREATION_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc"]
+            enum: ["ORDER_REFERENCE:asc", "ORDER_REFERENCE:desc", "ORDER_CREATION_DATE:asc", "ORDER_CREATION_DATE:desc", "BUYER_DEBIT_INCLUDING_TAXES:asc", "BUYER_DEBIT_INCLUDING_TAXES:desc", "SELLER_CREDIT_INCLUDING_TAXES:asc", "SELLER_CREDIT_INCLUDING_TAXES:desc"]
         - in: query
           name: "p"
           schema:
@@ -366,12 +398,24 @@ components:
       properties:
         reference:
           type: string
+          description: "Reference of this order tally. Should be the same than order reference."
+        order:
+          $ref: '#/components/schemas/OrderLink'
+        sellerCreditIncludingTaxes:
+          type: number
+          description: "Seller credit including taxes"
+        buyerDebitIncludingTaxes:
+          type: number
+          description: "Buyer credit including taxes"
         invoices:
             type: array
             items:
               $ref: '#/components/schemas/Invoice'
       required:
         - reference
+        - order
+        - sellerCreditIncludingTaxes
+        - buyerDebitIncludingTaxes
         - invoices
 
     Invoice:
@@ -396,8 +440,8 @@ components:
         - reference
         - owner
         - description
-        - date
-        - amount
+        - chargeDate
+        - totalIncludingTaxes
 
     InvoiceSummaryCreationParameters:
       type: object
@@ -418,6 +462,36 @@ components:
         - userId
         - fromDate
         - toDate
+
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
+            createdAt:
+              type: string
+              format: date-time
+              description: "Creation date of this order"
+            seller:
+              $ref: '#/components/schemas/UserLink'
+            buyer:
+              $ref: '#/components/schemas/UserLink'
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:
