@@ -76,7 +76,13 @@ paths:
             type: string
         - in: query
           name: "invoiceChargeDate[gte]"
-          description: "Invoices charged after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          description: "Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: "invoiceChargeDate[lte]"
+          description: "Invoices charged before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
             format: date
@@ -203,14 +209,14 @@ paths:
           schema:
             type: string
         - in: query
-          name: "cdate[gte]"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          name: "chargeDate[gte]"
+          description: "Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
             format: date-time
         - in: query
-          name: "cdate[lte]"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          name: "chargeDate[lte]"
+          description: "Invoices charged before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
             format: date-time
