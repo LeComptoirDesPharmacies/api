@@ -84,9 +84,9 @@ paths:
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "ORDER_CREATION_DATE:desc"
+            default: "ORDER_CREATED_AT:desc"
             type: string
-            enum: ["ORDER_REFERENCE:asc", "ORDER_REFERENCE:desc", "ORDER_CREATION_DATE:asc", "ORDER_CREATION_DATE:desc", "BUYER_DEBIT_INCLUDING_TAXES:asc", "BUYER_DEBIT_INCLUDING_TAXES:desc", "SELLER_CREDIT_INCLUDING_TAXES:asc", "SELLER_CREDIT_INCLUDING_TAXES:desc"]
+            enum: ["ORDER_REFERENCE:asc", "ORDER_REFERENCE:desc", "ORDER_CREATED_AT:asc", "ORDER_CREATED_AT:desc", "BUYER_DEBIT_INCLUDING_TAXES:asc", "BUYER_DEBIT_INCLUDING_TAXES:desc", "SELLER_CREDIT_INCLUDING_TAXES:asc", "SELLER_CREDIT_INCLUDING_TAXES:desc"]
         - in: query
           name: "p"
           schema:
