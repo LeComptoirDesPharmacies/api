@@ -913,7 +913,7 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the owner"
+              description: "Id of the user"
             nickname:
               type: string
               description: "User nickname"

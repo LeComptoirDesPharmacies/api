@@ -401,6 +401,10 @@ components:
           description: "Reference of this order tally. Should be the same than order reference."
         order:
           $ref: '#/components/schemas/OrderLink'
+        seller:
+          $ref: '#/components/schemas/UserLink'
+        buyer:
+          $ref: '#/components/schemas/UserLink'
         sellerCreditIncludingTaxes:
           type: number
           description: "Seller credit including taxes"
@@ -475,10 +479,6 @@ components:
               type: string
               format: date-time
               description: "Creation date of this order"
-            seller:
-              $ref: '#/components/schemas/UserLink'
-            buyer:
-              $ref: '#/components/schemas/UserLink'
 
     UserLink:
       allOf:
