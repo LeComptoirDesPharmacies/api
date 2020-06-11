@@ -14,216 +14,20 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "SearchFavoredGroups"
-  description: "Search in favored groups"
-- name: "ManageFavoredGroups"
-  description: "Manage favored groups"
-- name: "SearchConstraintGroups"
-  description: "Search in constraint groups"
-- name: "ManageConstraintGroups"
-  description: "Manage constraint groups"
+- name: "Group"
+  description: "Search and manage groups"
+- name: "GroupRule"
+  description: "Search and manage groups rules"
 paths:
 
-  /favored-groups:
-    # get lab groups
-    get:
-      tags:
-        - "SearchFavoredGroups"
-      summary: "Find groups based on type and other parameters"
-      description: ""
-      operationId: "searchFavoredGroups"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - in: query
-          name: q
-          description: "Group's name, owner name or email, company name"
-          schema:
-            type: string
-        - in: "query"
-          name: "orderBy"
-          description: "Sort by"
-          schema:
-            type: string
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "MEMBERS_COUNT:asc", "MEMBERS_COUNT:desc", "GROUP_NAME:asc", "GROUP_NAME:desc", "COMMISSION_RATE:asc", "COMMISSION_RATE:desc"]
-            default: "GROUP_NAME:asc"
-        - in: "query"
-          name: "p"
-          description: "Page number"
-          schema:
-            type: integer
-        - in: "query"
-          name: "pp"
-          description: "Items per page"
-          schema:
-            type: integer
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PaginatedFavoredGroups"
-        403:
-          description: "Access denied"
-
-  /favored-groups/{groupId}:
-    # get Favored group info
-    get:
-      tags:
-        - "SearchFavoredGroups"
-      summary: "Get Favored group infos"
-      description: ""
-      operationId: "getFavoredGroup"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/FavoredGroup"
-        403:
-          description: "Access denied"
-
-    # update Favored group
-    patch:
-      tags:
-        - "ManageFavoredGroups"
-      summary: "Update Favored group"
-      description: ""
-      operationId: "updateFavoredGroup"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/FavoredGroupUpdateParameters'
-      responses:
-        200:
-          description: "Favored group updated"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/FavoredGroup'
-
-  /favored-groups/{groupId}/members:
-    # get group members
-    get:
-      tags:
-        - "SearchFavoredGroups"
-      summary: "Get favored group members"
-      description: ""
-      operationId: "getFavoredGroupMembers"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-        - in: query
-          name: q
-          description: "Group's name, owner name or email, company name"
-          schema:
-            type: string
-        - in: "query"
-          name: "orderBy"
-          description: "Sort by"
-          schema:
-            type: string
-            enum: ["COMPANY_NAME:asc", "COMPANY_NAME:desc", "CITY:asc", "CITY:desc", "MEMBER_ID:asc", "MEMBER_ID:desc", "MEMBER_NAME:asc", "MEMBER_NAME:desc"]
-            default: "COMPANY_NAME:asc"
-        - in: "query"
-          name: "p"
-          description: "Page number"
-          schema:
-            type: integer
-        - in: "query"
-          name: "pp"
-          description: "Items per page"
-          schema:
-            type: integer
-      responses:
-        200:
-          description: "Group created"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedGroupMembers'
-
-    # add member
-    post:
-      tags:
-        - "ManageFavoredGroups"
-      summary: "Add new member to favored group"
-      description: ""
-      operationId: "addFavoredGroupMember"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/GroupMemberCreationParameters'
-      responses:
-        200:
-          description: "Member added to group"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/GroupMembers'
-
-  /favored-groups/{groupId}/members/{memberId}:
-    # delete member from group
-    delete:
-      tags:
-        - "ManageFavoredGroups"
-      summary: "Delete specified member from group"
-      description: ""
-      operationId: "deleteFavoredGroupMember"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-        - $ref: '#/components/parameters/MemberIdParameter'
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-
-  /constraints-groups:
+  /groups:
     # get pharm groups
     get:
       tags:
-        - "SearchConstraintGroups"
+        - "Group"
       summary: "Find groups based on type and other parameters"
       description: ""
-      operationId: "searchConstraintGroups"
+      operationId: "searchGroups"
       security:
         - bearerAuth: []
       x-restrict:
@@ -258,17 +62,17 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedConstraintGroups"
+                $ref: "#/components/schemas/PaginatedGroups"
         403:
           description: "Access denied"
 
     # create pharmacy group
     post:
       tags:
-        - "ManageConstraintGroups"
-      summary: "Create new constraint group"
+        - "Group"
+      summary: "Create new  group"
       description: ""
-      operationId: "createConstraintGroup"
+      operationId: "createGroup"
       security:
         - bearerAuth: []
       x-restrict:
@@ -278,23 +82,23 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConstraintGroupCreationOrUpdateParameters'
+              $ref: '#/components/schemas/GroupCreationOrUpdateParameters'
       responses:
         200:
           description: "Group created"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ConstraintGroup'
+                $ref: '#/components/schemas/Group'
 
-  /constraints-groups/{groupId}:
-    # get constraints group info
+  /groups/{groupId}:
+    # get group info
     get:
       tags:
-        - "SearchConstraintGroups"
-      summary: "Get constraint group infos"
+        - "Group"
+      summary: "Get  group infos"
       description: ""
-      operationId: "getConstraintGroup"
+      operationId: "getGroup"
       security:
         - bearerAuth: []
       x-restrict:
@@ -308,17 +112,17 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ConstraintGroup"
+                $ref: "#/components/schemas/Group"
         403:
           description: "Access denied"
 
     # delete pharm group
     delete:
       tags:
-        - "ManageConstraintGroups"
-      summary: "Delete specified group"
+        - "Group"
+      summary: "Delete existing group"
       description: ""
-      operationId: "deleteConstraintGroup"
+      operationId: "deleteGroup"
       security:
         - bearerAuth: []
       x-restrict:
@@ -332,13 +136,13 @@ paths:
         403:
           description: "Access denied"
 
-    # rename group
+    # update group
     patch:
       tags:
-        - "ManageConstraintGroups"
-      summary: "Rename group"
+        - "Group"
+      summary: "Update existing group"
       description: ""
-      operationId: "updateConstraintGroup"
+      operationId: "updateGroup"
       security:
         - bearerAuth: []
       x-restrict:
@@ -350,95 +154,23 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConstraintGroupCreationOrUpdateParameters'
+              $ref: '#/components/schemas/GroupCreationOrUpdateParameters'
       responses:
         200:
           description: "Group created"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ConstraintGroup'
+                $ref: '#/components/schemas/Group'
 
-  /constraints-groups/{groupId}/members:
-    # get group members
-    get:
-      tags:
-        - "SearchConstraintGroups"
-      summary: "Get group members"
-      description: ""
-      operationId: "getConstraintGroupMembers"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-      responses:
-        200:
-          description: "Group created"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedGroupMembers'
-
-    # add member
-    post:
-      tags:
-        - "ManageConstraintGroups"
-      summary: "Add new member to specified group"
-      description: ""
-      operationId: "addConstraintsGroupMember"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/GroupMemberCreationParameters'
-      responses:
-        200:
-          description: "Member added to group"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/GroupMembers'
-
-  /constraints-groups/{groupId}/members/{memberId}:
-    # delete member from group
-    delete:
-      tags:
-        - "ManageConstraintGroups"
-      summary: "Delete specified member from group"
-      description: ""
-      operationId: "deleteConstraintsGroupMember"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/GroupIdParameter'
-        - $ref: '#/components/parameters/MemberIdParameter'
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-
-  /constraints-groups/{groupId}/rules:
+  /groups/{groupId}/rules:
     # gel all rules
     get:
       tags:
-        - "SearchConstraintGroups"
-      summary: "Search in constraint group rules"
+        - "GroupRule"
+      summary: "Search in  group rules"
       description: ""
-      operationId: "searchConstraintRules"
+      operationId: "searchRules"
       security:
         - bearerAuth: []
       x-restrict:
@@ -474,17 +206,17 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedConstraintRules"
+                $ref: "#/components/schemas/PaginatedRules"
         403:
           description: "Access denied"
 
     # create rule
     post:
       tags:
-        - "ManageConstraintGroups"
+        - "GroupRule"
       summary: "Create new rule"
       description: ""
-      operationId: "addConstraintGroupRule"
+      operationId: "addGroupRule"
       security:
         - bearerAuth: []
       x-restrict:
@@ -505,14 +237,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/Rule'
 
-  /constraints-groups/{groupId}/rules/{ruleId}:
+  /groups/{groupId}/rules/{ruleId}:
     # update rule
     patch:
       tags:
-        - "ManageConstraintGroups"
+        - "GroupRule"
       summary: "Update existing rule"
       description: ""
-      operationId: "updateConstraintGroupRule"
+      operationId: "updateGroupRule"
       security:
         - bearerAuth: []
       x-restrict:
@@ -537,10 +269,10 @@ paths:
     # delete rule
     delete:
       tags:
-        - "ManageConstraintGroups"
+        - "GroupRule"
       summary: "Delete existing rule"
       description: ""
-      operationId: "deleteConstraintGroupRule"
+      operationId: "deleteGroupRule"
       security:
         - bearerAuth: []
       x-restrict:
@@ -567,15 +299,6 @@ components:
         type: integer
         format: int64
 
-    MemberIdParameter:
-      in: path
-      name: memberId
-      description: Concerned member Id
-      required: true
-      schema:
-        type: integer
-        format: int64
-
     RuleIdParameter:
       in: path
       name: ruleId
@@ -591,7 +314,7 @@ components:
     # Entities
     ########################
 
-    PaginatedFavoredGroups:
+    PaginatedGroups:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -599,11 +322,11 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/FavoredGroup"
+                $ref: "#/components/schemas/Group"
           required:
             - records
 
-    FavoredGroup:
+    Group:
       type: object
       properties:
         id:
@@ -626,102 +349,17 @@ components:
           format: date-time
           description: Creation date of this group
 
-
-    PaginatedConstraintGroups:
-      allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
-        - type: object
-          properties:
-            records:
-              type: array
-              items:
-                $ref: "#/components/schemas/ConstraintGroup"
-          required:
-            - records
-
-    ConstraintGroup:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: Group Id
-        name:
-          type: string
-          description: Group name
-        membersCount:
-          type: integer
-          description: Members count for this group
-        createdAt:
-          type: string
-          format: date-time
-          description: Creation date of this group
-
-    PaginatedGroupMembers:
-      allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
-        - type: object
-          properties:
-            records:
-              type: array
-              items:
-                $ref: "#/components/schemas/GroupMembers"
-          required:
-            - records
-
-    GroupMembers:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: Member Id
-        companyName:
-          type: string
-          description: Member name
-        firstname:
-          type: string
-          description: Member firstname
-        lastname:
-          type: string
-          description: Member lastname
-        city:
-          type: string
-          description: Member city location
-        zip:
-          type: string
-          description: Member zip location
-        status:
-          $ref: 'user.yaml#/components/schemas/UserRole'
-
-    GroupMemberCreationParameters:
-      type: object
-      properties:
-        memberId:
-          type: integer
-          format: int64
-          description: Member id
-
-    FavoredGroupUpdateParameters:
-      type: object
-      properties:
-        commissionRate:
-          type: number
-          description: Commission rate
-        name:
-          type: string
-          description: Group name
-
-    ConstraintGroupCreationOrUpdateParameters:
+    GroupCreationOrUpdateParameters:
       type: object
       properties:
         name:
           type: string
           description: Group name
-      required:
-        - name
+        laboratoryId:
+          type: integer
+          format: int64
 
-    PaginatedConstraintRules:
+    PaginatedRules:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -743,9 +381,17 @@ components:
         name:
           type: string
           description: Rule name
-        value:
-          type: string
-          description: Rule value
+        groupId:
+          type: integer
+          format: int64
+          description: Rule is effective in this group
+        commissionRate:
+          type: number
+          description: Commission rate for this rule
+        productId:
+          type: integer
+          format: int64
+          description: Product attached to this rule
         type:
           $ref: '#/components/schemas/RuleType'
         createdAt:
@@ -765,8 +411,8 @@ components:
           type: string
           description: Rule name
         value:
-          type: string
-          description: Rule value
+          type: number
+          description: Commission value
         type:
           $ref: '#/components/schemas/RuleType'
         productId:
@@ -784,8 +430,8 @@ components:
           type: string
           description: Rule name
         value:
-          type: string
-          description: Rule value
+          type: number
+          description: Commission value
         type:
           $ref: '#/components/schemas/RuleType'
         productId:
@@ -804,7 +450,6 @@ components:
             name:
               type: string
               description: "Name of the laboratory"
-
 
   securitySchemes:
     bearerAuth:
