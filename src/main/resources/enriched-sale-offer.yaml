@@ -204,9 +204,6 @@ components:
           $ref: "sale-offer.yaml#/components/schemas/ProductLink"
         stock:
           $ref: "sale-offer.yaml#/components/schemas/Stock"
-        canBeDuplicated:
-          type: boolean
-          description: "Indicate if this item can be duplicated"
         description:
           type: string
           description: "Description of the sale offer"
