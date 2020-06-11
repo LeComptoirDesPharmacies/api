@@ -188,7 +188,7 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "RULE_NAME:asc", "RULE_NAME:desc", "RULE_VALUE:asc", "RULE_VALUE:desc", "RULE_TYPE:asc", "RULE_TYPE:desc"]
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "RULE_NAME:asc", "RULE_NAME:desc", "RULE_TYPE:asc", "RULE_TYPE:desc"]
             default: "RULE_NAME:asc"
         - in: "query"
           name: "p"
@@ -381,17 +381,13 @@ components:
         name:
           type: string
           description: Rule name
-        groupId:
-          type: integer
-          format: int64
-          description: Rule is effective in this group
+        group:
+          $ref: '#/components/schemas/GroupLink'
         commissionRate:
           type: number
           description: Commission rate for this rule
-        productId:
-          type: integer
-          format: int64
-          description: Product attached to this rule
+        product:
+          $ref: 'sale-offer.yaml#/components/schemas/ProductLink'
         type:
           $ref: '#/components/schemas/RuleType'
         createdAt:
@@ -437,6 +433,19 @@ components:
         productId:
           type: integer
           format: int64
+
+    GroupLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the group"
+            name:
+              type: string
+              description: "Name of the group"
 
     LaboratoryLink:
       allOf:
