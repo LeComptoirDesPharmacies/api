@@ -168,6 +168,7 @@ paths:
           - Unit price should be lower than product unit price
         # Pharmacy :
           - Can only create UNITARY sale offer
+          - Sale offer should have at least one item in quantity
           - Can not set images on sale offers
           - Can not create sale offers without stock
           - Can create sale offer onlfy for legal allowed products
@@ -405,9 +406,6 @@ components:
           $ref: "#/components/schemas/ProductLink"
         stock:
           $ref: "#/components/schemas/Stock"
-        canBeDuplicated:
-          type: boolean
-          description: "Indicate if this item can be duplicated"
         description:
           type: string
           nullable: true
