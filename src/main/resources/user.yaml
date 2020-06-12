@@ -87,6 +87,12 @@ paths:
           type: integer
           format: int32
       - in: "query"
+        name: "g[eq]"
+        description: "Group where user is member"
+        schema:
+          type: integer
+          format: int64
+      - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
@@ -1583,6 +1589,23 @@ components:
           $ref: '#/components/schemas/UserDelegatedServices'
         forbiddenSellers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupLink'
+
+    GroupLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Group Id
+            name:
+              type: string
+              description: Group name
 
     UserSocialNetwork:
       type: object

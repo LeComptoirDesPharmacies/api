@@ -18,6 +18,8 @@ tags:
   description: "Search and manage groups"
 - name: "GroupRule"
   description: "Search and manage groups rules"
+- name: "GroupMember"
+  description: "Search and manage groups members"
 paths:
 
   /groups:
@@ -163,6 +165,57 @@ paths:
               schema:
                 $ref: '#/components/schemas/Group'
 
+  /groups/{groupId}/members:
+
+    # add member
+    post:
+      tags:
+        - "GroupMember"
+      summary: "Add new member to specified group"
+      description: ""
+      operationId: "addGroupMember"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupMemberCreationParameters'
+      responses:
+        200:
+          description: "Member added to group"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupMembers'
+
+  /groups/{groupId}/members/{memberId}:
+    # delete member from group
+    delete:
+      tags:
+        - "GroupMember"
+      summary: "Delete specified member from group"
+      description: ""
+      operationId: "deleteGroupMember"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/GroupIdParameter'
+        - $ref: '#/components/parameters/MemberIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+
   /groups/{groupId}/rules:
     # gel all rules
     get:
@@ -299,6 +352,15 @@ components:
         type: integer
         format: int64
 
+    MemberIdParameter:
+      in: path
+      name: memberId
+      description: Concerned member Id
+      required: true
+      schema:
+        type: integer
+        format: int64
+
     RuleIdParameter:
       in: path
       name: ruleId
@@ -341,6 +403,10 @@ components:
         commissionRate:
           type: number
           description: Commission rate
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberLink'
         membersCount:
           type: integer
           description: Members count for this group
@@ -348,6 +414,51 @@ components:
           type: string
           format: date-time
           description: Creation date of this group
+
+    PaginatedGroupMembers:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/GroupMembers"
+          required:
+            - records
+
+    GroupMembers:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Member Id
+        companyName:
+          type: string
+          description: Member name
+        firstname:
+          type: string
+          description: Member firstname
+        lastname:
+          type: string
+          description: Member lastname
+        city:
+          type: string
+          description: Member city location
+        zip:
+          type: string
+          description: Member zip location
+        status:
+          $ref: 'user.yaml#/components/schemas/UserRole'
+
+    GroupMemberCreationParameters:
+      type: object
+      properties:
+        memberId:
+          type: integer
+          format: int64
+          description: Member id
 
     GroupCreationOrUpdateParameters:
       type: object
@@ -433,6 +544,10 @@ components:
         productId:
           type: integer
           format: int64
+
+    MemberLink:
+      allOf:
+        - $ref: 'pub.yaml#/components/schemas/UserLink'
 
     GroupLink:
       allOf:
