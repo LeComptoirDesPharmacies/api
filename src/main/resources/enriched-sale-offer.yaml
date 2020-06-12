@@ -142,7 +142,7 @@ paths:
         required: true
         schema:
           type: string
-          enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
+          enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
