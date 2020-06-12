@@ -74,7 +74,7 @@ paths:
         schema:
           type: string
       - in: "query"
-        name: "u[neq]"
+        name: "id[neq]"
         description: "User id to exclude from search"
         required: false
         schema:
@@ -204,7 +204,7 @@ paths:
         description: "Partial information to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: '#/components/schemas/UserUpdateParameters'
       responses:
@@ -303,7 +303,7 @@ paths:
         description: "Partial information to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: '#/components/schemas/UserUpdateParameters'
       responses:
@@ -1009,6 +1009,63 @@ paths:
         404:
           description: User or Document not found
 
+  /users/me/forbidden-sellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers ids of current user"
+      description: "Get forbidden sellers ids of current user"
+      operationId: "getCurrentUserForbiddenSellers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        403:
+          description: "Access denied"
+
+  /users/{userId}/forbidden-sellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers of a user"
+      description: "Get forbidden sellers of a user"
+      operationId: "getUserForbiddenSellers"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        403:
+          description: "Access denied"
+
   /users/{userId}/role:
     put:
       tags:
@@ -1198,83 +1255,40 @@ paths:
         403:
           description: "Access denied"
 
-  /users/{userId}/thirdParty:
+  /users/{userId}/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to a user"
+      summary: "Set third party for a user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkUserThirdParty"
+      operationId: "setUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
         404:
           description: Third party not found
 
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of a user"
-      description: ""
-      operationId: "getUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
-        404:
-          description: Third party not found
-
-  /users/me/thirdParty:
+  /users/me/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to current user"
+      summary: "Set third party for current user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkCurrentUserThirdParty"
+      operationId: "setCurrentUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1292,45 +1306,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
-        404:
-          description: Third party not found
-
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of current user"
-      description: ""
-      operationId: "getCurrentUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
         404:
           description: Third party not found
 
@@ -1369,7 +1348,7 @@ paths:
         description: Password Reset updated
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/PasswordResetCompletionParameters"
       responses:
@@ -1505,6 +1484,7 @@ components:
           type: string
         zipCode:
           type: string
+
     User:
       type: object
       description: |
@@ -1582,7 +1562,9 @@ components:
         comment:
           type: string
         thirdParty:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserThirdPartyLink'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
@@ -1599,6 +1581,8 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        forbiddenSellers:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     UserSocialNetwork:
       type: object
@@ -1713,12 +1697,13 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
-    UserThirdPartyAssociationParameters:
+    UserThirdPartyUpdateParameters:
       type: object
       properties:
-        id:
+        thirdPartyId:
           type: string
           description: Id of the third party to link to a user
+          nullable: true
 
     UserDocument:
      description: "Document of a given user"
@@ -1753,6 +1738,15 @@ components:
               type: string
               description: "Mangopay bank account id"
 
+    UserThirdPartyLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Identifier of the third party of this user"
+
     UpdatePasswordParameters:
       description: 'Field to update user password'
       type: object
@@ -1763,6 +1757,16 @@ components:
         newPassword:
           description: "User new password"
           type: string
+
+    UserForbiddenSellerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: "int64"
+              description: "Forbidden seller id"
 
   securitySchemes:
     bearerAuth:

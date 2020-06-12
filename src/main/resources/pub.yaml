@@ -18,13 +18,17 @@ tags:
   description: "Get available pubs"
 - name: "ManagePub"
   description: "Tracking clicks on pubs"
+- name: "SearchPubImage"
+  description: "Get available pub images"
+- name: "ManagePubImage"
+  description: "Manage pub images"
 paths:
 
   /pubs:
     get:
       tags:
         - "SearchPub"
-      summary: "Retrieve pub list to display on a website location"
+      summary: "Retrieve pub list"
       operationId: "getPubs"
       security:
         - bearerAuth: []
@@ -41,33 +45,98 @@ paths:
           - PUB_READ
       parameters:
         - in: "query"
-          required: true
           name: "location[eq]"
           description: "Pub location"
           schema:
+            $ref: '#/components/schemas/PubLocationEnum'
+        - in: "query"
+          name: "name[sw]"
+          description: "Name of the pub"
+          schema:
             type: "string"
-            enum:
-              - DASHBOARD
+        - in: "query"
+          name: "tag[sw]"
+          description: "Tag of the pub"
+          schema:
+            type: "string"
+        - in : "query"
+          name: "active[eq]"
+          description: "Pub active or not"
+          schema:
+            type: "boolean"
+        - in: "query"
+          name: "orderBy"
+          description: "Order pubs list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: "string"
+            default: "RANDOM"
+            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc", "ENABLED_DATE:asc", "ENABLED_DATE:desc", "DISABLED_DATE:asc", "DISABLED_DATE:desc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of items per page"
+          required: false
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
       responses:
         200:
           description: "Pubs list"
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Pub"
+                $ref: "#/components/schemas/PaginatedPubs"
         403:
           description: "Access denied"
         404:
           description: "Pub not found"
-        4XX:
+        405:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
+    post:
+      tags:
+        - "ManagePub"
+      summary: "Create a new pub from scratch"
+      operationId: "createPub"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PubCreationParameters"
+      responses:
+        200:
+          description: "Pub creation successful"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pub"
+        403:
+          description: "Access denied"
+        404:
+          description: "Location not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /pubs/{pubId}:
     get:
@@ -92,7 +161,7 @@ paths:
         - in: path
           required: true
           name: "pubId"
-          description: "Pub id"
+          description: "Pub Id"
           schema:
             type: "integer"
             format: "int64"
@@ -107,13 +176,230 @@ paths:
           description: "Access denied"
         404:
           description: "Pub not found"
-        4XX:
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    patch:
+      tags:
+        - "ManagePub"
+      summary: "Update a new pub from scratch"
+      operationId: "updatePub"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: "pubId"
+          description: "Pub Id"
+          schema:
+            type: "integer"
+            format: "int64"
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/PubUpdateParameters"
+      responses:
+        200:
+          description: "Pub update successful"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pub"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    delete:
+      tags:
+        - "ManagePub"
+      summary: "Delete existing pub"
+      operationId: "deletePub"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: "pubId"
+          description: "Pub Id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "Pub deletion successful"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        405:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /pubs/{pubId}/image:
+    get:
+      tags:
+        - "SearchPubImage"
+      summary: "Get pub image"
+      operationId: "getPubImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: "pubId"
+          description: "Pub Id"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "successful"
+          content:
+            img/*:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    put:
+      tags:
+        - "ManagePubImage"
+      summary: "Upload image"
+      operationId: "uploadPubImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: pubId
+          description: Pub Id
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PubImageParameters"
+      responses:
+        200:
+          description: "successful upload"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pub"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /pubs/{pubId}/statistics:
+    get:
+      tags:
+        - "SearchPub"
+      summary: "Get detailed stats for this pub"
+      operationId: "getPubStatistics"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: "pubId"
+          description: "Pub Id"
+          schema:
+            type: "integer"
+            format: "int64"
+        - in: "query"
+          name: "orderBy"
+          description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: "string"
+            default: "CLICKS_COUNT:desc"
+            enum: ["CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of items per page"
+          required: false
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "Pub clicks stats"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPubStatistics'
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /pubs/{pubId}/clicks:
     post:
@@ -138,7 +424,7 @@ paths:
         - in: path
           required: true
           name: "pubId"
-          description: "Pub id"
+          description: "Pub Id"
           schema:
             type: "integer"
             format: "int64"
@@ -156,7 +442,7 @@ paths:
           description: "Access denied"
         404:
           description: "Pub not found"
-        4XX:
+        405:
           description: "Bad Request"
           content:
             application/json:
@@ -172,33 +458,48 @@ components:
     # Entities
     ########################
 
-    Pub:
+    PubImageParameters:
       type: object
       properties:
-        id:
-          description: Pub's ID
-          type: integer
-          format: int64
         image:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        target:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        clicks:
-          type: array
-          items:
-            $ref: '#/components/schemas/PubClick'
+          description: File to upload related to image type
+          type: string
+          format: binary
 
-    PubClick:
+    PubCreationParameters:
       type: object
       properties:
-        userId:
-          type: integer
-          format: int64
-          description: Id of the user that have clicked
-        createdAt:
+        name:
           type: string
-          format: date
-          description: Creation date of this click
+          description: Pub name
+          nullable: true
+        target:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        location:
+          $ref: '#/components/schemas/PubLocationEnum'
+        active:
+          type: boolean
+          description: Pub is active or not
+      required:
+        - name
+        - target
+        - location
+        - active
+
+    PubUpdateParameters:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Pub name
+          nullable: true
+        target:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        location:
+          $ref: '#/components/schemas/PubLocationEnum'
+        active:
+          type: boolean
+          description: Pub is active or not
 
     PubClickCreationParameters:
       type: object
@@ -209,6 +510,96 @@ components:
           description: Id of the user that have clicked
       required:
         - userId
+
+    PaginatedPubs:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Pub"
+          required:
+            - records
+
+    PaginatedPubStatistics:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/PubStatistics"
+          required:
+            - records
+
+    Pub:
+      type: object
+      properties:
+        id:
+          description: Pub's ID
+          type: integer
+          format: int64
+        name:
+          type: string
+          description: Pub name
+          nullable: true
+        tag:
+          type: string
+          description: Pub tag
+        location:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        active:
+          type: boolean
+          description: Is pub active ?
+        image:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        target:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        clickCount:
+          type: integer
+          description: Total click count
+        enabledDate:
+          type: string
+          format: date
+        disabledDate:
+          type: string
+          format: date
+        statistics:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    PubStatistics:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserLink'
+        clickCount:
+          type: integer
+          description: Click count for this user
+        lastClickDate:
+          type: string
+          format: date-time
+          description: Last date of click for this user
+
+    PubLocationEnum:
+      type: string
+      enum: ["DASHBOARD"]
+      description: "Location enum"
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:

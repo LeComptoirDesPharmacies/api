@@ -1,0 +1,445 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "ManageSubscriptionPlan"
+    description: "Manage subscription plan"
+  - name: "SearchSubscription"
+    description: ""
+paths:
+
+  /subscriptions/plans/{subscriptionPlanId}:
+    get:
+      tags:
+        - "SearchSubscription"
+      summary: "Get subscription plan"
+      operationId: "getSubscriptionPlan"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlan'
+        403:
+          description: "Access denied"
+        404:
+          description: "Plan not found"
+
+  /subscriptions/plans:
+    get:
+      tags:
+        - "SearchSubscription"
+      summary: "Get all subscription plans"
+      operationId: "getSubscriptionPlans"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["POSITION:asc", "POSITION:desc"]
+            default: "POSITION:asc"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubscriptionPlan'
+        403:
+          description: "Access denied"
+
+  /subscriptions:
+    get:
+      tags:
+        - "SearchSubscription"
+      summary: "Get subscriptions"
+      operationId: "getSubscriptions"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "s[eq]"
+          description: "Filter on subscriber id equal to this id"
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "id[eq]"
+          description: "Filter on subscription id equal to this id"
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "isTrial[eq]"
+          description: "Filter on subscription is in Trial or not"
+          schema:
+            type: boolean
+        - in: "query"
+          name: "validFrom[gte]"
+          description: "Subscription date Greater than or equal"
+          schema:
+            type: string
+            format: date
+        - in: "query"
+          name: "validTo[lte]"
+          description: "Subscription date Less than or equal (null value is considered by the last possible date)"
+          schema:
+            type: string
+            format: date
+        - in: "query"
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["VALID_FROM:ASC", "VALID_FROM:DESC", "VALID_TO:ASC", "VALID_TO:DESC", "NEXT_BILLING_DATE:ASC", "NEXT_BILLING_DATE:DESC", "PLAN_ID:ASC", "PLAN_ID:DESC"]
+            default: "VALID_FROM:ASC"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of user per page"
+          required: true
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedSubscriptions"
+        403:
+          description: "Access denied"
+
+    post:
+      tags:
+        - "ManageSubscriptionPlan"
+      summary: "Subscribe to a plan"
+      operationId: "createSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        description: "Informations about new subscription"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionCreationParameters'
+            example:
+              subscriberId: 113
+              planId: "BLUE"
+              isTrial: true
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Plan not found"
+        409:
+          description: "Trial already used"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /subscriptions/{subscriptionId}:
+    patch:
+      tags:
+        - "ManageSubscriptionPlan"
+      summary: "Update user subscription"
+      operationId: "updateSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/SubscriptionIdParameter'
+      requestBody:
+        description: "Subscription parameters"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionUpdateParameters"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    delete:
+      tags:
+        - "ManageSubscriptionPlan"
+      summary: "Unsubscribe user from subscription"
+      operationId: "deleteSubscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/SubscriptionIdParameter'
+      responses:
+        204:
+          description: "Success"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+
+components:
+
+  parameters:
+
+    SubscriptionPlanIdParameter:
+      in: "path"
+      name: "subscriptionPlanId"
+      required: true
+      description: "Id of the plan (BLUE, ORANGE, RED)"
+      schema:
+        type: string
+        enum: ["BLUE", "ORANGE", "RED"]
+
+    SubscriptionIdParameter:
+      in: "path"
+      name: "subscriptionId"
+      required: true
+      description: "Id of the subscription"
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    SubscriptionCreationParameters:
+      type: object
+      required:
+        - subscriberId
+        - planId
+        - isTrial
+      properties:
+        subscriberId:
+          type: integer
+          format: int64
+        planId:
+          type: string
+        isTrial:
+          type: boolean
+
+    SubscriptionUpdateParameters:
+      type: object
+      properties:
+        planId:
+          type: string
+        billingPrice:
+          type: number
+        validFrom:
+          type: string
+          format: date
+        validTo:
+          type: string
+          format: date
+          nullable: true
+        nextBillingDate:
+          type: string
+          format: date
+          nullable: true
+        isTrial:
+          type: boolean
+
+    ########################
+    # Entities
+    ########################
+
+    SubscriptionPlan:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Is the machine name of the subscription plan ie: BLUE, ORANGE, RED"
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriptionPlanFeature'
+        active:
+          type: boolean
+        position:
+          type: integer
+
+    SubscriptionPlanFeature:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Is the machine name "
+        name:
+          type: string
+        description:
+          type: string
+
+    PaginatedSubscriptions:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Subscription"
+
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        subscriber:
+          $ref: "#/components/schemas/SubscriberLink"
+        plan:
+          $ref: '#/components/schemas/SubscriptionPlanLink'
+        billingPrice:
+          type: number
+        validFrom:
+          type: string
+          format: date
+        validTo:
+          type: string
+          format: date
+          nullable: true
+        nextBillingDate:
+          type: string
+          format: date
+          nullable: true
+        isTrial:
+          type: boolean
+          description: "True if this subscription is a trial, False if not"
+
+    SubscriberLink:
+      description: "Subscriber link"
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "User id"
+
+    SubscriptionPlanLink:
+      description: "Subscription plan link"
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Plan Id who represent machine name"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
