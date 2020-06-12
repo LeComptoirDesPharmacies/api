@@ -125,6 +125,7 @@ paths:
         schema:
           type: string
           enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
