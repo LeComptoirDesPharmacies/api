@@ -71,8 +71,8 @@ paths:
           description: "Sort by"
           schema:
             type: "string"
-            enum: ["LABORATORY_NAME:asc", "LABORATORY_NAME:desc"]
-            default: "LABORATORY_NAME:asc"
+            enum: ["NAME:asc", "NAME:desc"]
+            default: "NAME:asc"
         - in: "query"
           name: "p"
           description: "Page number"
@@ -85,7 +85,7 @@ paths:
             type: "integer"
       responses:
         200:
-          description: "Laboratories page list"
+          description: "List of laboratory stores"
           content:
             application/json:
               schema:
@@ -126,35 +126,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    patch:
-      tags:
-        - "ManageLaboratoryStore"
-      summary: "Update partial selected laboratory store"
-      operationId: "updateLaboratoryStore"
-      requestBody:
-        description: "Object to use in order to update the laboratory store"
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/LaboratoryStoreUpdateParameters"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/LaboratoryStore'
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory page not found"
 
-  /laboratories-stores/{laboratoryPageId}:
+  /laboratory-stores/{laboratoryStoreId}:
     get:
       tags:
         - "SearchLaboratoryStore"
@@ -187,7 +160,37 @@ paths:
         404:
           description: "Laboratory not found"
 
-  /laboratories-stores/{laboratoryPageId}/isFavorite:
+    patch:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Update partial selected laboratory store"
+      operationId: "updateLaboratoryStore"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      requestBody:
+        description: "Object to use in order to update the laboratory store"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryStoreUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/merge-patch+json:
+              schema:
+                $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory page not found"
+
+  /laboratory-stores/{laboratoryStoreId}/isFavorite:
     put:
       tags:
         - "ManageLaboratoryStore"
@@ -223,7 +226,7 @@ paths:
         404:
           description: "Laboratory not found"
 
-  /laboratories-stores/{laboratoryPageId}/images/{imageTag}:
+  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
     get:
       tags:
         - "SearchLaboratoryStoreImage"
@@ -240,10 +243,15 @@ paths:
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - $ref: '#/components/parameters/ImageTagParameter'
-        - $ref: '#/components/parameters/ImageSizeTypeParameter'
+        - $ref: '#/components/parameters/ImageSizeParameter'
       responses:
         200:
           description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.jpg"
           content:
             image/jpeg:
               schema:
@@ -342,17 +350,17 @@ components:
 
   parameters:
 
-    ImageSizeTypeParameter:
+    ImageSizeParameter:
       in: query
-      name: imageSizeType
+      name: size
       required: true
       description: The desired image size type
       schema:
-        $ref: '#/components/schemas/ImageSizeType'
+        $ref: '#/components/schemas/ImageSize'
 
     LaboratoryStoreIdParameter:
       in: path
-      name: laboratoryPageId
+      name: laboratoryStoreId
       required: true
       description: The id of the laboratory page concerned by the request
       schema:
@@ -373,9 +381,17 @@ components:
     # Entities
     ########################
 
-    ImageSizeType:
+    ImageSize:
       type: string
       enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
+
+    LaboratoryType:
+      type: string
+      enum: ["MEDICAMENT", "PARAPHARMACIE", "VETERINAIRE", "COMPLEMENT", "DM"]
+
+    DisplayType:
+      type: string
+      enum: ["LIST", "PICTURE"]
 
     LaboratoryStoreCreationParameters:
       required:
@@ -390,8 +406,6 @@ components:
 
     LaboratoryStoreUpdateParameters:
       type: object
-      required:
-        - ownerId
       properties:
         ownerId:
           type: integer
@@ -400,20 +414,6 @@ components:
         name:
           type: string
           description: "Public name"
-        tradeName:
-          type: string
-          description: "Commercial name"
-        functionalCategory:
-          type: string
-          description: "Functional category"
-          enum: ["TRANSPORT_AND_BILLING", "PAYMENT_AND_BILLING", "NOTHING", "PAYMENT"]
-        productCategory:
-          type: string
-          description: "Product's category"
-          enum: ["MEDICINE", "OTHER"]
-        salesCommissionRate:
-          type: number
-          description: "Sales commission rate"
         active:
           type: boolean
           description: "Laboratory is active or not"
@@ -421,18 +421,16 @@ components:
           type: string
           description: "Public description"
         laboratoryType:
-          type: string
-          enum: ["MEDICAMENT", "PARAPHARMACIE", "VETERINAIRE", "COMPLEMENT", "DM"]
+          $ref: '#/components/schemas/LaboratoryType'
         displayType:
-          type: string
-          enum: ["LIST", "PICTURE"]
-        contactButtonActive:
+          $ref: '#/components/schemas/DisplayType'
+        canContact:
           type: boolean
-          description: "Active the contact button"
-        contactBtnText:
+          description: "Contact button is active ?"
+        contactUsText:
           type: string
           description: "Text on contact button"
-        spanCustomText:
+        informationMessage:
           type: string
           description: "Custom text"
         featured:
@@ -457,10 +455,8 @@ components:
           type: integer
           format: int64
           description: "Laboratory store id"
-        ownerId:
-          type: integer
-          format: int64
-          description: "Owner id"
+        owner:
+          $ref: 'order.yaml#/components/schemas/UserLink'
         name:
           type: string
           description: "Public name"
@@ -470,10 +466,10 @@ components:
         category:
           type: string
           description: "Functional category"
-        isFeatured:
+        featured:
           type: boolean
           description: "If true, will be displayed first"
-        isFavorite:
+        favored:
           type: boolean
           description: "Is the favorite laboratory of the connected client"
         imageLogoURL:
@@ -483,16 +479,14 @@ components:
           type: string
           description: "Laboratory page cover image"
         displayType:
-          type: string
-          enum: ["LIST", "PICTURE"]
-          description: "Display type"
-        contactButtonActive:
+            $ref: '#/components/schemas/DisplayType'
+        canContact:
           type: boolean
           description: "Active the contact button"
-        contactBtnText:
+        contactUsText:
           type: string
           description: "Text on contact button"
-        spanCustomText:
+        informationMessage:
           type: string
           description: "Custom text"
         active:
