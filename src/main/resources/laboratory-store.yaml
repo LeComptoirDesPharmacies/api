@@ -448,6 +448,19 @@ components:
               items:
                 $ref: "#/components/schemas/LaboratoryStore"
 
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
+
     LaboratoryStore:
       type: object
       properties:
@@ -456,7 +469,7 @@ components:
           format: int64
           description: "Laboratory store id"
         owner:
-          $ref: 'order.yaml#/components/schemas/UserLink'
+          $ref: '#/components/schemas/OwnerLink'
         name:
           type: string
           description: "Public name"
