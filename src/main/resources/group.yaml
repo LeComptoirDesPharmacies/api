@@ -92,6 +92,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Group'
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Specified laboratory not found"
+        409:
+          description: "A group already exist for this user"
 
   /groups/{groupId}:
     # get group info
@@ -117,6 +125,8 @@ paths:
                 $ref: "#/components/schemas/Group"
         403:
           description: "Access denied"
+        404:
+          description: "Group not found"
 
     # delete pharm group
     delete:
@@ -135,8 +145,12 @@ paths:
       responses:
         204:
           description: "successful operation"
+        400:
+          description: "Bad request"
         403:
           description: "Access denied"
+        404:
+          description: "Group not found"
 
     # update group
     patch:
@@ -164,6 +178,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Group'
+        403:
+          description: "Access denied"
+        404:
+          description: "Group not found"
 
   /groups/{groupId}/members:
 
@@ -191,6 +209,10 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
+        404:
+          description: "Group or Member not found"
+        409:
+          description: "Member is already in this group"
 
   /groups/{groupId}/members/{memberId}:
     # delete member from group
@@ -213,6 +235,8 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
+        404:
+          description: "Group not found"
 
   /groups/{groupId}/rules:
     # gel all rules
@@ -287,6 +311,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Rule'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Group not found"
+        409:
+          description: "Rule already exist"
 
   /groups/{groupId}/rules/{ruleId}:
     # update rule
@@ -316,6 +348,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Rule'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Group not found"
+        409:
+          description: "Rule already exist"
 
     # delete rule
     delete:
@@ -335,7 +375,10 @@ paths:
       responses:
         204:
           description: "Rule deleted"
-
+        403:
+          description: "Access denied"
+        404:
+          description: "Group not found"
 
 components:
 
