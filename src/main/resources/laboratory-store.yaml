@@ -448,19 +448,6 @@ components:
               items:
                 $ref: "#/components/schemas/LaboratoryStore"
 
-    OwnerLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: "Id of the owner"
-            nickname:
-              type: string
-              description: "User nickname"
-
     LaboratoryStore:
       type: object
       properties:
@@ -529,7 +516,18 @@ components:
               type: boolean
               description: "Image is active"
 
-
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
 
 
 
