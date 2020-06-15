@@ -619,6 +619,13 @@ paths:
         description: The ref of the order to get items on.
         schema:
           type: string
+      - in: "query"
+        name: "orderBy"
+        description: "Sort by"
+        schema:
+          type: string
+          enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+          default: "CREATED_AT:asc"
       responses:
         200:
           description: "successful operation"
@@ -816,6 +823,12 @@ components:
           description: "Total number of free units"
         prices:
           $ref: '#/components/schemas/OrderItemPrices'
+        createdAt:
+          type: 'string'
+          format: 'date-time'
+        updatedAt:
+          type: 'string'
+          format: 'date-time'
 
     OrderItemPrices:
       type: object
