@@ -1583,6 +1583,24 @@ components:
           $ref: '#/components/schemas/UserDelegatedServices'
         forbiddenSellers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        transport:
+          $ref: '#/components/schemas/Transport'
+
+    Transport:
+      type: object
+      properties:
+        threshold:
+          type: number
+          description: Franco
+        parcelShippingFees:
+          type: number
+          description: Shipping fees
+        minimumPrice:
+          type: number
+          description: Minimum price to buy in this labo
+        deliveryDelay:
+          type: integer
+          description: Delivery delay in days
 
     UserSocialNetwork:
       type: object
