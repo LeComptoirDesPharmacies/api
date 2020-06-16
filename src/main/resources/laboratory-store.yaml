@@ -212,7 +212,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/LaboratoryStoreImage"
+                  $ref: "#/components/schemas/Image"
         403:
           description: "Access denied"
         404:
@@ -249,7 +249,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/LaboratoryStoreImage"
+                $ref: "#/components/schemas/Image"
             image/jpeg:
               schema:
                 type: string
@@ -292,7 +292,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/LaboratoryStoreImage"
+                $ref: "#/components/schemas/Image"
         400:
           description: |
             Bad request failed with potential values :
@@ -488,15 +488,12 @@ components:
       required:
         - productImage
 
-    LaboratoryStoreImage:
+    Image:
       type: object
       properties:
         tag:
           type: string
           description: "Image tag"
-        active:
-          type: boolean
-          description: "Image is active"
 
     OwnerLink:
       allOf:
@@ -510,8 +507,6 @@ components:
             nickname:
               type: string
               description: "User nickname"
-
-
 
   securitySchemes:
     bearerAuth:

@@ -291,7 +291,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/ProductImage"
+                  $ref: "#/components/schemas/Image"
         403:
           description: "Access denied"
         404:
@@ -319,7 +319,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/ProductImageCreationParameters"
+              $ref: "#/components/schemas/ImageCreationParameters"
       responses:
         204:
           description: "successful operation"
@@ -349,7 +349,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProductImage"
+                $ref: "#/components/schemas/Image"
             img/jpeg:
               schema:
                 type: string
@@ -611,7 +611,7 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductImage:
+    Image:
       type: object
       properties:
         id:
@@ -695,7 +695,7 @@ components:
           type: boolean
           nullable: true
 
-    ProductImageCreationParameters:
+    ImageCreationParameters:
       type: object
       properties:
         upload:
