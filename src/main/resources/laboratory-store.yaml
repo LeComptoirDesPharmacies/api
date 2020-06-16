@@ -190,42 +190,6 @@ paths:
         404:
           description: "Laboratory page not found"
 
-  /laboratory-stores/{laboratoryStoreId}/isFavorite:
-    put:
-      tags:
-        - "ManageLaboratoryStore"
-      summary: "Set laboratory is favorite or not"
-      operationId: "setLaboratoryIsFavorite"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-      requestBody:
-        description: "New value for isFavorite"
-        required: true
-        content:
-          application/json:
-            schema:
-              type: boolean
-      responses:
-        204:
-          description: "Operation successfull"
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory not found"
-
   /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
     get:
       tags:
@@ -469,9 +433,6 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-        favored:
-          type: boolean
-          description: "Is the favorite laboratory of the connected client"
         imageLogoURL:
           type: string
           description: "Laboratory logo"
