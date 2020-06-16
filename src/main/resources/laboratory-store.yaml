@@ -345,10 +345,11 @@ components:
     ImageSizeParameter:
       in: query
       name: size
-      required: true
       description: The desired image size type
       schema:
-        $ref: '#/components/schemas/ImageSize'
+        allOf:
+          - default: 'ORIGINAL'
+          - $ref: '#/components/schemas/ImageSize'
 
     LaboratoryStoreIdParameter:
       in: path
