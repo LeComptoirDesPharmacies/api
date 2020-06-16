@@ -237,7 +237,13 @@ paths:
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - $ref: '#/components/parameters/ImageTagParameter'
-        - $ref: '#/components/parameters/ImageSizeParameter'
+        - in: query
+          name: size
+          description: The desired image size type
+          schema:
+            type: string
+            enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
+            default: 'ORIGINAL'
       responses:
         200:
           description: "successful operation"
@@ -342,15 +348,6 @@ components:
 
   parameters:
 
-    ImageSizeParameter:
-      in: query
-      name: size
-      description: The desired image size type
-      schema:
-        allOf:
-          - default: 'ORIGINAL'
-          - $ref: '#/components/schemas/ImageSize'
-
     LaboratoryStoreIdParameter:
       in: path
       name: laboratoryStoreId
@@ -373,10 +370,6 @@ components:
     ########################
     # Entities
     ########################
-
-    ImageSize:
-      type: string
-      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     LaboratoryType:
       type: string
