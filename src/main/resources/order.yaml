@@ -753,6 +753,9 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentStatus:
           $ref: '#/components/schemas/PaymentStatus'
+        payoutDate:
+          type: string
+          format: date-time
         createdAt:
           type: string
           format: date-time
@@ -910,7 +913,7 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the owner"
+              description: "Id of the user"
             nickname:
               type: string
               description: "User nickname"
