@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
+  description: "This is the REST API of LCDP Laboratory Stores"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -190,7 +190,7 @@ paths:
         404:
           description: "Laboratory page not found"
 
-  /laboratory-stores/{laboratoryStoreId}/images:
+  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
     get:
       tags:
         - "SearchLaboratoryStoreImage"
@@ -204,67 +204,19 @@ paths:
           - LABORATORY
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/Image"
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-
-  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
-    get:
-      tags:
-        - "SearchLaboratoryStoreImage"
-      summary: "Get laboratory store image"
-      operationId: "getLaboratoryStoreImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - $ref: '#/components/parameters/ImageTagParameter'
-        - in: query
-          name: size
-          description: The desired image size type
-          schema:
-            type: string
-            enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
-            default: 'ORIGINAL'
       responses:
         200:
           description: "successful operation"
-          headers:
-            Content-Disposition:
-              schema:
-                type: string
-                example: "attachment; filename=myFile.jpg"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Image"
-            image/jpeg:
-              schema:
-                type: string
-                format: binary
         403:
           description: "Access denied"
         404:
           description: "Laboratory not found"
-        405:
+        4XX:
           description: "Bad Request"
     put:
       tags:
@@ -343,6 +295,47 @@ paths:
         404:
           description: "Laboratory or image tag not found"
 
+  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}/{imageSize}:
+    get:
+      tags:
+        - "SearchLaboratoryStoreImage"
+      summary: "Get laboratory store image"
+      operationId: "getLaboratoryStoreImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/ImageTagParameter'
+        - $ref: '#/components/parameters/ImageSizeParameter'
+      responses:
+        200:
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.jpg"
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/HttpLink'
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
+        405:
+          description: "Bad Request"
+
 
 components:
 
@@ -361,9 +354,20 @@ components:
       in: path
       name: imageTag
       required: true
+      description: Image tag
       schema:
         type: string
         enum: ['LOGO', 'COVER']
+
+    ImageSizeParameter:
+      in: path
+      name: imageSize
+      required: true
+      description: The desired image size type (SMALL, MEDIUM, LARGE, ORIGINAL)
+      schema:
+        type: "string"
+        enum: ['SMALL', 'MEDIUM', 'LARGE', 'ORIGINAL']
+        #default: 'ORIGINAL'
 
   schemas:
 
@@ -382,10 +386,6 @@ components:
     LaboratoryStoreCreationParameters:
       required:
         - name
-        - tradeName
-        - functionalCategory
-        - productCategory
-        - salesCommissionRate
         - active
       allOf:
         - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
@@ -412,7 +412,7 @@ components:
           $ref: '#/components/schemas/DisplayType'
         canContact:
           type: boolean
-          description: "Contact button is active ?"
+          description: "Can be contacted ?"
         contactUsText:
           type: string
           description: "Text on contact button"
@@ -422,7 +422,6 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-
 
     PaginatedLaboratoryStores:
       allOf:
@@ -455,8 +454,10 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-        images:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+        logo:
+          $ref: '#/components/schemas/Image'
+        cover:
+          $ref: '#/components/schemas/Image'
         displayType:
             $ref: '#/components/schemas/DisplayType'
         canContact:
@@ -475,19 +476,27 @@ components:
     ImageCreationParameters:
       type: object
       properties:
-        productImage:
+        image:
           description: File to upload related to image type
           type: string
           format: binary
       required:
-        - productImage
+        - image
 
     Image:
       type: object
       properties:
-        tag:
-          type: string
-          description: "Image tag"
+        active:
+          type: boolean
+          description: "Image is active"
+        small:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        medium:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        large:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        original:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     OwnerLink:
       allOf:
