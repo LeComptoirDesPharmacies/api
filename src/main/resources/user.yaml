@@ -34,8 +34,10 @@ tags:
   description: Manage user password
 - name: searchUserAlert
   description: Retrieve users alerts
-- name: manageUserAlerts
+- name: manageUserAlert
   description: Manage users alerts
+- name: searchUserTransport
+  description: Retrieve users transport information
 paths:
   /users:
     get:
@@ -852,7 +854,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -965,7 +967,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -1106,6 +1108,76 @@ paths:
           description: Not found
         412:
           description: "Precondition failed"
+
+  /users/me/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getCurrentUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /users/me/alerts:
     get:
@@ -1583,6 +1655,24 @@ components:
           $ref: '#/components/schemas/UserDelegatedServices'
         forbiddenSellers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        transport:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    Transport:
+      type: object
+      properties:
+        freeCarriageThreshold:
+          type: number
+          description: Free carriage threshold
+        baseShippingFee:
+          type: number
+          description: base shipping fee
+        minimumPrice:
+          type: number
+          description: Minimum price to buy
+        deliveryDelay:
+          type: integer
+          description: Delivery delay in days
 
     UserSocialNetwork:
       type: object

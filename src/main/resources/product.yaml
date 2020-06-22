@@ -175,7 +175,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     post:
       tags:
       - "ManageProduct"
@@ -291,7 +290,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/Image"
+                  $ref: "#/components/schemas/ProductImage"
         403:
           description: "Access denied"
         404:
@@ -319,7 +318,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/ImageCreationParameters"
+              $ref: "#/components/schemas/ProductImageCreationParameters"
       responses:
         204:
           description: "successful operation"
@@ -329,42 +328,6 @@ paths:
           description: "Bad request"
 
   /products/{productId}/images/{imageId}:
-    get:
-      tags:
-        - "SearchProductImage"
-      summary: "Return product's images"
-      operationId: "getProductImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
-        - $ref: '#/components/parameters/ImageIdParameter'
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Image"
-            img/jpeg:
-              schema:
-                type: string
-                format: binary
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
     delete:
       tags:
         - "ManageProductImage"
@@ -388,6 +351,42 @@ paths:
           description: "Access denied"
         4XX:
           description: "Bad Request"
+    get:
+      tags:
+        - "SearchProductImage"
+      summary: "Return product's images"
+      operationId: "getProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
+        - $ref: '#/components/parameters/ImageSizeTypeParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductImage"
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /products/types:
     get:
@@ -462,8 +461,8 @@ paths:
 components:
   parameters:
     ProductIdParameter:
-      in: "path"
-      name: "productId"
+      in: path
+      name: productId
       required: true
       description: The id of the product concerned by the request
       schema:
@@ -471,15 +470,27 @@ components:
         format: int64
 
     ImageIdParameter:
-      in: "path"
-      name: "imageId"
+      in: path
+      name: imageId
       required: true
       description: The id of the product image concerned by the request
       schema:
         type: integer
         format: int64
 
+    ImageSizeTypeParameter:
+      in: query
+      name: size
+      required: true
+      description: The desired image size type
+      schema:
+        $ref: '#/components/schemas/ImageSize'
+
   schemas:
+
+    ImageSize:
+      type: string
+      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     ########################
     # Entities
@@ -611,7 +622,7 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    Image:
+    ProductImage:
       type: object
       properties:
         id:
@@ -695,10 +706,10 @@ components:
           type: boolean
           nullable: true
 
-    ImageCreationParameters:
+    ProductImageCreationParameters:
       type: object
       properties:
-        upload:
+        images:
           description: File to upload related to image type
           type: array
           items:
