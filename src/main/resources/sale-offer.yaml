@@ -37,6 +37,9 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: "query"
         name: "q"
@@ -121,7 +124,8 @@ paths:
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -165,12 +169,15 @@ paths:
           - Unit price should be lower than product unit price
         # Pharmacy :
           - Can only create UNITARY sale offer
+          - Sale offer should have at least one item in quantity
           - Can not set images on sale offers
           - Can not create sale offers without stock
           - Can create sale offer onlfy for legal allowed products
           - Batch should be auhtorized by ANSM/DGCCRF
         # Laboratory :
           - Can not create a sale offer on a product that already have an existing non-disabled sale offer
+          - Can create sale offer without lapsing
+          - Can create sale offer without remaining quantity
       operationId: "createSaleOffer"
       security:
         - bearerAuth: []
@@ -184,6 +191,7 @@ paths:
           - LABORATORY
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: "query"
         name: "from"
@@ -234,6 +242,9 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: path
         name: saleOfferReference
@@ -273,6 +284,9 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: path
         name: saleOfferReference
@@ -304,7 +318,8 @@ paths:
       - "manageSaleOffer"
       summary: "Create new version of a sale offer"
       description: |
-        New sale offer version have the same restrictions as sale offer from scratch.
+        Version can not be created on 'ARCHIVED' sale offer;
+        In addition, sale offer version creation have the same restrictions as sale offer from scratch.
         Please consult documentation of 'createSaleOffer' operation id
       operationId: "createSaleOfferVersion"
       security:
@@ -319,6 +334,7 @@ paths:
           - LABORATORY
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: path
         name: saleOfferReference
@@ -340,30 +356,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SaleOffer"
-        204:
-          description: "No modification from the current version"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SaleOffer"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         401:
           description: "Unauthorized"
         403:
           description: "Access denied"
         404:
           description: "Sale Offer not found"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE009
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        412:
-          description: "Precondition failed if creating a version on a non modifiable Ad"
+        417:
+          description: "No modification from the current version"
         503:
           description: "Service unavailable"
 
@@ -397,9 +407,6 @@ components:
           $ref: "#/components/schemas/ProductLink"
         stock:
           $ref: "#/components/schemas/Stock"
-        canBeDuplicated:
-          type: boolean
-          description: "Indicate if this item can be duplicated"
         description:
           type: string
           nullable: true
@@ -412,7 +419,9 @@ components:
           type: number
           description: "The minimal unit price for this sale offer."
         bestRebate:
-          type: string
+          type: integer
+          minimum: 0
+          maximum: 100
           description: "Best Rebate for this sale offer"
         owner:
           $ref: "#/components/schemas/OwnerLink"
@@ -454,7 +463,9 @@ components:
               format: int64
               description: "Range id."
             rebate:
-              type: string
+              type: integer
+              minimum: 0
+              maximum: 100
               description: "Rebate for this distribution range"
           required:
             - id
@@ -606,7 +617,7 @@ components:
     SaleOfferStatus:
       type: string
       enum: ["WAITING_FOR_PRODUCT", "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
-      description: "Is this sale offer enabled or not"
+      description: "Sale offer status"
 
     SaleOfferCreationParameters:
       type: object

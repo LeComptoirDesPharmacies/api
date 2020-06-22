@@ -18,6 +18,8 @@ tags:
   description: "Get availables laboratory stores"
 - name: "ManageLaboratoryStore"
   description: "Manage laboratory stores"
+- name: "SearchLaboratoryStoreImage"
+  description: "Get laboratory store images"
 - name: "ManageLaboratoryStoreImage"
   description: "Upload or Delete image"
 
@@ -45,12 +47,12 @@ paths:
       parameters:
         - in: "query"
           name: "q"
-          description: "Laboratory name contains q"
+          description: "Laboratory name"
           schema:
             type: string
         - in: "query"
-          name: "category"
-          description: "Laboratory category"
+          name: "cat[eq]"
+          description: "Laboratory category equal"
           schema:
             type: string
             enum:
@@ -60,42 +62,71 @@ paths:
               - COMPLEMENT
               - DM
         - in: "query"
-          name: "isFeatured"
+          name: "featured[eq]"
+          description: "Laboratory is in front of the others"
           schema:
-            type: boolean
+            type: "boolean"
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: "string"
+            enum: ["NAME:asc", "NAME:desc"]
+            default: "NAME:asc"
         - in: "query"
           name: "p"
+          description: "Page number"
           schema:
-            type: integer
-            minimum: 0
+            type: "integer"
         - in: "query"
           name: "pp"
+          description: "Items per page"
           schema:
-            type: integer
-            minimum: 1
-            maximum: 50
-
+            type: "integer"
       responses:
         200:
-          description: "Laboratories list"
+          description: "List of laboratory stores"
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/LaboratoryStore"
+                $ref: "#/components/schemas/PaginatedLaboratoryStores"
         403:
           description: "Access denied"
         404:
-          description: "Pub not found"
-        400:
+          description: "Not found"
+    post:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Create new laboratory store"
+      operationId: "createLaboratoryStore"
+      requestBody:
+        description: "Object to use in order to create the laboratory store"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryStoreCreationParameters"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        405:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /laboratories-stores/{laboratoryId}:
+  /laboratory-stores/{laboratoryStoreId}:
     get:
       tags:
         - "SearchLaboratoryStore"
@@ -115,12 +146,7 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: "path"
-          name: "laboratoryId"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       responses:
         200:
           description: "Laboratory returned"
@@ -128,8 +154,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
 
-  /laboratories-stores/{laboratoryId}/isFavorite:
+    patch:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Update partial selected laboratory store"
+      operationId: "updateLaboratoryStore"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      requestBody:
+        description: "Object to use in order to update the laboratory store"
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/LaboratoryStoreUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaboratoryStore'
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory page not found"
+
+  /laboratory-stores/{laboratoryStoreId}/isFavorite:
     put:
       tags:
         - "ManageLaboratoryStore"
@@ -149,12 +209,7 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: "path"
-          name: "laboratoryId"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       requestBody:
         description: "New value for isFavorite"
         required: true
@@ -163,14 +218,54 @@ paths:
             schema:
               type: boolean
       responses:
+        204:
+          description: "Operation successfull"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
+
+  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
+    get:
+      tags:
+        - "SearchLaboratoryStoreImage"
+      summary: "Get laboratory store image"
+      operationId: "getLaboratoryStoreImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/ImageTagParameter'
+        - $ref: '#/components/parameters/ImageSizeParameter'
+      responses:
         200:
-          description: "IsFavorite field set"
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.jpg"
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
+        405:
+          description: "Bad Request"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LaboratoryStore'
-
-  /laboratories-stores/{laboratoryId}/images/{imageTag}:
+                $ref: "common.yaml#/components/schemas/RestError"
     put:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -190,20 +285,8 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: "path"
-          name: "laboratoryId"
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: "path"
-          name: "imageTag"
-          required: true
-          schema:
-            type: string
-            enum:
-              - LOGO
-              - COVER
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/ImageTagParameter'
       requestBody:
         content:
           multipart/form-data:
@@ -216,7 +299,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Image"
-
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -236,29 +328,51 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - in: path
-          name: laboratoryId
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - in: "path"
-          name: "imageTag"
-          required: true
-          schema:
-            type: string
-            enum:
-              - LOGO
-              - COVER
-              - PHOTO_1
-              - PHOTO_2
-              - PHOTO_3
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/ImageTagParameter'
       responses:
         204:
           description: "Image deleted"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
 
 
 components:
+
+  parameters:
+
+    ImageSizeParameter:
+      in: query
+      name: size
+      required: true
+      description: The desired image size type
+      schema:
+        $ref: '#/components/schemas/ImageSize'
+
+    LaboratoryStoreIdParameter:
+      in: path
+      name: laboratoryStoreId
+      required: true
+      description: The id of the laboratory page concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+    ImageTagParameter:
+      in: path
+      name: imageTag
+      required: true
+      schema:
+        type: string
+        enum: ['LOGO', 'COVER']
 
   schemas:
 
@@ -266,26 +380,117 @@ components:
     # Entities
     ########################
 
+    ImageSize:
+      type: string
+      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
+
+    LaboratoryType:
+      type: string
+      enum: ["MEDICAMENT", "PARAPHARMACIE", "VETERINAIRE", "COMPLEMENT", "DM"]
+
+    DisplayType:
+      type: string
+      enum: ["LIST", "PICTURE"]
+
+    LaboratoryStoreCreationParameters:
+      required:
+        - name
+        - tradeName
+        - functionalCategory
+        - productCategory
+        - salesCommissionRate
+        - active
+      allOf:
+        - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
+
+    LaboratoryStoreUpdateParameters:
+      type: object
+      properties:
+        ownerId:
+          type: integer
+          format: int64
+          description: "Client owner of the laboratory page"
+        name:
+          type: string
+          description: "Public name"
+        active:
+          type: boolean
+          description: "Laboratory is active or not"
+        description:
+          type: string
+          description: "Public description"
+        laboratoryType:
+          $ref: '#/components/schemas/LaboratoryType'
+        displayType:
+          $ref: '#/components/schemas/DisplayType'
+        canContact:
+          type: boolean
+          description: "Contact button is active ?"
+        contactUsText:
+          type: string
+          description: "Text on contact button"
+        informationMessage:
+          type: string
+          description: "Custom text"
+        featured:
+          type: boolean
+          description: "If true, will be displayed first"
+
+
+    PaginatedLaboratoryStores:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/LaboratoryStore"
+
     LaboratoryStore:
       type: object
       properties:
         id:
           type: integer
           format: int64
+          description: "Laboratory store id"
+        owner:
+          $ref: '#/components/schemas/OwnerLink'
         name:
           type: string
+          description: "Public name"
         description:
           type: string
+          description: "Public description"
         category:
           type: string
-        isFeatured:
+          description: "Functional category"
+        featured:
           type: boolean
-        isFavorite:
+          description: "If true, will be displayed first"
+        favored:
           type: boolean
+          description: "Is the favorite laboratory of the connected client"
         imageLogoURL:
           type: string
+          description: "Laboratory logo"
         imageCoverURL:
           type: string
+          description: "Laboratory page cover image"
+        displayType:
+            $ref: '#/components/schemas/DisplayType'
+        canContact:
+          type: boolean
+          description: "Active the contact button"
+        contactUsText:
+          type: string
+          description: "Text on contact button"
+        informationMessage:
+          type: string
+          description: "Custom text"
+        active:
+          type: boolean
+          description: "Activated or not"
 
     ImageCreationParameters:
       type: object
@@ -294,6 +499,8 @@ components:
           description: File to upload related to image type
           type: string
           format: binary
+      required:
+        - productImage
 
     Image:
       allOf:
@@ -307,6 +514,21 @@ components:
             active:
               type: boolean
               description: "Image is active"
+
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
+
+
 
   securitySchemes:
     bearerAuth:

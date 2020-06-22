@@ -34,8 +34,10 @@ tags:
   description: Manage user password
 - name: searchUserAlert
   description: Retrieve users alerts
-- name: manageUserAlerts
+- name: manageUserAlert
   description: Manage users alerts
+- name: searchUserTransport
+  description: Retrieve users transport information
 paths:
   /users:
     get:
@@ -1107,6 +1109,76 @@ paths:
         412:
           description: "Precondition failed"
 
+  /users/me/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getCurrentUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
   /users/me/alerts:
     get:
       tags:
@@ -1255,83 +1327,40 @@ paths:
         403:
           description: "Access denied"
 
-  /users/{userId}/thirdParty:
+  /users/{userId}/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to a user"
+      summary: "Set third party for a user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkUserThirdParty"
+      operationId: "setUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
         404:
           description: Third party not found
 
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of a user"
-      description: ""
-      operationId: "getUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
-        404:
-          description: Third party not found
-
-  /users/me/thirdParty:
+  /users/me/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to current user"
+      summary: "Set third party for current user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkCurrentUserThirdParty"
+      operationId: "setCurrentUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1349,45 +1378,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
-        404:
-          description: Third party not found
-
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of current user"
-      description: ""
-      operationId: "getCurrentUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
         404:
           description: Third party not found
 
@@ -1476,8 +1470,7 @@ components:
         cipPharma:
           type: string
         thirdParty:
-          allOf:
-            - $ref: '#/components/schemas/UserCreationThirdPartyParameters'
+          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
       required:
         - firstname
         - lastname
@@ -1641,7 +1634,9 @@ components:
         comment:
           type: string
         thirdParty:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserThirdPartyLink'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
@@ -1660,6 +1655,24 @@ components:
           $ref: '#/components/schemas/UserDelegatedServices'
         forbiddenSellers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        transport:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    Transport:
+      type: object
+      properties:
+        freeCarriageThreshold:
+          type: number
+          description: Free carriage threshold
+        baseShippingFee:
+          type: number
+          description: base shipping fee
+        minimumPrice:
+          type: number
+          description: Minimum price to buy
+        deliveryDelay:
+          type: integer
+          description: Delivery delay in days
 
     UserSocialNetwork:
       type: object
@@ -1774,12 +1787,13 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
-    UserThirdPartyAssociationParameters:
+    UserThirdPartyUpdateParameters:
       type: object
       properties:
-        id:
+        thirdPartyId:
           type: string
           description: Id of the third party to link to a user
+          nullable: true
 
     UserDocument:
      description: "Document of a given user"
@@ -1813,6 +1827,15 @@ components:
             id:
               type: string
               description: "Mangopay bank account id"
+
+    UserThirdPartyLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Identifier of the third party of this user"
 
     UpdatePasswordParameters:
       description: 'Field to update user password'

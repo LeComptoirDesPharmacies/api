@@ -397,13 +397,13 @@ paths:
         description: "Filter on creation date greater than (equals) to this date"
         schema:
           type: string
-          format: date
+          format: date-time
       - in: "query"
         name: "cdate[lte]"
         description: "Filter on creation date lesser than (equals) to this date"
         schema:
           type: string
-          format: date
+          format: date-time
       - in: "query"
         name: "dc[eq]"
         description: "Filter orders where deliveryConfirmed property equals this"
@@ -544,7 +544,7 @@ paths:
       description: |
         # Preconditions :
         - 'paused' property is false
-        - 'remainingShipment' property is > 0
+        - count('order.shipments') < 'order.maxShipment'
         - You are the SELLER
       operationId: "createOrderShipment"
       security:
@@ -737,6 +737,9 @@ components:
           description: "Unique identifier for this order"
         status:
           $ref: '#/components/schemas/OrderStatus'
+        posAdvertisingAccepted:
+          type: boolean
+          description: "True if POS (Point of Sale display - Akka PLV in french) advertising desired for this order, False if not"
         accepted:
           type: boolean
           description: "True if the seller accepted the order, false if not"
@@ -750,9 +753,12 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentStatus:
           $ref: '#/components/schemas/PaymentStatus'
+        payoutDate:
+          type: string
+          format: date-time
         createdAt:
           type: string
-          format: date
+          format: date-time
           description: "Creation date of this order"
         seller:
           $ref: '#/components/schemas/UserLink'
@@ -760,14 +766,14 @@ components:
           $ref: '#/components/schemas/UserLink'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        remainingShipment:
+        maxShipment:
           type: integer
-          description: "Number of remaining shipment available"
+          description: "Number of maximum shipments available"
         maxShippingDate:
           type: string
           format: date
           description: "Order shall be shipped before this date"
-        maxParcelQuantity:
+        maxParcelPerShipment:
           type: integer
           description: "Max parcel quantity per shipment"
         prices:
@@ -793,6 +799,9 @@ components:
         totalBuyerCommissionExcludingTaxes:
           type: number
           description: "Total buyer commission excluding taxes for this order"
+        totalBuyerCommissionIncludingTaxes:
+          type: number
+          description: "Total buyer commission including taxes for this order"
 
     OrderItem:
       type: object
@@ -801,10 +810,13 @@ components:
           $ref: '#/components/schemas/ProductLink'
         quantity:
           type: integer
-          description: "Number of unit in this item"
+          description: "Number of pack to buy"
+        multiplier:
+          type: integer
+          description: "Number of units per pack"
         freeUnits:
           type: integer
-          description: "Number of free units for this item"
+          description: "Total number of free units"
         prices:
           $ref: '#/components/schemas/OrderItemPrices'
 
@@ -853,6 +865,8 @@ components:
       properties:
         status:
           $ref: '#/components/schemas/OrderShipmentParcelStatus'
+        deliveryStatus:
+          $ref: '#/components/schemas/DeliveryStatus'
         skybill:
           $ref: '#/components/schemas/SkybillLink'
 
@@ -871,13 +885,23 @@ components:
       enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
       description: "Delivery status for a shipment parcel"
 
+    DeliveryStatus:
+      type: object
+      properties:
+        code:
+          type: string
+          description: "Unique identifier of this status"
+        details:
+          type: string
+          description: "Details about delivery status (in French)"
+
     SkybillLink:
       description: Allow to track a parcel
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            skybillNumber:
+            id:
               type: string
               description: "Unique identifier for this skybill"
 
@@ -889,7 +913,7 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the owner"
+              description: "Id of the user"
             nickname:
               type: string
               description: "User nickname"
@@ -903,9 +927,15 @@ components:
               type: integer
               format: int64
               description: "Identifier of the product"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
               description: "Name of the product"
+            vat:
+              nullable: true
+              allOf:
+                - $ref: "configuration.yaml#/components/schemas/Vat"
 
     MetaOrderCreationParameters:
       type: object

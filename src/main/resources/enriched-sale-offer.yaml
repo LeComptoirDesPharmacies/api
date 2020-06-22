@@ -121,12 +121,28 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "ref[eq]"
+        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
+        name: "ref[neq]"
+        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-        required: true
         schema:
           type: string
-          enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
+          enum: ["BEST_DISCOUNT:asc", "BEST_DISCOUNT:desc", "BEST_SALES:asc", "BEST_SALES:desc", "NEWEST:asc", "NEWEST:desc", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
+          default: "NEWEST:desc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -188,9 +204,6 @@ components:
           $ref: "sale-offer.yaml#/components/schemas/ProductLink"
         stock:
           $ref: "sale-offer.yaml#/components/schemas/Stock"
-        canBeDuplicated:
-          type: boolean
-          description: "Indicate if this item can be duplicated"
         description:
           type: string
           description: "Description of the sale offer"
@@ -200,7 +213,9 @@ components:
           type: number
           description: "The minimal unit price for this sale offer."
         bestRebate:
-          type: string
+          type: integer
+          minimum: 0
+          maximum: 100
           description: "Best Rebate for this sale offer"
         owner:
           $ref: "sale-offer.yaml#/components/schemas/OwnerLink"
