@@ -89,8 +89,7 @@ paths:
           content:
             application/json:
               schema:
-                items:
-                  $ref: "#/components/schemas/PaginatedLaboratoryStores"
+                $ref: "#/components/schemas/PaginatedLaboratoryStores"
         403:
           description: "Access denied"
         404:
