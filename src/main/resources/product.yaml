@@ -301,7 +301,7 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-    put:
+    post:
       tags:
         - "ManageProductImage"
       summary: "Upload one or more images"
@@ -351,7 +351,6 @@ paths:
           description: "Access denied"
         4XX:
           description: "Bad Request"
-
     get:
       tags:
         - "SearchProductImage"
@@ -481,15 +480,15 @@ components:
 
     ImageSizeTypeParameter:
       in: query
-      name: imageSizeType
+      name: size
       required: true
       description: The desired image size type
       schema:
-        $ref: '#/components/schemas/ImageSizeType'
+        $ref: '#/components/schemas/ImageSize'
 
   schemas:
 
-    ImageSizeType:
+    ImageSize:
       type: string
       enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
@@ -630,12 +629,6 @@ components:
           type: integer
           format: int64
           description: "Image identifier"
-        productId:
-          type: integer
-          format: int64
-          description: "Product identifier"
-        url:
-          $ref: "#/components/schemas/ImageLink"
         active:
           type: boolean
           description: "Image is active"
@@ -756,10 +749,6 @@ components:
             name:
               type: string
               description: "Name of the laboratory"
-
-    ImageLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
 
   securitySchemes:
     bearerAuth:
