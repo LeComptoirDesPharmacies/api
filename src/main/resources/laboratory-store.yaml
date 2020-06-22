@@ -169,6 +169,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       requestBody:
@@ -237,6 +238,11 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -277,11 +283,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -320,11 +321,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
         capabilities:
           - LABORATORY_READ
       parameters:

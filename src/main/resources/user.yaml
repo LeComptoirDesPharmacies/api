@@ -508,6 +508,11 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       responses:
         200:
           description: successful operation
@@ -566,6 +571,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -593,6 +604,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
