@@ -349,10 +349,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Image"
-            image/jpeg:
-              schema:
-                type: string
-                format: binary
         403:
           description: "Access denied"
         404:
