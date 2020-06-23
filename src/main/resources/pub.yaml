@@ -269,6 +269,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
         capabilities:
           - PUB_READ
       parameters:
