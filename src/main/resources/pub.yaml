@@ -283,7 +283,7 @@ paths:
         200:
           description: "successful"
           content:
-            img/*:
+            image/*:
               schema:
                 type: string
                 format: binary

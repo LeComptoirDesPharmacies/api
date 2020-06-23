@@ -158,7 +158,6 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory not found"
-
     patch:
       tags:
         - "ManageLaboratoryStore"
@@ -188,6 +187,42 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory page not found"
+
+  /laboratory-stores/{laboratoryStoreId}/isFavorite:
+    put:
+      tags:
+        - "ManageLaboratoryStore"
+      summary: "Set laboratory is favorite or not"
+      operationId: "setLaboratoryIsFavorite"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      requestBody:
+        description: "New value for isFavorite"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: boolean
+      responses:
+        204:
+          description: "Operation successfull"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory not found"
 
   /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
     get:
@@ -294,48 +329,6 @@ paths:
         404:
           description: "Laboratory or image tag not found"
 
-  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}/{imageSize}:
-    get:
-      tags:
-        - "SearchLaboratoryStoreImage"
-      summary: "Get laboratory store image"
-      operationId: "getLaboratoryStoreImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
-        - $ref: '#/components/parameters/ImageSizeParameter'
-      responses:
-        200:
-          description: "successful operation"
-          headers:
-            Content-Disposition:
-              schema:
-                type: string
-                example: "attachment; filename=myFile.jpg"
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/HttpLink'
-            image/jpeg:
-              schema:
-                type: string
-                format: binary
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory not found"
-        405:
-          description: "Bad Request"
-
-
 components:
 
   parameters:
@@ -357,16 +350,6 @@ components:
       schema:
         type: string
         enum: ['LOGO', 'COVER']
-
-    ImageSizeParameter:
-      in: path
-      name: imageSize
-      required: true
-      description: The desired image size type (SMALL, MEDIUM, LARGE, ORIGINAL)
-      schema:
-        type: "string"
-        enum: ['SMALL', 'MEDIUM', 'LARGE', 'ORIGINAL']
-        #default: 'ORIGINAL'
 
   schemas:
 
@@ -485,6 +468,10 @@ components:
     Image:
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Image Id'
         active:
           type: boolean
           description: "Image is active"

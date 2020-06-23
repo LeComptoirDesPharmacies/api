@@ -290,7 +290,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/ProductImage"
+                  $ref: "#/components/schemas/Image"
         403:
           description: "Access denied"
         404:
@@ -318,7 +318,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/ProductImageCreationParameters"
+              $ref: "#/components/schemas/ImageCreationParameters"
       responses:
         204:
           description: "successful operation"
@@ -328,6 +328,42 @@ paths:
           description: "Bad request"
 
   /products/{productId}/images/{imageId}:
+    get:
+      tags:
+        - "SearchProductImage"
+      summary: "Return product's images"
+      operationId: "getProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Image"
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
     delete:
       tags:
         - "ManageProductImage"
@@ -351,42 +387,6 @@ paths:
           description: "Access denied"
         4XX:
           description: "Bad Request"
-    get:
-      tags:
-        - "SearchProductImage"
-      summary: "Return product's images"
-      operationId: "getProductImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
-        - $ref: '#/components/parameters/ImageIdParameter'
-        - $ref: '#/components/parameters/ImageSizeTypeParameter'
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProductImage"
-            image/jpeg:
-              schema:
-                type: string
-                format: binary
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /products/types:
     get:
@@ -478,19 +478,7 @@ components:
         type: integer
         format: int64
 
-    ImageSizeTypeParameter:
-      in: query
-      name: size
-      required: true
-      description: The desired image size type
-      schema:
-        $ref: '#/components/schemas/ImageSize'
-
   schemas:
-
-    ImageSize:
-      type: string
-      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     ########################
     # Entities
@@ -622,16 +610,24 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductImage:
+    Image:
       type: object
       properties:
         id:
           type: integer
           format: int64
-          description: "Image identifier"
+          description: 'Image identifier'
         active:
           type: boolean
           description: "Image is active"
+        small:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        medium:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        large:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        original:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     ProductCreationOrUpdateParameters:
       type: object
@@ -706,7 +702,7 @@ components:
           type: boolean
           nullable: true
 
-    ProductImageCreationParameters:
+    ImageCreationParameters:
       type: object
       properties:
         images:
