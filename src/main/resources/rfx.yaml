@@ -29,10 +29,22 @@ paths:
       summary: "Create request for offisante"
       description: |
         # Preconditions :
+          - User CIP is filled
           - User finess is filled
           - User management software is filled
           - User location type is filled
           - User pharmacy group is filled
+        # RFO will be sent to Offisante with following informations :
+          - User name
+          - User Company name
+          - User email
+          - User address
+          - User phone number
+          - User finess
+          - User management software
+          - User siret
+          - User location type
+          - User group
       operationId: "createRfo"
       security:
         - bearerAuth: []

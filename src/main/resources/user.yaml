@@ -1484,10 +1484,10 @@ components:
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
-        cipPharma:
-          type: string
         thirdParty:
           $ref: '#/components/schemas/UserCreationThirdPartyParameters'
+        company:
+          $ref: '#/components/schemas/UserCompany'
       required:
         - firstname
         - lastname
@@ -1513,23 +1513,16 @@ components:
         phone:
           type: string
           description: Pharmacy phone number
-        cipPharma:
-          type: string
-          description: Pharma CIP
-        intercommunityVat:
-          type: string
-          description: Pharmacy VAT number
-        siret:
-          type: string
-          description: Pharmacy Siret
         accountantEmail:
           type: string
-          description: Email of pharmacy accountant
+          description: Email of accountant
         additionalEmails:
           type: array
           items:
             type: string
             description: other emails
+        company:
+          $ref: '#/components/schemas/UserCompany'
 
     UserCreationThirdPartyParameters:
       type: object
@@ -1592,8 +1585,6 @@ components:
         nickname:
           type: string
           description: User nickname
-        pharmacyName:
-          type: string
         soletrader:
           type: boolean
         firstname:
@@ -1614,28 +1605,10 @@ components:
           type: string
         fax:
           type: string
-        pharmacyAddress:
-          $ref: "#/components/schemas/Address"
-        numberEmployees:
-          type: string
-        location:
-          type: string
-        finess:
-          type: string
-        managementSoftware:
-          type: string
-        pharmacyGroup:
-          type: string
         pollQuestion:
-          type: string
-        cipPharma:
           type: string
         shippingAddress:
           $ref: "#/components/schemas/Address"
-        intercommunityVat:
-          type: string
-        siret:
-          type: string
         bankAccount:
           $ref: '#/components/schemas/UserBankAccountLink'
         lastLogin:
@@ -1654,11 +1627,13 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserThirdPartyLink'
+        company:
+          $ref: '#/components/schemas/UserCompany'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
           type: string
-          description: Email of pharmacy accountant
+          description: Email of accountant
         alerts:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         additionalEmails:
@@ -1715,6 +1690,33 @@ components:
         youtube:
           type: string
           description: youtube link
+
+    UserCompany:
+      type: object
+      description: >
+        Infos about the user pharmacy
+      properties:
+        name:
+          type: string
+        siret:
+          type: string
+        cip:
+          type: string
+        address:
+          $ref: "#/components/schemas/Address"
+        numberEmployees:
+          type: string
+        location:
+          type: string
+        finess:
+          type: string
+        managementSoftware:
+          type: string
+        intercommunityVat:
+          type: string
+          description: Pharmacy VAT number
+        group:
+          type: string
 
     UserDelegatedServices:
       type: object
