@@ -158,6 +158,7 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory not found"
+
     patch:
       tags:
         - "ManageLaboratoryStore"
@@ -168,6 +169,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       requestBody:
@@ -236,6 +238,13 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - $ref: '#/components/parameters/ImageTagParameter'
@@ -250,8 +259,12 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory not found"
-        4XX:
+        405:
           description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
     put:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -263,11 +276,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -309,11 +317,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -324,6 +327,10 @@ paths:
           description: "Image deleted"
         400:
           description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
