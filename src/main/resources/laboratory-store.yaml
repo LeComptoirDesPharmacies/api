@@ -475,21 +475,11 @@ components:
     Image:
       type: object
       properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Image Id'
         active:
           type: boolean
           description: "Image is active"
-        small:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        medium:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        large:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        original:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
 
     OwnerLink:
       allOf:

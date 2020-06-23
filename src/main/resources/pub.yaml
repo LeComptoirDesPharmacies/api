@@ -258,7 +258,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /pubs/{pubId}/image:
+  /pubs/{pubId}/images:
     get:
       tags:
         - "SearchPubImage"
@@ -554,7 +554,7 @@ components:
           type: boolean
           description: Is pub active ?
         image:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          $ref: '#/components/schemas/Image'
         target:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         clickCount:
@@ -610,14 +610,8 @@ components:
         active:
           type: boolean
           description: "Image is active"
-        small:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        medium:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        large:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        original:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
 
   securitySchemes:
     bearerAuth:
