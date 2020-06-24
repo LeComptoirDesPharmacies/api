@@ -1717,6 +1717,8 @@ components:
           description: Pharmacy VAT number
         group:
           type: string
+        offisanteStatus:
+          $ref: '#/components/schemas/OffisanteStatus'
 
     UserDelegatedServices:
       type: object
@@ -1748,17 +1750,29 @@ components:
       type: string
       description: "Role associated to the user"
       enum:
-      - SUBSCRIPTION_IN_PROGRESS
-      - WAITING
-      - TEST
-      - SELLER_BUYER
-      - UNPAID
-      - LITIGATION
-      - ARCHIVED
-      - HOLLIDAYS
-      - BLOCKED
-      - ADMINISTRATOR
-      - LABORATORY
+        - SUBSCRIPTION_IN_PROGRESS
+        - WAITING
+        - TEST
+        - SELLER_BUYER
+        - UNPAID
+        - LITIGATION
+        - ARCHIVED
+        - HOLLIDAYS
+        - BLOCKED
+        - ADMINISTRATOR
+        - LABORATORY
+
+    OffisanteStatus:
+      type: string
+      description: |
+        Status of company in our system against Offisante system.
+        SET : Offisante know this resource and
+        NOT_SET : Offisante do not know this resource
+        IN_PROGRESS : Offisante is going to know this resource in the future
+      enum:
+        - SET
+        - NOT_SET
+        - IN_PROGRESS
 
     UserBankAccountCreationParameters:
       type: object
