@@ -34,6 +34,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
       parameters:
         - in: query
           required: true

@@ -35,6 +35,10 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: "query"
         name: "q"
