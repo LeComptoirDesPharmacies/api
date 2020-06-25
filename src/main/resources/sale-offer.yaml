@@ -166,7 +166,7 @@ paths:
         Create a new sale offer. WARNING : There is some special restrictions according the user that create sale offer
         # All :
           - Owner should have a valid mangopay mandate
-          - Unit price should be lower than product unit price
+          - Unit price should be lower than product unitPrice
         # Pharmacy :
           - Can only create UNITARY sale offer
           - Sale offer should have at least one item in quantity
