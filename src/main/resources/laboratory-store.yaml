@@ -158,7 +158,6 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory not found"
-
     patch:
       tags:
         - "ManageLaboratoryStore"

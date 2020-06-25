@@ -576,15 +576,15 @@ components:
         photo_1:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
+            - $ref: "common.yaml#/components/schemas/ImageVersions"
         photo_2:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
+            - $ref: "common.yaml#/components/schemas/ImageVersions"
         photo_3:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
+            - $ref: "common.yaml#/components/schemas/ImageVersions"
 
     ProductLink:
       allOf:
