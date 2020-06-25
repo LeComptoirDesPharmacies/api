@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
+  description: "This is the REST API of LCDP Laboratory Stores"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -190,48 +190,12 @@ paths:
         404:
           description: "Laboratory page not found"
 
-  /laboratory-stores/{laboratoryStoreId}/isFavorite:
-    put:
-      tags:
-        - "ManageLaboratoryStore"
-      summary: "Set laboratory is favorite or not"
-      operationId: "setLaboratoryIsFavorite"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-      requestBody:
-        description: "New value for isFavorite"
-        required: true
-        content:
-          application/json:
-            schema:
-              type: boolean
-      responses:
-        204:
-          description: "Operation successfull"
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory not found"
-
   /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
     get:
       tags:
         - "SearchLaboratoryStoreImage"
-      summary: "Get laboratory store image"
-      operationId: "getLaboratoryStoreImage"
+      summary: "Return laboratory store images"
+      operationId: "getLaboratoryStoreImages"
       security:
         - bearerAuth: []
       x-restrict:
@@ -248,20 +212,13 @@ paths:
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
         - $ref: '#/components/parameters/ImageTagParameter'
-        - $ref: '#/components/parameters/ImageSizeParameter'
       responses:
         200:
           description: "successful operation"
-          headers:
-            Content-Disposition:
-              schema:
-                type: string
-                example: "attachment; filename=myFile.jpg"
           content:
-            image/jpeg:
+            application/json:
               schema:
-                type: string
-                format: binary
+                $ref: "#/components/schemas/Image"
         403:
           description: "Access denied"
         404:
@@ -301,7 +258,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Image"
         400:
-          description: "Bad Request"
+          description: |
+            Bad request failed with potential values :
+             - CODE005
+             - CODE006
           content:
             application/json:
               schema:
@@ -340,18 +300,9 @@ paths:
         404:
           description: "Laboratory or image tag not found"
 
-
 components:
 
   parameters:
-
-    ImageSizeParameter:
-      in: query
-      name: size
-      required: true
-      description: The desired image size type
-      schema:
-        $ref: '#/components/schemas/ImageSize'
 
     LaboratoryStoreIdParameter:
       in: path
@@ -366,6 +317,7 @@ components:
       in: path
       name: imageTag
       required: true
+      description: Image tag
       schema:
         type: string
         enum: ['LOGO', 'COVER']
@@ -375,10 +327,6 @@ components:
     ########################
     # Entities
     ########################
-
-    ImageSize:
-      type: string
-      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     LaboratoryType:
       type: string
@@ -391,10 +339,6 @@ components:
     LaboratoryStoreCreationParameters:
       required:
         - name
-        - tradeName
-        - functionalCategory
-        - productCategory
-        - salesCommissionRate
         - active
       allOf:
         - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
@@ -421,7 +365,7 @@ components:
           $ref: '#/components/schemas/DisplayType'
         canContact:
           type: boolean
-          description: "Contact button is active ?"
+          description: "Can be contacted ?"
         contactUsText:
           type: string
           description: "Text on contact button"
@@ -431,7 +375,6 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-
 
     PaginatedLaboratoryStores:
       allOf:
@@ -464,15 +407,10 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-        favored:
-          type: boolean
-          description: "Is the favorite laboratory of the connected client"
-        imageLogoURL:
-          type: string
-          description: "Laboratory logo"
-        imageCoverURL:
-          type: string
-          description: "Laboratory page cover image"
+        logo:
+          $ref: '#/components/schemas/Image'
+        cover:
+          $ref: '#/components/schemas/Image'
         displayType:
             $ref: '#/components/schemas/DisplayType'
         canContact:
@@ -491,25 +429,21 @@ components:
     ImageCreationParameters:
       type: object
       properties:
-        productImage:
+        image:
           description: File to upload related to image type
           type: string
           format: binary
       required:
-        - productImage
+        - image
 
     Image:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: "Image identifier"
-            active:
-              type: boolean
-              description: "Image is active"
+      type: object
+      properties:
+        active:
+          type: boolean
+          description: "Image is active"
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
 
     OwnerLink:
       allOf:
@@ -523,8 +457,6 @@ components:
             nickname:
               type: string
               description: "User nickname"
-
-
 
   securitySchemes:
     bearerAuth:

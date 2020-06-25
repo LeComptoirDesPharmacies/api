@@ -73,7 +73,7 @@ paths:
         200:
           description: successful operation
           content:
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary

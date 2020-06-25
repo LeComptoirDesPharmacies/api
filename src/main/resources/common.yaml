@@ -106,6 +106,18 @@ components:
       required:
         - href
 
+    ImageVersions:
+      type: object
+      properties:
+        small:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        medium:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        large:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        original:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+
     PaginatedObject:
       description: An object which is not complete (only a specific page is available)
       type: object
