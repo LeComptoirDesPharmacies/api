@@ -71,7 +71,7 @@ paths:
           - TEST
           - HOLLIDAYS
           - UNPAID
-          - LITIGATION'
+          - LITIGATION
       parameters:
         - in: query
           name: "q"
