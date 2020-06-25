@@ -534,6 +534,9 @@ components:
         unitPrice:
           type: number
           nullable: true
+        manufacturerPrice:
+          type: number
+          nullable: true
         type:
           nullable: true
           allOf:
