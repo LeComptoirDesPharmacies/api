@@ -39,6 +39,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
       parameters:
         - in: path
           required: true
@@ -87,6 +88,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
       parameters:
         - in: path
           required: true

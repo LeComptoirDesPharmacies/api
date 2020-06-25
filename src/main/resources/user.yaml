@@ -1144,6 +1144,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       responses:
         200:
           description: "successful operation"
@@ -1178,6 +1179,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -1214,6 +1216,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       responses:
         200:
           description: "successful operation"
@@ -1249,6 +1252,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       requestBody:
         description: 'List of alert to update'
         content:
