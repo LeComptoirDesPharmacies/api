@@ -340,15 +340,6 @@ components:
         type: integer
         format: int64
 
-    ImageTagParameter:
-      in: path
-      name: imageTag
-      required: true
-      description: Image tag
-      schema:
-        type: string
-        enum: ['LOGO', 'COVER']
-
   schemas:
 
     ########################
