@@ -192,7 +192,7 @@ paths:
       tags:
         - "ManageLaboratoryStoreImage"
       summary: "Upload an cover image"
-      operationId: "createOrUpdateLaboratoryStoreImageCover"
+      operationId: "createOrUpdateLaboratoryStoreCover"
       security:
         - bearerAuth: []
       x-restrict:
@@ -232,7 +232,7 @@ paths:
       tags:
         - "ManageLaboratoryStoreImage"
       summary: "Delete an cover image"
-      operationId: "deleteLaboratoryStoreImageCover"
+      operationId: "deleteLaboratoryStoreCover"
       security:
         - bearerAuth: []
       x-restrict:
@@ -262,7 +262,7 @@ paths:
       tags:
         - "ManageLaboratoryStoreImage"
       summary: "Upload an logo image"
-      operationId: "createOrUpdateLaboratoryStoreImageLogo"
+      operationId: "createOrUpdateLaboratoryStoreLogo"
       security:
         - bearerAuth: []
       x-restrict:
@@ -302,7 +302,7 @@ paths:
       tags:
         - "ManageLaboratoryStoreImage"
       summary: "Delete an logo image"
-      operationId: "deleteLaboratoryStoreImageLogo"
+      operationId: "deleteLaboratoryStoreLogo"
       security:
         - bearerAuth: []
       x-restrict:

@@ -256,7 +256,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /pubs/{pubId}/images:
+  /pubs/{pubId}/image:
     put:
       tags:
         - "ManagePubImage"
