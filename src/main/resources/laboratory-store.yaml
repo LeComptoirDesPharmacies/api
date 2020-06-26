@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
+  description: "This is the REST API of LCDP Laboratory Stores"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -18,8 +18,6 @@ tags:
   description: "Get availables laboratory stores"
 - name: "ManageLaboratoryStore"
   description: "Manage laboratory stores"
-- name: "SearchLaboratoryStoreImage"
-  description: "Get laboratory store images"
 - name: "ManageLaboratoryStoreImage"
   description: "Upload or Delete image"
 
@@ -158,7 +156,6 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory not found"
-
     patch:
       tags:
         - "ManageLaboratoryStore"
@@ -190,93 +187,12 @@ paths:
         404:
           description: "Laboratory page not found"
 
-  /laboratory-stores/{laboratoryStoreId}/isFavorite:
-    put:
-      tags:
-        - "ManageLaboratoryStore"
-      summary: "Set laboratory is favorite or not"
-      operationId: "setLaboratoryIsFavorite"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-      requestBody:
-        description: "New value for isFavorite"
-        required: true
-        content:
-          application/json:
-            schema:
-              type: boolean
-      responses:
-        204:
-          description: "Operation successfull"
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory not found"
-
-  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
-    get:
-      tags:
-        - "SearchLaboratoryStoreImage"
-      summary: "Get laboratory store image"
-      operationId: "getLaboratoryStoreImage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
-        - $ref: '#/components/parameters/ImageSizeParameter'
-      responses:
-        200:
-          description: "successful operation"
-          headers:
-            Content-Disposition:
-              schema:
-                type: string
-                example: "attachment; filename=myFile.jpg"
-          content:
-            image/jpeg:
-              schema:
-                type: string
-                format: binary
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory not found"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+  /laboratory-stores/{laboratoryStoreId}/cover:
     put:
       tags:
         - "ManageLaboratoryStoreImage"
-      summary: "Upload an image"
-      operationId: "createOrUpdateLaboratoryStoreImage"
+      summary: "Upload an cover image"
+      operationId: "createOrUpdateLaboratoryStoreCover"
       security:
         - bearerAuth: []
       x-restrict:
@@ -287,7 +203,6 @@ paths:
           - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
       requestBody:
         content:
           multipart/form-data:
@@ -301,7 +216,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Image"
         400:
-          description: "Bad Request"
+          description: |
+            Bad request failed with potential values :
+             - CODE005
+             - CODE006
           content:
             application/json:
               schema:
@@ -313,8 +231,8 @@ paths:
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
-      summary: "Delete an image"
-      operationId: "deleteLaboratoryStoreImage"
+      summary: "Delete an cover image"
+      operationId: "deleteLaboratoryStoreCover"
       security:
         - bearerAuth: []
       x-restrict:
@@ -325,7 +243,6 @@ paths:
           - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
       responses:
         204:
           description: "Image deleted"
@@ -340,18 +257,79 @@ paths:
         404:
           description: "Laboratory or image tag not found"
 
+  /laboratory-stores/{laboratoryStoreId}/logo:
+    put:
+      tags:
+        - "ManageLaboratoryStoreImage"
+      summary: "Upload an logo image"
+      operationId: "createOrUpdateLaboratoryStoreLogo"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ImageCreationParameters"
+      responses:
+        200:
+          description: "Image created or updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Image"
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE005
+             - CODE006
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
+    delete:
+      tags:
+        - "ManageLaboratoryStoreImage"
+      summary: "Delete an logo image"
+      operationId: "deleteLaboratoryStoreLogo"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      responses:
+        204:
+          description: "Image deleted"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
 
 components:
 
   parameters:
-
-    ImageSizeParameter:
-      in: query
-      name: size
-      required: true
-      description: The desired image size type
-      schema:
-        $ref: '#/components/schemas/ImageSize'
 
     LaboratoryStoreIdParameter:
       in: path
@@ -362,23 +340,11 @@ components:
         type: integer
         format: int64
 
-    ImageTagParameter:
-      in: path
-      name: imageTag
-      required: true
-      schema:
-        type: string
-        enum: ['LOGO', 'COVER']
-
   schemas:
 
     ########################
     # Entities
     ########################
-
-    ImageSize:
-      type: string
-      enum: ['THUMBNAIL', 'MEDIUM', 'LARGE', 'ORIGINAL']
 
     LaboratoryType:
       type: string
@@ -391,10 +357,6 @@ components:
     LaboratoryStoreCreationParameters:
       required:
         - name
-        - tradeName
-        - functionalCategory
-        - productCategory
-        - salesCommissionRate
         - active
       allOf:
         - $ref: '#/components/schemas/LaboratoryStoreUpdateParameters'
@@ -421,7 +383,7 @@ components:
           $ref: '#/components/schemas/DisplayType'
         canContact:
           type: boolean
-          description: "Contact button is active ?"
+          description: "Can be contacted ?"
         contactUsText:
           type: string
           description: "Text on contact button"
@@ -431,7 +393,6 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-
 
     PaginatedLaboratoryStores:
       allOf:
@@ -464,15 +425,10 @@ components:
         featured:
           type: boolean
           description: "If true, will be displayed first"
-        favored:
-          type: boolean
-          description: "Is the favorite laboratory of the connected client"
-        imageLogoURL:
-          type: string
-          description: "Laboratory logo"
-        imageCoverURL:
-          type: string
-          description: "Laboratory page cover image"
+        logo:
+          $ref: '#/components/schemas/Image'
+        cover:
+          $ref: '#/components/schemas/Image'
         displayType:
             $ref: '#/components/schemas/DisplayType'
         canContact:
@@ -491,25 +447,21 @@ components:
     ImageCreationParameters:
       type: object
       properties:
-        productImage:
+        image:
           description: File to upload related to image type
           type: string
           format: binary
       required:
-        - productImage
+        - image
 
     Image:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: "Image identifier"
-            active:
-              type: boolean
-              description: "Image is active"
+      type: object
+      properties:
+        active:
+          type: boolean
+          description: "Image is active"
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
 
     OwnerLink:
       allOf:
@@ -523,8 +475,6 @@ components:
             nickname:
               type: string
               description: "User nickname"
-
-
 
   securitySchemes:
     bearerAuth:
