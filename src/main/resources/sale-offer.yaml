@@ -663,17 +663,17 @@ components:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        photo_1:
+        first:
           type: integer
           format: int64
           nullable: true
           description: "Image id to display as sale offer first photo"
-        photo_2:
+        second:
           type: integer
           format: int64
           nullable: true
           description: "Image id to display as sale offer secondary photo"
-        photo_3:
+        third:
           type: integer
           format: int64
           nullable: true
