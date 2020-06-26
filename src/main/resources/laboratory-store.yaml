@@ -18,8 +18,6 @@ tags:
   description: "Get availables laboratory stores"
 - name: "ManageLaboratoryStore"
   description: "Manage laboratory stores"
-- name: "SearchLaboratoryStoreImage"
-  description: "Get laboratory store images"
 - name: "ManageLaboratoryStoreImage"
   description: "Upload or Delete image"
 
@@ -189,50 +187,12 @@ paths:
         404:
           description: "Laboratory page not found"
 
-  /laboratory-stores/{laboratoryStoreId}/images/{imageTag}:
-    get:
-      tags:
-        - "SearchLaboratoryStoreImage"
-      summary: "Return laboratory store images"
-      operationId: "getLaboratoryStoreImages"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - LABORATORY_READ
-      parameters:
-        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Image"
-        403:
-          description: "Access denied"
-        404:
-          description: "Laboratory not found"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+  /laboratory-stores/{laboratoryStoreId}/cover:
     put:
       tags:
         - "ManageLaboratoryStoreImage"
-      summary: "Upload an image"
-      operationId: "createOrUpdateLaboratoryStoreImage"
+      summary: "Upload an cover image"
+      operationId: "createOrUpdateLaboratoryStoreImageCover"
       security:
         - bearerAuth: []
       x-restrict:
@@ -243,7 +203,6 @@ paths:
           - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
       requestBody:
         content:
           multipart/form-data:
@@ -272,8 +231,8 @@ paths:
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
-      summary: "Delete an image"
-      operationId: "deleteLaboratoryStoreImage"
+      summary: "Delete an cover image"
+      operationId: "deleteLaboratoryStoreImageCover"
       security:
         - bearerAuth: []
       x-restrict:
@@ -284,7 +243,76 @@ paths:
           - LABORATORY_READ
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
-        - $ref: '#/components/parameters/ImageTagParameter'
+      responses:
+        204:
+          description: "Image deleted"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
+
+  /laboratory-stores/{laboratoryStoreId}/logo:
+    put:
+      tags:
+        - "ManageLaboratoryStoreImage"
+      summary: "Upload an logo image"
+      operationId: "createOrUpdateLaboratoryStoreImageLogo"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ImageCreationParameters"
+      responses:
+        200:
+          description: "Image created or updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Image"
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE005
+             - CODE006
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Laboratory or image tag not found"
+    delete:
+      tags:
+        - "ManageLaboratoryStoreImage"
+      summary: "Delete an logo image"
+      operationId: "deleteLaboratoryStoreImageLogo"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       responses:
         204:
           description: "Image deleted"

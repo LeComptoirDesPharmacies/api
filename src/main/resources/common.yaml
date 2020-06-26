@@ -110,13 +110,21 @@ components:
       type: object
       properties:
         small:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          description: URI to S3 file (200 x 200)
+          type: string
+          format: uri
         medium:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          description: URI to S3 file (400 x 400)
+          type: string
+          format: uri
         large:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          description: URI to S3 file (600 x 600)
+          type: string
+          format: uri
         original:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          description: URI to S3 file (Original size)
+          type: string
+          format: uri
 
     PaginatedObject:
       description: An object which is not complete (only a specific page is available)
