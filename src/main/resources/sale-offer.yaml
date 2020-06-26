@@ -688,6 +688,14 @@ components:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
+        description:
+          type: string
+          nullable: true
+          description: "Free text to describe this ad"
 
   securitySchemes:
     bearerAuth:
