@@ -49,6 +49,15 @@ paths:
           schema:
             type: string
         - in: "query"
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
           name: "cat[eq]"
           description: "Laboratory category equal"
           schema:
