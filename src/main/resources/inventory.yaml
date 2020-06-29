@@ -699,10 +699,16 @@ components:
           description: "Details about overstock (in French)"
         currentStock:
           type: integer
+          description: "Current stock in pharmacy"
         currentOverstock:
           type: integer
+          description: "Stock the user should put in destockage"
+        storageCost:
+          type: number
+          description: "Cost of the overstock ( overstock quantity * product price )"
         blacklisted:
           type: boolean
+          description: "If product is in the black listed product"
 
     MisalignedProduct:
       type: object
