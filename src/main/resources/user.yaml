@@ -1694,6 +1694,9 @@ components:
         deliveryDelay:
           type: integer
           description: Delivery delay in days
+        paymentDelay:
+          type: integer
+          description: Payment delay in days
 
     UserSocialNetwork:
       type: object
