@@ -350,13 +350,14 @@ components:
         enum:
           - COMMISSION_BUYER
           - COMMISSION_SELLER
+          - COMMISSION_CREDIT_NOTE_BUYER
+          - COMMISSION_CREDIT_NOTE_SELLER
           - SUBSCRIPTION
           - SERVICE
-          - CREDIT_NOTE_DESTOCK_BUYER
-          - CREDIT_NOTE_DESTOCK_SELLER
-          - CREDIT_NOTE_BUYER
-          - CREDIT_NOTE_SELLER
-          - DESTOCK
+          - ORDER_BUYER
+          - ORDER_SELLER
+          - ORDER_CREDIT_NOTE_BUYER
+          - ORDER_CREDIT_NOTE_SELLER
 
   schemas:
     ########################
