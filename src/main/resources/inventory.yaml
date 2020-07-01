@@ -373,7 +373,7 @@ paths:
           schema:
             default: "PRODUCT_NAME:ASC"
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
         - in: query
           name: "p"
           schema:
@@ -699,10 +699,19 @@ components:
           description: "Details about overstock (in French)"
         currentStock:
           type: integer
+          description: "Current stock in pharmacy"
         currentOverstock:
           type: integer
+          description: "Stock the user should put in destockage"
+        storageCost:
+          type: number
+          description: "Cost of the overstock ( overstock quantity * product price )"
         blacklisted:
           type: boolean
+          description: "If product is in the black listed product"
+        forecast:
+          type: integer
+          description: "The forecast is the number of days client will take to get rid of all his product stock"
 
     MisalignedProduct:
       type: object
