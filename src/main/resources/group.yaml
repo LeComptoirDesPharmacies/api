@@ -29,7 +29,7 @@ paths:
         - "Group"
       summary: "Find groups based on type and other parameters"
       description: ""
-      operationId: "searchGroups"
+      operationId: "getGroups"
       security:
         - bearerAuth: []
       x-restrict:
@@ -245,7 +245,7 @@ paths:
         - "GroupRule"
       summary: "Search in  group rules"
       description: ""
-      operationId: "searchRules"
+      operationId: "getGroupRules"
       security:
         - bearerAuth: []
       x-restrict:
@@ -258,6 +258,20 @@ paths:
           description: "Rule name, Product name or product barcode"
           schema:
             type: string
+        - in: query
+          name: ruleType[eq]
+          description: "Rule type is equal"
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/RuleType'
+        - in: query
+          name: ruleType[neq]
+          description: "Rule type is not equal"
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/RuleType'
         - in: "query"
           name: "orderBy"
           description: "Sort by"
@@ -291,7 +305,7 @@ paths:
         - "GroupRule"
       summary: "Create new rule"
       description: ""
-      operationId: "addGroupRule"
+      operationId: "createGroupRule"
       security:
         - bearerAuth: []
       x-restrict:
@@ -436,8 +450,8 @@ components:
           type: integer
           format: int64
           description: Group Id
-        laboratoryOwner:
-          $ref: '#/components/schemas/LaboratoryLink'
+        owner:
+          $ref: '#/components/schemas/UserLink'
         name:
           type: string
           description: Group name
@@ -468,7 +482,7 @@ components:
         name:
           type: string
           description: Group name
-        laboratoryId:
+        ownerId:
           type: integer
           format: int64
 
@@ -483,6 +497,33 @@ components:
                 $ref: "#/components/schemas/Rule"
           required:
             - records
+
+    AnyRuleType:
+      oneOf:
+        - $ref: '#/components/schemas/ProductRuleType'
+        - $ref: '#/components/schemas/SellerCommissionRuleType'
+        - $ref: '#/components/schemas/BuyerCommissionRuleType'
+      discriminator:
+        propertyName: ruleType
+        mapping:
+          PRODUCT: "#/components/schemas/ProductRuleType"
+          SELLER_COMMISSION: "#/components/schemas/SellerCommissionRuleType"
+          BUYER_COMMISSION: "#/components/schemas/BuyerCommissionRuleType"
+
+    ProductRuleType:
+      allOf:
+        - $ref: "#/components/schemas/RuleType"
+        - type: "object"
+
+    SellerCommissionRuleType:
+      allOf:
+        - $ref: "#/components/schemas/RuleType"
+        - type: "object"
+
+    BuyerCommissionRuleType:
+      allOf:
+        - $ref: "#/components/schemas/RuleType"
+        - type: "object"
 
     Rule:
       type: object
@@ -501,17 +542,25 @@ components:
           description: Commission rate for this rule
         product:
           $ref: 'sale-offer.yaml#/components/schemas/ProductLink'
-        type:
-          $ref: '#/components/schemas/RuleType'
+        ruleType:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyRuleType"
         createdAt:
           type: string
           format: date-time
           description: Creation date of this rule
 
     RuleType:
-      type: string
-      enum: ["PRODUCT", "SELLER_COMMISSION", "BUYER_COMMISSION"]
-      description: "Rule type enum"
+      type: object
+      required:
+        - ruleType
+      properties:
+        ruleType:
+          type: string
+          description: "Rule type enum"
+          enum: ["PRODUCT", "SELLER_COMMISSION", "BUYER_COMMISSION"]
+          pattern: "^(PRODUCT|SELLER_COMMISSION|BUYER_COMMISSION)$"
 
     RuleCreationParameters:
       type: object
@@ -522,8 +571,10 @@ components:
         value:
           type: number
           description: Commission value
-        type:
-          $ref: '#/components/schemas/RuleType'
+        ruleType:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyRuleType"
         productId:
           type: integer
           format: int64
@@ -541,15 +592,17 @@ components:
         value:
           type: number
           description: Commission value
-        type:
-          $ref: '#/components/schemas/RuleType'
+        ruleType:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AnyRuleType"
         productId:
           type: integer
           format: int64
 
     MemberLink:
       allOf:
-        - $ref: 'pub.yaml#/components/schemas/UserLink'
+        - $ref: '#/components/schemas/UserLink'
 
     GroupLink:
       allOf:
@@ -564,7 +617,7 @@ components:
               type: string
               description: "Name of the group"
 
-    LaboratoryLink:
+    UserLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object

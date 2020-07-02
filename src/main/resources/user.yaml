@@ -87,7 +87,7 @@ paths:
           type: integer
           format: int32
       - in: "query"
-        name: "g[eq]"
+        name: "g[co]"
         description: "Group where user is member"
         schema:
           type: integer
