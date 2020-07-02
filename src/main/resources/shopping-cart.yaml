@@ -503,7 +503,8 @@ components:
               description: "Total shipping fees price of the sub cart excluding taxes"
             freeCarriageThreshold:
               type: number
-              description: "Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees"
+              nullable: true
+              description: "Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees. If no fee carriage threshold, value is null."
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
