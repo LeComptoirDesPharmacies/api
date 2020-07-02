@@ -1702,25 +1702,36 @@ components:
       properties:
         name:
           type: string
+          nullable: true
         siret:
           type: string
+          nullable: true
         cip:
           type: string
+          nullable: true
         address:
-          $ref: "#/components/schemas/Address"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Address"
         numberEmployees:
           type: string
+          nullable: true
         location:
           type: string
+          nullable: true
         finess:
           type: string
+          nullable: true
         managementSoftware:
           type: string
+          nullable: true
         intercommunityVat:
           type: string
+          nullable: true
           description: Pharmacy VAT number
         group:
           type: string
+          nullable: true
         offisanteStatus:
           $ref: '#/components/schemas/OffisanteStatus'
 
@@ -1827,10 +1838,14 @@ components:
     UserThirdPartyUpdateParameters:
       type: object
       properties:
-        thirdPartyId:
+        id:
           type: string
           description: Id of the third party to link to a user
           nullable: true
+        inheritRestrictions:
+          type: boolean
+          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
+          default: true
 
     UserDocument:
      description: "Document of a given user"
