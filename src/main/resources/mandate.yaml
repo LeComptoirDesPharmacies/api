@@ -29,6 +29,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -59,6 +60,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
@@ -98,6 +100,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -129,6 +132,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID

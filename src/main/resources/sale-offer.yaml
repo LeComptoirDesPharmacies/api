@@ -124,7 +124,8 @@ paths:
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -165,9 +166,10 @@ paths:
         Create a new sale offer. WARNING : There is some special restrictions according the user that create sale offer
         # All :
           - Owner should have a valid mangopay mandate
-          - Unit price should be lower than product unit price
+          - Unit price should be lower than product unitPrice
         # Pharmacy :
           - Can only create UNITARY sale offer
+          - Sale offer should have at least one item in quantity
           - Can not set images on sale offers
           - Can not create sale offers without stock
           - Can create sale offer onlfy for legal allowed products
@@ -316,7 +318,8 @@ paths:
       - "manageSaleOffer"
       summary: "Create new version of a sale offer"
       description: |
-        New sale offer version have the same restrictions as sale offer from scratch.
+        Version can not be created on 'ARCHIVED' sale offer;
+        In addition, sale offer version creation have the same restrictions as sale offer from scratch.
         Please consult documentation of 'createSaleOffer' operation id
       operationId: "createSaleOfferVersion"
       security:
@@ -353,30 +356,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SaleOffer"
-        204:
-          description: "No modification from the current version"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SaleOffer"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         401:
           description: "Unauthorized"
         403:
           description: "Access denied"
         404:
           description: "Sale Offer not found"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE009
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        412:
-          description: "Precondition failed if creating a version on a non modifiable Ad"
+        417:
+          description: "No modification from the current version"
         503:
           description: "Service unavailable"
 
@@ -410,9 +407,6 @@ components:
           $ref: "#/components/schemas/ProductLink"
         stock:
           $ref: "#/components/schemas/Stock"
-        canBeDuplicated:
-          type: boolean
-          description: "Indicate if this item can be duplicated"
         description:
           type: string
           nullable: true
@@ -436,7 +430,7 @@ components:
           format: date-time
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
-          $ref: "#/components/schemas/TaggedImageLinks"
+          $ref: "#/components/schemas/Images"
         rank:
           type: integer
           nullable: true
@@ -575,22 +569,34 @@ components:
           nullable: true
           description: "Name of this stock batch"
 
-    TaggedImageLinks:
+    Images:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        photo_1:
+        first:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
-        photo_2:
+            - $ref: '#/components/schemas/ProductImageLink'
+        second:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
-        photo_3:
+            - $ref: '#/components/schemas/ProductImageLink'
+        third:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
+            - $ref: '#/components/schemas/ProductImageLink'
+
+    ProductImageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the image"
+            versions:
+              $ref: 'common.yaml#/components/schemas/ImageVersions'
 
     ProductLink:
       allOf:
@@ -623,7 +629,7 @@ components:
     SaleOfferStatus:
       type: string
       enum: ["WAITING_FOR_PRODUCT", "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
-      description: "Is this sale offer enabled or not"
+      description: "Sale offer status"
 
     SaleOfferCreationParameters:
       type: object
@@ -657,17 +663,17 @@ components:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        photo_1:
+        first:
           type: integer
           format: int64
           nullable: true
           description: "Image id to display as sale offer first photo"
-        photo_2:
+        second:
           type: integer
           format: int64
           nullable: true
           description: "Image id to display as sale offer secondary photo"
-        photo_3:
+        third:
           type: integer
           format: int64
           nullable: true
@@ -682,6 +688,14 @@ components:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
+        description:
+          type: string
+          nullable: true
+          description: "Free text to describe this ad"
 
   securitySchemes:
     bearerAuth:

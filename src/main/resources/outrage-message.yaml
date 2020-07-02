@@ -156,7 +156,7 @@ paths:
         description: "Object to use in order to update the outrage message"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/OutrageMessageUpdateParameters"
             example:
@@ -166,7 +166,7 @@ paths:
         200:
           description: "successful operation"
           content:
-            application/merge-patch+json:
+            application/json:
               schema:
                 $ref: '#/components/schemas/OutrageMessage'
         403:
