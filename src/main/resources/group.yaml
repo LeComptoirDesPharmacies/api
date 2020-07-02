@@ -264,14 +264,14 @@ paths:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/RuleType'
+              $ref: '#/components/schemas/AnyRuleType'
         - in: query
           name: ruleType[neq]
           description: "Rule type is not equal"
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/RuleType'
+              $ref: '#/components/schemas/AnyRuleType'
         - in: "query"
           name: "orderBy"
           description: "Sort by"
@@ -318,6 +318,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/RuleCreationParameters'
+            example:
+              name: Rule name
+              value: Rule value
+              productId: 12
+              ruleType: {
+                  ruleType: "PRODUCT"
+              }
       responses:
         200:
           description: "Member added to group"
@@ -355,6 +362,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/RuleUpdateParameters'
+            example:
+              name: Rule name
+              value: Rule value
+              productId: 12
+              ruleType: {
+                ruleType: "PRODUCT"
+              }
       responses:
         200:
           description: "Rule added to group"
@@ -558,8 +572,7 @@ components:
       properties:
         ruleType:
           type: string
-          description: "Rule type enum"
-          enum: ["PRODUCT", "SELLER_COMMISSION", "BUYER_COMMISSION"]
+          description: "Rule types"
           pattern: "^(PRODUCT|SELLER_COMMISSION|BUYER_COMMISSION)$"
 
     RuleCreationParameters:

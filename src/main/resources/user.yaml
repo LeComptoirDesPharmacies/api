@@ -1704,10 +1704,6 @@ components:
         deliveryDelay:
           type: integer
           description: Delivery delay in days
-        groups:
-          type: array
-          items:
-            $ref: '#/components/schemas/GroupLink'
 
     GroupLink:
       allOf:
