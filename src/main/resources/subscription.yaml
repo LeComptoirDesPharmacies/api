@@ -67,6 +67,11 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - in : "query"
+          name: "active[eq]"
+          description: "Plan active or not"
+          schema:
+            type: boolean
         - in: "query"
           name: "orderBy"
           description: Sort by

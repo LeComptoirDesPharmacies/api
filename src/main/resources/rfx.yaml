@@ -30,6 +30,7 @@ paths:
       description: |
         # Preconditions :
           - User Company offisante status is SET (Offisante know this user)
+          - User Company CIP is filled
 
         OR
           - User Company offisante status is NOT_SET (Offisante do not know this user)
