@@ -264,14 +264,14 @@ paths:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/AnyRuleType'
+              type: string
         - in: query
           name: ruleType[neq]
           description: "Rule type is not equal"
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/AnyRuleType'
+              type: string
         - in: "query"
           name: "orderBy"
           description: "Sort by"
@@ -317,21 +317,19 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RuleCreationParameters'
+              $ref: '#/components/schemas/AnyRuleCreationParameters'
             example:
               name: Rule name
               value: Rule value
               productId: 12
-              ruleType: {
-                  ruleType: "PRODUCT"
-              }
+              type: "PRODUCT"
       responses:
         200:
           description: "Member added to group"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Rule'
+                $ref: '#/components/schemas/AnyRule'
         400:
           description: "Bad Request"
         403:
@@ -361,21 +359,19 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RuleUpdateParameters'
+              $ref: '#/components/schemas/AnyRuleUpdateParameters'
             example:
               name: Rule name
               value: Rule value
               productId: 12
-              ruleType: {
-                ruleType: "PRODUCT"
-              }
+              type: "PRODUCT"
       responses:
         200:
           description: "Rule added to group"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Rule'
+                $ref: '#/components/schemas/AnyRule'
         400:
           description: "Bad Request"
         403:
@@ -476,7 +472,7 @@ components:
         rules:
           type: array
           items:
-            $ref: '#/components/schemas/Rule'
+            $ref: '#/components/schemas/AnyRule'
         createdAt:
           type: string
           format: date-time
@@ -508,36 +504,47 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Rule"
+                $ref: "#/components/schemas/AnyRule"
           required:
             - records
 
-    AnyRuleType:
+    AnyRule:
       oneOf:
-        - $ref: '#/components/schemas/ProductRuleType'
-        - $ref: '#/components/schemas/SellerCommissionRuleType'
-        - $ref: '#/components/schemas/BuyerCommissionRuleType'
+        - $ref: '#/components/schemas/ProductRule'
+        - $ref: '#/components/schemas/SellerCommissionRule'
+        - $ref: '#/components/schemas/BuyerCommissionRule'
       discriminator:
-        propertyName: ruleType
+        propertyName: type
         mapping:
-          PRODUCT: "#/components/schemas/ProductRuleType"
-          SELLER_COMMISSION: "#/components/schemas/SellerCommissionRuleType"
-          BUYER_COMMISSION: "#/components/schemas/BuyerCommissionRuleType"
+          PRODUCT: "#/components/schemas/ProductRule"
+          SELLER_COMMISSION: "#/components/schemas/SellerCommissionRule"
+          BUYER_COMMISSION: "#/components/schemas/BuyerCommissionRule"
 
-    ProductRuleType:
+    ProductRule:
       allOf:
-        - $ref: "#/components/schemas/RuleType"
+        - $ref: "#/components/schemas/Rule"
         - type: "object"
+          properties:
+            product:
+              $ref: 'sale-offer.yaml#/components/schemas/ProductLink'
 
-    SellerCommissionRuleType:
+    SellerCommissionRule:
       allOf:
-        - $ref: "#/components/schemas/RuleType"
+        - $ref: "#/components/schemas/Rule"
         - type: "object"
+          properties:
+            commissionRate:
+              type: number
+              description: Commission rate for this rule
 
-    BuyerCommissionRuleType:
+    BuyerCommissionRule:
       allOf:
-        - $ref: "#/components/schemas/RuleType"
+        - $ref: "#/components/schemas/Rule"
         - type: "object"
+          properties:
+            commissionRate:
+              type: number
+              description: Commission rate for this rule
 
     Rule:
       type: object
@@ -551,29 +558,58 @@ components:
           description: Rule name
         group:
           $ref: '#/components/schemas/GroupLink'
-        commissionRate:
-          type: number
-          description: Commission rate for this rule
-        product:
-          $ref: 'sale-offer.yaml#/components/schemas/ProductLink'
-        ruleType:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/AnyRuleType"
+        type:
+          type: string
+          description: "Rule types"
+          pattern: "^(PRODUCT|SELLER_COMMISSION|BUYER_COMMISSION)$"
         createdAt:
           type: string
           format: date-time
           description: Creation date of this rule
-
-    RuleType:
-      type: object
+      discriminator:
+        propertyName: type
       required:
-        - ruleType
-      properties:
-        ruleType:
-          type: string
-          description: "Rule types"
-          pattern: "^(PRODUCT|SELLER_COMMISSION|BUYER_COMMISSION)$"
+        - type
+
+    AnyRuleCreationParameters:
+      oneOf:
+        - $ref: '#/components/schemas/ProductRuleCreationParameters'
+        - $ref: '#/components/schemas/SellerCommissionRuleCreationParameters'
+        - $ref: '#/components/schemas/BuyerCommissionRuleCreationParameters'
+      discriminator:
+        propertyName: type
+        mapping:
+          PRODUCT: "#/components/schemas/ProductRuleCreationParameters"
+          SELLER_COMMISSION: "#/components/schemas/SellerCommissionRuleCreationParameters"
+          BUYER_COMMISSION: "#/components/schemas/BuyerCommissionRuleCreationParameters"
+
+    ProductRuleCreationParameters:
+      allOf:
+        - $ref: "#/components/schemas/RuleCreationParameters"
+        - type: "object"
+          properties:
+            productId:
+              type: integer
+              format: int64
+              description: Product id to associate to the new rule
+
+    SellerCommissionRuleCreationParameters:
+      allOf:
+        - $ref: "#/components/schemas/RuleCreationParameters"
+        - type: "object"
+          properties:
+            commissionRate:
+              type: number
+              description: Commission rate for this rule
+
+    BuyerCommissionRuleCreationParameters:
+      allOf:
+        - $ref: "#/components/schemas/RuleCreationParameters"
+        - type: "object"
+          properties:
+            commissionRate:
+              type: number
+              description: Commission rate for this rule
 
     RuleCreationParameters:
       type: object
@@ -581,20 +617,56 @@ components:
         name:
           type: string
           description: Rule name
-        value:
-          type: number
-          description: Commission value
-        ruleType:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/AnyRuleType"
-        productId:
-          type: integer
-          format: int64
+        type:
+          type: string
+          description: "Rule types"
+          pattern: "^(PRODUCT|SELLER_COMMISSION|BUYER_COMMISSION)$"
+      discriminator:
+        propertyName: type
       required:
         - name
         - value
         - type
+
+    AnyRuleUpdateParameters:
+      oneOf:
+        - $ref: '#/components/schemas/ProductRuleUpdateParameters'
+        - $ref: '#/components/schemas/SellerCommissionRuleUpdateParameters'
+        - $ref: '#/components/schemas/BuyerCommissionRuleUpdateParameters'
+      discriminator:
+        propertyName: type
+        mapping:
+          PRODUCT: "#/components/schemas/ProductRuleUpdateParameters"
+          SELLER_COMMISSION: "#/components/schemas/SellerCommissionRuleUpdateParameters"
+          BUYER_COMMISSION: "#/components/schemas/BuyerCommissionRuleUpdateParameters"
+
+    ProductRuleUpdateParameters:
+      allOf:
+        - $ref: "#/components/schemas/RuleUpdateParameters"
+        - type: "object"
+          properties:
+            productId:
+              type: integer
+              format: int64
+              description: Product id to associate to the new rule
+
+    SellerCommissionRuleUpdateParameters:
+      allOf:
+        - $ref: "#/components/schemas/RuleUpdateParameters"
+        - type: "object"
+          properties:
+            commissionRate:
+              type: number
+              description: Commission rate for this rule
+
+    BuyerCommissionRuleUpdateParameters:
+      allOf:
+        - $ref: "#/components/schemas/RuleUpdateParameters"
+        - type: "object"
+          properties:
+            commissionRate:
+              type: number
+              description: Commission rate for this rule
 
     RuleUpdateParameters:
       type: object
@@ -602,16 +674,14 @@ components:
         name:
           type: string
           description: Rule name
-        value:
-          type: number
-          description: Commission value
-        ruleType:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/AnyRuleType"
-        productId:
-          type: integer
-          format: int64
+        type:
+          type: string
+          description: "Rule types"
+          pattern: "^(PRODUCT|SELLER_COMMISSION|BUYER_COMMISSION)$"
+      discriminator:
+        propertyName: type
+      required:
+        - type
 
     MemberLink:
       allOf:

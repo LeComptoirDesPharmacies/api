@@ -468,7 +468,7 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "q[sw]"
+          name: "q"
           schema:
             type: string
         - in: query
