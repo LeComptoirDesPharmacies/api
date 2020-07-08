@@ -708,10 +708,10 @@ components:
             id:
               type: integer
               format: int64
-              description: "Identifier of the laboratory"
-            name:
+              description: "Id of the user"
+            nickname:
               type: string
-              description: "Name of the laboratory"
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:
