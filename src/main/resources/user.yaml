@@ -89,6 +89,12 @@ paths:
           type: integer
           format: int32
       - in: "query"
+        name: "g[co]"
+        description: "Group where user is member"
+        schema:
+          type: integer
+          format: int64
+      - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
@@ -1678,6 +1684,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         transport:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupLink'
         paymentDelay:
           type: integer
           description: Payment delay in days
@@ -1687,16 +1697,33 @@ components:
       properties:
         freeCarriageThreshold:
           type: number
+          nullable: true
           description: Free carriage threshold
         baseShippingFee:
           type: number
+          nullable: true
           description: base shipping fee
         minimumPrice:
           type: number
+          nullable: true
           description: Minimum price to buy
         deliveryDelay:
           type: integer
+          nullable: true
           description: Delivery delay in days
+
+    GroupLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Group Id
+            name:
+              type: string
+              description: Group name
 
     UserSocialNetwork:
       type: object
