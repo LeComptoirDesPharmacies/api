@@ -34,8 +34,10 @@ tags:
   description: Manage user password
 - name: searchUserAlert
   description: Retrieve users alerts
-- name: manageUserAlerts
+- name: manageUserAlert
   description: Manage users alerts
+- name: searchUserTransport
+  description: Retrieve users transport information
 paths:
   /users:
     get:
@@ -86,6 +88,12 @@ paths:
         schema:
           type: integer
           format: int32
+      - in: "query"
+        name: "g[co]"
+        description: "Group where user is member"
+        schema:
+          type: integer
+          format: int64
       - in: "query"
         name: "orderBy"
         description: Sort by
@@ -506,6 +514,11 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       responses:
         200:
           description: successful operation
@@ -564,6 +577,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -591,6 +610,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -852,7 +877,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -965,7 +990,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -1107,6 +1132,78 @@ paths:
         412:
           description: "Precondition failed"
 
+  /users/me/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getCurrentUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+          - LABORATORY
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
   /users/me/alerts:
     get:
       tags:
@@ -1125,6 +1222,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       responses:
         200:
           description: "successful operation"
@@ -1160,6 +1258,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       requestBody:
         description: 'List of alert to update'
         content:
@@ -1583,6 +1682,48 @@ components:
           $ref: '#/components/schemas/UserDelegatedServices'
         forbiddenSellers:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        transport:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupLink'
+        paymentDelay:
+          type: integer
+          description: Payment delay in days
+
+    Transport:
+      type: object
+      properties:
+        freeCarriageThreshold:
+          type: number
+          nullable: true
+          description: Free carriage threshold
+        baseShippingFee:
+          type: number
+          nullable: true
+          description: base shipping fee
+        minimumPrice:
+          type: number
+          nullable: true
+          description: Minimum price to buy
+        deliveryDelay:
+          type: integer
+          nullable: true
+          description: Delivery delay in days
+
+    GroupLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Group Id
+            name:
+              type: string
+              description: Group name
 
     UserSocialNetwork:
       type: object

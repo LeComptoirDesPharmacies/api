@@ -75,8 +75,14 @@ paths:
           schema:
             type: string
         - in: query
-          name: "invoiceDate[gte]"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          name: "invoiceChargeDate[gte]"
+          description: "Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: "invoiceChargeDate[lte]"
+          description: "Invoices charged before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
             format: date
@@ -84,9 +90,9 @@ paths:
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "DATE:desc"
+            default: "ORDER_CREATED_AT:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+            enum: ["ORDER_REFERENCE:asc", "ORDER_REFERENCE:desc", "ORDER_CREATED_AT:asc", "ORDER_CREATED_AT:desc", "BUYER_DEBIT_INCLUDING_TAXES:asc", "BUYER_DEBIT_INCLUDING_TAXES:desc", "SELLER_CREDIT_INCLUDING_TAXES:asc", "SELLER_CREDIT_INCLUDING_TAXES:desc"]
         - in: query
           name: "p"
           schema:
@@ -203,18 +209,24 @@ paths:
           schema:
             type: string
         - in: query
-          name: "date[gte]"
-          description: "Invoices created after start_date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          name: "chargeDate[gte]"
+          description: "Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
-            format: date
+            format: date-time
+        - in: query
+          name: "chargeDate[lte]"
+          description: "Invoices charged before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date-time
         - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "DATE:desc"
+            default: "CHARGE_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "DATE:asc", "DATE:desc", "AMOUNT:asc", "AMOUNT:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc"]
         - in: query
           name: "p"
           schema:
@@ -319,24 +331,12 @@ paths:
           description: "Success"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
           description: "User not found"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         409:
           description: "Request asked already exist"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
 
 components:
@@ -350,13 +350,14 @@ components:
         enum:
           - COMMISSION_BUYER
           - COMMISSION_SELLER
+          - COMMISSION_CREDIT_NOTE_BUYER
+          - COMMISSION_CREDIT_NOTE_SELLER
           - SUBSCRIPTION
           - SERVICE
-          - CREDIT_NOTE_DESTOCK_BUYER
-          - CREDIT_NOTE_DESTOCK_SELLER
-          - CREDIT_NOTE_BUYER
-          - CREDIT_NOTE_SELLER
-          - DESTOCK
+          - ORDER_BUYER
+          - ORDER_SELLER
+          - ORDER_CREDIT_NOTE_BUYER
+          - ORDER_CREDIT_NOTE_SELLER
 
   schemas:
     ########################
@@ -392,29 +393,28 @@ components:
       properties:
         reference:
           type: string
-        buyer:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          description: "Reference of this order tally. Should be the same than order reference."
+        order:
+          $ref: '#/components/schemas/OrderLink'
         seller:
-          $ref: "common.yaml#/components/schemas/HttpLink"
-        date:
-          type: string
-          format: date
-        paymentDate:
-          type: string
-          format: date
-        amount:
-          type: string
+          $ref: '#/components/schemas/UserLink'
+        buyer:
+          $ref: '#/components/schemas/UserLink'
+        sellerCreditIncludingTaxes:
+          type: number
+          description: "Seller credit including taxes"
+        buyerDebitIncludingTaxes:
+          type: number
+          description: "Buyer credit including taxes"
         invoices:
             type: array
             items:
               $ref: '#/components/schemas/Invoice'
       required:
         - reference
-        - buyer
-        - seller
-        - date
-        - paymentDate
-        - amount
+        - order
+        - sellerCreditIncludingTaxes
+        - buyerDebitIncludingTaxes
         - invoices
 
     Invoice:
@@ -426,21 +426,21 @@ components:
         reference:
           type: string
         owner:
-          $ref: "common.yaml#/components/schemas/HttpLink"
+          $ref: '#/components/schemas/UserLink'
         description:
           type: string
-        date:
+        chargeDate:
           type: string
           format: date
-        amount:
+        totalIncludingTaxes:
           type: number
       required:
         - type
         - reference
         - owner
         - description
-        - date
-        - amount
+        - chargeDate
+        - totalIncludingTaxes
 
     InvoiceSummaryCreationParameters:
       type: object
@@ -461,6 +461,32 @@ components:
         - userId
         - fromDate
         - toDate
+
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
+            createdAt:
+              type: string
+              format: date-time
+              description: "Creation date of this order"
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
+            nickname:
+              type: string
+              description: "User nickname"
 
   securitySchemes:
     bearerAuth:

@@ -124,7 +124,8 @@ paths:
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc"]
+          default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -165,7 +166,7 @@ paths:
         Create a new sale offer. WARNING : There is some special restrictions according the user that create sale offer
         # All :
           - Owner should have a valid mangopay mandate
-          - Unit price should be lower than product unit price
+          - Unit price should be lower than product unitPrice
         # Pharmacy :
           - Can only create UNITARY sale offer
           - Sale offer should have at least one item in quantity
@@ -429,7 +430,7 @@ components:
           format: date-time
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
-          $ref: "#/components/schemas/TaggedImageLinks"
+          $ref: "#/components/schemas/Images"
         rank:
           type: integer
           nullable: true
@@ -568,22 +569,34 @@ components:
           nullable: true
           description: "Name of this stock batch"
 
-    TaggedImageLinks:
+    Images:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        photo_1:
+        first:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
-        photo_2:
+            - $ref: '#/components/schemas/ProductImageLink'
+        second:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
-        photo_3:
+            - $ref: '#/components/schemas/ProductImageLink'
+        third:
           nullable: true
           allOf:
-            - $ref: "common.yaml#/components/schemas/HttpLink"
+            - $ref: '#/components/schemas/ProductImageLink'
+
+    ProductImageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the image"
+            versions:
+              $ref: 'common.yaml#/components/schemas/ImageVersions'
 
     ProductLink:
       allOf:
@@ -650,17 +663,17 @@ components:
       type: object
       description: "Tagged images for a sale offer"
       properties:
-        photo_1:
+        first:
           type: integer
           format: int64
           nullable: true
           description: "Image id to display as sale offer first photo"
-        photo_2:
+        second:
           type: integer
           format: int64
           nullable: true
           description: "Image id to display as sale offer secondary photo"
-        photo_3:
+        third:
           type: integer
           format: int64
           nullable: true
@@ -675,6 +688,14 @@ components:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
+        description:
+          type: string
+          nullable: true
+          description: "Free text to describe this ad"
 
   securitySchemes:
     bearerAuth:

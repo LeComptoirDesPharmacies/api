@@ -49,39 +49,6 @@ paths:
         404:
           description: Third party not found
 
-  /third-parties/{thirdPartyId}/logo:
-    get:
-      tags:
-        - searchThirdParty
-      summary: Search a third party
-      description: Get third party by id
-      operationId: "getThirdPartyLogo"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: "#/components/parameters/ThirdPartyIdParameter"
-      responses:
-        200:
-          description: successful operation
-          content:
-            img/jpeg:
-              schema:
-                type: string
-                format: binary
-        403:
-          description: "Access denied"
-        404:
-          description: Third party not found
-
 components:
   parameters:
     ThirdPartyIdParameter:
@@ -114,7 +81,14 @@ components:
         logo:
           nullable: true
           allOf:
-            - $ref: 'common.yaml#/components/schemas/HttpLink'
+            - $ref: '#/components/schemas/Logo'
+
+    Logo:
+      type: object
+      properties:
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
+
 
   securitySchemes:
     bearerAuth:

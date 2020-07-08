@@ -95,7 +95,7 @@ paths:
         403:
           description: "Access denied"
           content:
-            application/merge-patch+json:
+            application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
