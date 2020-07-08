@@ -419,7 +419,7 @@ paths:
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["REFERENCE:asc", "REFERENCE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "SELLER_NICKNAME:asc", "SELLER_NICKNAME:desc", "PAYOUT_DATE:asc", "PAYOUT_DATE:desc", "STATUS:asc", "STATUS:desc"]
+          enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC", "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -624,8 +624,8 @@ paths:
         description: "Sort by"
         schema:
           type: string
-          enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
-          default: "CREATED_AT:asc"
+          enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+          default: "CREATED_AT:ASC"
       responses:
         200:
           description: "successful operation"
