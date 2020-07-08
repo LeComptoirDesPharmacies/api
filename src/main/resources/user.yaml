@@ -1659,15 +1659,19 @@ components:
       properties:
         freeCarriageThreshold:
           type: number
+          nullable: true
           description: Free carriage threshold
         baseShippingFee:
           type: number
+          nullable: true
           description: base shipping fee
         minimumPrice:
           type: number
+          nullable: true
           description: Minimum price to buy
         deliveryDelay:
           type: integer
+          nullable: true
           description: Delivery delay in days
 
     UserSocialNetwork:
