@@ -18,12 +18,12 @@ tags:
     description: "Search informations about pharmacy"
 paths:
 
-  /pharmacy-softwares:
+  /pharmacy-software:
     get:
       tags:
         - "SearchLexicon"
-      summary: "List all availables softwares"
-      operationId: "getPharmacySoftwares"
+      summary: "List all available software"
+      operationId: "getPharmacySoftware"
       security:
         - bearerAuth: []
       x-restrict:

@@ -173,6 +173,10 @@ paths:
       tags:
         - "ManageSubscriptionPlan"
       summary: "Subscribe to a plan"
+      description: |
+        Create subscription for a specific user.
+        # Preconditions :
+          - If plan 'price' > 0, client 'mandate' of id 'clientId' should exists.
       operationId: "createSubscription"
       security:
         - bearerAuth: []
@@ -214,6 +218,10 @@ paths:
           description: "Plan not found"
         409:
           description: "Trial already used"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE008
           content:
             application/json:
               schema:
