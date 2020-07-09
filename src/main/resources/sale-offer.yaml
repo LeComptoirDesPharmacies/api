@@ -206,6 +206,24 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/SaleOfferCreationParameters"
+            example:
+              productId: 1
+              stock:
+                  remainingQuantity: 24
+                  lapsingDate: "2021-07-08"
+                  batch: "string"
+              scannerUsed: true
+              distributionMode:
+                distributionType: UNITARY
+                unitPrice: 3.52
+                minimalQuantity: 12
+              description: "string"
+              images:
+                first: 1
+                second: 2
+                third: 3
+              rank: 1
+
       responses:
         201:
           description: "successful operation"
