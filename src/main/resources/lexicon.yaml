@@ -37,7 +37,6 @@ paths:
       parameters:
         - in: "query"
           name: "name[sw]"
-          required: true
           schema:
             type: "string"
       responses:
@@ -77,7 +76,6 @@ paths:
       parameters:
         - in: "query"
           name: "name[sw]"
-          required: true
           schema:
             type: "string"
       responses:
