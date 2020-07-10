@@ -692,6 +692,8 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+        images:
+          $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
         description:
           type: string
           nullable: true
