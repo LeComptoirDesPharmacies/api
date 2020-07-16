@@ -635,6 +635,10 @@ components:
       type: object
       description: "All these fields are required for ad creation from scratch but optional when copying from an existing ad"
       properties:
+        ownerId:
+          type: integer
+          format: int64
+          description: "Owner of the sale offer"
         productId:
           type: integer
           format: int64
