@@ -34,17 +34,6 @@ paths:
         - "SearchVariable"
       summary: "Get all variables"
       operationId: "getVariables"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       responses:
         200:
           description: "Succeed"
@@ -64,17 +53,6 @@ paths:
         - "SearchVariable"
       summary: "Get variable value"
       operationId: "getVariable"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/VariableIdParameter'
       responses:

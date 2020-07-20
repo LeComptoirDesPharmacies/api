@@ -37,7 +37,6 @@ paths:
           - LABORATORY
       parameters:
         - in: query
-          required: true
           name: "name[ili]"
           schema:
             type: "string"
