@@ -14,10 +14,10 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "SearchInventory"
-  description: "Search in inventory with different criteria"
-- name: "ManageInventory"
-  description: "Manage user inventory"
+  - name: "SearchInventory"
+    description: "Search in inventory with different criteria"
+  - name: "ManageInventory"
+    description: "Manage user inventory"
 
 paths:
 
@@ -46,11 +46,13 @@ paths:
           schema:
             type: string
         - in: query
-          name: lab[eq]
-          description: "Laboratory name provider of the product"
-          schema:
-            type: integer
-            format: int64
+          name: "lab[eq]"
+            description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
         - in: query
           name: orderBy
           description: "Sort by"
@@ -150,11 +152,13 @@ paths:
           schema:
             type: string
         - in: query
-          name: lab[eq]
-          description: "Laboratory Id provider of the product"
-          schema:
-            type: integer
-            format: int64
+          name: "lab[eq]"
+            description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
         - in: query
           name: orderBy
           description: "Sort by"
@@ -254,6 +258,12 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+            description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
           schema:
             type: integer
             format: int64
@@ -361,6 +371,12 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+            description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
           schema:
             type: integer
             format: int64
@@ -373,7 +389,7 @@ paths:
           schema:
             default: "PRODUCT_NAME:ASC"
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC"]
         - in: query
           name: "p"
           schema:
@@ -468,11 +484,17 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "q"
+          name: "q[sw]"
           schema:
             type: string
         - in: query
           name: "lab[eq]"
+            description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
           schema:
             type: integer
             format: int64
@@ -532,6 +554,12 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+            description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
           schema:
             type: integer
             format: int64
@@ -699,19 +727,10 @@ components:
           description: "Details about overstock (in French)"
         currentStock:
           type: integer
-          description: "Current stock in pharmacy"
         currentOverstock:
           type: integer
-          description: "Stock the user should put in destockage"
-        storageCost:
-          type: number
-          description: "Cost of the overstock ( overstock quantity * product price )"
         blacklisted:
           type: boolean
-          description: "If product is in the black listed product"
-        forecast:
-          type: integer
-          description: "The forecast is the number of days client will take to get rid of all his product stock"
 
     MisalignedProduct:
       type: object
