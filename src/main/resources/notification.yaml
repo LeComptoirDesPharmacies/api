@@ -139,6 +139,11 @@ paths:
         schema:
           type: boolean
       - in: "query"
+        name: "v[eq]"
+        description: "Filter on viewed equals this value"
+        schema:
+          type: boolean
+      - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
