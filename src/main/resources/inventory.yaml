@@ -280,10 +280,6 @@ paths:
           schema:
             type: string
         - in: query
-          name: "pt[eq]"
-          schema:
-            type: string
-        - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
