@@ -164,6 +164,11 @@ paths:
             items:
               type: integer
               format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: orderBy
           description: "Sort by"
@@ -269,6 +274,11 @@ paths:
             items:
               type: integer
               format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "pt[eq]"
           schema:
@@ -494,6 +504,11 @@ paths:
             items:
               type: integer
               format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "orderBy"
           schema:
@@ -556,6 +571,11 @@ paths:
             items:
               type: integer
               format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "orderBy"
           schema:
