@@ -498,6 +498,10 @@ components:
         transport:
           type: object
           properties:
+            minimumPrice:
+              type: number
+              nullable: true
+              description: Minimum price to buy
             totalShippingFeesExcludingTaxes:
               type: number
               description: "Total shipping fees price of the sub cart excluding taxes"
