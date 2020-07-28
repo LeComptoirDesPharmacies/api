@@ -46,11 +46,18 @@ paths:
           schema:
             type: string
         - in: query
-          name: lab[eq]
-          description: "Laboratory name provider of the product"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: orderBy
           description: "Sort by"
@@ -150,11 +157,18 @@ paths:
           schema:
             type: string
         - in: query
-          name: lab[eq]
-          description: "Laboratory Id provider of the product"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: orderBy
           description: "Sort by"
@@ -254,11 +268,15 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
-        - in: query
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
           name: "pt[eq]"
+          description: "Product type to search on"
           schema:
             type: string
         - in: query
@@ -361,9 +379,12 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: "pt[eq]"
           schema:
@@ -473,9 +494,17 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "orderBy"
           schema:
@@ -532,9 +561,17 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "orderBy"
           schema:
