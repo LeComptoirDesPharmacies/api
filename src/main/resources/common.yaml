@@ -109,16 +109,24 @@ components:
     ImageVersions:
       type: object
       properties:
+        xsmall:
+          description: URI to S3 file (width 100px, height computed with original image aspect ratio)
+          type: string
+          format: uri
         small:
-          description: URI to S3 file (200 x 200)
+          description: URI to S3 file (width 350px, height computed with original image aspect ratio)
           type: string
           format: uri
         medium:
-          description: URI to S3 file (400 x 400)
+          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
           type: string
           format: uri
         large:
-          description: URI to S3 file (600 x 600)
+          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        xlarge:
+          description: URI to S3 file (width 3840px, height computed with original image aspect ratio)
           type: string
           format: uri
         original:
