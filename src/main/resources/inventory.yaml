@@ -748,6 +748,7 @@ components:
           description: "If product is in the black listed product"
         forecast:
           type: integer
+          nullable: true
           description: "The forecast is the number of days client will take to get rid of all his product stock"
 
     MisalignedProduct:
