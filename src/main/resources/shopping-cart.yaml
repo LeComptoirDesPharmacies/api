@@ -557,6 +557,8 @@ components:
             reference:
               type: string
               description: "Sale offer reference"
+            status:
+              $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             bestRebate:
