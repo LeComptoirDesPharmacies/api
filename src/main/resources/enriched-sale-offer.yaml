@@ -182,7 +182,7 @@ components:
   schemas:
     PaginatedEnrichedSaleOffers:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: "#/components/schemas/PaginatedObjectOverride"
         - type: object
           properties:
             records:
@@ -191,6 +191,24 @@ components:
                 $ref: "#/components/schemas/EnrichedSaleOffer"
           required:
             - records
+
+    PaginatedObjectOverride:
+      description: An object which is not complete (only a specific page is available)
+      type: object
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PagingMetadataOverride"
+      required:
+        - metadata
+
+    PagingMetadataOverride:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PagingMetadata"
+        - type: "object"
+          properties:
+            isPartialResult:
+              type: boolean
+              description: Corresponding to a partial result
 
     EnrichedSaleOffer:
       type: object
