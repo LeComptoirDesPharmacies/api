@@ -139,7 +139,9 @@ components:
       type: object
       properties:
         metadata:
-          $ref: "#/components/schemas/PagingMetadata"
+          oneOf:
+            - $ref: "#/components/schemas/PagingMetadata"
+            - $ref: "#/components/schemas/PagingMetadataWithReliability"
       required:
         - metadata
 
@@ -168,3 +170,12 @@ components:
         - perPage
         - totalVisible
         - totalFound
+
+    PagingMetadataWithReliability:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PagingMetadata"
+        - type: "object"
+          properties:
+            isReliable:
+              type: boolean
+              description: The result is reliable or not
