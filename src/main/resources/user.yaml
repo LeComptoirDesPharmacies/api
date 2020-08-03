@@ -83,11 +83,19 @@ paths:
           type: integer
           format: int64
       - in: "query"
-        name: "totalActive[gt]"
-        description: With user have more than total active ads
+        name: "role[eq]"
+        description: Get user who have the role in list
         schema:
-          type: integer
-          format: int32
+          type: array
+          items:
+            $ref: "#/components/schemas/UserRole"
+      - in: "query"
+        name: "role[neq]"
+        description: "Get user who haven't the role in list"
+        schema:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserRole"
       - in: "query"
         name: "g[co]"
         description: "Group where user is member"
