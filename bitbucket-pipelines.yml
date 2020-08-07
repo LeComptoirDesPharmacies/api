@@ -15,7 +15,7 @@ pipelines:
           script:
             # build and deploy npm
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
-            - npm version --allow-same-version ${BITBUCKET_TAG}
+            - npm version --commit-hooks false --allow-same-version ${BITBUCKET_TAG}
             - npm publish
   branches:
     '{develop,feature/*,bugfix/*}':
