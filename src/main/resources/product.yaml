@@ -1,0 +1,746 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "SearchProductMetadata"
+  description: "Get product's types"
+- name: "SearchProduct"
+  description: "The product reader"
+- name: "ManageProduct"
+  description: "The product update"
+- name: "SearchProductImage"
+  description: "Search products images"
+- name: "ManageProductImage"
+  description: "Modify products images"
+paths:
+
+  # Product
+  /products/{productId}:
+    get:
+      tags:
+        - "SearchProduct"
+      summary: "Retrieve a product with ID"
+      operationId: "getProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      responses:
+        200:
+          description: "Product found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    patch:
+      tags:
+      - "ManageProduct"
+      summary: "Update product from product form"
+      description: |
+        Administrator can update every fields (override allowed)
+        Other users can only update the following fields if empty :
+          - unitWeight
+          - vat
+          - unitPrice
+          - type
+      operationId: "updateProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        description: "Modifications to apply"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products:
+    get:
+      tags:
+        - "SearchProduct"
+      summary: "Search for products with his name or status"
+      operationId: "getProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "q"
+          description: "Any field in the product contains 'q'"
+          schema:
+            type: string
+        - in: query
+          name: "vidalPackage[eq]"
+          description: "Vidal package equal this one"
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: "st[eq]"
+          description: "Status of the product equal this one"
+          schema:
+            $ref: '#/components/schemas/ProductStatus'
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of user per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "Product's list found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedProducts"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+      - "ManageProduct"
+      summary: "Create product from product form"
+      description: |
+        Required parameters for creation of vidal synchronized product :
+         - vidalPackageId
+
+        Required parameters for creation of product from scratch :
+         - name
+         - barcodes
+         - dci
+         - laboratoryId
+         - unitWeight
+         - vatId
+         - unitPrice
+         - typeId
+      operationId: "createProduct"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        description: "Product to add"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+        403:
+          description: "Access denied"
+        409:
+          description: "Product already exist"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/{productId}/vidal-package:
+    put:
+      tags:
+        - "ManageProduct"
+      summary: "Synchronize product against vidal id"
+      operationId: "setProductVidalPackage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVidalPackageParameters'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/{productId}/images:
+    get:
+      tags:
+        - "SearchProductImage"
+      summary: "Return product's images"
+      operationId: "getProductImages"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Image"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - "ManageProductImage"
+      summary: "Upload one or more images"
+      operationId: "createProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ImageCreationParameters"
+      responses:
+        204:
+          description: "successful operation"
+        404:
+          description: "No product found"
+        403:
+          description: "Bad request"
+
+  /products/{productId}/images/{imageId}:
+    get:
+      tags:
+        - "SearchProductImage"
+      summary: "Return product's images"
+      operationId: "getProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Image"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    delete:
+      tags:
+        - "ManageProductImage"
+      summary: "Remove product's image"
+      operationId: "deleteProductImage"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ImageIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        404:
+          description: "No product found"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+
+  /products/types:
+    get:
+      tags:
+        - "SearchProductMetadata"
+      summary: "Get product types"
+      operationId: "getProductTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/ProductType"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /products/secondary-types:
+    get:
+      tags:
+        - "SearchProductMetadata"
+      summary: "Get product secondary types"
+      operationId: "getProductSecondaryTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/ProductSecondaryType"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+components:
+  parameters:
+    ProductIdParameter:
+      in: path
+      name: productId
+      required: true
+      description: The id of the product concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+    ImageIdParameter:
+      in: path
+      name: imageId
+      required: true
+      description: The id of the product image concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    PaginatedProducts:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Product"
+          required:
+            - records
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        vidalPackage:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/VidalPackageLink"
+        barcodes:
+          $ref: '#/components/schemas/Barcodes'
+        name:
+          type: string
+        shortName:
+          type: string
+          nullable: true
+        dci:
+          type: string
+          nullable: true
+        unitWeight:
+          type: number
+          nullable: true
+        unitPrice:
+          type: number
+          nullable: true
+        manufacturerPrice:
+          type: number
+          nullable: true
+        type:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ProductType"
+        secondaryType:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ProductSecondaryType"
+        laboratory:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/LaboratoryLink"
+        vat:
+          nullable: true
+          allOf:
+            - $ref: "configuration.yaml#/components/schemas/Vat"
+        narcoticPrescription:
+          type: boolean
+          nullable: true
+        storageType:
+          type: string
+          nullable: true
+        status:
+          nullable: true
+          allOf:
+             - $ref: '#/components/schemas/ProductStatus'
+        marketStatus:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductMarketStatus'
+        dispensationPlace:
+          nullable: true
+          allOf:
+             - $ref: '#/components/schemas/ProductDispensationPlace'
+        isOtc:
+          type: boolean
+        isDrugInSport:
+          type: boolean
+          nullable: true
+        images:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+
+
+    Barcodes:
+      type: object
+      properties:
+        cip:
+          type: string
+          nullable: true
+        cip13:
+          type: string
+          nullable: true
+        ean:
+          type: string
+          nullable: true
+
+    ProductType:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Id of the product type (machine name)"
+        name:
+          type: string
+          description: "Readable name for display"
+
+    ProductSecondaryType:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Id of the product secondary type"
+        name:
+          type: string
+          description: "Readable name for display"
+
+    ProductStatus:
+      type: string
+      enum: ['VALIDATED', 'WAITING_FOR_VALIDATION', 'ARCHIVED', 'UNIT_PRICE_UPDATED']
+
+    ProductMarketStatus:
+      type: string
+      enum: ['AVAILABLE', 'DELETED', 'PHARMACO', 'NEW', 'DELETED_ONEYEAR', 'PHARMACO_ONEYEAR']
+
+    ProductDispensationPlace:
+      type: string
+      enum: ['PHARMACY', 'HOSPITAL']
+
+    Image:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Image identifier'
+        active:
+          type: boolean
+          description: "Image is active"
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
+
+    ProductCreationOrUpdateParameters:
+      type: object
+      description: |
+        If vidalPackageId is set:
+          - Product will be created/synchronized from vidal data.
+          - More fields can be added to override data (after sync)
+        If vidalPackageId is not set:
+          - Given product is created/updated without vidal sync
+      properties:
+        vidalPackageId:
+          type: integer
+          format: int64
+          nullable: true
+          description: "Set a value if this product is synchronized with vidal"
+        barcodes:
+          $ref: '#/components/schemas/Barcodes'
+        name:
+          type: string
+        shortName:
+          type: string
+          nullable: true
+        dci:
+          type: string
+          nullable: true
+        unitWeight:
+          type: number
+          nullable: true
+        unitPrice:
+          type: number
+          nullable: true
+        manufacturerPrice:
+          type: number
+          nullable: true
+        typeId:
+          type: string
+          nullable: true
+          description: "Product Type Identifier"
+        secondaryTypeId:
+          type: string
+          nullable: true
+          description: "Product Secondary Type Identifier"
+        refundRate:
+          type: string
+          nullable: true
+        laboratoryId:
+          type: integer
+          format: int64
+          nullable: true
+          description: "Laboratory ID"
+        vatId:
+          type: string
+          nullable: true
+          description: "VAT identifier"
+        narcoticPrescription:
+          type: boolean
+          nullable: true
+        storageType:
+          type: string
+          nullable: true
+        marketStatus:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductMarketStatus'
+        dispensationPlace:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductDispensationPlace'
+        isOtc:
+          type: boolean
+        isDrugInSport:
+          type: boolean
+          nullable: true
+
+    ImageCreationParameters:
+      type: object
+      properties:
+        images:
+          description: File to upload related to image type
+          type: array
+          items:
+            type: string
+            format: binary
+
+    UpdateVidalPackageParameters:
+      type: object
+      properties:
+        vidalPackageId:
+          type: integer
+          format: int64
+          description: Vidal package to set
+
+    ########################
+    # Links
+    ########################
+    VidalPackageLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the vidal package"
+
+    LaboratoryLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the laboratory"
+            name:
+              type: string
+              description: "Name of the laboratory"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

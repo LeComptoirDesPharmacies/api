@@ -2,7 +2,7 @@ openapi: "3.0.0"
 servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -14,13 +14,97 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "notification"
-  description: "Manage notifications"
+- name: "ManageNotifications"
+  description: ""
+- name: "SearchNotifications"
+  description: ""
 paths:
-  /notification:
+
+  /notifications/{notificationId}:
     get:
       tags:
-      - "notification"
+        - "SearchNotifications"
+      summary: "Get notification link"
+      operationId: "getNotification"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "notificationId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notification"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Notification not found"
+    patch:
+      tags:
+        - "ManageNotifications"
+      summary: "Mark notification as readed or viewed"
+      operationId: "updateNotification"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "path"
+          name: "notificationId"
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Modifications to apply to selected items"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationUpdateParameters'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Notification not found"
+
+  /notifications:
+    get:
+      tags:
+      - "SearchNotifications"
       summary: "Request all notifications"
       description: ""
       operationId: "getNotifications"
@@ -30,158 +114,210 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - BUYER
           - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
       - in: "query"
-        name: "number"
-        description: "Number of notifications"
-        required: false
+        name: "n[eq]"
+        description: "Filter on notification names"
         schema:
-          type: "integer"
-          maximum: 10.0
-          minimum: 1.0
-          format: "int64"
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationName'
       - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        required: false
+        name: "res[co]"
+        description: "Filter on recipients in this value"
         schema:
-          type: "integer"
-          maximum: 10.0
-          minimum: 1.0
-          format: "int64"
+          type: integer
+          format: int64
+      - in: "query"
+        name: "isr[eq]"
+        description: "Filter on isRead equals this value"
+        schema:
+          type: boolean
+      - in: "query"
+        name: "v[eq]"
+        description: "Filter on viewed equals this value"
+        schema:
+          type: boolean
+      - in: "query"
+        name: "orderBy"
+        description: Sort by
+        schema:
+          type: string
+          enum: ["CREATED_AT:asc", "CREATED_AT:desc"]
+          default: "CREATED_AT:desc"
+      - in: "query"
+        name: "p"
+        description: "Page number to search for"
+        schema:
+          type: integer
+          minimum: 0
+      - in: "query"
+        name: "pp"
+        description: "Number of notifications per page"
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+      - in: "query"
+        name: "format"
+        description: "FULL : Return all informations. METADATA : Do not return records"
+        schema:
+          type: string
+          enum: ["FULL", "METADATA"]
+          default: "FULL"
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/NotificationSending"
-        400:
-          description: "Invalid ID supplied"
+                $ref: "#/components/schemas/PaginatedNotifications"
         403:
           description: "Access denied"
-        405:
-          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    patch:
+      tags:
+        - "ManageNotifications"
+      summary: "Update a list of notifications in one call"
+      operationId: "updateNotifications"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+      - in: "query"
+        name: "n[eq]"
+        description: "Filter on notification names"
+        required: false
+        schema:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationName'
+      - in: "query"
+        name: "res[co]"
+        description: "Filter on recipients in this value"
+        required: false
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: "Modifications to apply to selected items"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationUpdateParameters'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
 components:
   schemas:
-    Ad:
-      type: "object"
-      properties:
-        reference:
-          type: "string"
-          description: ""
-         
-    LOrder:
-      type: "object"
-      properties:
-        reference:
-          type: "string"
-          description: ""
- 
+    PaginatedNotifications:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Notification"
+
     Notification:
       type: "object"
       properties:
+        id:
+          type: "integer"
+          format: "int64"
         name:
-          type: "string"
-          description: "Notification type"
-          enum:
-          - ORDER_CREATED_SELLER
-          - ORDER_CREATED_BUYER
-          - ORDER_ACCEPTED
-          - ORDER_SENT_BUYER
-          - ORDER_RECEIVED
-          - ORDER_ARCHIVED_BUYER
-          - ORDER_VALIDATED_SELLER
-          - ORDER_VALIDATED_BUYER
-          - ORDER_CANCELED_BUYER
-          - AD_ARCHIVED
-          - AD_ARCHIVED_BY_ADMIN
-          - AD_VALIDATED
-          - AD_EXPIRED
-          - AD_MANIFESTATION_INTERET
-          - AD_SOLD_OUT
-          - AD_PRICE_UPDATE_REFUSED
-          - AD_PRICE_UPDATE_ACCEPTED
-          - AD_WISHLIST_LINE
-          - ORDER_ACCEPTATION_DELAY
-          - ORDER_SENDING_DELAY
-          - CLIENT_SUBSCRIPTION_STEP_4_VALIDATED
-          - CLIENT_SUBSCRIPTION_VALIDATED
-          - CLIENT_TEST_ACCOUNT_EXPIRED
-          - CLIENT_KYC_LIMITED
-          - CLIENT_CREDIT_CARD_EXPIRATION
-          - CLIENT_FIRST_SALE
-          - CLIENT_FIRST_BUY
-          - CLIENT_FIRST_AD
-          - DAILY_MAIL
-          - AD_DAILY_MAIL
-          - ORDER_DAILY_MAIL
-          - ORDER_TWICE_DAILY_MAIL
-          - CLIENT_HAS_A_REQUEST
-          - DOCUMENT_EXPIRE
-          - GLOBAL_COMMISSION_INVOICE
-          - PHARMAIDE_FIRST_SUBSCRIPTION
-          - PHARMAIDE_TEST_TEST_EXPIRATION
-          - PHARMAIDE_SB_TEST_EXPIRATION
-        readableName:
-          type: "string"
-          description: "Human readable name"
-        subject:
-          type: "string"
-          description: ""
-        content:
-          type: "string"
-          description: ""
-        notificationSendings:
-          type: "array"
+          $ref: '#/components/schemas/NotificationName'
+        recipients:
+          type: array
           items:
-            $ref: "#/components/schemas/NotificationSending"
+            $ref: 'common.yaml#/components/schemas/HttpLink'
+        duration:
+          type: "string"
+        viewed:
+          type: "boolean"
+        isRead:
+          type: "boolean"
+        target:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
-    NotificationSending:
-      type: "object"
+    NotificationName:
+      type: string
+      description: "Notification type name"
+      enum:
+        - ORDER_CREATED_SELLER
+        - ORDER_CREATED_BUYER
+        - ORDER_ACCEPTED
+        - ORDER_SENT_BUYER
+        - ORDER_RECEIVED
+        - ORDER_ARCHIVED_BUYER
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
+        - AD_ARCHIVED
+        - AD_ARCHIVED_BY_ADMIN
+        - AD_VALIDATED
+        - AD_EXPIRED
+        - AD_MANIFESTATION_INTERET
+        - AD_SOLD_OUT
+        - AD_PRICE_UPDATE_REFUSED
+        - AD_PRICE_UPDATE_ACCEPTED
+        - AD_WISHLIST_LINE
+        - ORDER_ACCEPTATION_DELAY
+        - ORDER_SENDING_DELAY
+        - CLIENT_SUBSCRIPTION_STEP_4_VALIDATED
+        - CLIENT_SUBSCRIPTION_VALIDATED
+        - CLIENT_TEST_ACCOUNT_EXPIRED
+        - CLIENT_KYC_LIMITED
+        - CLIENT_CREDIT_CARD_EXPIRATION
+        - CLIENT_FIRST_SALE
+        - CLIENT_FIRST_BUY
+        - CLIENT_FIRST_AD
+        - DAILY_MAIL
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - ORDER_TWICE_DAILY_MAIL
+        - CLIENT_HAS_A_REQUEST
+        - DOCUMENT_EXPIRE
+        - GLOBAL_COMMISSION_INVOICE
+        - PHARMAIDE_FIRST_SUBSCRIPTION
+        - PHARMAIDE_TEST_EXPIRATION
+        - PHARMAIDE_SB_TEST_EXPIRATION
+        - MONTHLY_EMAIL_FOR_ACCOUNTANT
+
+    NotificationUpdateParameters:
+      type: object
       properties:
-        notification:
-          $ref: "#/components/schemas/Notification"
-
-    AdNotificationSending:
-      allOf:
-        - $ref: '#/components/schemas/NotificationSending'
-        - type: object
-          properties:
-            ad:
-              $ref: "#/components/schemas/Ad"
-  
-    LOrderNotificationSending:
-      allOf:
-        - $ref: '#/components/schemas/NotificationSending'
-        - type: object
-          properties:
-            ad:
-              $ref: "#/components/schemas/LOrder"
-  
-    ClientNotificationSending:
-      allOf:
-        - $ref: '#/components/schemas/NotificationSending'
-        - type: object
-          properties:
-            ad:
-              $ref: "account.yaml#/components/schemas/Client"
-
-    WishlistLineNotificationSending:
-      type: "object"
-    
-    DailyMailNotificationSending:
-      type: "object"
-    
-    PerishableNotificationSending:
-      type: "object"
-    
-    MutlipleOrderNotificationSending:
-      type: "object"
+        isRead:
+          type: boolean
+        viewed:
+          type: boolean
 
   securitySchemes:
     bearerAuth:

@@ -1,0 +1,172 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7073/api/v1'
+info:
+  description: "This is the REST API of Magic cart"
+  version: "1.0.0"
+  title: "lcdp-magic-cart"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "manageMagicCart"
+    description: "Create a cart from a list of product or an existing shopping cart"
+paths:
+  /magic-carts:
+    post:
+      tags:
+        - "manageMagicCart"
+      summary: "Create magic ad cart"
+      description: ""
+      operationId: createMagicCart
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - MAGIC_CART_READ
+      requestBody:
+        description: "Needs of the clients"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnyMagicCartCreationParameters"
+            example:
+              complexity: "hard"
+              wishFrom: "need"
+              needs:
+                - productId: 1
+                  quantity : 23
+                  monthsBeforeLapsing: 3
+                - productId: 3
+                  quantity : 2
+                  monthsBeforeLapsing: 3
+                - productId: 5
+                  quantity : 1
+                  monthsBeforeLapsing: 3
+      responses:
+        200:
+          description: "Magic cart compute by the algorithm"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicCart"
+        403:
+          description: "Access denied"
+
+components:
+  schemas:
+    AnyMagicCartCreationParameters:
+      oneOf:
+        - $ref: "#/components/schemas/MagicCartWithInitialCreationParameters"
+        - $ref: "#/components/schemas/MagicCartWithNeedCreationParameters"
+      discriminator:
+        propertyName: wishFrom
+        mapping:
+          cart: "#/components/schemas/MagicCartWithInitialCreationParameters"
+          need: "#/components/schemas/MagicCartWithNeedCreationParameters"
+
+    MagicProductBus:
+      type: "object"
+      description: "Payload who contain the wish of the client"
+      properties:
+        complexity:
+          description: "Complexity of the request"
+          type: string
+        wishFrom:
+          type: string
+          description: "The way client ask for magic cart"
+          pattern: "^(cart|need)$"
+      required:
+        - complexity
+        - wishFrom
+
+    MagicCartWithInitialCreationParameters:
+      allOf:
+        - $ref: "#/components/schemas/MagicProductBus"
+        - type: "object"
+      description: "Payload who contain the wish of the client from his cart"
+      properties:
+        cart:
+          description: "Shopping cart created by the client"
+          type: array
+          items:
+            $ref: "#/components/schemas/MagicProposal"
+      required:
+        - cart
+
+    MagicCartWithNeedCreationParameters:
+      allOf:
+        - $ref: "#/components/schemas/MagicProductBus"
+      description: "Payload who contain the wish of the client"
+      properties:
+        needs:
+          description: "Products needed by the client"
+          type: array
+          items:
+            $ref: '#/components/schemas/MagicNeed'
+      required:
+        - needs
+
+    MagicCart:
+      type: "object"
+      description: "The cart proposal send to the client"
+      properties:
+        magicProposal:
+          type: array
+          items:
+            $ref: "#/components/schemas/MagicProposal"
+
+    MagicProposal:
+      type: "object"
+      description: "Ad found by the algorithm"
+      properties:
+        productId:
+          type: integer
+          description: "Unique identifier of the product"
+        quantity:
+          type: integer
+          description: "Quantity found"
+        enrichedSaleOfferReference:
+          type: string
+          description: "Unique identifier of the proposal ad"
+      required:
+        - productId
+        - quantity
+        - enrichedSaleOfferReference
+
+    MagicNeed:
+      type: "object"
+      description: "Product wished by the client"
+      properties:
+        productId:
+          type: integer
+          description: "Unique identifier of the product"
+        quantity:
+          type: integer
+          description: "Wished quantity"
+        monthsBeforeLapsing:
+          type: integer
+          description: "Acceptable month before lapsing"
+      required:
+        - productId
+        - quantity
+        - monthsBeforeLapsing
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

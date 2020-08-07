@@ -8,23 +8,163 @@ components:
           type: string
           description: >
             Unique code to identify an error :
-            * `CODE_001` - Login failed
-            * `CODE_002` - UNUSED
+            * `CODE000` - Using outdated resource
+            * `CODE001` - Login failed
+            * `CODE002` - Cannot renew token
+            * `CODE003` - Invalid User CGV
+            * `CODE004` - Resource already exists
+            * `CODE005` - File size exceeded
+            * `CODE006` - File type forbidden
+            * `CODE007` - Wrong Address according CHRONOPOST
+            * `CODE008` - Invalid Mangopay Mandate
+            * `CODE009` - Invalid Status
+            * `CODE010` - Empty Meta-Order
+            * `CODE011` - Empty User Address
+            * `CODE012` - Empty User Legal Name
+            * `CODE013` - Invalid quantities
+            * `CODE014` - Invalid Meta-Order
           enum:
-            - CODE_001
+            - CODE000
+            - CODE001
+            - CODE002
+            - CODE003
+            - CODE004
+            - CODE005
+            - CODE006
+            - CODE007
+            - CODE008
+            - CODE009
+            - CODE010
+            - CODE011
+            - CODE012
+            - CODE013
+            - CODE014
         message:
           type: string
+          description: >
+            Unique code to identify an error :
+            * `MESSAGE000` - Using outdated resource
+            * `MESSAGE001` - Login failed
+            * `MESSAGE002` - Cannot renew token
+            * `MESSAGE003` - Invalid User CGV
+            * `MESSAGE004` - Resource already exists
+            * `MESSAGE005` - File size exceeded
+            * `MESSAGE006` - File type forbidden
+            * `MESSAGE007` - Wrong Address according CHRONOPOST
+            * `MESSAGE008` - Invalid Mangopay Mandate
+            * `MESSAGE009` - Invalid Status
+            * `MESSAGE010` - Empty Meta-Order
+            * `MESSAGE011` - Empty User Address
+            * `MESSAGE012` - Empty User Legal Name
+            * `MESSAGE013` - Invalid quantities
+            * `MESSAGE014` - Invalid Meta-Order
+          enum:
+            - 'Using outdated resource'
+            - 'Login failed'
+            - 'Cannot renew token'
+            - 'Invalid User CGV'
+            - 'Resource already exists'
+            - 'File size exceeded'
+            - 'File type forbidden'
+            - 'Wrong Address according CHRONOPOST'
+            - 'Invalid Mangopay Mandate'
+            - 'Invalid Status'
+            - 'Empty Meta-Order'
+            - 'Empty User Address'
+            - 'Empty User Legal Name'
+            - 'Invalid quantities'
+            - 'Invalid Meta-Order'
+          x-enum-varnames:
+            - MESSAGE000
+            - MESSAGE001
+            - MESSAGE002
+            - MESSAGE003
+            - MESSAGE004
+            - MESSAGE005
+            - MESSAGE006
+            - MESSAGE007
+            - MESSAGE008
+            - MESSAGE009
+            - MESSAGE010
+            - MESSAGE011
+            - MESSAGE012
+            - MESSAGE013
+            - MESSAGE014
       required:
         - code
         - message
 
-  HttpLink:
-    description: A base type of objects representing links to resources.
-    type: object
-    properties:
-      href:
-        description: Any URI that is using http or https protocol
-        type: string
-        format: uri
-    required:
-      - href
+
+    HttpLink:
+      description: A base type of objects representing links to resources.
+      type: object
+      properties:
+        href:
+          description: Any URI that is using http or https protocol
+          type: string
+          format: uri
+      required:
+        - href
+
+    ImageVersions:
+      type: object
+      properties:
+        xsmall:
+          description: URI to S3 file (width 100px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        small:
+          description: URI to S3 file (width 350px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        medium:
+          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        large:
+          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        xlarge:
+          description: URI to S3 file (width 3840px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        original:
+          description: URI to S3 file (Original size)
+          type: string
+          format: uri
+
+    PaginatedObject:
+      description: An object which is not complete (only a specific page is available)
+      type: object
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PagingMetadata"
+      required:
+        - metadata
+
+    PagingMetadata:
+      description: All information about current and available pages
+      type: object
+      properties:
+        page:
+          description: Current page requested. Start at 0.
+          type: integer
+          minimum: 0
+        perPage:
+          description: Number of item per page
+          type: integer
+          minimum: 1
+        totalVisible:
+          description: Total number of item visible by the client in the request
+          type: integer
+          minimum: 0
+        totalFound:
+          description: Total number of item found in database
+          type: integer
+          minimum: 0
+      required:
+        - page
+        - perPage
+        - totalVisible
+        - totalFound

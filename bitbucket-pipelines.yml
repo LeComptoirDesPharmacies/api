@@ -6,19 +6,70 @@ pipelines:
       - step:
           caches:
             - maven
-          name: Build & Deploy the LCDP API
+          name: Build & Deploy the LCDP API to Maven
           script:
             # build and deploy jar
             - mvn deploy
+      - step:
+          name: Build & Deploy the LCDP API to NPM
+          script:
+            # build and deploy npm
+            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm version --allow-same-version ${BITBUCKET_TAG}
+            - npm publish
   branches:
-    evolution/*:
+    '{develop,feature/*,bugfix/*}':
       - step:
           caches:
             - maven
-          name: Build & Deploy the LCDP API
+          name: Build & Deploy the LCDP API to Maven
           script:
             # build and deploy jar
             - mvn deploy
+      - step:
+          name: Build & Deploy the LCDP API to NPM
+          script:
+            # build and deploy npm
+            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+            - npm publish
+  custom:
+    perform-release:
+      - step:
+          name: Update NPM versions
+          script:
+            # Discover new version
+            - NEW_VERSION=${BITBUCKET_BRANCH#release/}
+            # Configure git
+            - git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+            - git remote set-url origin ${BITBUCKET_GIT_SSH_ORIGIN}
+            - git fetch origin
+            # Update all NPM versions
+            - npm version --allow-same-version ${NEW_VERSION}
+            # Commit change of version
+            - git add .
+            - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION}"
+            - git push
+            # Merge release branch to master
+            - git checkout master
+            - git merge ${BITBUCKET_BRANCH}
+            - git push
+            # Tag master and push
+            - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
+            - git push origin ${NEW_VERSION}
+            # Upgade version to next patch for develop
+            - git checkout ${BITBUCKET_BRANCH}
+            - npm version patch
+            # Commit change of version
+            - git add .
+            - git diff --quiet && git diff --staged --quiet || git commit -m "Patch version ${NEW_VERSION}"
+            - git push
+            # Merge release branch to develop
+            - git checkout develop
+            - git merge ${BITBUCKET_BRANCH}
+            - git push
+            # Delete release branch
+            - git push origin --delete ${BITBUCKET_BRANCH}
 definitions:
   services:
     docker:
