@@ -422,7 +422,7 @@ components:
         format: int64
 
     UserIdParameter:
-      in: path
+      in: query
       name: userId
       required: true
       description: The id of the user concerned by the request
