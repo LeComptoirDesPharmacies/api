@@ -20,7 +20,8 @@ tags:
   description: "Manage laboratory stores"
 - name: "ManageLaboratoryStoreImage"
   description: "Upload or Delete image"
-
+- name: "ManageLaboratoryStoreFavorite"
+  description: "Manage laboratory store favorite"
 paths:
 
   /laboratory-stores:
@@ -336,6 +337,76 @@ paths:
         404:
           description: "Laboratory or image tag not found"
 
+  /laboratory-stores/{laboratoryStoreId}/favorite:
+    post:
+      tags:
+        - "ManageLaboratoryStoreFavorite"
+      summary: "Add this laboratory store in user favorite"
+      operationId: "createLaboratoryStoreInFavorites"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        204:
+          description: "Laboratory store added to user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "This laboratory store already exist in user favorites"
+
+    delete:
+      tags:
+        - "ManageLaboratoryStoreFavorite"
+      summary: "Delete this laboratory store from user favorite"
+      operationId: "deleteLaboratoryStoreFromFavorites"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        204:
+          description: "Laboratory store removed from user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+
+
 components:
 
   parameters:
@@ -345,6 +416,15 @@ components:
       name: laboratoryStoreId
       required: true
       description: The id of the laboratory page concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+    UserIdParameter:
+      in: path
+      name: userId
+      required: true
+      description: The id of the user concerned by the request
       schema:
         type: integer
         format: int64

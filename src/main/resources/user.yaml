@@ -1463,6 +1463,77 @@ paths:
           description: successful operation
         404:
           description: Password Reset not found
+
+  /users/{userId}/favorite-laboratory-stores:
+    get:
+      tags:
+        - "SearchLaboratoryStoreFavorite"
+      summary: "Get user laboratories favorite"
+      operationId: "getUserFavoriteLaboratoriesStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserLaboratoryStoreLink'
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/me/favorite-laboratory-stores:
+    get:
+      tags:
+        - "SearchLaboratoryStoreFavorite"
+      summary: "Get current user laboratories favorite"
+      operationId: "getCurrentUserFavoriteLaboratoriesStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserLaboratoryStoreLink'
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
 components:
   parameters:
     DocumentTypeParameter:
@@ -1947,6 +2018,16 @@ components:
               type: integer
               format: "int64"
               description: "Forbidden seller id"
+
+    UserLaboratoryStoreLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the laboratory store"
 
   securitySchemes:
     bearerAuth:
