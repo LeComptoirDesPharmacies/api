@@ -39,6 +39,11 @@ tags:
   description: Manage users alerts
 - name: searchUserTransport
   description: Retrieve users transport information
+- name: searchUserLaboratoryStoreFavorite
+  description: Search in user laboratory stores favorites
+- name: manageUserLaboratoryStoreFavorite
+  description: Manage user laboratory stores favorites
+
 paths:
   /users:
     get:
@@ -1468,7 +1473,7 @@ paths:
   /users/{userId}/favorite-laboratory-stores:
     get:
       tags:
-        - "SearchLaboratoryStoreFavorite"
+        - "searchUserLaboratoryStoreFavorite"
       summary: "Get user laboratories favorite"
       operationId: "getUserFavoriteLaboratoriesStores"
       security:
@@ -1505,7 +1510,7 @@ paths:
 
     post:
       tags:
-        - "ManageLaboratoryStoreFavorite"
+        - "manageUserLaboratoryStoreFavorite"
       summary: "Add this laboratory store in user favorite"
       operationId: "createUserFavoriteLaboratoriesStores"
       security:
@@ -1546,7 +1551,7 @@ paths:
   /users/{userId}/favorite-laboratory-stores/{laboratoryStoreId}:
     delete:
       tags:
-        - "ManageLaboratoryStoreFavorite"
+        - "manageUserLaboratoryStoreFavorite"
       summary: "Delete this laboratory store from user favorite"
       operationId: "deleteUserFavoriteLaboratoriesStores"
       security:
@@ -1579,7 +1584,7 @@ paths:
   /users/me/favorite-laboratory-stores:
     get:
       tags:
-        - "SearchLaboratoryStoreFavorite"
+        - "searchUserLaboratoryStoreFavorite"
       summary: "Get current user laboratories favorite"
       operationId: "getCurrentUserFavoriteLaboratoriesStores"
       security:
@@ -1614,7 +1619,7 @@ paths:
 
     post:
       tags:
-        - "ManageLaboratoryStoreFavorite"
+        - "manageUserLaboratoryStoreFavorite"
       summary: "Add this laboratory store in user favorite"
       operationId: "createCurrentUserFavoriteLaboratoriesStores"
       security:
@@ -1653,7 +1658,7 @@ paths:
   /users/me/favorite-laboratory-stores/{laboratoryStoreId}:
     delete:
       tags:
-        - "ManageLaboratoryStoreFavorite"
+        - "manageUserLaboratoryStoreFavorite"
       summary: "Delete this laboratory store from user favorite"
       operationId: "deleteCurrentUserFavoriteLaboratoriesStores"
       security:
