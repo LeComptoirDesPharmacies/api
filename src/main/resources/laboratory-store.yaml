@@ -21,8 +21,6 @@ tags:
   description: "Manage laboratory stores"
 - name: "ManageLaboratoryStoreImage"
   description: "Upload or Delete image"
-- name: "ManageLaboratoryStoreFavorite"
-  description: "Manage laboratory store favorite"
 paths:
 
   /laboratory-stores:
