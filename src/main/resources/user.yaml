@@ -39,9 +39,9 @@ tags:
   description: Manage users alerts
 - name: searchUserTransport
   description: Retrieve users transport information
-- name: searchUserLaboratoryStoreFavorite
+- name: searchUserFavoriteLaboratoryStore
   description: Search in user laboratory stores favorites
-- name: manageUserLaboratoryStoreFavorite
+- name: manageUserFavoriteLaboratoryStore
   description: Manage user laboratory stores favorites
 
 paths:
@@ -1473,9 +1473,9 @@ paths:
   /users/{userId}/favorite-laboratory-stores:
     get:
       tags:
-        - "searchUserLaboratoryStoreFavorite"
-      summary: "Get user laboratories favorite"
-      operationId: "getUserFavoriteLaboratoriesStores"
+        - "searchUserFavoriteLaboratoryStore"
+      summary: "Get user favorite laboratories"
+      operationId: "getUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1498,7 +1498,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/UserLaboratoryStoreLink'
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
         4XX:
           description: "Bad Request"
           content:
@@ -1510,9 +1510,9 @@ paths:
 
     post:
       tags:
-        - "manageUserLaboratoryStoreFavorite"
+        - "manageUserFavoriteLaboratoryStore"
       summary: "Add this laboratory store in user favorite"
-      operationId: "createUserFavoriteLaboratoriesStores"
+      operationId: "createUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1551,9 +1551,9 @@ paths:
   /users/{userId}/favorite-laboratory-stores/{laboratoryStoreId}:
     delete:
       tags:
-        - "manageUserLaboratoryStoreFavorite"
+        - "manageUserFavoriteLaboratoryStore"
       summary: "Delete this laboratory store from user favorite"
-      operationId: "deleteUserFavoriteLaboratoriesStores"
+      operationId: "deleteUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1584,9 +1584,9 @@ paths:
   /users/me/favorite-laboratory-stores:
     get:
       tags:
-        - "searchUserLaboratoryStoreFavorite"
-      summary: "Get current user laboratories favorite"
-      operationId: "getCurrentUserFavoriteLaboratoriesStores"
+        - "searchUserFavoriteLaboratoryStore"
+      summary: "Get current user favorite laboratories"
+      operationId: "getCurrentUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1607,7 +1607,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/UserLaboratoryStoreLink'
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
         4XX:
           description: "Bad Request"
           content:
@@ -1619,9 +1619,9 @@ paths:
 
     post:
       tags:
-        - "manageUserLaboratoryStoreFavorite"
+        - "manageUserFavoriteLaboratoryStore"
       summary: "Add this laboratory store in user favorite"
-      operationId: "createCurrentUserFavoriteLaboratoriesStores"
+      operationId: "createCurrentUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1658,9 +1658,9 @@ paths:
   /users/me/favorite-laboratory-stores/{laboratoryStoreId}:
     delete:
       tags:
-        - "manageUserLaboratoryStoreFavorite"
+        - "manageUserFavoriteLaboratoryStore"
       summary: "Delete this laboratory store from user favorite"
-      operationId: "deleteCurrentUserFavoriteLaboratoriesStores"
+      operationId: "deleteCurrentUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1919,6 +1919,8 @@ components:
         paymentDelay:
           type: integer
           description: Payment delay in days
+        favoriteLaboratoryStores:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     Transport:
       type: object
@@ -2193,7 +2195,7 @@ components:
               format: "int64"
               description: "Forbidden seller id"
 
-    UserLaboratoryStoreLink:
+    UserFavoriteLaboratoryStoreLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
