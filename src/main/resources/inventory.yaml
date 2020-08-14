@@ -280,6 +280,11 @@ paths:
           schema:
             type: string
         - in: query
+          name: "bl[eq]"
+          description: "Get blacklisted products or not"
+          schema:
+            type: boolean
+        - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
@@ -390,6 +395,11 @@ paths:
           description: "Product type to search on"
           schema:
             type: string
+        - in: query
+          name: "bl[eq]"
+          description: "Get blacklisted products or not"
+          schema:
+            type: boolean
         - in: query
           name: "orderBy"
           schema:
