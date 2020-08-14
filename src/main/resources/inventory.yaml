@@ -64,7 +64,7 @@ paths:
           schema:
             type: string
             default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
@@ -175,7 +175,7 @@ paths:
           schema:
             type: string
             default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
@@ -511,7 +511,7 @@ paths:
           schema:
             type: string
             default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_ADS:ASC", "TOTAL_ACTIVE_ADS:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
         - in: query
           name: "p"
           schema:
@@ -578,7 +578,7 @@ paths:
           schema:
             type: string
             default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_ADS:ASC", "TOTAL_ACTIVE_ADS:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
         - in: query
           name: "p"
           schema:
@@ -719,13 +719,15 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
-        totalActiveAds:
+        totalActiveSaleOffers:
           type: integer
-          description: ""
-        totalActive:
+          description: "Number of sale offer that are active with this product"
+        activeStock:
           type: integer
+          description: "Quantity of product currently in active sale offers"
         synchronized:
           type: boolean
+          description: "True if sale offers for this product are synchronized, false if not"
 
     OverstockProduct:
       type: object
@@ -737,10 +739,10 @@ components:
           description: "Details about overstock (in French)"
         currentStock:
           type: integer
-          description: "Current stock in pharmacy"
+          description: "Quantity of product currently available in user stock"
         currentOverstock:
           type: integer
-          description: "Stock the user should put in destockage"
+          description: "Stock the user should take out of stock"
         storageCost:
           type: number
           description: "Cost of the overstock ( overstock quantity * product price )"
@@ -757,12 +759,15 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
-        totalActiveAds:
+        totalActiveSaleOffers:
           type: integer
+          description: "Number of sale offer that are active with this product"
         activeStock:
           type: integer
+          description: "Quantity of product currently in active sale offers"
         currentStock:
           type: integer
+          description: "Quantity of product currently available in user stock"
 
     InventoryStatistics:
       type: object
@@ -779,24 +784,24 @@ components:
       properties:
         totalActive:
           type: integer
-          description: Number of products for which customer ads are active
+          description: "Number of products for which customer sale offers are active"
         totalSynchronized:
           type: integer
-          description: Number of products for which automatic updating is activated
+          description: "Number of products for which automatic updating is activated"
 
     InventoryStatisticsMisalignedProducts:
       type: object
       properties:
-        totalMisalignedAds:
+        totalMisalignedSaleOffers:
           type: integer
-          description: Number of products that require a user decision
+          description: "Number of sale offers that require a user decision"
 
     InventoryStatisticsOverstockProducts:
       type: object
       properties:
         opportunity:
-          type: string
-          description: Total potential destocking capacity
+          type: number
+          description: "Total potential income by taking out of stock"
 
     ProductLink:
       allOf:
