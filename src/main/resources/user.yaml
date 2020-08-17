@@ -39,6 +39,11 @@ tags:
   description: Manage users alerts
 - name: searchUserTransport
   description: Retrieve users transport information
+- name: searchUserFavoriteLaboratoryStore
+  description: Search in user laboratory stores favorites
+- name: manageUserFavoriteLaboratoryStore
+  description: Manage user laboratory stores favorites
+
 paths:
   /users:
     get:
@@ -1464,8 +1469,227 @@ paths:
           description: successful operation
         404:
           description: Password Reset not found
+
+  /users/{userId}/favorite-laboratory-stores:
+    get:
+      tags:
+        - "searchUserFavoriteLaboratoryStore"
+      summary: "Get user favorite laboratories"
+      operationId: "getUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    post:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Add this laboratory store in user favorite"
+      operationId: "createUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: ""
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter"
+      responses:
+        204:
+          description: "Laboratory store added to user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "This laboratory store already exist in user favorites"
+
+  /users/{userId}/favorite-laboratory-stores/{laboratoryStoreId}:
+    delete:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Delete this laboratory store from user favorite"
+      operationId: "deleteUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      responses:
+        204:
+          description: "Laboratory store removed from user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/me/favorite-laboratory-stores:
+    get:
+      tags:
+        - "searchUserFavoriteLaboratoryStore"
+      summary: "Get current user favorite laboratories"
+      operationId: "getCurrentUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    post:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Add this laboratory store in user favorite"
+      operationId: "createCurrentUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      requestBody:
+        description: ""
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter"
+      responses:
+        204:
+          description: "Laboratory store added to user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "This laboratory store already exist in user favorites"
+
+  /users/me/favorite-laboratory-stores/{laboratoryStoreId}:
+    delete:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Delete this laboratory store from user favorite"
+      operationId: "deleteCurrentUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      responses:
+        204:
+          description: "Laboratory store removed from user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 components:
   parameters:
+
     DocumentTypeParameter:
       in: "path"
       name: "documentType"
@@ -1484,7 +1708,27 @@ components:
         type: integer
         format: int64
 
+    LaboratoryStoreIdParameter:
+      in: "path"
+      name: "laboratoryStoreId"
+      required: true
+      description: Laboratory store Id
+      schema:
+        type: integer
+        format: int64
+
   schemas:
+
+    UserFavoriteLaboratoryStoreCreationParameter:
+      type: object
+      properties:
+        laboratoryStoreId:
+          type: integer
+          format: int64
+          description: Laboratory store Id
+      required:
+        - laboratoryStoreId
+
     UserCreationParameters:
       type: object
       properties:
@@ -1675,6 +1919,8 @@ components:
         paymentDelay:
           type: integer
           description: Payment delay in days
+        favoriteLaboratoryStores:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     Transport:
       type: object
@@ -1948,6 +2194,16 @@ components:
               type: integer
               format: "int64"
               description: "Forbidden seller id"
+
+    UserFavoriteLaboratoryStoreLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the laboratory store"
 
   securitySchemes:
     bearerAuth:
