@@ -203,6 +203,10 @@ components:
         mangopayId:
           type: string
           description: 'Mangopay unique identifier linked to this mandate'
+        status:
+          type: string
+          description: 'Mandate status'
+          enum:  ["CREATED", "SUBMITTED", "ACTIVE", "EXPIRED", "FAILED"]
         url:
           description: 'Url to the mandate'
           type: string
