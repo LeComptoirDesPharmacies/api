@@ -50,7 +50,7 @@ paths:
       tags:
         - searchUser
       summary: Search a user
-      description: Find user with the nickname or total active ads. Can be sorted by nickname or total active ads
+      description: Find users
       operationId: "getUsers"
       security:
         - bearerAuth: []
