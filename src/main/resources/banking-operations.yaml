@@ -17,20 +17,20 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "ManageExceptionalLevy"
-    description: "Manage Exceptional Levy"
-  - name: "SearchExceptionalLevy"
-    description: "Search Exceptional Levy"
+  - name: "ManageLevy"
+    description: "Manage Levy"
+  - name: "SearchLevy"
+    description: "Search Levy"
 
 paths:
 
-  /exceptional-levies:
+  /levies:
     get:
       tags:
-        - "SearchExceptionalLevy"
-      summary: "Search in exceptional levies"
+        - "SearchLevy"
+      summary: "Search in levies"
       description: ""
-      operationId: "searchExceptionalLevy"
+      operationId: "getLevies"
       security:
         - bearerAuth: []
       x-restrict:
@@ -65,7 +65,7 @@ paths:
           schema:
             $ref: '#/components/schemas/PaymentStatus'
         - in: query
-          name: levyStatus[eq]
+          name: status[eq]
           description: Search by levy status equal
           schema:
             $ref: '#/components/schemas/LevyStatus'
@@ -100,9 +100,9 @@ paths:
           description: 'Access denied'
     post:
       tags:
-        - "ManageExceptionalLevy"
-      summary: "Create exceptional levy"
-      operationId:  "createExceptionalLevy"
+        - "ManageLevy"
+      summary: "Create levy"
+      operationId:  "createLevy"
       security:
         - bearerAuth: []
       x-restrict:
@@ -134,9 +134,9 @@ paths:
   /exceptional-levies/{levyId}:
     get:
       tags:
-        - "SearchExceptionalLevy"
-      summary: "Get exceptional Levy"
-      operationId: "getExceptionalLevy"
+        - "SearchLevy"
+      summary: "Get Levy"
+      operationId: "getLevy"
       security:
         - bearerAuth: []
       x-restrict:
@@ -158,9 +158,9 @@ paths:
 
     patch:
       tags:
-        - "ManageExceptionalLevy"
-      summary: "update Levy status"
-      operationId: "updateLevyStatus"
+        - "ManageLevy"
+      summary: "update Levy"
+      operationId: "updateLevy"
       security:
         - bearerAuth: []
       x-restrict:
@@ -172,7 +172,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LevyStatusUpdateParameters'
+              $ref: '#/components/schemas/LevyUpdateParameters'
       responses:
         200:
           description: "successful operation"
@@ -219,13 +219,12 @@ components:
           type: integer
           format: int64
           description: Levy Id
-        debitedClient:
+        debitedUser:
           $ref: '#/components/schemas/UserLink'
-        creditedClient:
+        creditedUser:
           $ref: '#/components/schemas/UserLink'
         paymentId:
-          type: integer
-          format: int64
+          type: string
           description: Payment Id
         paymentStatus:
           $ref: '#/components/schemas/PaymentStatus'
@@ -234,14 +233,14 @@ components:
         comment:
           type: string
           nullable: true
-          description: Comment about Levy status
+          description: Comment about Levy
         tag:
           type: string
           description: Tag associated to levy
-        feesAmount:
+        fees:
           type: number
           description: Fees amount
-        debitedAmount:
+        debitedFunds:
           type: number
           description: Debited amount
         createdAt:
@@ -272,7 +271,7 @@ components:
         - DONE
         - NOT_DONE
 
-    LevyStatusUpdateParameters:
+    LevyUpdateParameters:
       type: object
       properties:
         status:
@@ -280,17 +279,15 @@ components:
         comment:
           type: string
           nullable: true
-      required:
-        - levyStatus
 
     LevyCreationParameters:
       type: object
       properties:
         debitedUserId:
-          type: integer
+          type: integers
           format: int64
           description: User to charge on
-        amount:
+        debitedFunds:
           type: number
           description: Amount of the levy
         fees:

@@ -10,6 +10,7 @@ services:
     environment:
       DISPLAY_OPERATION_ID: "true"
       URLS: "[{url: \"http://localhost:8081/api/auth.yaml\", name: \"auth\"},
+              {url: \"http://localhost:8081/api/banking-operations.yaml\", name: \"banking-operations\"},
               {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
               {url: \"http://localhost:8081/api/configuration.yaml\", name: \"configuration\"},
               {url: \"http://localhost:8081/api/content.yaml\", name: \"content\"},
@@ -20,7 +21,6 @@ services:
               {url: \"http://localhost:8081/api/invoice.yaml\", name: \"invoice\"},
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},
               {url: \"http://localhost:8081/api/laboratory-store.yaml\", name: \"laboratory-store\"},
-              {url: \"http://localhost:8081/api/levy.yaml\", name: \"levy\"},
               {url: \"http://localhost:8081/api/lexicon.yaml\", name: \"lexicon\"},
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
               {url: \"http://localhost:8081/api/magic-cart.yaml\", name: \"magic-cart\"},
