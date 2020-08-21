@@ -1486,6 +1486,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -1523,6 +1524,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -1564,6 +1566,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -1597,6 +1600,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
         capabilities:
           - LABORATORY_READ
       responses:
@@ -1632,6 +1636,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
         capabilities:
           - LABORATORY_READ
       requestBody:
@@ -1671,6 +1676,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
         capabilities:
           - LABORATORY_READ
       parameters:
