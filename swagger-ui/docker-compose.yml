@@ -15,6 +15,7 @@ services:
               {url: \"http://localhost:8081/api/content.yaml\", name: \"content\"},
               {url: \"http://localhost:8081/api/enriched-sale-offer.yaml\", name: \"enriched-sale-offer\"},
               {url: \"http://localhost:8081/api/geo.yaml\", name: \"geo\"},
+              {url: \"http://localhost:8081/api/group.yaml\", name: \"group\"},
               {url: \"http://localhost:8081/api/inventory.yaml\", name: \"inventory\"},
               {url: \"http://localhost:8081/api/invoice.yaml\", name: \"invoice\"},
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},

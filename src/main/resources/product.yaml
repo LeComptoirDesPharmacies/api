@@ -3,6 +3,7 @@ servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://beta.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -39,7 +40,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - LABORATORYs
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
@@ -175,7 +176,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     post:
       tags:
       - "ManageProduct"
@@ -291,7 +291,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/ProductImage"
+                  $ref: "#/components/schemas/Image"
         403:
           description: "Access denied"
         404:
@@ -319,7 +319,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/ProductImageCreationParameters"
+              $ref: "#/components/schemas/ImageCreationParameters"
       responses:
         204:
           description: "successful operation"
@@ -349,11 +349,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProductImage"
-            img/jpeg:
-              schema:
-                type: string
-                format: binary
+                $ref: "#/components/schemas/Image"
         403:
           description: "Access denied"
         404:
@@ -462,8 +458,8 @@ paths:
 components:
   parameters:
     ProductIdParameter:
-      in: "path"
-      name: "productId"
+      in: path
+      name: productId
       required: true
       description: The id of the product concerned by the request
       schema:
@@ -471,8 +467,8 @@ components:
         format: int64
 
     ImageIdParameter:
-      in: "path"
-      name: "imageId"
+      in: path
+      name: imageId
       required: true
       description: The id of the product image concerned by the request
       schema:
@@ -521,6 +517,9 @@ components:
           type: number
           nullable: true
         unitPrice:
+          type: number
+          nullable: true
+        manufacturerPrice:
           type: number
           nullable: true
         type:
@@ -611,16 +610,18 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductImage:
+    Image:
       type: object
       properties:
         id:
           type: integer
           format: int64
-          description: "Image identifier"
+          description: 'Image identifier'
         active:
           type: boolean
           description: "Image is active"
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
 
     ProductCreationOrUpdateParameters:
       type: object
@@ -695,10 +696,10 @@ components:
           type: boolean
           nullable: true
 
-    ProductImageCreationParameters:
+    ImageCreationParameters:
       type: object
       properties:
-        upload:
+        images:
           description: File to upload related to image type
           type: array
           items:

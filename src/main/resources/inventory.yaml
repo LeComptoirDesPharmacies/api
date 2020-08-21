@@ -25,7 +25,7 @@ paths:
     get:
       tags:
         - "SearchInventory"
-      summary: "Search products with params for a user"
+      summary: "Search products with params for current user"
       operationId: "getCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
@@ -46,18 +46,25 @@ paths:
           schema:
             type: string
         - in: query
-          name: lab[eq]
-          description: "Laboratory name provider of the product"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: orderBy
           description: "Sort by"
           schema:
             type: string
             default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
@@ -85,7 +92,7 @@ paths:
     patch:
       tags:
         - "ManageInventory"
-      summary: "Allows user to enable / disable automatic update on products"
+      summary: "Allows to enable / disable automatic update on products for current user"
       operationId: "updateCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
@@ -127,7 +134,7 @@ paths:
     get:
       tags:
         - "SearchInventory"
-      summary: "Search products with params for an Admin"
+      summary: "Search products with params for a user"
       operationId: "getInventoryActiveProducts"
       security:
         - bearerAuth: []
@@ -150,18 +157,25 @@ paths:
           schema:
             type: string
         - in: query
-          name: lab[eq]
-          description: "Laboratory Id provider of the product"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: orderBy
           description: "Sort by"
           schema:
             type: string
             default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_ADS:asc", "TOTAL_ACTIVE_ADS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"
@@ -191,7 +205,7 @@ paths:
     patch:
       tags:
         - "ManageInventory"
-      summary: "Allows admin to enable / disable automatic update on products"
+      summary: "Allows to enable / disable automatic update on products for a user"
       operationId: "updateInventoryActiveProducts"
       security:
         - bearerAuth: []
@@ -254,19 +268,28 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: "pt[eq]"
+          description: "Product type to search on"
           schema:
             type: string
+        - in: query
+          name: "bl[eq]"
+          description: "Get blacklisted products or not"
+          schema:
+            type: boolean
         - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
         - in: query
           name: "p"
           schema:
@@ -361,19 +384,28 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: "pt[eq]"
+          description: "Product type to search on"
           schema:
             type: string
+        - in: query
+          name: "bl[eq]"
+          description: "Get blacklisted products or not"
+          schema:
+            type: boolean
         - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
         - in: query
           name: "p"
           schema:
@@ -468,20 +500,28 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "q[sw]"
+          name: "q"
           schema:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "orderBy"
           schema:
             type: string
             default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_ADS:ASC", "TOTAL_ACTIVE_ADS:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
         - in: query
           name: "p"
           schema:
@@ -532,15 +572,23 @@ paths:
             type: string
         - in: query
           name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: "orderBy"
           schema:
             type: string
             default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_ADS:ASC", "TOTAL_ACTIVE_ADS:DESC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
         - in: query
           name: "p"
           schema:
@@ -681,13 +729,15 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
-        totalActiveAds:
+        totalActiveSaleOffers:
           type: integer
-          description: ""
-        totalActive:
+          description: "Number of sale offer that are active with this product"
+        activeStock:
           type: integer
+          description: "Quantity of product currently in active sale offers"
         synchronized:
           type: boolean
+          description: "True if sale offers for this product are synchronized, false if not"
 
     OverstockProduct:
       type: object
@@ -699,22 +749,35 @@ components:
           description: "Details about overstock (in French)"
         currentStock:
           type: integer
+          description: "Quantity of product currently available in user stock"
         currentOverstock:
           type: integer
+          description: "Stock the user should take out of stock"
+        storageCost:
+          type: number
+          description: "Cost of the overstock ( overstock quantity * product price )"
         blacklisted:
           type: boolean
+          description: "If product is in the black listed product"
+        forecast:
+          type: integer
+          nullable: true
+          description: "The forecast is the number of days client will take to get rid of all his product stock"
 
     MisalignedProduct:
       type: object
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
-        totalActiveAds:
+        totalActiveSaleOffers:
           type: integer
+          description: "Number of sale offer that are active with this product"
         activeStock:
           type: integer
+          description: "Quantity of product currently in active sale offers"
         currentStock:
           type: integer
+          description: "Quantity of product currently available in user stock"
 
     InventoryStatistics:
       type: object
@@ -731,24 +794,24 @@ components:
       properties:
         totalActive:
           type: integer
-          description: Number of products for which customer ads are active
+          description: "Number of products for which customer sale offers are active"
         totalSynchronized:
           type: integer
-          description: Number of products for which automatic updating is activated
+          description: "Number of products for which automatic updating is activated"
 
     InventoryStatisticsMisalignedProducts:
       type: object
       properties:
-        totalMisalignedAds:
+        totalMisalignedSaleOffers:
           type: integer
-          description: Number of products that require a user decision
+          description: "Number of sale offers that require a user decision"
 
     InventoryStatisticsOverstockProducts:
       type: object
       properties:
         opportunity:
-          type: string
-          description: Total potential destocking capacity
+          type: number
+          description: "Total potential income by taking out of stock"
 
     ProductLink:
       allOf:

@@ -3,6 +3,7 @@ servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://beta.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -67,6 +68,11 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - in : "query"
+          name: "active[eq]"
+          description: "Plan active or not"
+          schema:
+            type: boolean
         - in: "query"
           name: "orderBy"
           description: Sort by
@@ -168,6 +174,10 @@ paths:
       tags:
         - "ManageSubscriptionPlan"
       summary: "Subscribe to a plan"
+      description: |
+        Create subscription for a specific user.
+        # Preconditions :
+          - If plan 'price' > 0, client 'mandate' of id 'clientId' should exists.
       operationId: "createSubscription"
       security:
         - bearerAuth: []
@@ -209,6 +219,10 @@ paths:
           description: "Plan not found"
         409:
           description: "Trial already used"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE008
           content:
             application/json:
               schema:

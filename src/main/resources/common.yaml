@@ -106,6 +106,34 @@ components:
       required:
         - href
 
+    ImageVersions:
+      type: object
+      properties:
+        xsmall:
+          description: URI to S3 file (width 100px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        small:
+          description: URI to S3 file (width 350px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        medium:
+          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        large:
+          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        xlarge:
+          description: URI to S3 file (width 3840px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        original:
+          description: URI to S3 file (Original size)
+          type: string
+          format: uri
+
     PaginatedObject:
       description: An object which is not complete (only a specific page is available)
       type: object
