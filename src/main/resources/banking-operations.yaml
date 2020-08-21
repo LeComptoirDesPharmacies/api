@@ -131,7 +131,7 @@ paths:
         404:
           description: "Debited User not found"
 
-  /exceptional-levies/{levyId}:
+  /levies/{levyId}:
     get:
       tags:
         - "SearchLevy"
