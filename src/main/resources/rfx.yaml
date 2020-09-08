@@ -172,6 +172,8 @@ components:
           type: string
         orderReference:
           type: string
+        captchaToken:
+          type: string
 
     RfilCreationParameters:
       type: object
