@@ -132,7 +132,7 @@ paths:
         description: "Allow to group request result with this value"
         schema:
           type: string
-          enum: ["PRODUCT"]
+          enum: ["PRODUCT:LATEST_CREATED"]
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
