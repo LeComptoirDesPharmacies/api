@@ -89,6 +89,7 @@ paths:
       operationId: "createRfi"
       security:
         - bearerAuth: []
+      x-recaptcha-token: []
       requestBody:
         required: true
         description: "Form data"
