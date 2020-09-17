@@ -816,6 +816,8 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
         quantity:
           type: integer
           description: "Number of pack to buy"
@@ -825,8 +827,6 @@ components:
         freeUnits:
           type: integer
           description: "Total number of free units"
-        saleOffer:
-          $ref: '#/components/schemas/SaleOfferLink'
         prices:
           $ref: '#/components/schemas/OrderItemPrices'
         createdAt:
