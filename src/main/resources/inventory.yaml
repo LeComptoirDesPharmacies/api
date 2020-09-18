@@ -38,7 +38,7 @@ paths:
           - UNPAID
           - LITIGATION
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
       parameters:
         - in: query
           name: q
@@ -105,7 +105,7 @@ paths:
           - UNPAID
           - LITIGATION
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
       parameters:
         - in: query
           name: p[eq]
@@ -142,7 +142,7 @@ paths:
         roles:
           - ADMINISTRATOR
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
       parameters:
         - in: path
           name: inventoryId
@@ -213,7 +213,7 @@ paths:
         roles:
           - ADMINISTRATOR
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
       parameters:
         - in: path
           name: inventoryId
@@ -261,6 +261,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_SELL
       parameters:
         - in: query
           name: "q"
@@ -335,6 +337,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_SELL
       parameters:
         - in: "query"
           name: "p[eq]"
@@ -370,6 +374,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_SELL
       parameters:
         - in: path
           name: "inventoryId"
@@ -446,11 +452,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
+        capabilities:
+          - PHARMAIDE_SELL
       parameters:
         - in: "path"
           name: "inventoryId"
@@ -498,6 +501,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_UPDATE
       parameters:
         - in: query
           name: "q"
@@ -558,6 +563,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_UPDATE
       parameters:
         - in: path
           name: "inventoryId"
@@ -630,6 +637,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
       responses:
         200:
           description: "Success"
@@ -651,6 +660,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
       parameters:
         - in: path
           name: userId
