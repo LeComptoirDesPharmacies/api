@@ -90,7 +90,6 @@ paths:
       security:
         - bearerAuth: []
         - ApiKeyAuth: []
-      x-recaptcha-token: []
       requestBody:
         required: true
         description: "Form data"
