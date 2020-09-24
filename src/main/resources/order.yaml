@@ -816,6 +816,8 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
         quantity:
           type: integer
           description: "Number of pack to buy"
@@ -950,6 +952,17 @@ components:
               nullable: true
               allOf:
                 - $ref: "configuration.yaml#/components/schemas/Vat"
+
+    SaleOfferLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Sale offer reference"
+          required:
+            - reference
 
     MetaOrderCreationParameters:
       type: object
