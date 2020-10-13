@@ -151,7 +151,7 @@ paths:
       description: ""
       operationId: "createUser"
       security:
-        - ApiKeyAuth: []
+        - apiKeyAuth: []
       requestBody:
         description: "Informations about new user to create"
         required: true
@@ -2218,7 +2218,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    ApiKeyAuth:
+    apiKeyAuth:
       type: apiKey
       in: header
       name: x-recaptcha-token
