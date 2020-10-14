@@ -710,7 +710,7 @@ components:
           description: "Number of items finally selected for this line"
         cause:
           type: string
-          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT"]
+          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT", "FORBIDDEN_SELLER"]
           description: "Warning cause"
 
     MetaOrderPrices:
