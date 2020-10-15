@@ -89,6 +89,7 @@ paths:
       operationId: "createRfi"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       requestBody:
         required: true
         description: "Form data"
@@ -192,3 +193,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-recaptcha-token
