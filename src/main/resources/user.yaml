@@ -1929,6 +1929,9 @@ components:
           description: Payment delay in days
         favoriteLaboratoryStores:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        freeShippingFees:
+          type: boolean
+          description: Frais de port offerts
 
     Transport:
       type: object
