@@ -1931,7 +1931,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         freeShippingFees:
           type: boolean
-          description: Frais de port offerts
+          description: Free shipping fees
 
     Transport:
       type: object
