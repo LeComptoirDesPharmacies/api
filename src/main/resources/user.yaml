@@ -1931,7 +1931,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         freeShippingFees:
           type: boolean
-          description: Free shipping fees
+          description: True if user have free shipping fees, False if not
 
     Transport:
       type: object
