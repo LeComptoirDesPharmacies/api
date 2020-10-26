@@ -149,6 +149,11 @@ paths:
           schema:
             $ref: '#/components/schemas/ProductStatus'
         - in: "query"
+          name: "productType[eq]"
+          description: ""
+          schema:
+            $ref: '#/components/schemas/ProductType'
+        - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
           schema:
