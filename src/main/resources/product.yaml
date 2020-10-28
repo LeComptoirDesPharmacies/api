@@ -149,10 +149,15 @@ paths:
           schema:
             $ref: '#/components/schemas/ProductStatus'
         - in: "query"
-          name: "productType[eq]"
-          description: ""
+          name: "pt[eq]"
+          description: "Product type to search on"
           schema:
-            $ref: '#/components/schemas/ProductType'
+            type: string
+        - in: "query"
+          name: "lname[eq]"
+          description: "Name of the laboratory equal to this"
+          schema:
+            type: string
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
