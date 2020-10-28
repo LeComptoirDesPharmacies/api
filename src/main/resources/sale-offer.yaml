@@ -121,6 +121,18 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "cdate[gte]"
+        description: "Filter on creation date greater than (equals) to this date"
+        schema:
+          type: string
+          format: date-time
+      - in: "query"
+        name: "cdate[lte]"
+        description: "Filter on creation date lesser than (equals) to this date"
+        schema:
+          type: string
+          format: date-time
+      - in: "query"
         name: "orderBy"
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
