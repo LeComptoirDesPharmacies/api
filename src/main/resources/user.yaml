@@ -2152,7 +2152,7 @@ components:
         description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
         type: string
-        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED"]
+        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
         description: "Status of the document"
       statusReason:
         type: string
