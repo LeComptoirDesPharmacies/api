@@ -66,7 +66,7 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        description: Nickname of the user to found
+        description: Search in Lastname, Firstname, Nickname, Pharmacy name, Phone, Fax, Email, Extra Emails, City, Zip Code, Siret and Pharmacy CIP of the user to found
         schema:
           type: string
       - in: "query"
@@ -113,7 +113,7 @@ paths:
         description: Sort by
         schema:
           type: string
-          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "PHARMACY_NAME:asc", "PHARMACY_NAME:desc", "CITY:asc", "CITY:desc", "REGISTRATION_DATE:asc", "REGISTRATION_DATE:desc", "STATUS:asc", "STATUS:desc", "ID:asc", "ID:desc"]
           default: "NICKNAME:asc"
       - in: "query"
         name: "p"
