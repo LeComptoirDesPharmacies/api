@@ -154,13 +154,16 @@ paths:
           schema:
             type: string
         - in: "query"
-          name: "lname[eq]"
-          description: "Name of the laboratory equal to this"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: string
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: "query"
-          name: "waitingAdsCount[gte]"
-          description: "Waiting ads count greater than or equal"
+          name: "waitingSaleOffersCount[gte]"
+          description: "Waiting sale offers count greater than or equal"
           schema:
             type: integer
             format: int32
