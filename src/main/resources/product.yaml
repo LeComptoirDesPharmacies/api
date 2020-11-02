@@ -149,6 +149,30 @@ paths:
           schema:
             $ref: '#/components/schemas/ProductStatus'
         - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
+        - in: "query"
+          name: "spt[eq]"
+          description: "Secondary product type to search on"
+          schema:
+            type: string
+        - in: "query"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "waitingSaleOfferCount[gte]"
+          description: "Waiting sale offers count greater than or equal"
+          schema:
+            type: integer
+            format: int32
+        - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
           schema:
