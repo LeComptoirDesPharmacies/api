@@ -167,7 +167,7 @@ paths:
               type: integer
               format: int64
         - in: "query"
-          name: "waitingSaleOffersCount[gte]"
+          name: "waitingSaleOfferCount[gte]"
           description: "Waiting sale offers count greater than or equal"
           schema:
             type: integer
