@@ -154,6 +154,11 @@ paths:
           schema:
             type: string
         - in: "query"
+          name: "spt[eq]"
+          description: "Secondary product type to search on"
+          schema:
+            type: string
+        - in: "query"
           name: "lab[eq]"
           description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
