@@ -202,6 +202,19 @@ components:
       required:
         - metadata
 
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
+
     PagingMetadataWithReliability:
       allOf:
         - $ref: "common.yaml#/components/schemas/PagingMetadata"
@@ -241,7 +254,7 @@ components:
           maximum: 100
           description: "Best Rebate for this sale offer"
         owner:
-          $ref: "sale-offer.yaml#/components/schemas/OwnerLink"
+          $ref: "#/components/schemas/OwnerLink"
         updateDate:
           type: string
           format: date-time
