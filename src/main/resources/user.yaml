@@ -118,7 +118,7 @@ paths:
         description: Sort by
         schema:
           type: string
-          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc", "ADDRESS_CITY:asc", "ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc"]
           default: "NICKNAME:asc"
       - in: "query"
         name: "p"
