@@ -226,7 +226,7 @@ paths:
           schema:
             default: "CHARGE_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc"]
         - in: query
           name: "p"
           schema:
@@ -487,6 +487,9 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            companyName:
+              type: string
+              description: "Company name"
 
   securitySchemes:
     bearerAuth:
