@@ -118,7 +118,7 @@ paths:
         description: Sort by
         schema:
           type: string
-          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
           default: "NICKNAME:asc"
       - in: "query"
         name: "p"
@@ -1937,6 +1937,14 @@ components:
         freeShippingFees:
           type: boolean
           description: True if user have free shipping fees, False if not
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date
+        createdAt:
+          type: string
+          format: date-time
+          description: Created date
 
     Transport:
       type: object
