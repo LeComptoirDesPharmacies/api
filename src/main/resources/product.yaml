@@ -594,7 +594,10 @@ components:
           nullable: true
         images:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-
+        createdAt:
+          type: string
+          format: date-time
+          description: "Creation date of this product"
 
     Barcodes:
       type: object
@@ -726,10 +729,6 @@ components:
         isDrugInSport:
           type: boolean
           nullable: true
-        createdAt:
-          type: string
-          format: date-time
-          description: "Creation date of this product"
 
     ImageCreationParameters:
       type: object
