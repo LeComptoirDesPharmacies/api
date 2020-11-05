@@ -177,7 +177,7 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "PRICE:asc", "PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc"]
+            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc"]
             default: "NAME:asc"
         - in: "query"
           name: "p"
