@@ -358,8 +358,8 @@ components:
           - ORDER_SELLER
           - ORDER_CREDIT_NOTE_BUYER
           - ORDER_CREDIT_NOTE_SELLER
-          - GLOBAL_SERVICE
-          - EXTERNAL_INVOICE
+          - AGGREGATED COMMISSION
+          - EXTERNAL
 
   schemas:
     ########################
@@ -489,7 +489,7 @@ components:
             nickname:
               type: string
               description: "User nickname"
-            companyName:
+            company:
               type: string
               description: "Company name"
 
