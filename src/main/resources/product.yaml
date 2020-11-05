@@ -177,8 +177,8 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc"]
-            default: "NAME:asc"
+            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+            default: "CREATED_AT:desc"
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -726,6 +726,10 @@ components:
         isDrugInSport:
           type: boolean
           nullable: true
+        createdAt:
+          type: string
+          format: date-time
+          description: "Creation date of this product"
 
     ImageCreationParameters:
       type: object
