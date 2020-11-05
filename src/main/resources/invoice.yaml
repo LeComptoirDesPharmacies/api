@@ -358,7 +358,7 @@ components:
           - ORDER_SELLER
           - ORDER_CREDIT_NOTE_BUYER
           - ORDER_CREDIT_NOTE_SELLER
-          - AGGREGATED COMMISSION
+          - AGGREGATED_COMMISSION
           - EXTERNAL
 
   schemas:
