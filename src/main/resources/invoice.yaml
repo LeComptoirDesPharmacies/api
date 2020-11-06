@@ -346,23 +346,18 @@ components:
       name: invoiceType
       required: true
       schema:
-        type: string
-        enum:
-          - COMMISSION_BUYER
-          - COMMISSION_SELLER
-          - COMMISSION_CREDIT_NOTE_BUYER
-          - COMMISSION_CREDIT_NOTE_SELLER
-          - SUBSCRIPTION
-          - SERVICE
-          - ORDER_BUYER
-          - ORDER_SELLER
-          - ORDER_CREDIT_NOTE_BUYER
-          - ORDER_CREDIT_NOTE_SELLER
+        $ref: '#/components/schemas/InvoiceType'
 
   schemas:
     ########################
     # Entities
     ########################
+
+    InvoiceType:
+      type: string
+      enum: ["WAITING_FOR_PRODUCT", "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
+      description: "Sale offer status"
+
 
     PaginatedInvoices:
       allOf:
