@@ -145,20 +145,22 @@ paths:
             format: int64
         - in: query
           name: "st[eq]"
-          description: "Status of the product equal this one"
+          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
           schema:
-            $ref: '#/components/schemas/ProductStatus'
-        - in: "query"
+            type: array
+            items:
+              $ref: "#/components/schemas/ProductStatus"
+        - in: query
           name: "pt[eq]"
           description: "Product type to search on"
           schema:
             type: string
-        - in: "query"
+        - in: query
           name: "spt[eq]"
           description: "Secondary product type to search on"
           schema:
             type: string
-        - in: "query"
+        - in: query
           name: "lab[eq]"
           description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
@@ -166,26 +168,26 @@ paths:
             items:
               type: integer
               format: int64
-        - in: "query"
+        - in: query
           name: "sWaitingSaleOfferCount[gte]"
           description: "Waiting sale offers count greater than or equal"
           schema:
             type: integer
             format: int32
-        - in: "query"
+        - in: query
           name: "orderBy"
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc"]
-            default: "NAME:asc"
-        - in: "query"
+            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+            default: "CREATED_AT:desc"
+        - in: query
           name: "p"
           description: "Page number to search for (start at 0)"
           schema:
             type: integer
             minimum: 0
-        - in: "query"
+        - in: query
           name: "pp"
           description: "Number of user per page"
           schema:
@@ -594,8 +596,12 @@ components:
           nullable: true
         images:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        createdAt:
+          type: string
+          format: date-time
+          description: "Creation date of this product"
         statistics:
-          - $ref: '#/components/schemas/Statistics'
+          $ref: '#/components/schemas/Statistics'
 
     Statistics:
       type: object
