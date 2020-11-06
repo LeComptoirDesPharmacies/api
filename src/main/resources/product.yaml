@@ -174,7 +174,7 @@ paths:
           schema:
             type: integer
             format: int32
-        - in: "query"
+        - in: query
           name: "orderBy"
           description: Sort by
           schema:
