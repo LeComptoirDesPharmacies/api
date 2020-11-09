@@ -602,6 +602,9 @@ components:
           description: "Creation date of this product"
         statistics:
           $ref: '#/components/schemas/Statistics'
+        restricted:
+          type: boolean
+          description: "If True, can only be sold by LABORATORY. If False, it can be sold by anyone."
 
     Statistics:
       type: object
