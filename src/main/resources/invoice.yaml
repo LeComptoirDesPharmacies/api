@@ -415,8 +415,7 @@ components:
       type: object
       properties:
         type:
-          description: "See #InvoiceTypeParameter for possible values"
-          type: string
+          $ref: '#/components/schemas/InvoiceType'
         reference:
           type: string
         owner:
