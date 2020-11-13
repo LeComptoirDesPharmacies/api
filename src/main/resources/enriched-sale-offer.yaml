@@ -126,6 +126,18 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "spt[eq]"
+        description: "Secondary product type id to include"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "spt[neq]"
+        description: "Secondary product type id to exclude"
+        required: false
+        schema:
+          type: string
+      - in: "query"
         name: "ref[eq]"
         description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
         required: false
