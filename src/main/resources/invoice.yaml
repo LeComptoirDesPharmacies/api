@@ -226,7 +226,7 @@ paths:
           schema:
             default: "CHARGE_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_NAME:asc", "OWNER_COMPANY_NAME:desc"]
         - in: query
           name: "p"
           schema:
@@ -346,23 +346,17 @@ components:
       name: invoiceType
       required: true
       schema:
-        type: string
-        enum:
-          - COMMISSION_BUYER
-          - COMMISSION_SELLER
-          - COMMISSION_CREDIT_NOTE_BUYER
-          - COMMISSION_CREDIT_NOTE_SELLER
-          - SUBSCRIPTION
-          - SERVICE
-          - ORDER_BUYER
-          - ORDER_SELLER
-          - ORDER_CREDIT_NOTE_BUYER
-          - ORDER_CREDIT_NOTE_SELLER
+        $ref: '#/components/schemas/InvoiceType'
 
   schemas:
     ########################
     # Entities
     ########################
+
+    InvoiceType:
+      type: string
+      description: "All of invoices type"
+      enum: ["COMMISSION_BUYER", "COMMISSION_SELLER", "COMMISSION_CREDIT_NOTE_BUYER", "COMMISSION_CREDIT_NOTE_SELLER", "SUBSCRIPTION", "SERVICE", "ORDER_BUYER", "ORDER_SELLER", "ORDER_CREDIT_NOTE_BUYER", "ORDER_CREDIT_NOTE_SELLER", "AGGREGATED_COMMISSION", "EXTERNAL"]
 
     PaginatedInvoices:
       allOf:
@@ -421,8 +415,7 @@ components:
       type: object
       properties:
         type:
-          description: "See #InvoiceTypeParameter for possible values"
-          type: string
+          $ref: '#/components/schemas/InvoiceType'
         reference:
           type: string
         owner:
@@ -487,6 +480,13 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: "Infos about the user pharmacy"
+              properties:
+                name:
+                  type: string
+                  nullable: true
 
   securitySchemes:
     bearerAuth:
