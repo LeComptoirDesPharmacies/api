@@ -115,25 +115,25 @@ paths:
             format: int64
       - in: "query"
         name: "pt[eq]"
-        description: "Product type id to include"
+        description: "Product type to include"
         required: false
         schema:
           type: string
       - in: "query"
         name: "pt[neq]"
-        description: "Product type id to exclude"
+        description: "Product type to exclude"
         required: false
         schema:
           type: string
       - in: "query"
         name: "spt[eq]"
-        description: "Secondary product type id to include"
+        description: "Secondary product type to include"
         required: false
         schema:
           type: string
       - in: "query"
         name: "spt[neq]"
-        description: "Secondary product type id to exclude"
+        description: "Secondary product type to exclude"
         required: false
         schema:
           type: string
