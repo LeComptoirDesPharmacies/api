@@ -861,6 +861,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+        413:
+          description: Document too large maximum allowed is 7 Mb
 
     get:
       tags:
@@ -978,6 +980,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+        413:
+          description: Document too large maximum allowed is 7 Mb
 
     get:
       tags:
