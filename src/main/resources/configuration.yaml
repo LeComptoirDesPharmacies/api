@@ -330,6 +330,7 @@ components:
                CHRONOPOST_PASSWORD,
                CHRONOPOST_CLOSING_DATE_TIME,
                CHRONOPOST_RETRIEVAL_DATE_TIME,
+               CHRONOPOST_DELIVERY_DELAY,
                LCDP_VAT,
                SELLER_COMMISSION,
                BUYER_COMMISSION,
