@@ -264,6 +264,11 @@ paths:
           - EXTERNAL
             - description
             - totalExcludingTaxes
+
+        Auto-computed fields :
+          - EXTERNAL
+            - chargeDate : Is the date where Invoice is created
+            - totalIncludingTaxes : Computed using totalExcludingTaxes and LCDP_VAT variable value (See #configuration.yaml)
       operationId: "createInvoice"
       security:
         - bearerAuth: []
@@ -307,6 +312,10 @@ paths:
           - EXTERNAL
             - description
             - totalExcludingTaxes
+
+        Auto-computed fields :
+          - EXTERNAL
+            - totalIncludingTaxes : Computed using totalExcludingTaxes and LCDP_VAT variable value (See #configuration.yaml)
       operationId: "updateInvoice"
       security:
         - bearerAuth: []
