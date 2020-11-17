@@ -276,7 +276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InvoiceCreationOrUpdateParameters"
+              $ref: "#/components/schemas/InvoiceCreationParameters"
             example:
               description: "Invoice to refund XXX"
               totalExcludingTaxes: 12.30
@@ -318,7 +318,7 @@ paths:
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/InvoiceCreationOrUpdateParameters"
+              $ref: "#/components/schemas/InvoiceUpdateParameters"
             example:
               description: "Invoice to refund XXX"
               totalExcludingTaxes: 12.30
@@ -578,7 +578,15 @@ components:
                   type: string
                   nullable: true
 
-    InvoiceCreationOrUpdateParameters:
+    InvoiceCreationParameters:
+      required:
+        - description
+        - totalExcludingTaxes
+        - totalIncludingTaxes
+      allOf:
+        - $ref: '#/components/schemas/InvoiceUpdateParameters'
+
+    InvoiceUpdateParameters:
       type: object
       properties:
         description:
@@ -588,10 +596,6 @@ components:
           type: number
         totalIncludingTaxes:
           type: number
-      required:
-        - description
-        - totalExcludingTaxes
-        - totalIncludingTaxes
 
   securitySchemes:
     bearerAuth:
