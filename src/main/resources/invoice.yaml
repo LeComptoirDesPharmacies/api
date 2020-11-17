@@ -14,10 +14,10 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ManageJob"
-  description: "Manage jobs"
 - name: "ManageInvoicesSummary"
   description: "Send PDF by mail with invoices selected"
+- name: "ManageInvoice"
+  description: "Create and modify invoices."
 - name: "SearchInvoice"
   description: "Search invoices."
 - name: "SearchOrderTally"
@@ -179,9 +179,10 @@ paths:
       summary: "Get invoices for service"
       description: |
         Allow to get invoices.
-        Currently, invoiceType only support two values :
+        Currently, invoiceType supported values :
           - SERVICE
           - SUBSCRIPTION
+          - EXTERNAL
       operationId: "getInvoices"
       security:
         - bearerAuth: []
@@ -226,7 +227,7 @@ paths:
           schema:
             default: "CHARGE_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_NAME:asc", "OWNER_COMPANY_NAME:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_NAME:asc", "OWNER_COMPANY_NAME:desc"]
         - in: query
           name: "p"
           schema:
@@ -245,6 +246,86 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedInvoices"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - "ManageInvoice"
+      summary: "Create an invoice"
+      description: |
+        Allow to create new invoices.
+        Currently, invoiceType supported values :
+          - EXTERNAL
+      operationId: "createInvoice"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Parameters to use in order to create the invoice"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceCreationOrUpdateParameters"
+            example:
+              description: "Invoice to refund XXX"
+              totalExcludingTaxes: 12.30
+              totalIncludingTaxes: 15.30
+      responses:
+        201:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    patch:
+      tags:
+        - "ManageInvoice"
+      summary: "Update invoice"
+      description: |
+        Allow to update invoice values.
+        Currently, invoiceType supported values :
+          - EXTERNAL
+      operationId: "updateInvoice"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Parameters to use in order to update the invoice"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceCreationOrUpdateParameters"
+            example:
+              description: "Invoice to refund XXX"
+              totalExcludingTaxes: 12.30
+              totalIncludingTaxes: 15.30
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
         403:
           description: "Access denied"
         400:
@@ -301,6 +382,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+
 
   /invoices-summaries:
     post:
@@ -419,12 +502,16 @@ components:
         reference:
           type: string
         owner:
-          $ref: '#/components/schemas/UserLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
         description:
           type: string
         chargeDate:
           type: string
           format: date
+        totalExcludingTaxes:
+          type: number
         totalIncludingTaxes:
           type: number
       required:
@@ -433,6 +520,7 @@ components:
         - owner
         - description
         - chargeDate
+        - totalExcludingTaxes
         - totalIncludingTaxes
 
     InvoiceSummaryCreationParameters:
@@ -487,6 +575,21 @@ components:
                 name:
                   type: string
                   nullable: true
+
+    InvoiceCreationOrUpdateParameters:
+      type: object
+      properties:
+        description:
+          type: string
+          description: "Description about purpose of the invoice"
+        totalExcludingTaxes:
+          type: number
+        totalIncludingTaxes:
+          type: number
+      required:
+        - description
+        - totalExcludingTaxes
+        - totalIncludingTaxes
 
   securitySchemes:
     bearerAuth:
