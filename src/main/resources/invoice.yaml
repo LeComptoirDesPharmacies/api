@@ -316,7 +316,7 @@ paths:
         description: "Parameters to use in order to update the invoice"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/InvoiceCreationOrUpdateParameters"
             example:
@@ -386,8 +386,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
-
 
   /invoices-summaries:
     post:
