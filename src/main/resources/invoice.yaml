@@ -260,8 +260,10 @@ paths:
       summary: "Create an invoice"
       description: |
         Allow to create new invoices.
-        Currently, invoiceType supported values :
+        Currently, invoiceType supported values and fields :
           - EXTERNAL
+            - description
+            - totalExcludingTaxes
       operationId: "createInvoice"
       security:
         - bearerAuth: []
@@ -280,7 +282,6 @@ paths:
             example:
               description: "Invoice to refund XXX"
               totalExcludingTaxes: 12.30
-              totalIncludingTaxes: 15.30
       responses:
         201:
           description: "Success"
@@ -302,8 +303,10 @@ paths:
       summary: "Update invoice"
       description: |
         Allow to update invoice values.
-        Currently, invoiceType supported values :
+        Currently, invoiceType supported values and fields :
           - EXTERNAL
+            - description
+            - totalExcludingTaxes
       operationId: "updateInvoice"
       security:
         - bearerAuth: []
@@ -322,7 +325,6 @@ paths:
             example:
               description: "Invoice to refund XXX"
               totalExcludingTaxes: 12.30
-              totalIncludingTaxes: 15.30
       responses:
         200:
           description: "Success"
@@ -582,7 +584,6 @@ components:
       required:
         - description
         - totalExcludingTaxes
-        - totalIncludingTaxes
       allOf:
         - $ref: '#/components/schemas/InvoiceUpdateParameters'
 
@@ -593,8 +594,6 @@ components:
           type: string
           description: "Description about purpose of the invoice"
         totalExcludingTaxes:
-          type: number
-        totalIncludingTaxes:
           type: number
 
   securitySchemes:
