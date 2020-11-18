@@ -520,6 +520,7 @@ components:
           type: string
         owner:
           nullable: true
+          description: "Note: There is currently no owner for invoice type 'EXTERNAL'."
           allOf:
             - $ref: '#/components/schemas/UserLink'
         description:
