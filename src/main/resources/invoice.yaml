@@ -302,6 +302,49 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /invoices/{invoiceType}/{reference}:
+    get:
+      tags:
+        - "SearchInvoice"
+      summary: "Get PDF related to invoice type and reference"
+      operationId: "getInvoice"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/InvoiceTypeParameter"
+        - $ref: "#/components/parameters/ReferenceParameter"
+      responses:
+        200:
+          description: "Success"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/pdf:
+              schema:
+                description: "Merged invoices in one PDF"
+                type: string
+                format: binary
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
     patch:
       tags:
         - "ManageInvoice"
@@ -324,6 +367,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: "#/components/parameters/InvoiceTypeParameter"
+        - $ref: "#/components/parameters/ReferenceParameter"
       requestBody:
         description: "Parameters to use in order to update the invoice"
         required: true
@@ -341,54 +385,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Invoice"
-        403:
-          description: "Access denied"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  /invoices/{invoiceType}/{reference}:
-    get:
-      tags:
-        - "SearchInvoice"
-      summary: "Get PDF related to invoice type and reference"
-      operationId: "getInvoice"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: "#/components/parameters/InvoiceTypeParameter"
-        - in: path
-          name: "reference"
-          required: true
-          description: "Invoice reference or ID"
-          schema:
-            type: string
-      responses:
-        200:
-          description: "Success"
-          headers:
-            Content-Disposition:
-              schema:
-                type: string
-                example: "attachment; filename=myFile.pdf"
-          content:
-            application/pdf:
-              schema:
-                description: "Merged invoices in one PDF"
-                type: string
-                format: binary
         403:
           description: "Access denied"
         400:
@@ -443,6 +439,14 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/InvoiceType'
+
+    ReferenceParameter:
+      in: path
+      name: "reference"
+      required: true
+      description: "Invoice reference or ID"
+      schema:
+        type: string
 
   schemas:
     ########################
