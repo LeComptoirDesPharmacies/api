@@ -341,15 +341,7 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-        capabilities:
-          - PHARMDESTOCK_READ
-          - LABORATORY_READ
       parameters:
         - in: path
           name: saleOfferReference
@@ -517,6 +509,9 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+        scannerUsed:
+          type: boolean
+          description: "Is this ad was created using the scanner"
 
     DistributionRange:
       type: object
