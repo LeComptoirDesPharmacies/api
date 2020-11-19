@@ -214,13 +214,13 @@ paths:
           description: "Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
-            format: date-time
+            format: date
         - in: query
           name: "chargeDate[lte]"
           description: "Invoices charged before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
-            format: date-time
+            format: date
         - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
