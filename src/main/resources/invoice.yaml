@@ -165,12 +165,10 @@ paths:
                 format: binary
         403:
           description: "Access denied"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Order tally not found"
+        406:
+          description: "Mime type not acceptable"
 
   /invoices/{invoiceType}:
     get:
@@ -246,14 +244,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedInvoices"
-        403:
-          description: "Access denied"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
     post:
       tags:
         - "ManageInvoice"
@@ -294,14 +286,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Invoice"
-        403:
-          description: "Access denied"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Invoice not found"
 
   /invoices/{invoiceType}/{reference}:
     get:
@@ -337,14 +327,12 @@ paths:
                 description: "Merged invoices in one PDF"
                 type: string
                 format: binary
-        403:
-          description: "Access denied"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Invoice not found"
     patch:
       tags:
         - "ManageInvoice"
@@ -385,14 +373,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Invoice"
-        403:
-          description: "Access denied"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Invoice not found"
 
   /invoices-summaries:
     post:
@@ -425,11 +411,8 @@ paths:
           description: "Bad Request"
         403:
           description: "Access denied"
-        404:
-          description: "User not found"
         409:
           description: "Request asked already exist"
-
 
 components:
   parameters:
