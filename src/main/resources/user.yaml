@@ -408,12 +408,8 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Old password is not matching current one
         404:
           description: User not found
 
@@ -865,6 +861,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+        413:
+          description: Document too large maximum allowed is 7 Mb
 
     get:
       tags:
@@ -982,6 +980,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+        413:
+          description: Document too large maximum allowed is 7 Mb
 
     get:
       tags:

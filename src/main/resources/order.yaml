@@ -754,6 +754,11 @@ components:
         paused:
           type: boolean
           description: "True if the order is in pause state, false if not"
+        estimatedDeliveryDate:
+          type: string
+          format: date
+          nullable: true
+          description: "Estimated delivery date using to order creation date + delivery delay of seller (Business day only). Eg : createdAt: 01/01/2020 / deliveryDelay: 3 => 06/01/2020"
         deliveryConfirmed:
           type: boolean
           description: "True if buyer confirmed the delivery, false if not"
