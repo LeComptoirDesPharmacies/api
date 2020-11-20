@@ -121,6 +121,12 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "spt[eq]"
+        description: "Secondary product type to include"
+        required: false
+        schema:
+          type: string
+      - in: "query"
         name: "cdate[gte]"
         description: "Filter on creation date greater than (equals) to this date"
         schema:
@@ -310,7 +316,7 @@ paths:
       - in: path
         name: saleOfferReference
         required: true
-        description: The id of the sale offer to view similar one.
+        description: The reference of the sale offer to delete.
         schema:
           type: string
       responses:
@@ -330,6 +336,49 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /sale-offers/{saleOfferReference}/status:
+    put:
+      tags:
+        - "manageSaleOfferStatus"
+      summary: "Update a sale offer status"
+      operationId: "updateSaleOfferStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: saleOfferReference
+          required: true
+          description: The reference of the sale offer to update status.
+          schema:
+            type: string
+      requestBody:
+        description: "New sale offer status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaleOfferStatus"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaleOfferStatus"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Sale Offer not found"
 
   /sale-offers/{saleOfferReference}/versions:
     post:
@@ -466,6 +515,9 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+        scannerUsed:
+          type: boolean
+          description: "Is this ad was created using the scanner"
 
     DistributionRange:
       type: object
