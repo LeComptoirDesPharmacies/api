@@ -121,11 +121,29 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "spt[eq]"
+        description: "Secondary product type to include"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "cdate[gte]"
+        description: "Filter on creation date greater than (equals) to this date"
+        schema:
+          type: string
+          format: date-time
+      - in: "query"
+        name: "cdate[lte]"
+        description: "Filter on creation date lesser than (equals) to this date"
+        schema:
+          type: string
+          format: date-time
+      - in: "query"
         name: "orderBy"
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc", "DISTRIBUTION:asc", "DISTRIBUTION:desc"]
+          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc", "DISTRIBUTION:asc", "DISTRIBUTION:desc","OWNER_COMPANY_NAME:asc","OWNER_COMPANY_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
           default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "distinctBy"
@@ -298,7 +316,7 @@ paths:
       - in: path
         name: saleOfferReference
         required: true
-        description: The id of the sale offer to view similar one.
+        description: The reference of the sale offer to delete.
         schema:
           type: string
       responses:
@@ -318,6 +336,49 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /sale-offers/{saleOfferReference}/status:
+    put:
+      tags:
+        - "manageSaleOfferStatus"
+      summary: "Update a sale offer status"
+      operationId: "updateSaleOfferStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: saleOfferReference
+          required: true
+          description: The reference of the sale offer to update status.
+          schema:
+            type: string
+      requestBody:
+        description: "New sale offer status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaleOfferStatus"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaleOfferStatus"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Sale Offer not found"
 
   /sale-offers/{saleOfferReference}/versions:
     post:
@@ -444,12 +505,19 @@ components:
           type: string
           format: date-time
           description: "Last update date time (RFC 3339, section 5.6)"
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this Content
         images:
           $ref: "#/components/schemas/Images"
         rank:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+        scannerUsed:
+          type: boolean
+          description: "Is this ad was created using the scanner"
 
     DistributionRange:
       type: object
@@ -644,6 +712,13 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user pharmacy
+              properties:
+                name:
+                  type: string
+                  nullable: true
 
     SaleOfferStatus:
       type: string
