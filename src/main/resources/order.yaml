@@ -421,6 +421,7 @@ paths:
         schema:
           type: string
           enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC", "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+          default: "CREATED_AT:desc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
