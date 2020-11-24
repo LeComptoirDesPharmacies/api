@@ -2007,7 +2007,7 @@ components:
     UserCompany:
       type: object
       description: >
-        Infos about the user pharmacy
+        Infos about the user company
       properties:
         name:
           type: string

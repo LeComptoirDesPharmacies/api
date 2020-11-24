@@ -420,7 +420,10 @@ paths:
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC", "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+          enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC",
+                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
+                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
+                 "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
           default: "CREATED_AT:desc"
       - in: "query"
         name: "p"
@@ -939,6 +942,13 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                name:
+                  type: string
+                  nullable: true
 
     ProductLink:
       allOf:
