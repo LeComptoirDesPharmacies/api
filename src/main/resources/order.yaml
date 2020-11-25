@@ -43,6 +43,7 @@ paths:
           - SELLER_BUYER
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       requestBody:
         required: true
         content:
@@ -565,6 +566,7 @@ paths:
           - LABORATORY
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
         - in: path
           name: orderReference
