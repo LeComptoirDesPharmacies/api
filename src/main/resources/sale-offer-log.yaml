@@ -133,3 +133,8 @@ components:
           required:
             - saleOffer
 
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
