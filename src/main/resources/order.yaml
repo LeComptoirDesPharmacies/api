@@ -43,6 +43,7 @@ paths:
           - SELLER_BUYER
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       requestBody:
         required: true
         content:
@@ -420,7 +421,11 @@ paths:
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC", "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+          enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC",
+                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
+                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
+                 "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+          default: "CREATED_AT:desc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -561,6 +566,7 @@ paths:
           - LABORATORY
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
         - in: path
           name: orderReference
@@ -710,7 +716,7 @@ components:
           description: "Number of items finally selected for this line"
         cause:
           type: string
-          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT"]
+          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT", "FORBIDDEN_SELLER"]
           description: "Warning cause"
 
     MetaOrderPrices:
@@ -754,6 +760,11 @@ components:
         paused:
           type: boolean
           description: "True if the order is in pause state, false if not"
+        estimatedDeliveryDate:
+          type: string
+          format: date
+          nullable: true
+          description: "Estimated delivery date using to order creation date + delivery delay of seller (Business day only). Eg : createdAt: 01/01/2020 / deliveryDelay: 3 => 06/01/2020"
         deliveryConfirmed:
           type: boolean
           description: "True if buyer confirmed the delivery, false if not"
@@ -816,6 +827,8 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
         quantity:
           type: integer
           description: "Number of pack to buy"
@@ -931,6 +944,13 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                name:
+                  type: string
+                  nullable: true
 
     ProductLink:
       allOf:
@@ -950,6 +970,17 @@ components:
               nullable: true
               allOf:
                 - $ref: "configuration.yaml#/components/schemas/Vat"
+
+    SaleOfferLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Sale offer reference"
+          required:
+            - reference
 
     MetaOrderCreationParameters:
       type: object
