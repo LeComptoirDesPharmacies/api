@@ -31,8 +31,8 @@ paths:
     get:
       tags:
         - "SearchSubscriptionPlanFeature"
-      summary: "Get all subscription plans"
-      operationId: "getSubscriptionPlans"
+      summary: "Get all subscription plan features"
+      operationId: "getSubscriptionPlanFeatures"
       security:
         - bearerAuth: []
       x-restrict:
