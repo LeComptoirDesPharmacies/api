@@ -571,7 +571,7 @@ components:
               description: "User nickname"
             company:
               type: object
-              description: "Infos about the user pharmacy"
+              description: "Infos about the user company"
               properties:
                 name:
                   type: string
