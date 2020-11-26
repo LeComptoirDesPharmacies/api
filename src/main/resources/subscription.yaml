@@ -366,14 +366,6 @@ components:
 
   parameters:
 
-    SubscriptionPlanFeatureIdParameter:
-      in: "path"
-      name: "subscriptionPlanFeatureId"
-      required: true
-      description: "Id of the feature"
-      schema:
-        $ref: '#/components/schemas/SubscriptionPlanFeatureId'
-
     SubscriptionPlanIdParameter:
       in: "path"
       name: "subscriptionPlanId"
