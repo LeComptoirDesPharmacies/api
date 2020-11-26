@@ -14,10 +14,10 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ManageJob"
-  description: "Manage jobs"
 - name: "ManageInvoicesSummary"
   description: "Send PDF by mail with invoices selected"
+- name: "ManageInvoice"
+  description: "Create and modify invoices."
 - name: "SearchInvoice"
   description: "Search invoices."
 - name: "SearchOrderTally"
@@ -165,12 +165,10 @@ paths:
                 format: binary
         403:
           description: "Access denied"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Order tally not found"
+        406:
+          description: "Mime type not acceptable"
 
   /invoices/{invoiceType}:
     get:
@@ -179,9 +177,10 @@ paths:
       summary: "Get invoices for service"
       description: |
         Allow to get invoices.
-        Currently, invoiceType only support two values :
+        Currently, invoiceType supported values :
           - SERVICE
           - SUBSCRIPTION
+          - EXTERNAL
       operationId: "getInvoices"
       security:
         - bearerAuth: []
@@ -195,6 +194,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
+        - $ref: "#/components/parameters/InvoiceTypeParameter"
         - in: "query"
           name: "o[eq]"
           description: "Invoice owner should be equal to this"
@@ -202,7 +202,6 @@ paths:
           schema:
             type: integer
             format: int64
-        - $ref: "#/components/parameters/InvoiceTypeParameter"
         - in: query
           name: "q"
           description: "Keyword to search on"
@@ -213,20 +212,20 @@ paths:
           description: "Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
-            format: date-time
+            format: date
         - in: query
           name: "chargeDate[lte]"
           description: "Invoices charged before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
           schema:
             type: string
-            format: date-time
+            format: date
         - in: "query"
           name: "orderBy"
           description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             default: "CHARGE_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_NAME:asc", "OWNER_COMPANY_NAME:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_NAME:asc", "OWNER_COMPANY_NAME:desc"]
         - in: query
           name: "p"
           schema:
@@ -245,14 +244,54 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedInvoices"
-        403:
-          description: "Access denied"
         400:
           description: "Bad Request"
+    post:
+      tags:
+        - "ManageInvoice"
+      summary: "Create an invoice"
+      description: |
+        Allow to create new invoices.
+        Currently, invoiceType supported values and fields :
+          - EXTERNAL
+            - description
+            - totalExcludingTaxes
+
+        Auto-computed fields :
+          - EXTERNAL
+            - chargeDate : Is the date where Invoice is created
+            - totalIncludingTaxes : Computed using totalExcludingTaxes and LCDP_VAT variable value (See #configuration.yaml)
+      operationId: "createInvoice"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/InvoiceTypeParameter"
+      requestBody:
+        description: "Parameters to use in order to create the invoice"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceCreationParameters"
+            example:
+              description: "Invoice to refund XXX"
+              totalExcludingTaxes: 12.30
+      responses:
+        201:
+          description: "Success"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "#/components/schemas/Invoice"
+        400:
+          description: "Bad Request"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Invoice not found"
 
   /invoices/{invoiceType}/{reference}:
     get:
@@ -273,12 +312,7 @@ paths:
           - LITIGATION
       parameters:
         - $ref: "#/components/parameters/InvoiceTypeParameter"
-        - in: path
-          name: "reference"
-          required: true
-          description: "Invoice reference or ID"
-          schema:
-            type: string
+        - $ref: "#/components/parameters/ReferenceParameter"
       responses:
         200:
           description: "Success"
@@ -293,14 +327,58 @@ paths:
                 description: "Merged invoices in one PDF"
                 type: string
                 format: binary
-        403:
-          description: "Access denied"
         400:
           description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Invoice not found"
+    patch:
+      tags:
+        - "ManageInvoice"
+      summary: "Update invoice"
+      description: |
+        Allow to update invoice values.
+        Currently, invoiceType supported values and fields :
+          - EXTERNAL
+            - description
+            - totalExcludingTaxes
+
+        Auto-computed fields :
+          - EXTERNAL
+            - totalIncludingTaxes : Computed using totalExcludingTaxes and LCDP_VAT variable value (See #configuration.yaml)
+      operationId: "updateInvoice"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/InvoiceTypeParameter"
+        - $ref: "#/components/parameters/ReferenceParameter"
+      requestBody:
+        description: "Parameters to use in order to update the invoice"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/InvoiceUpdateParameters"
+            example:
+              description: "Invoice to refund XXX"
+              totalExcludingTaxes: 12.30
+      responses:
+        200:
+          description: "Success"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "#/components/schemas/Invoice"
+        400:
+          description: "Bad Request"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Invoice not found"
 
   /invoices-summaries:
     post:
@@ -333,11 +411,8 @@ paths:
           description: "Bad Request"
         403:
           description: "Access denied"
-        404:
-          description: "User not found"
         409:
           description: "Request asked already exist"
-
 
 components:
   parameters:
@@ -347,6 +422,14 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/InvoiceType'
+
+    ReferenceParameter:
+      in: path
+      name: "reference"
+      required: true
+      description: "Invoice reference or ID"
+      schema:
+        type: string
 
   schemas:
     ########################
@@ -419,12 +502,17 @@ components:
         reference:
           type: string
         owner:
-          $ref: '#/components/schemas/UserLink'
+          nullable: true
+          description: "Note: There is currently no owner for invoice type 'EXTERNAL'."
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
         description:
           type: string
         chargeDate:
           type: string
           format: date
+        totalExcludingTaxes:
+          type: number
         totalIncludingTaxes:
           type: number
       required:
@@ -433,6 +521,7 @@ components:
         - owner
         - description
         - chargeDate
+        - totalExcludingTaxes
         - totalIncludingTaxes
 
     InvoiceSummaryCreationParameters:
@@ -487,6 +576,22 @@ components:
                 name:
                   type: string
                   nullable: true
+
+    InvoiceCreationParameters:
+      required:
+        - description
+        - totalExcludingTaxes
+      allOf:
+        - $ref: '#/components/schemas/InvoiceUpdateParameters'
+
+    InvoiceUpdateParameters:
+      type: object
+      properties:
+        description:
+          type: string
+          description: "Description about purpose of the invoice"
+        totalExcludingTaxes:
+          type: number
 
   securitySchemes:
     bearerAuth:
