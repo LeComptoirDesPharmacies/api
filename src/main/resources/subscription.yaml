@@ -396,7 +396,7 @@ components:
           type: integer
           format: int64
         planId:
-          type: string
+          $ref: '#/components/schemas/SubscriptionPlanId'
         isTrial:
           type: boolean
 
@@ -404,7 +404,7 @@ components:
       type: object
       properties:
         planId:
-          type: string
+          $ref: '#/components/schemas/SubscriptionPlanId'
         billingPrice:
           type: number
         validFrom:
