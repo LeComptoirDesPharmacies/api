@@ -365,6 +365,11 @@ paths:
             type: integer
             format: int64
       - in: "query"
+        name: "type[eq]"
+        description: "Filter on type equal to this"
+        schema:
+          $ref: "#/components/schemas/OrderType"
+      - in: "query"
         name: "st[eq]"
         description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
         schema:
@@ -416,6 +421,11 @@ paths:
         description: "Filter on reference 'like' this value"
         schema:
           type: string
+      - in: "query"
+        name: "paused[eq]"
+        description: "Filter orders where paused property equals this"
+        schema:
+          type: boolean
       - in: "query"
         name: "orderBy"
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -749,6 +759,8 @@ components:
         reference:
           type: string
           description: "Unique identifier for this order"
+        type:
+          $ref: '#/components/schemas/OrderType'
         status:
           $ref: '#/components/schemas/OrderStatus'
         posAdvertisingAccepted:
@@ -799,6 +811,11 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    OrderType:
+      type: string
+      enum: ["LABORATORY", "PHARMACY"]
+      description: "Immutable and deduced at order creation according to multiple factors (seller role, etc...)."
 
     OrderPrices:
       type: object
