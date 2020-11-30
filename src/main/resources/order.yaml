@@ -925,11 +925,6 @@ components:
       enum: ["WAITING_FOR_ACCEPTANCE", "ACCEPTANCE_DELAY", "WAITING_FOR_SENDING", "SENDING_DELAY", "DELIVERY_ONGOING", "WAITING_FOR_VALIDATION", "LITIGATION", "LITIGATION_RESOLVED", "CANCELED", "ARCHIVED", "INVALIDATED", "WAITING_FOR_ADMIN_VALIDATION", "DELIVERY_LATE"]
       description: "Order global status"
 
-    PaymentStatus:
-      type: string
-      enum: ["FAILED", "DONE", "WAITING_FOR_PAYMENT"]
-      description: "Order payment status"
-
     OrderShipmentParcelStatus:
       type: string
       enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
