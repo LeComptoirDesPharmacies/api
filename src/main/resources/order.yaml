@@ -443,7 +443,7 @@ paths:
           enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC",
                  "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
                  "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
-                 "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+                 "STATUS:ASC", "STATUS:DESC"]
           default: "CREATED_AT:desc"
       - in: "query"
         name: "p"
@@ -791,11 +791,6 @@ components:
           description: "True if buyer confirmed the delivery, false if not"
         deliveryVoucher:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        paymentStatus:
-          $ref: '#/components/schemas/PaymentStatus'
-        payoutDate:
-          type: string
-          format: date-time
         createdAt:
           type: string
           format: date-time
@@ -818,6 +813,8 @@ components:
           description: "Max parcel quantity per shipment"
         prices:
           $ref: '#/components/schemas/OrderPrices'
+        payment:
+          $ref: '#/components/schemas/OrderPayment'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
@@ -1043,6 +1040,43 @@ components:
         parcelQuantity:
           type: integer
           description: "Quantity of parcels in this shipment"
+
+    OrderPayment:
+      type: object
+      properties:
+        buyerWallet:
+          type: string
+          description: "Id of the wallet used by the buyer for this order"
+        sellerWallet:
+          type: string
+          description: "Id of the wallet used by the seller for this order"
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+
+    Transaction:
+      type: object
+      properties:
+        mangopayId:
+          type: string
+          description: 'Mangopay identifier for this transaction'
+        status:
+          type: string
+          enum: ["CREATED", "SUCCEEDED", "FAILED", "UNKNOWN"]
+          description: "Status of this transaction. FAILED transaction can be retried."
+        executionCode:
+          type: string
+          description: "Code obtained when transaction occurs"
+        executionMessage:
+          type: string
+          description: "Message when when transaction occurs"
+        executionDate:
+          type: string
+          format: date-time
+          description: "Last date where transaction tried to be executed"
+
+
 
   securitySchemes:
     bearerAuth:
