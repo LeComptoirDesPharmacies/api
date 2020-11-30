@@ -366,9 +366,18 @@ paths:
             format: int64
       - in: "query"
         name: "type[eq]"
-        description: "Filter on type equal to this"
+        description: "Filter on type to include in the search (can be given multiple time which result in a OR condition)"
         schema:
-          $ref: "#/components/schemas/OrderType"
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderType"
+      - in: "query"
+        name: "type[neq]"
+        description: "Filter on type to exclude from the search (can be given multiple time which result in a AND condition)"
+        schema:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderType"
       - in: "query"
         name: "st[eq]"
         description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
