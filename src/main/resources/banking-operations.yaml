@@ -86,7 +86,7 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["USER_NAME:asc", "USER_NAME:desc", "DEBITED_FUND:asc", "DEBITED_FUND:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            enum: ["COMPANY_NAME:asc", "COMPANY_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
             default: "CREATED_AT:asc"
         - in: query
           name: p
@@ -309,11 +309,17 @@ components:
         tag:
           type: string
           description: Associated tag
+        status:
+          $ref: '#/components/schemas/LevyStatus'
+        comment:
+          type: string
+          nullable: true
       required:
         - debitedUserId
         - debitedFunds
         - fees
         - tag
+        - status
 
     UserLink:
       allOf:
