@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP delivery"
+  description: "This is the REST API of LCDP chronopost-proxy"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -15,26 +15,26 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
 - name: ManageDelivery
-  description: Manage delivery
+  description: Manage chronopost-proxy
 paths:
 
-  /delivery-notes:
+  /delivery-voucher:
     post:
       tags:
         - "ManageDelivery"
-      summary: "Create multi parcels shipping"
-      operationId: "createMultiParcelsShipping"
+      summary: "Create delivery voucher"
+      operationId: "createDeliveryVoucher"
       requestBody:
-        description: "Object to use in order to create the message"
+        description: "Object to use in order to create the delivery voucher"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DeliveryNoteCreationParameters"
+              $ref: "#/components/schemas/DeliveryVoucherCreationParameters"
             example:
               senderId: 123
               recipientId: 256
-              deliveryNotesNumber: 2
+              DeliveryVouchersNumber: 2
               customReference: "AZE-f456456"
               askForPickup: true
               desiredPickupDate: "2020-04-30"
@@ -49,7 +49,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DeliveryNote'
+                $ref: '#/components/schemas/DeliveryVoucher'
         403:
           description: "Access denied"
         405:
@@ -59,7 +59,7 @@ paths:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
 
-  /delivery-notes/{parcelId}:
+  /delivery-voucher/{parcelId}:
     delete:
       tags:
         - "ManageDelivery"
@@ -102,12 +102,12 @@ components:
 
   schemas:
 
-    DeliveryNoteCreationParameters:
+    DeliveryVoucherCreationParameters:
       type: object
       required:
         - senderId
         - recipientId
-        - deliveryNotesNumber
+        - DeliveryVouchersNumber
         - customReference
         - askForPickup
       properties:
@@ -119,7 +119,7 @@ components:
           description: Recipient Id equal
           type: integer
           format: int64
-        deliveryNotesNumber:
+        DeliveryVouchersNumber:
           description: Delivery note number to generate
           type: integer
         customReference:
@@ -133,7 +133,7 @@ components:
           type: string
           format: date
 
-    DeliveryNote:
+    DeliveryVoucher:
       type: object
       properties:
         reservationNumber:
