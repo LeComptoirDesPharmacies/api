@@ -3,6 +3,7 @@ servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://beta.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -82,16 +83,13 @@ paths:
           schema:
             type: integer
             format: int64
-        - in: "query"
-          name: "isRead"
-          required: false
-          schema:
-            type: boolean
-        - in: "query"
-          name: "viewed"
-          required: false
-          schema:
-            type: boolean
+      requestBody:
+        description: "Modifications to apply to selected items"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
           description: "successful operation"
@@ -139,6 +137,11 @@ paths:
       - in: "query"
         name: "isr[eq]"
         description: "Filter on isRead equals this value"
+        schema:
+          type: boolean
+      - in: "query"
+        name: "v[eq]"
+        description: "Filter on viewed equals this value"
         schema:
           type: boolean
       - in: "query"
@@ -218,9 +221,9 @@ paths:
         description: "Modifications to apply to selected items"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/NotificationBatchUpdateParameters'
+              $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
           description: "successful operation"
@@ -309,7 +312,7 @@ components:
         - PHARMAIDE_SB_TEST_EXPIRATION
         - MONTHLY_EMAIL_FOR_ACCOUNTANT
 
-    NotificationBatchUpdateParameters:
+    NotificationUpdateParameters:
       type: object
       properties:
         isRead:

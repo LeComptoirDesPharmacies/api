@@ -3,6 +3,7 @@ servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://beta.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -71,11 +72,12 @@ paths:
           - TEST
           - HOLLIDAYS
           - UNPAID
-          - LITIGATION'
+          - LITIGATION
       parameters:
         - in: query
           name: "q"
           description: "Keyword to search on (CIP or Package name)"
+          required: true
           schema:
             type: string
       responses:
@@ -112,6 +114,9 @@ components:
     VidalPackage:
       type: "object"
       properties:
+        id:
+          type: integer
+          format: int64
         name:
           type: string
         dispensationPlace:

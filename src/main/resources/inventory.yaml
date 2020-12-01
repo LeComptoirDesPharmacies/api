@@ -14,194 +14,19 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "Manage AutoUpdate"
-  description: "Allow User or Admin to enable or disable automatic products update"
-- name: "Search AutoUpdate"
-  description: "Search User or Admin products auto-update values according some parameters"
-- name: "List Inventory"
-  description: "Help users to manage their ads/cart according to their stocks"
+- name: "SearchInventory"
+  description: "Search in inventory with different criteria"
+- name: "ManageInventory"
+  description: "Manage user inventory"
+
 paths:
-  /in-stock-products:
-    get:
-      tags:
-      - "List Inventory"
-      summary: "Request all product in stock"
-      description: ""
-      operationId: "getInStockProducts"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-      - in: "query"
-        name: "filter"
-        required: false
-        schema:
-          type: "string"
-      - in: "query"
-        name: "number"
-        description: "Number of products"
-        required: false
-        schema:
-          type: "integer"
-          maximum: 50.0
-          minimum: 1.0
-          format: "int64"
-      - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        required: false
-        schema:
-          type: "integer"
-          format: "int64"
-          minimum: 0
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/InStockProduct"
-        400:
-          description: "Invalid ID supplied"
-        403:
-          description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        405:
-          description: "Product not found"
-  /overstock-products:
-    get:
-      tags:
-      - "List Inventory"
-      summary: "Request all product in overstock"
-      description: ""
-      operationId: "getOverstockProducts"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-      - in: "query"
-        name: "filter"
-        schema:
-          type: "string"
-      - in: "query"
-        name: "number"
-        description: "Number of products"
-        schema:
-          type: "integer"
-          maximum: 50.0
-          minimum: 1.0
-          format: "int64"
-      - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        schema:
-          type: "integer"
-          format: "int64"
-          minimum: 0
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/OverstockProduct"
-        400:
-          description: "Invalid ID supplied"
-        403:
-          description: "Access denied"
-        405:
-          description: "Product not found"
-  /unsold-products:
-    get:
-      tags:
-      - "List Inventory"
-      summary: "Request all product unsold"
-      description: ""
-      operationId: "getUnsoldProducts"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-      - in: "query"
-        name: "filter"
-        required: false
-        schema:
-          type: "string"
-      - in: "query"
-        name: "number"
-        description: "Number of products"
-        required: false
-        schema:
-          type: "integer"
-          maximum: 50.0
-          minimum: 1.0
-          format: "int64"
-      - in: "query"
-        name: "page"
-        description: "Page number to search for"
-        required: false
-        schema:
-          type: "integer"
-          format: "int64"
-          minimum: 0
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/UnsoldProduct"
-        400:
-          description: "Invalid ID supplied"
-        403:
-          description: "Access denied"
-        405:
-          description: "Product not found"
 
-  # AutoUpdate:
-  # PUT /auto-updates/me/products/{idProduct} Enabled
-  /auto-updates/me/products/{productId}:
-    put:
+  /inventories/me/active-products:
+    get:
       tags:
-        - "Manage AutoUpdate"
-      summary: "Allows user to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForCurrentUser"
+        - "SearchInventory"
+      summary: "Search products with params for current user"
+      operationId: "getCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
@@ -213,77 +38,155 @@ paths:
           - UNPAID
           - LITIGATION
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
       parameters:
-        - in: path
-          name: productId
-          description: "Product's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
         - in: query
-          name: enabled
-          required: true
-          description: "Enable auto-update if true, Disable auto-update if false"
+          name: q
+          description: "Product's name, cip, cip13 or ean start with"
           schema:
-            type: "boolean"
+            type: string
+        - in: query
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
+        - in: query
+          name: orderBy
+          description: "Sort by"
+          schema:
+            type: string
+            default: "PRODUCT_NAME:asc"
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+        - in: query
+          name: p
+          description: "Page number"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: "Number of products per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
       responses:
         200:
           description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedActiveProducts"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Bad request"
+          description: "Access denied"
+    patch:
+      tags:
+        - "ManageInventory"
+      summary: "Allows to enable / disable automatic update on products for current user"
+      operationId: "updateCurrentInventoryActiveProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: query
+          name: p[eq]
+          description: "Product equals to this id"
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Information about product update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActiveProductUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
         404:
-          description: "No product found"
+          description: "User or product not found"
 
-  /auto-updates/me:
+  /inventories/{inventoryId}/active-products:
     get:
       tags:
-        - "Search AutoUpdate"
+        - "SearchInventory"
       summary: "Search products with params for a user"
-      operationId: "getAutoUpdateProductsForCurrentUser"
+      operationId: "getInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
       parameters:
+        - in: path
+          name: inventoryId
+          description: "User's ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
         - in: query
-          name: startWith
+          name: q
           description: "Product's name, cip, cip13 or ean start with"
           schema:
-            type: "string"
+            type: string
         - in: query
-          name: laboratory
-          description: "Laboratory name provider of the product"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: "string"
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
         - in: query
           name: orderBy
           description: "Sort by"
           schema:
-            type: "string"
-            enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
+            type: string
+            default: "PRODUCT_NAME:asc"
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
-          name: page
-          required: true
+          name: p
           description: "Page number"
           schema:
-            type: "integer"
+            type: integer
             minimum: 0
         - in: query
-          name: limit
-          required: true
+          name: pp
           description: "Number of products per page"
           schema:
-            type: "integer"
+            type: integer
             maximum: 50
             minimum: 1
       responses:
@@ -292,166 +195,466 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedAutoUpdateProduct"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "#/components/schemas/PaginatedActiveProducts"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
           description: "Access denied"
-
-    put:
+        404:
+          description: "User or product not found"
+    patch:
       tags:
-        - "Manage AutoUpdate"
-      summary: "Allows user to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForCurrentUser"
+        - "ManageInventory"
+      summary: "Allows to enable / disable automatic update on products for a user"
+      operationId: "updateInventoryActiveProducts"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: path
+          name: inventoryId
+          description: "User's ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: p[eq]
+          description: "Product equals to this id"
+          schema:
+            type: integer
+            format: int64
       requestBody:
-        description: "Product to add"
+        description: "Information about product update"
         required: true
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: "#/components/schemas/AutoUpdateParameters"
+              $ref: "#/components/schemas/ActiveProductUpdateParameters"
       responses:
         200:
           description: "successful operation"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Bad request"
+          description: "Access denied"
         404:
-          description: "No product found"
+          description: "User or product not found"
 
-
-  /auto-updates/{userId}/products/{productId}:
-    put:
-      tags:
-        - "Manage AutoUpdate"
-      summary: "Allows admin to enable / disable automatic update on a product"
-      operationId: "changeProductAutoUpdateStatusForSpecificUser"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-        - in: path
-          name: userId
-          description: "User's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: path
-          name: productId
-          description: "Product's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
-        - in: query
-          name: enabled
-          required: true
-          description: "Enable auto-update if true, Disable auto-update if false"
-          schema:
-            type: "boolean"
-      responses:
-        200:
-          description: "successful operation"
-        403:
-          description: "Bad request"
-        404:
-          description: "No product found"
-
-  /auto-updates/{userId}:
+  /inventories/me/overstock-products:
     get:
       tags:
-        - "Search AutoUpdate"
-      summary: "Search products with params for an Admin"
-      operationId: "getAutoUpdateProductsForSpecificUser"
+        - "SearchInventory"
+      summary: "Get products that the pharmacian should destock"
+      operationId: "getCurrentInventoryOverstockProducts"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
         capabilities:
-          - PHARMAIDE_READ
+          - PHARMAIDE_SELL
       parameters:
-        - in: path
-          name: userId
-          description: "User's ID"
-          required: true
-          schema:
-            type: "integer"
-            format: "int64"
         - in: query
-          name: startWith
-          description: "Product's name, cip, cip13 or ean start with"
+          name: "q"
           schema:
-            type: "string"
+            type: string
         - in: query
-          name: laboratory
-          description: "Laboratory name provider of the product"
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
           schema:
-            type: "string"
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
-          name: orderBy
-          description: "Sort by"
+          name: "pt[eq]"
+          description: "Product type to search on"
           schema:
-            type: "string"
-            enum: ["NAME:asc", "NAME:desc", "TOTALQUANTITY:asc", "TOTALQUANTITY:desc", "ADNUMBER:asc", "ADNUMBER:desc", "AUTOUPDATE:asc", "AUTOUPDATE:desc"]
+            type: string
         - in: query
-          name: page
-          description: "Page number"
-          required: true
+          name: "bl[eq]"
+          description: "Get blacklisted products or not"
           schema:
-            type: "integer"
+            type: boolean
+        - in: query
+          name: "orderBy"
+          schema:
+            default: "PRODUCT_NAME:ASC"
+            type: string
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
             minimum: 0
         - in: query
-          name: limit
-          description: "Number of products per page"
-          required: true
+          name: "pp"
           schema:
-            type: "integer"
-            maximum: 50
+            type: integer
             minimum: 1
+            maximum: 50
       responses:
         200:
-          description: "successful operation"
+          description: "Success"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedAutoUpdateProduct"
+                $ref: "#/components/schemas/PaginatedOverstockProducts"
         400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
+        404:
+          description: "User or product not found"
+    patch:
+      tags:
+        - "ManageInventory"
+      summary: "Add product to black list"
+      operationId: "updateCurrentInventoryOverstockProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_SELL
+      parameters:
+        - in: "query"
+          name: "p[eq]"
+          description: "Product equals to this id"
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Information about product update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OverstockProductUpdateParameters"
+      responses:
+        204:
+          description: "Product added to black list"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
+        404:
+          description: "User or product not found"
+
+  /inventories/{inventoryId}/overstock-products:
+    get:
+      tags:
+        - "SearchInventory"
+      summary: "Get products that the pharmacian should destock"
+      operationId: "getInventoryOverstockProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_SELL
+      parameters:
+        - in: path
+          name: "inventoryId"
+          description: "User's ID"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: "q"
+          schema:
+            type: string
+        - in: query
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
+        - in: query
+          name: "bl[eq]"
+          description: "Get blacklisted products or not"
+          schema:
+            type: boolean
+        - in: query
+          name: "orderBy"
+          schema:
+            default: "PRODUCT_NAME:ASC"
+            type: string
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedOverstockProducts"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
+        404:
+          description: "User or product not found"
+    patch:
+      tags:
+        - "ManageInventory"
+      summary: "Add product to black list"
+      operationId: "updateInventoryOverstockProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_SELL
+      parameters:
+        - in: "path"
+          name: "inventoryId"
+          description: "User's Id"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "p[eq]"
+          description: "Product equals to this id"
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Information about product update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OverstockProductUpdateParameters"
+      responses:
+        204:
+          description: "Product added to black list"
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
+        404:
+          description: "User or product not found"
+
+  /inventories/me/misaligned-products:
+    get:
+      tags:
+        - "SearchInventory"
+      summary: "Get product's where an action is required"
+      operationId: "getCurrentInventoryMisalignedProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: query
+          name: "q"
+          schema:
+            type: string
+        - in: query
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
+        - in: query
+          name: "orderBy"
+          schema:
+            type: string
+            default: "PRODUCT_NAME:ASC"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMisalignedProducts'
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
+        404:
+          description: "User or product not found"
+
+  /inventories/{inventoryId}/misaligned-products:
+    get:
+      tags:
+        - "SearchInventory"
+      summary: "Get product's where an action is required"
+      operationId: "getInventoryMisalignedProducts"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: path
+          name: "inventoryId"
+          description: "User's Id"
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: "q"
+          schema:
+            type: string
+        - in: query
+          name: "lab[eq]"
+          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "pt[eq]"
+          description: "Product type to search on"
+          schema:
+            type: string
+        - in: query
+          name: "orderBy"
+          schema:
+            type: string
+            default: "PRODUCT_NAME:ASC"
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMisalignedProducts'
+        401:
+          description: "Unhauthorized (no pharmaide access)"
+        403:
+          description: "Access denied"
+        404:
+          description: "User or product not found"
+
+  /inventories/me/statistics:
+    get:
+      tags:
+        - "SearchInventory"
+      summary: "Get advices statistics"
+      operationId: "getCurrentInventoryStatistics"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryStatistics'
         403:
           description: "Access denied"
 
-    put:
+  /inventories/{userId}/statistics:
+    get:
       tags:
-        - "Manage AutoUpdate"
-      summary: "Allows admin to enable / disable automatic update on products"
-      operationId: "changeProductsAutoUpdateStatusForSpecificUser"
+        - "SearchInventory"
+      summary: "Get advices statistics"
+      operationId: "getInventoryStatistics"
       security:
         - bearerAuth: []
       x-restrict:
@@ -462,32 +665,27 @@ paths:
       parameters:
         - in: path
           name: userId
-          description: "User's ID"
           required: true
           schema:
-            type: "integer"
-            format: "int64"
-      requestBody:
-        description: "Product to add"
-        required: true
-        content:
-          application/json:
-            schema:
-              type: array
-              items:
-                $ref: "#/components/schemas/AutoUpdateParameters"
+            type: integer
+            format: int64
       responses:
         200:
-          description: "successful operation"
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryStatistics'
         403:
-          description: "Bad request"
+          description: "Access denied"
         404:
-          description: "No product found"
+          description: "User not found"
+
 
 components:
   schemas:
 
-    PaginatedAutoUpdateProduct:
+    PaginatedActiveProducts:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -495,100 +693,150 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/AutoUpdateProduct"
+                $ref: "#/components/schemas/ActiveProduct"
+          required:
+            - records
 
-    AutoUpdateProduct:
-      type: "object"
-      properties:
-        productId:
-          type: "integer"
-          format: "int64"
-          description: ""
-        adsNumber:
-          type: "integer"
-          description: ""
-        totalQuantity:
-          type: "integer"
-        hasAutoUpdate:
-          type: "boolean"
-
-    AutoUpdateParameters:
-      type: "object"
-      properties:
-        productId:
-          type: "integer"
-          format: "int64"
-          description: "Product's ID"
-        enabled:
-          type: "boolean"
-          description: "Product auto-update is enabled or not"
-
-    ProductOffisante:
-      type: "object"
-      properties:
-        offisanteId:
-          type: "integer"
-          format: "int64"
-          description: "Id offisante product"
-        productId:
-          type: "integer"
-          format: "int64"
-        clientId:
-          type: "integer"
-          format: "int64"
-        cip7:
-          type: "string"
-          description: "cip7"
-        code13:
-          type: "string"
-          description: "cip13"
-        label:
-          type: "string"
-          description: "cip7"
-        quantity:
-          type: "integer"
-          description: "stock available"
-        unitPrice:
-          type: "number"
-          format: "float"
-        time:
-          type: "integer"
-          format: "int64"
-        ads:
-          type: "array"
-          description: "List of external url to retrieve the associated ads"
-          items:
-            $ref: "common.yaml#/components/schemas/HttpLink"
-      discriminator:
-        propertyName: product_type
-
-    InStockProduct:
+    PaginatedOverstockProducts:
       allOf:
-        - $ref: '#/components/schemas/ProductOffisante'
-        - type: "object"
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
           properties:
-            lastVATRate:
-              type: "number"
-              format: "float"
-            productType:
-              type: "string"
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/OverstockProduct'
+          required:
+            - records
+
+    PaginatedMisalignedProducts:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/MisalignedProduct'
+          required:
+            - records
+
+    ActiveProductUpdateParameters:
+      type: object
+      properties:
+        synchronized:
+          type: boolean
+          description: "Product synchronization is enabled or not"
+
+    OverstockProductUpdateParameters:
+      type: object
+      properties:
+        blacklisted :
+          type: boolean
+          description: "Product need to be blacklisted or not"
+
+    ActiveProduct:
+      type: object
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductLink'
+        totalActiveSaleOffers:
+          type: integer
+          description: "Number of sale offer that are active with this product"
+        activeStock:
+          type: integer
+          description: "Quantity of product currently in active sale offers"
+        synchronized:
+          type: boolean
+          description: "True if sale offers for this product are synchronized, false if not"
 
     OverstockProduct:
-      allOf:
-        - $ref: '#/components/schemas/ProductOffisante'
-        - type: "object"
-          properties:
-            forecast:
-              type: "integer"
+      type: object
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductLink'
+        details:
+          type: string
+          description: "Details about overstock (in French)"
+        currentStock:
+          type: integer
+          description: "Quantity of product currently available in user stock"
+        currentOverstock:
+          type: integer
+          description: "Stock the user should take out of stock"
+        storageCost:
+          type: number
+          description: "Cost of the overstock ( overstock quantity * product price )"
+        blacklisted:
+          type: boolean
+          description: "If product is in the black listed product"
+        forecast:
+          type: integer
+          nullable: true
+          description: "The forecast is the number of days client will take to get rid of all his product stock"
 
-    UnsoldProduct:
+    MisalignedProduct:
+      type: object
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductLink'
+        totalActiveSaleOffers:
+          type: integer
+          description: "Number of sale offer that are active with this product"
+        activeStock:
+          type: integer
+          description: "Quantity of product currently in active sale offers"
+        currentStock:
+          type: integer
+          description: "Quantity of product currently available in user stock"
+
+    InventoryStatistics:
+      type: object
+      properties:
+        activeProducts:
+          $ref: '#/components/schemas/InventoryStatisticsActiveProducts'
+        misalignedProducts:
+          $ref: '#/components/schemas/InventoryStatisticsMisalignedProducts'
+        overstockProducts:
+          $ref: '#/components/schemas/InventoryStatisticsOverstockProducts'
+
+    InventoryStatisticsActiveProducts:
+      type: object
+      properties:
+        totalActive:
+          type: integer
+          description: "Number of products for which customer sale offers are active"
+        totalSynchronized:
+          type: integer
+          description: "Number of products for which automatic updating is activated"
+
+    InventoryStatisticsMisalignedProducts:
+      type: object
+      properties:
+        totalMisalignedSaleOffers:
+          type: integer
+          description: "Number of sale offers that require a user decision"
+
+    InventoryStatisticsOverstockProducts:
+      type: object
+      properties:
+        opportunity:
+          type: number
+          description: "Total potential income by taking out of stock"
+
+    ProductLink:
       allOf:
-        - $ref: '#/components/schemas/ProductOffisante'
-        - type: "object"
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
           properties:
-            lastSale:
-              type: "string"
-              format: "date"
+            id:
+              type: integer
+              format: int64
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
+            name:
+              type: string
+              description: "Name of the product"
 
   securitySchemes:
     bearerAuth:

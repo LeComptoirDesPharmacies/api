@@ -3,6 +3,7 @@ servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://beta.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -39,6 +40,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
       parameters:
         - in: path
           required: true
@@ -71,7 +73,11 @@ paths:
       summary: "Create or update UBO declaration"
       description: |
         Preconditions :
-         - You can only put on ubo declaration id mapping your user id (except admin)
+        # All :
+         - Ubo declaration can be created/updated only if status is in ('CREATED', 'INCOMPLETE', 'VALIDATED', 'REFUSED')
+         - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangopayId should be in the request (+ potential new ones).
+        # Non-Admin :
+         - You can only put on ubo declaration id mapping your user id
       operationId: "createOrUpdateUboDeclaration"
       security:
         - bearerAuth: []
@@ -83,6 +89,7 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+          - LABORATORY
       parameters:
         - in: path
           required: true
@@ -92,7 +99,7 @@ paths:
             type: "integer"
             format: "int64"
       requestBody:
-        description: "Fields to use for ubo creation"
+        description: "Fields to use for ubo creation. WARNING: most fields are required"
         required: false
         content:
           application/json:
@@ -105,12 +112,22 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UboDeclaration"
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE000
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
           description: "User not found"
-        405:
-          description: "Bad Request"
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE009
           content:
             application/json:
               schema:
@@ -131,13 +148,13 @@ components:
           description: UBO's ID
           type: integer
           format: int64
-        mangoPayId:
+        mangopayId:
           type: string
         reason:
           type: string
         message:
           type: string
-        uboState:
+        status:
           type: string
           enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "INCOMPLETE"]
         ubos:
@@ -148,7 +165,7 @@ components:
     Ubo:
       type: object
       properties:
-        mangoPayId:
+        mangopayId:
           type: string
         firstname:
           type: string
@@ -163,6 +180,13 @@ components:
           format: date
         birthplace:
           $ref: '#/components/schemas/Address'
+      required:
+        - firstname
+        - lastname
+        - address
+        - nationality
+        - birthday
+        - birthplace
 
     Address:
       type: object
@@ -175,10 +199,17 @@ components:
           type: string
         zipcode:
           type: string
+          pattern: ^[0-9]{5,5}$
         region:
           type: string
         country:
           $ref: '#/components/schemas/Country'
+      required:
+        - street
+        - city
+        - zipcode
+        - region
+        - country
 
     Country:
       type: object
@@ -187,6 +218,9 @@ components:
           type: string
         iso:
           type: string
+      required:
+        - name
+        - iso
 
     UboDeclarationCreationOrUpdateParameters:
       type: object

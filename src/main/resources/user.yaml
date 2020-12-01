@@ -3,6 +3,7 @@ servers:
   - url: 'https://lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://beta.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -34,15 +35,22 @@ tags:
   description: Manage user password
 - name: searchUserAlert
   description: Retrieve users alerts
-- name: manageUserAlerts
+- name: manageUserAlert
   description: Manage users alerts
+- name: searchUserTransport
+  description: Retrieve users transport information
+- name: searchUserFavoriteLaboratoryStore
+  description: Search in user laboratory stores favorites
+- name: manageUserFavoriteLaboratoryStore
+  description: Manage user laboratory stores favorites
+
 paths:
   /users:
     get:
       tags:
         - searchUser
       summary: Search a user
-      description: Find user with the nickname or total active ads. Can be sorted by nickname or total active ads
+      description: Find users
       operationId: "getUsers"
       security:
         - bearerAuth: []
@@ -58,7 +66,12 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        description: Nickname of the user to found
+        description: |
+          Search for users. WARNING : There is some special restrictions according the user that search other user
+          # Administrator :
+          - Can search Lastname, Firstname, Nickname, Company name, Phone, Fax, Email, Extra Emails, City, Zip Code, Siret, Id and Pharmacy CIP of the user to found
+          # Others roles :
+          - Can only search on the Nickname field
         schema:
           type: string
       - in: "query"
@@ -69,29 +82,43 @@ paths:
           type: string
       - in: "query"
         name: "um[eq]"
-        description: "User email equal"
+        description: "User email equal (only for Administrator role)"
         required: false
         schema:
           type: string
       - in: "query"
-        name: "u[neq]"
+        name: "id[neq]"
         description: "User id to exclude from search"
         required: false
         schema:
           type: integer
           format: int64
       - in: "query"
-        name: "totalActive[gt]"
-        description: With user have more than total active ads
+        name: "role[eq]"
+        description: Get user who have the role in list
+        schema:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserRole"
+      - in: "query"
+        name: "role[neq]"
+        description: "Get user who haven't the role in list"
+        schema:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserRole"
+      - in: "query"
+        name: "g[co]"
+        description: "Group where user is member"
         schema:
           type: integer
-          format: int32
+          format: int64
       - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
           type: string
-          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
           default: "NICKNAME:asc"
       - in: "query"
         name: "p"
@@ -128,6 +155,8 @@ paths:
       summary: "Create a new user"
       description: ""
       operationId: "createUser"
+      security:
+        - apiKeyAuth: []
       requestBody:
         description: "Informations about new user to create"
         required: true
@@ -204,7 +233,7 @@ paths:
         description: "Partial information to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: '#/components/schemas/UserUpdateParameters'
       responses:
@@ -303,7 +332,7 @@ paths:
         description: "Partial information to update"
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: '#/components/schemas/UserUpdateParameters'
       responses:
@@ -379,12 +408,8 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Old password is not matching current one
         404:
           description: User not found
 
@@ -506,6 +531,11 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       responses:
         200:
           description: successful operation
@@ -564,6 +594,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -591,6 +627,12 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -819,6 +861,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+        413:
+          description: Document too large maximum allowed is 7 Mb
 
     get:
       tags:
@@ -852,7 +896,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -936,6 +980,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
+        413:
+          description: Document too large maximum allowed is 7 Mb
 
     get:
       tags:
@@ -965,7 +1011,7 @@ paths:
               schema:
                 type: string
                 format: binary
-            img/jpeg:
+            image/jpeg:
               schema:
                 type: string
                 format: binary
@@ -1009,6 +1055,63 @@ paths:
         404:
           description: User or Document not found
 
+  /users/me/forbidden-sellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers ids of current user"
+      description: "Get forbidden sellers ids of current user"
+      operationId: "getCurrentUserForbiddenSellers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        403:
+          description: "Access denied"
+
+  /users/{userId}/forbidden-sellers:
+    get:
+      tags:
+        - searchUser
+      summary: "Get forbidden sellers of a user"
+      description: "Get forbidden sellers of a user"
+      operationId: "getUserForbiddenSellers"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        403:
+          description: "Access denied"
+
   /users/{userId}/role:
     put:
       tags:
@@ -1050,6 +1153,78 @@ paths:
         412:
           description: "Precondition failed"
 
+  /users/me/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getCurrentUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+          - LABORATORY
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/transport:
+    get:
+      tags:
+        - searchUserTransport
+      summary: 'Get user transport information'
+      operationId: 'getUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        4XX:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
   /users/me/alerts:
     get:
       tags:
@@ -1068,6 +1243,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       responses:
         200:
           description: "successful operation"
@@ -1103,6 +1279,7 @@ paths:
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+          - LABORATORY
       requestBody:
         description: 'List of alert to update'
         content:
@@ -1198,83 +1375,40 @@ paths:
         403:
           description: "Access denied"
 
-  /users/{userId}/thirdParty:
+  /users/{userId}/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to a user"
+      summary: "Set third party for a user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkUserThirdParty"
+      operationId: "setUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
         404:
           description: Third party not found
 
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of a user"
-      description: ""
-      operationId: "getUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-      - in: "path"
-        name: "userId"
-        required: true
-        description: The id of the user to retrieve.
-        schema:
-          type: integer
-          format: int64
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
-        404:
-          description: Third party not found
-
-  /users/me/thirdParty:
+  /users/me/third-party:
     put:
       tags:
       - manageUser
-      summary: "Link third party to current user"
+      summary: "Set third party for current user"
       description: |
         Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "linkCurrentUserThirdParty"
+      operationId: "setCurrentUserThirdParty"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1292,45 +1426,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserThirdPartyAssociationParameters"
+              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
       responses:
         200:
           description: Third party linked
-        404:
-          description: Third party not found
-
-    get:
-      tags:
-      - searchUser
-      summary: "Get the third party of current user"
-      description: ""
-      operationId: "getCurrentUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: 'third-party.yaml#/components/schemas/ThirdParty'
-        400:
-          description: Invalid document type supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: Access denied
         404:
           description: Third party not found
 
@@ -1369,7 +1468,7 @@ paths:
         description: Password Reset updated
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/PasswordResetCompletionParameters"
       responses:
@@ -1377,8 +1476,233 @@ paths:
           description: successful operation
         404:
           description: Password Reset not found
+
+  /users/{userId}/favorite-laboratory-stores:
+    get:
+      tags:
+        - "searchUserFavoriteLaboratoryStore"
+      summary: "Get user favorite laboratories"
+      operationId: "getUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    post:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Add this laboratory store in user favorite"
+      operationId: "createUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: ""
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter"
+      responses:
+        204:
+          description: "Laboratory store added to user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "This laboratory store already exist in user favorites"
+
+  /users/{userId}/favorite-laboratory-stores/{laboratoryStoreId}:
+    delete:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Delete this laboratory store from user favorite"
+      operationId: "deleteUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      responses:
+        204:
+          description: "Laboratory store removed from user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/me/favorite-laboratory-stores:
+    get:
+      tags:
+        - "searchUserFavoriteLaboratoryStore"
+      summary: "Get current user favorite laboratories"
+      operationId: "getCurrentUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+    post:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Add this laboratory store in user favorite"
+      operationId: "createCurrentUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      requestBody:
+        description: ""
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter"
+      responses:
+        204:
+          description: "Laboratory store added to user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "This laboratory store already exist in user favorites"
+
+  /users/me/favorite-laboratory-stores/{laboratoryStoreId}:
+    delete:
+      tags:
+        - "manageUserFavoriteLaboratoryStore"
+      summary: "Delete this laboratory store from user favorite"
+      operationId: "deleteCurrentUserFavoriteLaboratoryStores"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - LABORATORY
+        capabilities:
+          - LABORATORY_READ
+      parameters:
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
+      responses:
+        204:
+          description: "Laboratory store removed from user favorites"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 components:
   parameters:
+
     DocumentTypeParameter:
       in: "path"
       name: "documentType"
@@ -1397,7 +1721,27 @@ components:
         type: integer
         format: int64
 
+    LaboratoryStoreIdParameter:
+      in: "path"
+      name: "laboratoryStoreId"
+      required: true
+      description: Laboratory store Id
+      schema:
+        type: integer
+        format: int64
+
   schemas:
+
+    UserFavoriteLaboratoryStoreCreationParameter:
+      type: object
+      properties:
+        laboratoryStoreId:
+          type: integer
+          format: int64
+          description: Laboratory store Id
+      required:
+        - laboratoryStoreId
+
     UserCreationParameters:
       type: object
       properties:
@@ -1416,10 +1760,10 @@ components:
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
-        cipPharma:
-          type: string
         thirdParty:
           $ref: '#/components/schemas/UserCreationThirdPartyParameters'
+        company:
+          $ref: '#/components/schemas/UserCompany'
       required:
         - firstname
         - lastname
@@ -1445,23 +1789,16 @@ components:
         phone:
           type: string
           description: Pharmacy phone number
-        cipPharma:
-          type: string
-          description: Pharma CIP
-        intercommunityVat:
-          type: string
-          description: Pharmacy VAT number
-        siret:
-          type: string
-          description: Pharmacy Siret
         accountantEmail:
           type: string
-          description: Email of pharmacy accountant
+          description: Email of accountant
         additionalEmails:
           type: array
           items:
             type: string
             description: other emails
+        company:
+          $ref: '#/components/schemas/UserCompany'
 
     UserCreationThirdPartyParameters:
       type: object
@@ -1505,6 +1842,7 @@ components:
           type: string
         zipCode:
           type: string
+
     User:
       type: object
       description: |
@@ -1523,8 +1861,6 @@ components:
         nickname:
           type: string
           description: User nickname
-        pharmacyName:
-          type: string
         soletrader:
           type: boolean
         firstname:
@@ -1545,28 +1881,10 @@ components:
           type: string
         fax:
           type: string
-        pharmacyAddress:
-          $ref: "#/components/schemas/Address"
-        numberEmployees:
-          type: string
-        location:
-          type: string
-        finess:
-          type: string
-        managementSoftware:
-          type: string
-        pharmacyGroup:
-          type: string
         pollQuestion:
-          type: string
-        cipPharma:
           type: string
         shippingAddress:
           $ref: "#/components/schemas/Address"
-        intercommunityVat:
-          type: string
-        siret:
-          type: string
         bankAccount:
           $ref: '#/components/schemas/UserBankAccountLink'
         lastLogin:
@@ -1582,12 +1900,16 @@ components:
         comment:
           type: string
         thirdParty:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserThirdPartyLink'
+        company:
+          $ref: '#/components/schemas/UserCompany'
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
           type: string
-          description: Email of pharmacy accountant
+          description: Email of accountant
         alerts:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         additionalEmails:
@@ -1599,6 +1921,63 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        forbiddenSellers:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        transport:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupLink'
+        paymentDelay:
+          type: integer
+          description: Payment delay in days
+        favoriteLaboratoryStores:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        freeShippingFees:
+          type: boolean
+          description: True if user have free shipping fees, False if not
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date
+        createdAt:
+          type: string
+          format: date-time
+          description: Created date
+
+    Transport:
+      type: object
+      properties:
+        freeCarriageThreshold:
+          type: number
+          nullable: true
+          description: Free carriage threshold
+        baseShippingFee:
+          type: number
+          nullable: true
+          description: base shipping fee
+        minimumPrice:
+          type: number
+          nullable: true
+          description: Minimum price to buy
+        deliveryDelay:
+          type: integer
+          nullable: true
+          description: Delivery delay in days
+
+    GroupLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Group Id
+            name:
+              type: string
+              description: Group name
 
     UserSocialNetwork:
       type: object
@@ -1624,6 +2003,46 @@ components:
         youtube:
           type: string
           description: youtube link
+
+    UserCompany:
+      type: object
+      description: >
+        Infos about the user company
+      properties:
+        name:
+          type: string
+          nullable: true
+        siret:
+          type: string
+          nullable: true
+        cip:
+          type: string
+          nullable: true
+        address:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Address"
+        numberEmployees:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        finess:
+          type: string
+          nullable: true
+        managementSoftware:
+          type: string
+          nullable: true
+        intercommunityVat:
+          type: string
+          nullable: true
+          description: Pharmacy VAT number
+        group:
+          type: string
+          nullable: true
+        offisanteStatus:
+          $ref: '#/components/schemas/OffisanteStatus'
 
     UserDelegatedServices:
       type: object
@@ -1655,17 +2074,29 @@ components:
       type: string
       description: "Role associated to the user"
       enum:
-      - SUBSCRIPTION_IN_PROGRESS
-      - WAITING
-      - TEST
-      - SELLER_BUYER
-      - UNPAID
-      - LITIGATION
-      - ARCHIVED
-      - HOLLIDAYS
-      - BLOCKED
-      - ADMINISTRATOR
-      - LABORATORY
+        - SUBSCRIPTION_IN_PROGRESS
+        - WAITING
+        - TEST
+        - SELLER_BUYER
+        - UNPAID
+        - LITIGATION
+        - ARCHIVED
+        - HOLLIDAYS
+        - BLOCKED
+        - ADMINISTRATOR
+        - LABORATORY
+
+    OffisanteStatus:
+      type: string
+      description: |
+        Status of company in our system against Offisante system.
+        SET : Offisante know this resource and
+        NOT_SET : Offisante do not know this resource
+        IN_PROGRESS : Offisante is going to know this resource in the future
+      enum:
+        - SET
+        - NOT_SET
+        - IN_PROGRESS
 
     UserBankAccountCreationParameters:
       type: object
@@ -1713,12 +2144,17 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
-    UserThirdPartyAssociationParameters:
+    UserThirdPartyUpdateParameters:
       type: object
       properties:
         id:
           type: string
           description: Id of the third party to link to a user
+          nullable: true
+        inheritRestrictions:
+          type: boolean
+          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
+          default: true
 
     UserDocument:
      description: "Document of a given user"
@@ -1729,7 +2165,7 @@ components:
         description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
         type: string
-        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED"]
+        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
         description: "Status of the document"
       statusReason:
         type: string
@@ -1753,6 +2189,15 @@ components:
               type: string
               description: "Mangopay bank account id"
 
+    UserThirdPartyLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Identifier of the third party of this user"
+
     UpdatePasswordParameters:
       description: 'Field to update user password'
       type: object
@@ -1764,8 +2209,32 @@ components:
           description: "User new password"
           type: string
 
+    UserForbiddenSellerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: "int64"
+              description: "Forbidden seller id"
+
+    UserFavoriteLaboratoryStoreLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the laboratory store"
+
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-recaptcha-token
