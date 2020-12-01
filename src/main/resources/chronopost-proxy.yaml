@@ -34,7 +34,7 @@ paths:
             example:
               senderId: 123
               recipientId: 256
-              DeliveryVouchersNumber: 2
+              DeliveryVoucherNumber: 2
               customReference: "AZE-f456456"
               askForPickup: true
               desiredPickupDate: "2020-04-30"
@@ -107,7 +107,7 @@ components:
       required:
         - senderId
         - recipientId
-        - DeliveryVouchersNumber
+        - DeliveryVoucherNumber
         - customReference
         - askForPickup
       properties:
@@ -119,7 +119,7 @@ components:
           description: Recipient Id equal
           type: integer
           format: int64
-        DeliveryVouchersNumber:
+        DeliveryVoucherNumber:
           description: Delivery note number to generate
           type: integer
         customReference:
