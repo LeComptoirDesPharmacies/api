@@ -82,6 +82,7 @@ paths:
             type: integer
             minimum: 1
             maximum: 50
+            default: 10
       responses:
         200:
           description: "successful operation"
@@ -108,7 +109,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/SaleOfferLog"
+                $ref: "#/components/schemas/AnySaleOfferLog"
           required:
             - records
 
@@ -123,15 +124,28 @@ components:
           required:
             - reference
 
+    AnySaleOfferLog:
+      oneOf:
+        - $ref: "#/components/schemas/SaleOfferStatusLog"
+      discriminator:
+        propertyName: type
+        mapping:
+          STATUS: "#/components/schemas/SaleOfferStatusLog"
+
     SaleOfferLog:
+      type: object
+      properties:
+        type:
+          type: string
+          pattern: "^(STATUS)$"
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
+      required:
+        - saleOffer
+
+    SaleOfferStatusLog:
       allOf:
-        - $ref: 'common.yaml#/components/schemas/Log'
-        - type: object
-          properties:
-            saleOffer:
-              $ref: '#/components/schemas/SaleOfferLink'
-          required:
-            - saleOffer
+        - $ref: "#/components/schemas/SaleOfferLog"
 
   securitySchemes:
     bearerAuth:
