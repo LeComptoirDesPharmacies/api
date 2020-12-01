@@ -18,23 +18,23 @@ tags:
   description: Manage chronopost-proxy
 paths:
 
-  /delivery-voucher:
+  /travel-voucher:
     post:
       tags:
         - "ManageDelivery"
-      summary: "Create delivery voucher"
-      operationId: "createDeliveryVoucher"
+      summary: "Create travel voucher"
+      operationId: "createTravelVoucher"
       requestBody:
-        description: "Object to use in order to create the delivery voucher"
+        description: "Object to use in order to create the travel voucher"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DeliveryVoucherCreationParameters"
+              $ref: "#/components/schemas/TravelVoucherCreationParameters"
             example:
               senderId: 123
               recipientId: 256
-              DeliveryVoucherNumber: 2
+              TravelVoucherNumber: 2
               customReference: "AZE-f456456"
               askForPickup: true
               desiredPickupDate: "2020-04-30"
@@ -49,7 +49,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DeliveryVoucher'
+                $ref: '#/components/schemas/TravelVoucher'
         403:
           description: "Access denied"
         405:
@@ -59,7 +59,7 @@ paths:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
 
-  /delivery-voucher/{parcelId}:
+  /travel-voucher/{parcelId}:
     delete:
       tags:
         - "ManageDelivery"
@@ -102,12 +102,12 @@ components:
 
   schemas:
 
-    DeliveryVoucherCreationParameters:
+    TravelVoucherCreationParameters:
       type: object
       required:
         - senderId
         - recipientId
-        - DeliveryVoucherNumber
+        - TravelVoucherNumber
         - customReference
         - askForPickup
       properties:
@@ -119,11 +119,11 @@ components:
           description: Recipient Id equal
           type: integer
           format: int64
-        DeliveryVoucherNumber:
+        TravelVoucherNumber:
           description: Delivery note number to generate
           type: integer
         customReference:
-          description: Custom reference for this delivery note
+          description: Custom reference for this travel voucher
           type: string
         askForPickup:
           description: Ask for a pickup
@@ -133,7 +133,7 @@ components:
           type: string
           format: date
 
-    DeliveryVoucher:
+    TravelVoucher:
       type: object
       properties:
         reservationNumber:
