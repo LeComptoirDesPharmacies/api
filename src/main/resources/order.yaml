@@ -1046,9 +1046,31 @@ components:
           type: string
           description: "Id of the wallet used by the seller for this order"
         transactions:
-          type: array
-          items:
-            $ref: '#/components/schemas/Transaction'
+          $ref: '#/components/schemas/Transactions'
+
+    Transactions:
+      type: object
+      properties:
+        payin:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        refund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        payout:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferSeller:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferShippingFees:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
 
     Transaction:
       type: object
@@ -1070,8 +1092,6 @@ components:
           type: string
           format: date-time
           description: "Last date where transaction tried to be executed"
-
-
 
   securitySchemes:
     bearerAuth:
