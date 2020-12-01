@@ -332,6 +332,13 @@ components:
             nickname:
               type: string
               description: User nickname
+            company:
+              type: object
+              description: "Infos about the user company"
+              properties:
+                name:
+                  type: string
+                  nullable: true
           required:
             - id
             - nickname
