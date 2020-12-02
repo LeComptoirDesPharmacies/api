@@ -67,7 +67,7 @@ paths:
           description: "Order logs using specific sorting"
           schema:
             type: string
-            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC"]
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc"]
             default: "CREATED_AT:desc"
         - in: "query"
           name: "p"
