@@ -133,15 +133,18 @@ components:
           STATUS: "#/components/schemas/SaleOfferStatusLog"
 
     SaleOfferLog:
-      type: object
-      properties:
-        type:
-          type: string
-          pattern: "^(STATUS)$"
-        saleOffer:
-          $ref: '#/components/schemas/SaleOfferLink'
-      required:
-        - saleOffer
+      allOf:
+        - $ref: "common.yaml#/components/schemas/Log"
+        - type: object
+          properties:
+            type:
+              type: string
+              pattern: "^(STATUS)$"
+            saleOffer:
+              $ref: '#/components/schemas/SaleOfferLink'
+          required:
+            - saleOffer
+            - type
 
     SaleOfferStatusLog:
       allOf:
