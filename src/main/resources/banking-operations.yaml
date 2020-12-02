@@ -86,8 +86,8 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["COMPANY_NAME:asc", "COMPANY_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
-            default: "CREATED_AT:asc"
+            enum: ["DEBITED_COMPANY_NAME:asc", "DEBITED_COMPANY_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: "CREATED_AT:desc"
         - in: query
           name: p
           description: Page number to search for (start at 0)
