@@ -58,14 +58,18 @@ paths:
           name: id[eq]
           description: Filter levies by ids
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: debitedUser[eq]
           description: Search by debited user id
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: debitedFunds[eq]
           description: Search by debited funds equal
@@ -75,12 +79,16 @@ paths:
           name: paymentSt[eq]
           description: Search by payment status equal
           schema:
-            $ref: '#/components/schemas/PaymentStatus'
+            type: array
+            items:
+              $ref: '#/components/schemas/PaymentStatus'
         - in: query
           name: st[eq]
           description: Search by levy status equal
           schema:
-            $ref: '#/components/schemas/LevyStatus'
+            type: array
+            items:
+              $ref: '#/components/schemas/LevyStatus'
         - in: query
           name: orderBy
           description: Sort by
