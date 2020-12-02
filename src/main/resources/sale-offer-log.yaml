@@ -126,11 +126,11 @@ components:
 
     AnySaleOfferLog:
       oneOf:
-        - $ref: "#/components/schemas/SaleOfferStatusLog"
+        - $ref: "#/components/schemas/SaleOfferLog"
       discriminator:
         propertyName: type
         mapping:
-          STATUS: "#/components/schemas/SaleOfferStatusLog"
+          STATUS: "#/components/schemas/SaleOfferLog"
 
     SaleOfferLog:
       allOf:
@@ -145,11 +145,6 @@ components:
           required:
             - saleOffer
             - type
-
-    SaleOfferStatusLog:
-      allOf:
-        - $ref: "#/components/schemas/SaleOfferLog"
-        - type: object
 
   securitySchemes:
     bearerAuth:
