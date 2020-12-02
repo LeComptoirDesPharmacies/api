@@ -268,7 +268,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SheepingFeeIdParameter'
       responses:
-        204:
+        200:
           description: "Succeed"
           content:
             application/json:
