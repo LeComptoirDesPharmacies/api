@@ -149,6 +149,7 @@ components:
     SaleOfferStatusLog:
       allOf:
         - $ref: "#/components/schemas/SaleOfferLog"
+        - type: object
 
   securitySchemes:
     bearerAuth:
