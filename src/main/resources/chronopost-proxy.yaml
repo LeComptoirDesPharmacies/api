@@ -120,7 +120,7 @@ components:
           type: integer
           format: int64
         travelVoucherNumber:
-          description: Delivery note number to generate
+          description: Travel voucher number to generate
           type: integer
         customReference:
           description: Custom reference for this travel voucher
