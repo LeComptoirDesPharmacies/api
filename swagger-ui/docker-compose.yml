@@ -10,6 +10,7 @@ services:
     environment:
       DISPLAY_OPERATION_ID: "true"
       URLS: "[{url: \"http://localhost:8081/api/auth.yaml\", name: \"auth\"},
+              {url: \"http://localhost:8081/api/banking-operation.yaml\", name: \"banking-operation\"},
               {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
               {url: \"http://localhost:8081/api/configuration.yaml\", name: \"configuration\"},
               {url: \"http://localhost:8081/api/content.yaml\", name: \"content\"},
