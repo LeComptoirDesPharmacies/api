@@ -168,3 +168,23 @@ components:
         - perPage
         - totalVisible
         - totalFound
+
+    Log:
+      description: An object for ressource log
+      type: object
+      properties:
+        id:
+          description: Log unique identifier
+          type: integer
+          format: int64
+        content:
+          description: Log content
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this log
+      required:
+        - id
+        - content
+        - createdAt
