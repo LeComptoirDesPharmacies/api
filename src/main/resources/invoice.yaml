@@ -28,7 +28,7 @@ paths:
     get:
       tags:
         - "SearchOrderTally"
-      summary: "Get invoices from order reference"
+      summary: "Get order tallies"
       operationId: "getOrderTallies"
       security:
         - bearerAuth: []
@@ -44,7 +44,7 @@ paths:
       parameters:
         - in: "query"
           name: "ref[eq]"
-          description: "Order reference should be equal to this"
+          description: "Filter on reference should be equal to this"
           required: false
           schema:
             type: string
@@ -120,11 +120,11 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /order-tallies/{orderReference}/invoices:
+  /order-tallies/{orderTallyReference}/invoices:
     get:
       tags:
         - "SearchOrderTally"
-      summary: "Get invoices from order reference"
+      summary: "Get invoices from order tally reference"
       operationId: "getOrderTallyInvoices"
       security:
         - bearerAuth: []
@@ -139,9 +139,9 @@ paths:
           - LITIGATION
       parameters:
         - in: path
-          name: orderReference
+          name: orderTallyReference
           required: true
-          description: The ref of the order to modify.
+          description: The ref of the order tally to retrieve.
           schema:
             type: string
       responses:

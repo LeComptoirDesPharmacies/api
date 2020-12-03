@@ -686,8 +686,8 @@ paths:
           - ADMINISTRATOR
       parameters:
       - in: "query"
-        name: "order[eq]"
-        description: "Filter on order reference 'equal' this value"
+        name: "ref[eq]"
+        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
         schema:
           type: array
           items:
@@ -1100,6 +1100,9 @@ components:
     OrderPayment:
       type: object
       properties:
+        reference:
+          type: string
+          description: "Reference of this order payment. Should be the same than order reference."
         order:
           $ref: '#/components/schemas/OrderLink'
         buyerWallet:
