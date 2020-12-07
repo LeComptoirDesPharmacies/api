@@ -201,6 +201,57 @@ paths:
         404:
           description: "Levy not found"
 
+
+  /order-payments:
+    get:
+      tags:
+      - "searchOrderPayment"
+      summary: "Get payments for orders"
+      description: ""
+      operationId: "getOrderPayments"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "query"
+        name: "ref[eq]"
+        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
+        name: "orderBy"
+        description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+        schema:
+          type: string
+          enum: ["ORDER_REFERENCE:ASC", "ORDER_REFERENCE:DESC"]
+          default: "ORDER_REFERENCE:DESC"
+      - in: "query"
+        name: "p"
+        description: "Page number to search for (start at 0)"
+        schema:
+          type: integer
+          minimum: 0
+      - in: "query"
+        name: "pp"
+        description: "Number of orders per page"
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderPayments'
+        403:
+          description: "Access denied"
+
 components:
 
   parameters:
@@ -350,6 +401,91 @@ components:
           required:
             - id
             - nickname
+
+    PaginatedOrderPayments:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/OrderPayment"
+          required:
+            - records
+
+    OrderPayment:
+      type: object
+      properties:
+        reference:
+          type: string
+          description: "Reference of this order payment. Should be the same than order reference."
+        order:
+          $ref: '#/components/schemas/OrderLink'
+        buyerWallet:
+          type: string
+          description: "Id of the wallet used by the buyer for this order"
+          nullable: true
+        sellerWallet:
+          type: string
+          description: "Id of the wallet used by the seller for this order"
+          nullable: true
+        transactions:
+          $ref: '#/components/schemas/Transactions'
+
+    Transactions:
+      type: object
+      properties:
+        payin:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        refund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        payout:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferSeller:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferShippingFees:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+
+    Transaction:
+      type: object
+      properties:
+        mangopayId:
+          type: string
+          description: 'Mangopay identifier for this transaction'
+        status:
+          type: string
+          enum: ["CREATED", "SUCCEEDED", "FAILED", "UNKNOWN"]
+          description: "Status of this transaction. FAILED transaction can be retried."
+        executionCode:
+          type: string
+          description: "Code obtained when transaction occurs"
+        executionMessage:
+          type: string
+          description: "Message when when transaction occurs"
+        executionDate:
+          type: string
+          format: date-time
+          description: "Last date where transaction tried to be executed"
+
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
 
   securitySchemes:
     bearerAuth:
