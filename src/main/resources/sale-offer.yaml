@@ -345,8 +345,8 @@ paths:
       description: |
         Set the status for sale offer, with following preconditions according destination :
         # ARCHIVED :
-          - Sale offer in status (WAITING_FOR_PRODUCT, ENABLED, HOLIDAY, ASKING_FOR_INVOICE)
           - You are the owner or you are ADMINISTRATOR
+          - Sale offer in status (WAITING_FOR_PRODUCT, ENABLED, HOLIDAY, ASKING_FOR_INVOICE)
         # OTHERS :
           - You are ADMINISTRATOR
       operationId: "updateSaleOfferStatus"
