@@ -4,7 +4,7 @@ servers:
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP chronopost-proxy"
+  description: "This is the REST API of LCDP shipment"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -15,7 +15,7 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
 - name: ManageDelivery
-  description: Manage chronopost-proxy
+  description: Manage shipment
 paths:
 
   /travel-voucher:
