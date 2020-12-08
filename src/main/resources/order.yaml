@@ -532,7 +532,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OrderShipment'
+                  $ref: 'shipment.yaml#/components/schemas/Shipment'
         400:
           description: "Bad Request"
           content:
@@ -587,7 +587,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderShipment'
+                $ref: 'shipment.yaml#/components/schemas/Shipment'
         400:
           description: "Bad Request"
           content:
@@ -863,40 +863,6 @@ components:
           type: number
           description: "Total price including taxes for this order"
 
-    OrderShipment:
-      type: object
-      description: |
-        An order shipment is a transport request for X parcels.
-      properties:
-        reservationNumber:
-          type: string
-          description: "Unique reservation number for this shipment"
-        label:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-        pickupDate:
-          type: string
-          format: date
-          description: "Pickup date for this shipment"
-        parcels:
-          type: array
-          items:
-            $ref: '#/components/schemas/OrderShipmentParcel'
-
-    OrderShipmentParcel:
-      type: object
-      description: |
-        An order shipment parcel is one parcel of a transport request.
-        Actions availables on this action have some preconditions :
-        * Follow Parcel :
-          - 'skybill' property is not null
-      properties:
-        status:
-          $ref: '#/components/schemas/OrderShipmentParcelStatus'
-        deliveryStatus:
-          $ref: '#/components/schemas/DeliveryStatus'
-        skybill:
-          $ref: '#/components/schemas/SkybillLink'
-
     OrderStatus:
       type: string
       enum: ["WAITING_FOR_ACCEPTANCE", "ACCEPTANCE_DELAY", "WAITING_FOR_SENDING", "SENDING_DELAY", "DELIVERY_ONGOING", "WAITING_FOR_VALIDATION", "LITIGATION", "LITIGATION_RESOLVED", "CANCELED", "ARCHIVED", "INVALIDATED", "WAITING_FOR_ADMIN_VALIDATION", "DELIVERY_LATE"]
@@ -907,11 +873,6 @@ components:
       enum: ["FAILED", "DONE", "WAITING_FOR_PAYMENT"]
       description: "Order payment status"
 
-    OrderShipmentParcelStatus:
-      type: string
-      enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
-      description: "Delivery status for a shipment parcel"
-
     DeliveryStatus:
       type: object
       properties:
@@ -921,16 +882,6 @@ components:
         details:
           type: string
           description: "Details about delivery status (in French)"
-
-    SkybillLink:
-      description: Allow to track a parcel
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-              description: "Unique identifier for this skybill"
 
     UserLink:
       allOf:

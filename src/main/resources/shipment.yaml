@@ -18,19 +18,19 @@ tags:
   description: Manage shipment
 paths:
 
-  /travel-voucher:
+  /shipment:
     post:
       tags:
-        - "ManageDelivery"
-      summary: "Create travel voucher"
-      operationId: "createTravelVoucher"
+        - "ManageShipment"
+      summary: "Create shipment"
+      operationId: "createShipment"
       requestBody:
-        description: "Object to use in order to create the travel voucher"
+        description: "Object to use in order to create shipment"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TravelVoucherCreationParameters"
+              $ref: "#/components/schemas/ShipmentCreationParameters"
             example:
               senderId: 123
               recipientId: 256
@@ -49,7 +49,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TravelVoucher'
+                $ref: '#/components/schemas/Shipment'
         403:
           description: "Access denied"
         405:
@@ -59,12 +59,12 @@ paths:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
 
-  /travel-voucher/{parcelId}:
+  /shipments/parcels/{parcelId}:
     delete:
       tags:
-        - "ManageDelivery"
-      summary: "CancelParcelDelivery"
-      operationId: "cancelParcelDelivery"
+        - "ManageShipment"
+      summary: "CancelShipmentParcel"
+      operationId: "cancelShipmentParcel"
       security:
         - bearerAuth: []
       x-restrict:
@@ -102,7 +102,7 @@ components:
 
   schemas:
 
-    TravelVoucherCreationParameters:
+    ShipmentCreationParameters:
       type: object
       required:
         - senderId
@@ -133,27 +133,64 @@ components:
           type: string
           format: date
 
-    TravelVoucher:
+    Shipment:
       type: object
+      description: |
+        A shipment is a transport request for X parcels.
       properties:
         reservationNumber:
           type: string
-        pickupDateTime:
-          type: string
-          format: date-time
-          description: Pickup date and time
-        trackingURL:
+          description: "Unique reservation number for this shipment"
+        label:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        pickupDate:
+          type: string
+          format: date
+          description: "Pickup date for this shipment"
         parcels:
           type: array
           items:
-            $ref: '#/components/schemas/Parcel'
+            $ref: '#/components/schemas/ShipmentParcel'
 
-    Parcel:
+    ShipmentParcel:
+      type: object
+      description: |
+        An order shipment parcel is one parcel of a transport request.
+        Actions availables on this action have some preconditions :
+        * Follow Parcel :
+          - 'skybill' property is not null
+      properties:
+        status:
+          $ref: '#/components/schemas/ShipmentParcelStatus'
+        deliveryStatus:
+          $ref: '#/components/schemas/DeliveryStatus'
+        skybill:
+          $ref: '#/components/schemas/SkybillLink'
+
+    ShipmentParcelStatus:
+      type: string
+      enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
+      description: "Delivery status for a shipment parcel"
+
+    DeliveryStatus:
       type: object
       properties:
-        parcelId:
+        code:
           type: string
+          description: "Unique identifier of this status"
+        details:
+          type: string
+          description: "Details about delivery status (in French)"
+
+    SkybillLink:
+      description: Allow to track a parcel
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Unique identifier for this skybill"
 
     CancelParcelResponse:
       type: object
