@@ -1,0 +1,358 @@
+# Auth Based on OAuth 2.0
+# https://tools.ietf.org/html/rfc6749
+
+openapi: "3.0.0"
+servers:
+  - url: "https://lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://localhost:8080/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP Levy"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "ManageLevy"
+    description: "Manage Levy"
+  - name: "SearchLevy"
+    description: "Search Levy"
+
+paths:
+
+  /levies:
+    get:
+      tags:
+        - "SearchLevy"
+      summary: "Search in levies"
+      description: ""
+      operationId: "getLevies"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: q
+          description: Any field in the levy contains 'q'
+          schema:
+            type: string
+        - in: query
+          name: createdAt[gte]
+          description: Levies created after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: createdAt[lte]
+          description: Levies created before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: id[eq]
+          description: Filter levies by ids
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: debitedUser[eq]
+          description: Search by debited user id
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: debitedFunds[eq]
+          description: Search by debited funds equal
+          schema:
+            type: number
+        - in: query
+          name: paymentSt[eq]
+          description: Search by payment status equal
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/PaymentStatus'
+        - in: query
+          name: st[eq]
+          description: Search by levy status equal
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/LevyStatus'
+        - in: query
+          name: orderBy
+          description: Sort by
+          schema:
+            type: string
+            enum: ["DEBITED_USER_COMPANY_NAME:asc", "DEBITED_USER_COMPANY_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: "CREATED_AT:desc"
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of user per page
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLevies'
+        403:
+          description: 'Access denied'
+    post:
+      tags:
+        - "ManageLevy"
+      summary: "Create levy"
+      operationId:  "createLevy"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LevyCreationParameters'
+      responses:
+        201:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Levy'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Debited User not found"
+
+  /levies/{levyId}:
+    get:
+      tags:
+        - "SearchLevy"
+      summary: "Get Levy"
+      operationId: "getLevy"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/LevyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Levy'
+        403:
+          description: "Access denied"
+        404:
+          description: "Levy not found"
+
+    patch:
+      tags:
+        - "ManageLevy"
+      summary: "update Levy"
+      operationId: "updateLevy"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/LevyIdParameter'
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/LevyUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Levy'
+        403:
+          description: "Access denied"
+        404:
+          description: "Levy not found"
+
+components:
+
+  parameters:
+
+    LevyIdParameter:
+      in: path
+      name: levyId
+      required: true
+      description: The id of the levy concerned by the request
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    PaginatedLevies:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/Levy'
+          required:
+            - records
+
+    LevyPayment:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Payment Id
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+
+    Levy:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Levy Id
+        debitedUser:
+          $ref: '#/components/schemas/UserLink'
+        creditedUser:
+          $ref: '#/components/schemas/UserLink'
+        payment:
+          $ref: '#/components/schemas/LevyPayment'
+        status:
+          $ref: '#/components/schemas/LevyStatus'
+        comment:
+          type: string
+          nullable: true
+          description: Comment about Levy
+        tag:
+          type: string
+          description: Tag associated to levy
+        fees:
+          type: number
+          description: Fees amount
+        debitedFunds:
+          type: number
+          description: Debited amount
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - debitedUser
+        - creditedUser
+        - payment
+        - status
+        - fees
+        - debitedFunds
+
+    PaymentStatus:
+      type: string
+      description: Payment status values
+      enum:
+        - DONE
+        - FAILED
+        - WAITING_FOR_PAYMENT
+
+    LevyStatus:
+      type: string
+      description: Levy status values
+      enum:
+        - DONE
+        - NOT_DONE
+
+    LevyUpdateParameters:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/LevyStatus'
+        comment:
+          type: string
+          nullable: true
+
+    LevyCreationParameters:
+      type: object
+      properties:
+        debitedUserId:
+          type: integer
+          format: int64
+          description: User to charge on
+        debitedFunds:
+          type: number
+          description: Amount of the levy
+        fees:
+          type: number
+          description: Fees of the levy
+        tag:
+          type: string
+          description: Associated tag
+        status:
+          $ref: '#/components/schemas/LevyStatus'
+        comment:
+          type: string
+          nullable: true
+      required:
+        - debitedUserId
+        - debitedFunds
+        - fees
+        - tag
+        - status
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            nickname:
+              type: string
+              description: User nickname
+            company:
+              type: object
+              description: "Infos about the user company"
+              properties:
+                name:
+                  type: string
+                  nullable: true
+          required:
+            - id
+            - nickname
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

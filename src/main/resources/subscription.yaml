@@ -1,9 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
-  - url: 'https://beta.lcdp.ovh/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -15,16 +15,50 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+  - name: "SearchSubscriptionPlanFeature"
+    description: "Search subscription plan features"
+  - name: "SearchSubscriptionPlan"
+    description: "Search subscription plans"
   - name: "ManageSubscriptionPlan"
-    description: "Manage subscription plan"
+    description: "Manage subscription plans"
   - name: "SearchSubscription"
-    description: ""
+    description: "Search in subscriptions"
+  - name: "ManageSubscription"
+    description: "Manage subscriptions"
 paths:
+
+  /subscriptions/plans/features:
+    get:
+      tags:
+        - "SearchSubscriptionPlanFeature"
+      summary: "Get all subscription plan features"
+      operationId: "getSubscriptionPlanFeatures"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubscriptionPlanFeature'
+        403:
+          description: "Access denied"
 
   /subscriptions/plans/{subscriptionPlanId}:
     get:
       tags:
-        - "SearchSubscription"
+        - "SearchSubscriptionPlan"
       summary: "Get subscription plan"
       operationId: "getSubscriptionPlan"
       security:
@@ -50,11 +84,41 @@ paths:
           description: "Access denied"
         404:
           description: "Plan not found"
+    patch:
+      tags:
+        - "ManageSubscriptionPlan"
+      summary: "Update subscription plan"
+      operationId: "updateSubscriptionPlan"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
+      requestBody:
+        description: "Partial information to update"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionPlanUpdateParameters'
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlan'
+        403:
+          description: "Access denied"
+        404:
+          description: "Plan not found"
 
   /subscriptions/plans:
     get:
       tags:
-        - "SearchSubscription"
+        - "SearchSubscriptionPlan"
       summary: "Get all subscription plans"
       operationId: "getSubscriptionPlans"
       security:
@@ -172,7 +236,7 @@ paths:
 
     post:
       tags:
-        - "ManageSubscriptionPlan"
+        - "ManageSubscription"
       summary: "Subscribe to a plan"
       description: |
         Create subscription for a specific user.
@@ -231,7 +295,7 @@ paths:
   /subscriptions/{subscriptionId}:
     patch:
       tags:
-        - "ManageSubscriptionPlan"
+        - "ManageSubscription"
       summary: "Update user subscription"
       operationId: "updateSubscription"
       security:
@@ -270,7 +334,7 @@ paths:
           description: "Access denied"
     delete:
       tags:
-        - "ManageSubscriptionPlan"
+        - "ManageSubscription"
       summary: "Unsubscribe user from subscription"
       operationId: "deleteSubscription"
       security:
@@ -306,10 +370,9 @@ components:
       in: "path"
       name: "subscriptionPlanId"
       required: true
-      description: "Id of the plan (BLUE, ORANGE, RED)"
+      description: "Id of the plan"
       schema:
-        type: string
-        enum: ["BLUE", "ORANGE", "RED"]
+        $ref: '#/components/schemas/SubscriptionPlanId'
 
     SubscriptionIdParameter:
       in: "path"
@@ -333,7 +396,7 @@ components:
           type: integer
           format: int64
         planId:
-          type: string
+          $ref: '#/components/schemas/SubscriptionPlanId'
         isTrial:
           type: boolean
 
@@ -341,7 +404,7 @@ components:
       type: object
       properties:
         planId:
-          type: string
+          $ref: '#/components/schemas/SubscriptionPlanId'
         billingPrice:
           type: number
         validFrom:
@@ -362,12 +425,16 @@ components:
     # Entities
     ########################
 
+    SubscriptionPlanId:
+      description: "Id of the subscription plan. It is a machine name"
+      type: string
+      enum: ["BLUE", "ORANGE", "RED"]
+
     SubscriptionPlan:
       type: object
       properties:
         id:
-          type: string
-          description: "Is the machine name of the subscription plan ie: BLUE, ORANGE, RED"
+          $ref: '#/components/schemas/SubscriptionPlanId'
         name:
           type: string
         description:
@@ -383,12 +450,34 @@ components:
         position:
           type: integer
 
+    SubscriptionPlanUpdateParameters:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriptionPlanFeatureId'
+        active:
+          type: boolean
+        position:
+          type: integer
+
+    SubscriptionPlanFeatureId:
+      description: "Id of the subscription plan feature. It is a machine name"
+      type: string
+      enum: ["UPDATE", "BUY", "SELL"]
+
     SubscriptionPlanFeature:
       type: object
       properties:
         id:
-          type: string
-          description: "Is the machine name "
+          $ref: '#/components/schemas/SubscriptionPlanFeatureId'
         name:
           type: string
         description:
@@ -449,8 +538,7 @@ components:
         - type: object
           properties:
             id:
-              type: string
-              description: "Plan Id who represent machine name"
+              $ref: '#/components/schemas/SubscriptionPlanId'
 
   securitySchemes:
     bearerAuth:
