@@ -423,7 +423,7 @@ components:
       type: object
       properties:
         image:
-          description: File to upload related to image type
+          description: File to upload related to image type (Max 3 Mo)
           type: string
           format: binary
 
