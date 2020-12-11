@@ -301,7 +301,9 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         413:
-          description: Image too large maximum allowed is 3 Mb
+          description: "Image too large maximum allowed is 3 Mb"
+        415:
+          description: "Wrong media type"
 
   /pubs/{pubId}/statistics:
     get:
