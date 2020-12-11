@@ -326,9 +326,7 @@ components:
       description: Variable identifier
       schema:
         type: string
-        enum: [CHRONOPOST_ACCOUNT_NUMBER,
-               CHRONOPOST_PASSWORD,
-               CHRONOPOST_CLOSING_DATE_TIME,
+        enum: [CHRONOPOST_CLOSING_DATE_TIME,
                CHRONOPOST_RETRIEVAL_DATE_TIME,
                CHRONOPOST_DELIVERY_DELAY,
                LCDP_VAT,
