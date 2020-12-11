@@ -225,10 +225,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Image"
         400:
-          description: |
-            Bad request failed with potential values :
-             - CODE005
-             - CODE006
+          description: "Bad request"
           content:
             application/json:
               schema:
@@ -237,6 +234,10 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory or image tag not found"
+        413:
+          description: "Image too large maximum allowed is 10 Mb"
+        415:
+          description: "Wrong media type"
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -295,10 +296,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Image"
         400:
-          description: |
-            Bad request failed with potential values :
-             - CODE005
-             - CODE006
+          description: "Bad request"
           content:
             application/json:
               schema:
@@ -307,6 +305,10 @@ paths:
           description: "Access denied"
         404:
           description: "Laboratory or image tag not found"
+        413:
+          description: "Image too large maximum allowed is 10 Mb"
+        415:
+          description: "Wrong media type"
     delete:
       tags:
         - "ManageLaboratoryStoreImage"
@@ -457,7 +459,7 @@ components:
       type: object
       properties:
         image:
-          description: File to upload related to image type
+          description: File to upload related to image type (Max 10 Mo)
           type: string
           format: binary
       required:
