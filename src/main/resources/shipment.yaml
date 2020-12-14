@@ -120,7 +120,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderShipments'
+                $ref: '#/components/schemas/OrderShipment'
         400:
           description: "Bad Request"
           content:
@@ -175,7 +175,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Shipment'
+                $ref: '#/components/schemas/OrderShipment'
         400:
           description: "Bad Request"
           content:
@@ -249,7 +249,7 @@ components:
     ShipmentParcel:
       type: object
       description: |
-        An order shipment parcel is one parcel of a transport request.
+        An shipment parcel is one parcel of a transport request.
         Actions availables on this action have some preconditions :
         * Follow Parcel :
           - 'skybill' property is not null
@@ -303,7 +303,7 @@ components:
           type: integer
           description: "Quantity of parcels in this shipment"
 
-    OrderShipments:
+    OrderShipment:
       type: object
       properties:
         reference:
