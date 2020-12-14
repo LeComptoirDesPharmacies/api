@@ -18,7 +18,7 @@ tags:
   description: Manage shipment
 paths:
 
-  /shipment:
+  /shipments:
     post:
       tags:
         - "ManageShipment"
@@ -34,9 +34,8 @@ paths:
             example:
               senderId: 123
               recipientId: 256
-              travelVoucherNumber: 2
+              parcelQuantity: 2
               customReference: "AZE-f456456"
-              askForPickup: true
               desiredPickupDate: "2020-04-30"
       security:
         - bearerAuth: []
@@ -87,11 +86,111 @@ paths:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
+        502:
+          description: "Proxy error. Bad response received from shipper server."
+
+  /order-shipments/{orderReference}:
+    get:
+      tags:
+        - "searchShipment"
+      summary: "Get shipments for order identified by orderReference"
+      description: ""
+      operationId: "getOrderShipments"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - in: path
+          name: orderReference
+          required: true
+          description: The ref of the order to get shipments on.
+          schema:
+            type: string
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderShipments'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+    post:
+      tags:
+        - "ManageShipment"
+      summary: "Create shipment for order identified by orderReference"
+      description: |
+        # Preconditions :
+        - 'paused' property is false
+        - count('order.shipments') < 'order.maxShipment'
+        - You are the SELLER
+      operationId: "createOrderShipment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: path
+          name: orderReference
+          required: true
+          description: The ref of the order to create shipment on.
+          schema:
+            type: string
+      requestBody:
+        description: "Parameters for shipment creation"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderShipmentCreationParameters'
+      responses:
+        201:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+        412:
+          description: "Precondition failed if maximum of two shipment already created on this order"
 
 components:
-
   parameters:
-
     ParcelIdParameter:
       in: path
       name: parcelId
@@ -101,15 +200,13 @@ components:
         type: string
 
   schemas:
-
     ShipmentCreationParameters:
       type: object
       required:
         - senderId
         - recipientId
-        - travelVoucherNumber
+        - parcelQuantity
         - customReference
-        - askForPickup
       properties:
         senderId:
           description: Sender Id equal
@@ -119,15 +216,12 @@ components:
           description: Recipient Id equal
           type: integer
           format: int64
-        travelVoucherNumber:
+        parcelQuantity:
           description: Travel voucher number to generate
           type: integer
         customReference:
-          description: Custom reference for this travel voucher
+          description: Custom reference for this shipment
           type: string
-        askForPickup:
-          description: Ask for a pickup
-          type: boolean
         desiredPickupDate:
           description: If asked for a pickup is true, this value must be specified
           type: string
@@ -202,7 +296,21 @@ components:
         statusCode:
           type: integer
 
+    OrderShipmentCreationParameters:
+      type: object
+      properties:
+        parcelQuantity:
+          type: integer
+          description: "Quantity of parcels in this shipment"
 
+    OrderShipments:
+      type: object
+      properties:
+        reference:
+          type: string
+          description: "Reference of these order shipments. Should be the same than order reference."
+        order:
+          $ref: '#/components/schemas/Shipment'
 
   securitySchemes:
     bearerAuth:
