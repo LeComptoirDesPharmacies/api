@@ -175,7 +175,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderShipment'
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderShipment'
         400:
           description: "Bad Request"
           content:
