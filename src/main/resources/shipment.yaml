@@ -89,13 +89,13 @@ paths:
         502:
           description: "Proxy error. Bad response received from shipper server."
 
-  /order-shipments/{orderReference}:
+  /order-shipment/{orderReference}:
     get:
       tags:
         - "searchShipment"
-      summary: "Get shipments for order identified by orderReference"
+      summary: "Get shipment for order identified by orderReference"
       description: ""
-      operationId: "getOrderShipments"
+      operationId: "getOrderShipment"
       security:
         - bearerAuth: []
       x-restrict:
@@ -254,6 +254,8 @@ components:
         * Follow Parcel :
           - 'skybill' property is not null
       properties:
+        parcelId:
+          type: string
         status:
           $ref: '#/components/schemas/ShipmentParcelStatus'
         deliveryStatus:
@@ -310,7 +312,18 @@ components:
           type: string
           description: "Reference of these order shipments. Should be the same than order reference."
         order:
+          $ref: '#/components/schemas/OrderLink'
+        shipment:
           $ref: '#/components/schemas/Shipment'
+
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
 
   securitySchemes:
     bearerAuth:
