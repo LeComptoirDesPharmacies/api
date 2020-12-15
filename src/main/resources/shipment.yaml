@@ -89,7 +89,7 @@ paths:
         502:
           description: "Proxy error. Bad response received from shipper server."
 
-  /order-shipments/{orderReference}:
+  /shipments/order/{orderReference}:
     get:
       tags:
         - "searchShipment"
@@ -217,7 +217,7 @@ components:
           type: integer
           format: int64
         parcelQuantity:
-          description: Travel voucher number to generate
+          description: Number of parcels to generate
           type: integer
         customReference:
           description: Custom reference for this shipment
