@@ -89,13 +89,13 @@ paths:
         502:
           description: "Proxy error. Bad response received from shipper server."
 
-  /order-shipment/{orderReference}:
+  /order-shipments/{orderReference}:
     get:
       tags:
         - "searchShipment"
       summary: "Get shipment for order identified by orderReference"
       description: ""
-      operationId: "getOrderShipment"
+      operationId: "getOrderShipments"
       security:
         - bearerAuth: []
       x-restrict:
@@ -120,7 +120,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderShipment'
+                $ref: '#/components/schemas/OrderShipments'
         400:
           description: "Bad Request"
           content:
@@ -175,9 +175,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/OrderShipment'
+                $ref: '#/components/schemas/Shipment'
         400:
           description: "Bad Request"
           content:
@@ -307,7 +305,7 @@ components:
           type: integer
           description: "Quantity of parcels in this shipment"
 
-    OrderShipment:
+    OrderShipments:
       type: object
       properties:
         reference:
@@ -315,8 +313,10 @@ components:
           description: "Reference of these order shipments. Should be the same than order reference."
         order:
           $ref: '#/components/schemas/OrderLink'
-        shipment:
-          $ref: '#/components/schemas/Shipment'
+        shipments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Shipment'
 
     OrderLink:
       allOf:
