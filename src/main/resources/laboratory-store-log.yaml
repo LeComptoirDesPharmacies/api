@@ -15,13 +15,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "searchLaboratoryStoreLogs"
+  - name: "searchLaboratoryStoreLog"
     description: "Search laboratory store logs"
 paths:
   /laboratory-store-logs:
     get:
       tags:
-        - "searchLaboratoryStoreLogs"
+        - "searchLaboratoryStoreLog"
       summary: "Search laboratory store logs"
       description: ""
       operationId: "getLaboratoryStoreLogs"
