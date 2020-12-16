@@ -741,15 +741,15 @@ components:
     MetaOrderPrices:
       type: object
       properties:
-        totalExcludingTaxes:
+        totalItemsExcludingTaxes:
           type: number
-          description: "Total price excluding taxes for this meta-order"
-        totalTaxes:
+          description: "Total items price excluding taxes for this meta-order"
+        totalItemsTaxes:
           type: number
-          description: "Total V.A.T amount for this meta-order"
-        totalIncludingTaxes:
+          description: "Total items V.A.T amount for this meta-order"
+        totalItemsIncludingTaxes:
           type: number
-          description: "Total price including taxes for this meta-order"
+          description: "Total items price including taxes for this meta-order"
         totalShippingFeesIncludingTaxes:
           type: number
           description: "Total shipping feeds including taxes for this meta-order"
@@ -824,15 +824,15 @@ components:
     OrderPrices:
       type: object
       properties:
-        totalExcludingTaxes:
+        totalItemsExcludingTaxes:
           type: number
-          description: "Total price excluding taxes for this order"
-        totalTaxes:
+          description: "Total items price excluding taxes for this order"
+        totalItemsTaxes:
           type: number
-          description: "Total V.A.T amount for this order"
-        totalIncludingTaxes:
+          description: "Total items V.A.T amount for this order"
+        totalItemsIncludingTaxes:
           type: number
-          description: "Total price including taxes for this order"
+          description: "Total items price including taxes for this order"
         totalShippingFeesExcludingTaxes:
           type: number
           description: "Total shipping feeds excluding taxes for this order"
