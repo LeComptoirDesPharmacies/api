@@ -475,10 +475,6 @@ components:
           description: "Unique identifier for this sale offer"
         status:
           $ref: "#/components/schemas/SaleOfferStatus"
-        type:
-          type: string
-          enum: ["PRODUCT", "PHARMACY"]
-          description: "Type of sale offer"
         product:
           $ref: "#/components/schemas/ProductLink"
         stock:
