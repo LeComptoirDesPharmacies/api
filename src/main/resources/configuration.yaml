@@ -1,8 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -34,17 +35,6 @@ paths:
         - "SearchVariable"
       summary: "Get all variables"
       operationId: "getVariables"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       responses:
         200:
           description: "Succeed"
@@ -64,17 +54,6 @@ paths:
         - "SearchVariable"
       summary: "Get variable value"
       operationId: "getVariable"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/VariableIdParameter'
       responses:
@@ -289,7 +268,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SheepingFeeIdParameter'
       responses:
-        204:
+        200:
           description: "Succeed"
           content:
             application/json:
@@ -347,10 +326,9 @@ components:
       description: Variable identifier
       schema:
         type: string
-        enum: [CHRONOPOST_ACCOUNT_NUMBER,
-               CHRONOPOST_PASSWORD,
-               CHRONOPOST_CLOSING_DATE_TIME,
+        enum: [CHRONOPOST_CLOSING_DATE_TIME,
                CHRONOPOST_RETRIEVAL_DATE_TIME,
+               CHRONOPOST_DELIVERY_DELAY,
                LCDP_VAT,
                SELLER_COMMISSION,
                BUYER_COMMISSION,

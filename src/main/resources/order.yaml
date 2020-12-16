@@ -1,8 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP orders"
   version: "1.0.0"
@@ -42,6 +43,7 @@ paths:
           - SELLER_BUYER
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       requestBody:
         required: true
         content:
@@ -397,13 +399,13 @@ paths:
         description: "Filter on creation date greater than (equals) to this date"
         schema:
           type: string
-          format: date
+          format: date-time
       - in: "query"
         name: "cdate[lte]"
         description: "Filter on creation date lesser than (equals) to this date"
         schema:
           type: string
-          format: date
+          format: date-time
       - in: "query"
         name: "dc[eq]"
         description: "Filter orders where deliveryConfirmed property equals this"
@@ -419,7 +421,11 @@ paths:
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
-          enum: ["REFERENCE:asc", "REFERENCE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "SELLER_NICKNAME:asc", "SELLER_NICKNAME:desc", "PAYOUT_DATE:asc", "PAYOUT_DATE:desc", "STATUS:asc", "STATUS:desc"]
+          enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC",
+                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
+                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
+                 "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+          default: "CREATED_AT:desc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -544,7 +550,7 @@ paths:
       description: |
         # Preconditions :
         - 'paused' property is false
-        - 'remainingShipment' property is > 0
+        - count('order.shipments') < 'order.maxShipment'
         - You are the SELLER
       operationId: "createOrderShipment"
       security:
@@ -560,6 +566,7 @@ paths:
           - LABORATORY
         capabilities:
           - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
         - in: path
           name: orderReference
@@ -619,6 +626,13 @@ paths:
         description: The ref of the order to get items on.
         schema:
           type: string
+      - in: "query"
+        name: "orderBy"
+        description: "Sort by"
+        schema:
+          type: string
+          enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+          default: "CREATED_AT:ASC"
       responses:
         200:
           description: "successful operation"
@@ -702,7 +716,7 @@ components:
           description: "Number of items finally selected for this line"
         cause:
           type: string
-          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT"]
+          enum: ["EMPTY_QUANTITY", "BAD_QUANTITY", "MAX_QUANTITY", "OUTDATED_AD", "RESTRICTED_PRODUCT", "FORBIDDEN_SELLER"]
           description: "Warning cause"
 
     MetaOrderPrices:
@@ -737,12 +751,20 @@ components:
           description: "Unique identifier for this order"
         status:
           $ref: '#/components/schemas/OrderStatus'
+        posAdvertisingAccepted:
+          type: boolean
+          description: "True if POS (Point of Sale display - Akka PLV in french) advertising desired for this order, False if not"
         accepted:
           type: boolean
           description: "True if the seller accepted the order, false if not"
         paused:
           type: boolean
           description: "True if the order is in pause state, false if not"
+        estimatedDeliveryDate:
+          type: string
+          format: date
+          nullable: true
+          description: "Estimated delivery date using to order creation date + delivery delay of seller (Business day only). Eg : createdAt: 01/01/2020 / deliveryDelay: 3 => 06/01/2020"
         deliveryConfirmed:
           type: boolean
           description: "True if buyer confirmed the delivery, false if not"
@@ -750,9 +772,12 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentStatus:
           $ref: '#/components/schemas/PaymentStatus'
+        payoutDate:
+          type: string
+          format: date-time
         createdAt:
           type: string
-          format: date
+          format: date-time
           description: "Creation date of this order"
         seller:
           $ref: '#/components/schemas/UserLink'
@@ -760,14 +785,14 @@ components:
           $ref: '#/components/schemas/UserLink'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        remainingShipment:
+        maxShipment:
           type: integer
-          description: "Number of remaining shipment available"
+          description: "Number of maximum shipments available"
         maxShippingDate:
           type: string
           format: date
           description: "Order shall be shipped before this date"
-        maxParcelQuantity:
+        maxParcelPerShipment:
           type: integer
           description: "Max parcel quantity per shipment"
         prices:
@@ -793,20 +818,34 @@ components:
         totalBuyerCommissionExcludingTaxes:
           type: number
           description: "Total buyer commission excluding taxes for this order"
+        totalBuyerCommissionIncludingTaxes:
+          type: number
+          description: "Total buyer commission including taxes for this order"
 
     OrderItem:
       type: object
       properties:
         product:
           $ref: '#/components/schemas/ProductLink'
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
         quantity:
           type: integer
-          description: "Number of unit in this item"
+          description: "Number of pack to buy"
+        multiplier:
+          type: integer
+          description: "Number of units per pack"
         freeUnits:
           type: integer
-          description: "Number of free units for this item"
+          description: "Total number of free units"
         prices:
           $ref: '#/components/schemas/OrderItemPrices'
+        createdAt:
+          type: 'string'
+          format: 'date-time'
+        updatedAt:
+          type: 'string'
+          format: 'date-time'
 
     OrderItemPrices:
       type: object
@@ -853,6 +892,8 @@ components:
       properties:
         status:
           $ref: '#/components/schemas/OrderShipmentParcelStatus'
+        deliveryStatus:
+          $ref: '#/components/schemas/DeliveryStatus'
         skybill:
           $ref: '#/components/schemas/SkybillLink'
 
@@ -871,13 +912,23 @@ components:
       enum: ["WAITING_FOR_SENDING", "DELIVERY_ON_GOING", "DELIVERED"]
       description: "Delivery status for a shipment parcel"
 
+    DeliveryStatus:
+      type: object
+      properties:
+        code:
+          type: string
+          description: "Unique identifier of this status"
+        details:
+          type: string
+          description: "Details about delivery status (in French)"
+
     SkybillLink:
       description: Allow to track a parcel
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
-            skybillNumber:
+            id:
               type: string
               description: "Unique identifier for this skybill"
 
@@ -889,10 +940,17 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the owner"
+              description: "Id of the user"
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                name:
+                  type: string
+                  nullable: true
 
     ProductLink:
       allOf:
@@ -903,9 +961,26 @@ components:
               type: integer
               format: int64
               description: "Identifier of the product"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
               description: "Name of the product"
+            vat:
+              nullable: true
+              allOf:
+                - $ref: "configuration.yaml#/components/schemas/Vat"
+
+    SaleOfferLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Sale offer reference"
+          required:
+            - reference
 
     MetaOrderCreationParameters:
       type: object

@@ -13,8 +13,8 @@ components:
             * `CODE002` - Cannot renew token
             * `CODE003` - Invalid User CGV
             * `CODE004` - Resource already exists
-            * `CODE005` - File size exceeded
-            * `CODE006` - File type forbidden
+            * `CODE005` - UNUSED
+            * `CODE006` - UNUSED
             * `CODE007` - Wrong Address according CHRONOPOST
             * `CODE008` - Invalid Mangopay Mandate
             * `CODE009` - Invalid Status
@@ -48,8 +48,8 @@ components:
             * `MESSAGE002` - Cannot renew token
             * `MESSAGE003` - Invalid User CGV
             * `MESSAGE004` - Resource already exists
-            * `MESSAGE005` - File size exceeded
-            * `MESSAGE006` - File type forbidden
+            * `MESSAGE005` - UNUSED
+            * `MESSAGE006` - UNUSED
             * `MESSAGE007` - Wrong Address according CHRONOPOST
             * `MESSAGE008` - Invalid Mangopay Mandate
             * `MESSAGE009` - Invalid Status
@@ -64,8 +64,8 @@ components:
             - 'Cannot renew token'
             - 'Invalid User CGV'
             - 'Resource already exists'
-            - 'File size exceeded'
-            - 'File type forbidden'
+            - 'UNUSED'
+            - 'UNUSED'
             - 'Wrong Address according CHRONOPOST'
             - 'Invalid Mangopay Mandate'
             - 'Invalid Status'
@@ -106,6 +106,34 @@ components:
       required:
         - href
 
+    ImageVersions:
+      type: object
+      properties:
+        xsmall:
+          description: URI to S3 file (width 100px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        small:
+          description: URI to S3 file (width 350px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        medium:
+          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        large:
+          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        xlarge:
+          description: URI to S3 file (width 3840px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        original:
+          description: URI to S3 file (Original size)
+          type: string
+          format: uri
+
     PaginatedObject:
       description: An object which is not complete (only a specific page is available)
       type: object
@@ -140,3 +168,23 @@ components:
         - perPage
         - totalVisible
         - totalFound
+
+    Log:
+      description: An object for ressource log
+      type: object
+      properties:
+        id:
+          description: Log unique identifier
+          type: integer
+          format: int64
+        content:
+          description: Log content
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this log
+      required:
+        - id
+        - content
+        - createdAt

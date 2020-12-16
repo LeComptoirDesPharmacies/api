@@ -1,8 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -498,12 +499,17 @@ components:
         transport:
           type: object
           properties:
+            minimumPrice:
+              type: number
+              nullable: true
+              description: Minimum price to buy
             totalShippingFeesExcludingTaxes:
               type: number
               description: "Total shipping fees price of the sub cart excluding taxes"
             freeCarriageThreshold:
               type: number
-              description: "Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees"
+              nullable: true
+              description: "Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees. If no fee carriage threshold, value is null."
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
@@ -552,6 +558,8 @@ components:
             reference:
               type: string
               description: "Sale offer reference"
+            status:
+              $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             bestRebate:

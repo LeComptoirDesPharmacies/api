@@ -1,8 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of RFx (Request For X)"
   version: "1.0.0"
@@ -29,10 +30,25 @@ paths:
       summary: "Create request for offisante"
       description: |
         # Preconditions :
-          - User finess is filled
-          - User management software is filled
-          - User location type is filled
-          - User pharmacy group is filled
+          - User Company offisante status is NOT_SET (Offisante do not know this user)
+          - User Company CIP is filled
+          - User Company finess is filled
+          - User Company management software is filled
+          - User Company location type is filled
+          - User Company group is filled
+
+        # Note - RFO will be sent to Offisante with following informations :
+          - User name
+          - User email
+          - User address
+          - User phone number
+          - User Company name
+          - User Company CIP
+          - User Company finess
+          - User Company management software
+          - User Company siret
+          - User Company location type
+          - User Company group
       operationId: "createRfo"
       security:
         - bearerAuth: []
@@ -73,6 +89,7 @@ paths:
       operationId: "createRfi"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       requestBody:
         required: true
         description: "Form data"
@@ -176,3 +193,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-recaptcha-token
