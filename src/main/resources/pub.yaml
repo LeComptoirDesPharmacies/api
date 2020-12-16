@@ -300,6 +300,10 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        413:
+          description: "Image too large maximum allowed is 3 Mb"
+        415:
+          description: "Wrong media type"
 
   /pubs/{pubId}/statistics:
     get:
@@ -423,7 +427,7 @@ components:
       type: object
       properties:
         image:
-          description: File to upload related to image type
+          description: File to upload related to image type (Max 3 Mo)
           type: string
           format: binary
 
