@@ -89,7 +89,7 @@ paths:
         503:
           description: "Service unavailable"
 
-  /shipments/order/carriage{orderReference}:
+  /shipments/order/carriage/{orderReference}:
     get:
       tags:
         - "searchShipment"
