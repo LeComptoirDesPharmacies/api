@@ -753,12 +753,21 @@ components:
         totalShippingFeesIncludingTaxes:
           type: number
           description: "Total shipping feeds including taxes for this meta-order"
+        totalShippingFeesExcludingTaxes:
+          type: number
+          description: "Total shipping feeds excluding taxes for this meta-order"
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this meta-order"
+        totalBuyerCommissionExcludingTaxes:
+          type: number
+          description: "Total buyer commission excluding taxes for this meta-order"
         totalSellerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this meta-order"
+        totalSellerCommissionExcludingTaxes:
+          type: number
+          description: "Total buyer commission excluding taxes for this meta-order"
 
     Order:
       type: object
