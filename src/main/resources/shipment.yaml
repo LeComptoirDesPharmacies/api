@@ -89,13 +89,13 @@ paths:
         503:
           description: "Service unavailable"
 
-  /shipments/order/{orderReference}:
+  /shipments/order/carriage{orderReference}:
     get:
       tags:
         - "searchShipment"
-      summary: "Get shipment for order identified by orderReference"
+      summary: "Get carriage for order identified by orderReference"
       description: ""
-      operationId: "getOrderShipments"
+      operationId: "getOrderCarriage"
       security:
         - bearerAuth: []
       x-restrict:
@@ -111,7 +111,7 @@ paths:
         - in: path
           name: orderReference
           required: true
-          description: The ref of the order to get shipments on.
+          description: The ref of the order to get carriage on.
           schema:
             type: string
       responses:
@@ -120,7 +120,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderShipments'
+                $ref: '#/components/schemas/OrderCarriage'
         400:
           description: "Bad Request"
           content:
@@ -305,7 +305,7 @@ components:
           type: integer
           description: "Quantity of parcels in this shipment"
 
-    OrderShipments:
+    OrderCarriage:
       type: object
       properties:
         reference:
