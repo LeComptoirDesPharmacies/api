@@ -365,6 +365,20 @@ paths:
             type: integer
             format: int64
       - in: "query"
+        name: "type[eq]"
+        description: "Filter on type to include in the search (can be given multiple time which result in a OR condition)"
+        schema:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderType"
+      - in: "query"
+        name: "type[neq]"
+        description: "Filter on type to exclude from the search (can be given multiple time which result in a AND condition)"
+        schema:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderType"
+      - in: "query"
         name: "st[eq]"
         description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
         schema:
@@ -417,6 +431,11 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "paused[eq]"
+        description: "Filter orders where paused property equals this"
+        schema:
+          type: boolean
+      - in: "query"
         name: "orderBy"
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
@@ -424,7 +443,7 @@ paths:
           enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_INCLUDING_TAXES:ASC", "TOTAL_INCLUDING_TAXES:DESC",
                  "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
                  "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
-                 "PAYOUT_DATE:ASC", "PAYOUT_DATE:DESC", "STATUS:ASC", "STATUS:DESC"]
+                 "STATUS:ASC", "STATUS:DESC"]
           default: "CREATED_AT:desc"
       - in: "query"
         name: "p"
@@ -647,6 +666,8 @@ components:
         reference:
           type: string
           description: "Unique identifier for this order"
+        type:
+          $ref: '#/components/schemas/OrderType'
         status:
           $ref: '#/components/schemas/OrderStatus'
         posAdvertisingAccepted:
@@ -668,11 +689,6 @@ components:
           description: "True if buyer confirmed the delivery, false if not"
         deliveryVoucher:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        paymentStatus:
-          $ref: '#/components/schemas/PaymentStatus'
-        payoutDate:
-          type: string
-          format: date-time
         createdAt:
           type: string
           format: date-time
@@ -697,6 +713,11 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    OrderType:
+      type: string
+      enum: ["LABORATORY", "PHARMACY"]
+      description: "Immutable and deduced at order creation according to multiple factors (seller role, etc...)."
 
     OrderPrices:
       type: object
