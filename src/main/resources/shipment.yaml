@@ -86,8 +86,8 @@ paths:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
-        502:
-          description: "Proxy error. Bad response received from shipper server."
+        503:
+          description: "Service unavailable"
 
   /shipments/order/{orderReference}:
     get:
