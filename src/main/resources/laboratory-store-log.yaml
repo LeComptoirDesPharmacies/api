@@ -42,14 +42,16 @@ paths:
           schema:
             type: array
             items:
-              type: string
+              type: integer
+              format: int64
         - in: "query"
           name: "lsid[nEq]"
           description: "Laboratory store id to exclude"
           schema:
             type: array
             items:
-              type: string
+              type: integer
+              format: int64
         - in: "query"
           name: "cdate[gte]"
           description: "Filter on creation date greater than (equals) to this date"
@@ -144,7 +146,7 @@ components:
             laboratoryStore:
               $ref: '#/components/schemas/LaboratoryStoreLink'
           required:
-            - saleOffer
+            - laboratoryStore
             - type
 
   securitySchemes:
