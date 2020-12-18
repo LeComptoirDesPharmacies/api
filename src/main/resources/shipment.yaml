@@ -168,7 +168,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OrderShipmentCreationParameters'
+              $ref: '#/components/schemas/OrderCarriageCreationParameters'
       responses:
         201:
           description: "successful operation"
@@ -298,7 +298,7 @@ components:
         statusCode:
           type: integer
 
-    OrderShipmentCreationParameters:
+    OrderCarriageCreationParameters:
       type: object
       properties:
         parcelQuantity:
