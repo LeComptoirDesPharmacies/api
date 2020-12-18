@@ -109,7 +109,7 @@ paths:
           - LABORATORY
       parameters:
         - in: path
-          name: orderReference
+          name: orderCarriageReference
           required: true
           description: The ref of the order to get carriage on.
           schema:
