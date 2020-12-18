@@ -140,7 +140,7 @@ paths:
         - 'paused' property is false
         - count('order.shipments') < 'order.maxShipment'
         - You are the SELLER
-      operationId: "createOrderCarriage"
+      operationId: "createOrderShipment"
       security:
         - bearerAuth: []
       x-restrict:
