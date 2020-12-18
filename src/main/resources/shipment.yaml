@@ -93,7 +93,7 @@ paths:
     get:
       tags:
         - "searchOrderCarriage"
-      summary: "Get carriage for order identified by orderReference"
+      summary: "Get carriage for order identified by orderCarriageReference"
       description: ""
       operationId: "getOrderCarriage"
       security:
@@ -134,7 +134,7 @@ paths:
     post:
       tags:
         - "ManageOrderCarriage"
-      summary: "Create shipment for order identified by orderReference"
+      summary: "Create shipment for order identified by orderCarriageReference"
       description: |
         # Preconditions :
         - 'paused' property is false
@@ -157,7 +157,7 @@ paths:
           - LABORATORY_READ
       parameters:
         - in: path
-          name: orderReference
+          name: orderCarriageReference
           required: true
           description: The ref of the order to create shipment on.
           schema:
