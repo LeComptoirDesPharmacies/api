@@ -89,10 +89,10 @@ paths:
         503:
           description: "Service unavailable"
 
-  /shipments/order/carriage/{orderReference}:
+  /order-carriages/{orderCarriageReference}:
     get:
       tags:
-        - "searchShipment"
+        - "searchOrderCarriage"
       summary: "Get carriage for order identified by orderReference"
       description: ""
       operationId: "getOrderCarriage"
@@ -133,7 +133,7 @@ paths:
           description: "Order not found"
     post:
       tags:
-        - "ManageShipment"
+        - "ManageOrderCarriage"
       summary: "Create shipment for order identified by orderReference"
       description: |
         # Preconditions :
