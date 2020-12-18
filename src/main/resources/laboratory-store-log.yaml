@@ -45,7 +45,7 @@ paths:
               type: integer
               format: int64
         - in: "query"
-          name: "lsid[nEq]"
+          name: "lsid[neq]"
           description: "Laboratory store id to exclude"
           schema:
             type: array
@@ -94,10 +94,6 @@ paths:
                 $ref: "#/components/schemas/PaginatedLaboratoryStoreLogs"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 

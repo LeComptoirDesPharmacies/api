@@ -44,7 +44,7 @@ paths:
             items:
               type: string
         - in: "query"
-          name: "sref[nEq]"
+          name: "sref[neq]"
           description: "Sale offer reference to exclude"
           schema:
             type: array
@@ -92,10 +92,6 @@ paths:
                 $ref: "#/components/schemas/PaginatedSaleOfferLogs"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
