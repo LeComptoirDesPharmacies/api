@@ -140,7 +140,7 @@ paths:
         - 'paused' property is false
         - count('order.shipments') < 'order.maxShipment'
         - You are the SELLER
-      operationId: "createOrderShipment"
+      operationId: "createOrderCarriageShipment"
       security:
         - bearerAuth: []
       x-restrict:
@@ -168,7 +168,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OrderShipmentCreationParameters'
+              $ref: '#/components/schemas/OrderCarriageShipmentCreationParameters'
       responses:
         201:
           description: "successful operation"
@@ -298,7 +298,7 @@ components:
         statusCode:
           type: integer
 
-    OrderShipmentCreationParameters:
+    OrderCarriageShipmentCreationParameters:
       type: object
       properties:
         parcelQuantity:
