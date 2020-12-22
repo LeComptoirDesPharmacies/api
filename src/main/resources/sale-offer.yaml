@@ -386,14 +386,12 @@ paths:
                 $ref: "#/components/schemas/SaleOfferStatus"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
           description: "Sale Offer not found"
+        412:
+          description: "Precondition failed if sale offer status is unexpected"
 
   /sale-offers/{saleOfferReference}/versions:
     post:
