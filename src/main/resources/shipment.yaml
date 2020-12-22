@@ -223,7 +223,7 @@ components:
           description: Custom reference for this shipment
           type: string
         desiredPickupDate:
-          description: If asked for a pickup is true, this value must be specified
+          description: Desired pick up date
           type: string
           format: date
 
@@ -310,7 +310,7 @@ components:
       properties:
         reference:
           type: string
-          description: "Reference of these order shipments. Should be the same than order reference."
+          description: "Reference of the order carriage. Should be the same than order reference."
         order:
           $ref: '#/components/schemas/OrderLink'
         shipments:
