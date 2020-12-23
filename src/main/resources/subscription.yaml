@@ -198,7 +198,7 @@ paths:
             format: date
         - in: "query"
           name: "validTo[lte]"
-          description: "Subscription date Less than or equal (null value is considered by the last possible date)"
+          description: "Subscription date Less than or equal (null value is considered as the last possible date)"
           schema:
             type: string
             format: date

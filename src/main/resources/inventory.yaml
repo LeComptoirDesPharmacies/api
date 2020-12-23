@@ -288,6 +288,16 @@ paths:
           schema:
             type: boolean
         - in: query
+          name: "forecast[gte]"
+          description: "Forecast is Greater than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
+          name: "forecast[lte]"
+          description: "Subscription date Less than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
           name: "forecast[pr]"
           description: "Filter overstock products if forecast is present or not"
           schema:
@@ -412,6 +422,16 @@ paths:
           description: "Get blacklisted products or not"
           schema:
             type: boolean
+        - in: query
+          name: "forecast[gte]"
+          description: "Forecast is Greater than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
+          name: "forecast[lte]"
+          description: "Subscription date Less than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
         - in: query
           name: "forecast[pr]"
           description: "Filter overstock products if forecast is present or not"
