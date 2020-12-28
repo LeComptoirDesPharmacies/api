@@ -195,11 +195,10 @@ components:
       in: path
       name: parcelId
       required: true
-      description: The parcel Id
+      description: The id of the parcel concerned by the request
       schema:
         type: integer
         format: int64
-        description: "Parcel unique identifier"
 
   schemas:
     ShipmentCreationParameters:
