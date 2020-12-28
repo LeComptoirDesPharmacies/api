@@ -197,7 +197,9 @@ components:
       required: true
       description: The parcel Id
       schema:
-        type: string
+        type: integer
+        format: int64
+        description: "Parcel unique identifier"
 
   schemas:
     ShipmentCreationParameters:
@@ -254,8 +256,10 @@ components:
         * Follow Parcel :
           - 'skybill' property is not null
       properties:
-        parcelId:
-          type: string
+        id:
+          type: integer
+          format: int64
+          description: "Unique identifier for the parcel"
         status:
           $ref: '#/components/schemas/ShipmentParcelStatus'
         deliveryStatus:
