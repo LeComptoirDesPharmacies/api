@@ -589,7 +589,7 @@ components:
       properties:
         id:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
           description: document name
@@ -606,7 +606,7 @@ components:
           format: date
         version:
           type: integer
-          format: int64
+          format: int32
 
     NotificationTypeUpdateParameters:
       type: object
