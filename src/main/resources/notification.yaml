@@ -384,7 +384,15 @@ paths:
       responses:
         200:
           description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
           content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationTypeAttachment"
             application/octet-stream:
               schema:
                 type: string
@@ -554,7 +562,7 @@ components:
         subject:
           type: string
           description: Alert email subject
-        content:
+        contentTemplate:
           type: string
           description: Alert email content
         enabled:
@@ -566,26 +574,39 @@ components:
         weight:
           type: integer
           description: Weight of the alert
-        attachment:
+        attachments:
           type: array
           items:
-            $ref: '#/components/schemas/AttachmentLink'
-        contentVariables:
+            $ref: '#/components/schemas/NotificationTypeAttachment'
+        templatePlaceholders:
           type: array
           items:
             type: string
+          description: Templates placeholders
 
-    AttachmentLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-            name:
-              type: string
-              description: document name
+    NotificationTypeAttachment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          description: document name
+        notificationTypeId:
+          $ref: '#/components/schemas/NotificationTypeId'
+        mimeType:
+          type: string
+          description: Mime-type of the attachment
+        creationDate:
+          type: string
+          format: date
+        updateDate:
+          type: string
+          format: date
+        version:
+          type: integer
+          format: int64
 
     NotificationTypeUpdateParameters:
       type: object
