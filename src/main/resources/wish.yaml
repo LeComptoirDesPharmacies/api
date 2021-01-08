@@ -398,6 +398,10 @@ components:
         quantity:
           type: integer
           description: "Asked quantity"
+        buyerId:
+          type: integer
+          description: "User who search the product"
+          format: int64
         sellerId:
           type: integer
           description: "Prefered seller"
