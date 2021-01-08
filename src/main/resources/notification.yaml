@@ -339,8 +339,8 @@ paths:
     post:
       tags:
         - "ManageNotificationType"
-      summary: "Upload new attachment"
-      operationId: "addNotificationTypeAttachment"
+      summary: "Upload new attachments"
+      operationId: "addNotificationTypeAttachments"
       security:
         - bearerAuth: []
       x-restrict:
@@ -352,10 +352,14 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/NotificationTypeAttachmentCreationParameters"
+              $ref: "#/components/schemas/NotificationTypeAttachmentsCreationParameters"
       responses:
-        204:
+        200:
           description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationTypeAttachments"
         403:
           description: "Access denied"
         404:
@@ -608,6 +612,16 @@ components:
           type: integer
           format: int32
 
+    NotificationTypeAttachments:
+      type: object
+      properties:
+        notificationId:
+          $ref: '#/components/schemas/NotificationTypeId'
+        attachements:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationTypeAttachment'
+
     NotificationTypeUpdateParameters:
       type: object
       properties:
@@ -630,7 +644,7 @@ components:
           type: integer
           description: Weight of the alert
 
-    NotificationTypeAttachmentCreationParameters:
+    NotificationTypeAttachmentsCreationParameters:
       type: object
       properties:
         upload:
