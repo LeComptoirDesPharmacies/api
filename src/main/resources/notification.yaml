@@ -568,7 +568,7 @@ components:
           description: Alert email subject
         contentTemplate:
           type: string
-          description: Alert email content
+          description: Alert email content template
         enabled:
           type: boolean
           description: Alert is enabled
@@ -631,9 +631,9 @@ components:
         subject:
           type: string
           description: Alert email subject
-        content:
+        contentTemplate:
           type: string
-          description: Alert email content
+          description: Alert email content template
         enabled:
           type: boolean
           description: Alert is enabled
