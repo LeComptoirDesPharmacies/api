@@ -604,10 +604,10 @@ components:
           description: Mime-type of the attachment
         creationDate:
           type: string
-          format: date
+          format: date-time
         updateDate:
           type: string
-          format: date
+          format: date-time
         version:
           type: integer
           format: int32
