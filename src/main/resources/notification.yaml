@@ -617,7 +617,7 @@ components:
       properties:
         notificationId:
           $ref: '#/components/schemas/NotificationTypeId'
-        attachements:
+        attachments:
           type: array
           items:
             $ref: '#/components/schemas/NotificationTypeAttachment'
