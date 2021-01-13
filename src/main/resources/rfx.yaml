@@ -21,6 +21,8 @@ tags:
     description: "Client request for information about laboratory"
   - name: "ManageRfo"
     description: "Client make request for offisante"
+  - name: "ManageRfli"
+    description: "Client request for laboratory invoice"
 paths:
 
   /rfos:
@@ -144,6 +146,42 @@ paths:
         404:
           description: "Laboratory not found"
 
+  /rflis:
+    post:
+      tags:
+        - "ManageRfli"
+      summary: "Create request for laboratory invoice"
+      operationId: "createRfli"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      requestBody:
+        description: "Fields to use for rfli creation"
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RfliCreationParameters"
+      responses:
+        204:
+          description: "Message sent to LCDP"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Laboratory / User or Order Reference not found"
+
+
 components:
   schemas:
 
@@ -186,6 +224,22 @@ components:
       required:
         - userId
         - laboratoryId
+
+    RfliCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+        laboratoryId:
+          type: integer
+          format: int64
+        orderReference:
+          type: string
+      required:
+        - userId
+        - laboratoryId
+        - orderReference
 
 
   securitySchemes:
