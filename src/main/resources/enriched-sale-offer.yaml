@@ -244,10 +244,6 @@ components:
           description: "Unique identifier for this enriched sale offer"
         status:
           $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
-        type:
-          type: string
-          enum: ["PRODUCT", "PHARMACY"]
-          description: "Type of sale offer"
         product:
           $ref: "sale-offer.yaml#/components/schemas/ProductLink"
         stock:

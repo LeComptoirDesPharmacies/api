@@ -142,9 +142,11 @@ paths:
         name: "orderBy"
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
-          type: string
-          enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc", "DISTRIBUTION:asc", "DISTRIBUTION:desc","OWNER_COMPANY_NAME:asc","OWNER_COMPANY_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
-          default: "PRODUCT_NAME:asc"
+          type: array
+          items:
+            type: string
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc", "DISTRIBUTION:asc", "DISTRIBUTION:desc","OWNER_COMPANY_NAME:asc","OWNER_COMPANY_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+            default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "distinctBy"
         description: "Allow to group request result with this value"
@@ -488,10 +490,6 @@ components:
           description: "Unique identifier for this sale offer"
         status:
           $ref: "#/components/schemas/SaleOfferStatus"
-        type:
-          type: string
-          enum: ["PRODUCT", "PHARMACY"]
-          description: "Type of sale offer"
         product:
           $ref: "#/components/schemas/ProductLink"
         stock:
