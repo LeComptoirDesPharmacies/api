@@ -62,15 +62,24 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: "#/components/parameters/ThreadIdParameter"
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
       responses:
         200:
           description: successful operation
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Comment"
+                $ref: "#/components/schemas/PaginatedComments"
         403:
           description: "Access denied"
         404:
@@ -150,7 +159,8 @@ components:
       required: true
       description: The id of the thread concerned by the request
       schema:
-        type: string
+        type: integer
+        format: int64
 
     CommentIdParameter:
       in: "path"
@@ -158,7 +168,8 @@ components:
       required: true
       description: The id of the comment concerned by the request
       schema:
-        type: string
+        type: integer
+        format: int64
 
   schemas:
     Thread:
@@ -188,6 +199,18 @@ components:
           type: string
           format: date-time
           description: Last update date of this message
+
+    PaginatedComments:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Comment"
+          required:
+            - records
 
     UserLink:
       allOf:
