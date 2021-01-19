@@ -1,0 +1,227 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: 'searchThread'
+    description: Retrieve search thread
+  - name: 'searchThreadComment'
+    description: Retrieve search comment for a thread
+  - name: 'manageThreadComment'
+    description: Manage thread comment
+paths:
+  /thread/{threadId}:
+    get:
+      tags:
+        - searchThread
+      summary: Get a thread
+      description: Get a thread by id
+      operationId: "getThread"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/ThreadIdParameter"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Thread"
+        403:
+          description: "Access denied"
+        404:
+          description: Comment not found
+
+  /thread/{threadId}/comments:
+    get:
+      tags:
+        - searchThreadComment
+      summary: Search comments for a thread
+      description: Get comments for thread
+      operationId: "getThreadComments"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/ThreadIdParameter"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Comment"
+        403:
+          description: "Access denied"
+        404:
+          description: Comment not found
+    post:
+      tags:
+        - manageThreadComment
+      summary: Create a comment in a thread
+      description: Create a comment in a thread
+      operationId: "createComment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/ThreadIdParameter"
+      requestBody:
+        required: true
+        description: "Comment to create"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentCreationOrUpdateParameters"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        403:
+          description: "Access denied"
+        404:
+          description: Comment not found
+
+  /thread/{threadId}/comments/{commentId}:
+    put:
+      tags:
+        - manageThreadComment
+      summary: Manage a comment in a thread
+      description: Manage a comment in a thread only the user who write the comment can update the comment
+      operationId: "updateComment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/ThreadIdParameter"
+        - $ref: "#/components/parameters/CommentIdParameter"
+      requestBody:
+        required: true
+        description: "Comment to update"
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentCreationOrUpdateParameters"
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        403:
+          description: "Access denied"
+        404:
+          description: Comment not found
+
+
+components:
+  parameters:
+    ThreadIdParameter:
+      in: "path"
+      name: "threadId"
+      required: true
+      description: The id of the thread concerned by the request
+      schema:
+        type: string
+
+    CommentIdParameter:
+      in: "path"
+      name: "commentId"
+      required: true
+      description: The id of the comment concerned by the request
+      schema:
+        type: string
+
+  schemas:
+    Thread:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+      required:
+        - id
+
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        writer:
+          $ref: '#/components/schemas/UserLink'
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this message
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this message
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            firstname:
+              type: string
+              description: User firstname
+            lastname:
+              type: string
+              description: User lastname
+          required:
+            - id
+            - firstname
+            - lastname
+
+    CommentCreationOrUpdateParameters:
+      type: object
+      properties:
+        writerId:
+          type: integer
+          format: int64
+        content:
+          type: string
+      required:
+        - writerId
+        - content
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
