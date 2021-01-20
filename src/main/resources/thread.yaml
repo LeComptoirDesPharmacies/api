@@ -194,8 +194,8 @@ components:
         id:
           type: integer
           format: int64
-        writer:
-          $ref: '#/components/schemas/UserLink'
+        author:
+          $ref: '#/components/schemas/AuthorLink'
         content:
           type: string
         createdAt:
@@ -219,7 +219,7 @@ components:
           required:
             - records
 
-    UserLink:
+    AuthorLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
@@ -241,7 +241,7 @@ components:
     CommentCreationOrUpdateParameters:
       type: object
       properties:
-        writerId:
+        authorId:
           type: integer
           format: int64
         content:
