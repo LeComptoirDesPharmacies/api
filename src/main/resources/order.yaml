@@ -815,8 +815,6 @@ components:
                 name:
                   type: string
                   nullable: true
-            role:
-              $ref: 'user.yaml#/components/schemas/UserRole'
 
     ProductLink:
       allOf:

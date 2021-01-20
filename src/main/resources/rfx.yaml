@@ -21,8 +21,8 @@ tags:
     description: "Client request for information about laboratory"
   - name: "ManageRfo"
     description: "Client make request for offisante"
-  - name: "ManageRfli"
-    description: "Client request for laboratory invoice"
+  - name: "ManageRfoi"
+    description: "Client request for order invoice"
 paths:
 
   /rfos:
@@ -146,12 +146,16 @@ paths:
         404:
           description: "Laboratory not found"
 
-  /rflis:
+  /rfois:
     post:
       tags:
-        - "ManageRfli"
-      summary: "Create request for laboratory invoice"
-      operationId: "createRfli"
+        - "ManageRfoi"
+      summary: "Create request for order invoice"
+      description: |
+        # Preconditions :
+          - You are the BUYER
+          - You are ADMINISTRATOR
+      operationId: "createRfoi"
       security:
         - bearerAuth: []
       x-restrict:
@@ -163,12 +167,12 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       requestBody:
-        description: "Fields to use for rfli creation"
+        description: "Fields to use for rfoi creation"
         required: false
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RfliCreationParameters"
+              $ref: "#/components/schemas/RfoiCreationParameters"
       responses:
         204:
           description: "Message sent to LCDP"
@@ -223,7 +227,7 @@ components:
         - userId
         - laboratoryId
 
-    RfliCreationParameters:
+    RfoiCreationParameters:
       type: object
       properties:
         orderReference:
