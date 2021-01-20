@@ -244,6 +244,17 @@ components:
             - firstname
             - lastname
 
+    ThreadLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+          required:
+            - id
+
     CommentCreationParameters:
       allOf:
         - $ref: '#/components/schemas/CommentUpdateParameters'
