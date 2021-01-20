@@ -188,7 +188,7 @@ components:
           type: integer
           format: int64
         comments:
-          $ref: '#/components/schemas/CommentsLink'
+          $ref: 'common.yaml#/components/schemas/HttpLink'
       required:
         - id
 
