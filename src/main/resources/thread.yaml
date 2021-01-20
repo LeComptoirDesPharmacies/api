@@ -133,7 +133,6 @@ paths:
       description: |
         Update content of a comment
         Only the author of the comment can update the comment.
-        Author is not necessary in request body
       operationId: "updateComment"
       security:
         - bearerAuth: []
