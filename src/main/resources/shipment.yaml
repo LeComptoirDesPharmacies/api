@@ -240,8 +240,8 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         pickupDate:
           type: string
-          format: date-time
-          description: "Pickup date for this shipment"
+          format: date
+          description: "Pickup date for this shipment (UTC)"
         parcels:
           type: array
           items:
