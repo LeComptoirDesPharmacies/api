@@ -22,7 +22,7 @@ tags:
   - name: 'manageThreadComment'
     description: Manage thread comment
 paths:
-  /thread/{threadId}:
+  /threads/{threadId}:
     get:
       tags:
         - searchThread
@@ -48,7 +48,7 @@ paths:
         404:
           description: Comment not found
 
-  /thread/{threadId}/comments:
+  /threads/{threadId}/comments:
     get:
       tags:
         - searchThreadComment
@@ -125,7 +125,7 @@ paths:
         404:
           description: Comment not found
 
-  /thread/{threadId}/comments/{commentId}:
+  /threads/{threadId}/comments/{commentId}:
     patch:
       tags:
         - manageThreadComment
