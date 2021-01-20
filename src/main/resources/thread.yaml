@@ -63,6 +63,13 @@ paths:
       parameters:
         - $ref: "#/components/parameters/ThreadIdParameter"
         - in: query
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["UPDATED_AT:desc", "UPDATED_AT:asc","CREATED_AT:desc", "CREATED_AT:asc"]
+            default: "CREATED_AT:desc"
+        - in: query
           name: "p"
           schema:
             type: integer
