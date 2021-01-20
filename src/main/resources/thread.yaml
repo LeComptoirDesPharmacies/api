@@ -112,7 +112,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CommentCreationOrUpdateParameters"
+              $ref: "#/components/schemas/CommentCreationParameters"
       responses:
         200:
           description: successful operation
@@ -126,11 +126,14 @@ paths:
           description: Comment not found
 
   /thread/{threadId}/comments/{commentId}:
-    put:
+    patch:
       tags:
         - manageThreadComment
       summary: Manage a comment in a thread
-      description: Manage a comment in a thread only the user who write the comment can update the comment
+      description: |
+        Update content of a comment
+        Only the author of the comment can update the comment.
+        Author is not necessary in request body
       operationId: "updateComment"
       security:
         - bearerAuth: []
@@ -146,7 +149,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CommentCreationOrUpdateParameters"
+              $ref: "#/components/schemas/CommentUpdateParameters"
       responses:
         200:
           description: successful operation
@@ -242,16 +245,23 @@ components:
             - firstname
             - lastname
 
-    CommentCreationOrUpdateParameters:
+    CommentCreationParameters:
+      allOf:
+        - $ref: '#/components/schemas/CommentUpdateParameters'
+        - type: object
+          properties:
+            authorId:
+              type: integer
+              format: int64
+          required:
+            - authorId
+
+    CommentUpdateParameters:
       type: object
       properties:
-        authorId:
-          type: integer
-          format: int64
         content:
           type: string
       required:
-        - writerId
         - content
 
   securitySchemes:
