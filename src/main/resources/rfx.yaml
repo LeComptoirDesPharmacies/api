@@ -147,13 +147,75 @@ paths:
           description: "Laboratory not found"
 
   /rfois:
+    get:
+      tags:
+        - "SearchRfoi"
+      summary: "Search invoice requests"
+      operationId: "getInvoiceRequests"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: id[eq]
+          description: Filter invoice requests by ids
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: orderReference[eq]
+          description: The order reference
+          schema:
+            type: string
+        - in: query
+          name: buyerId[eq]
+          description: Buyer Id who request the invoice
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: processed[eq]
+          description: The request has been processed ?
+          schema:
+            type: boolean
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoice requests using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            default: "RFOI_CREATED_AT:desc"
+            type: string
+            enum: ["PHARMACY_NAME:asc", "PHARMACY_NAME:desc", "PROCESSED:ASC", "PROCESSED:DESC", "RFOI_CREATED_AT:asc", "RFOI_CREATED_AT:desc", "RFOI_UPDATED_AT:asc", "RFOI_UPDATED_AT:desc"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedRfoi"
+        403:
+          description: "Access denied"
     post:
       tags:
         - "ManageRfoi"
-      summary: "Create request for order invoice"
+      summary: "Create request for order invoice. Administrator can request an invoice for another user"
       description: |
         # Preconditions :
-          - You are the BUYER
+          - Connected User is the BUYER
           - You are ADMINISTRATOR
       operationId: "createRfoi"
       security:
@@ -168,21 +230,71 @@ paths:
           - SELLER_BUYER
       requestBody:
         description: "Fields to use for rfoi creation"
-        required: false
+        required: true
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/RfoiCreationParameters"
+            example:
+              userId: 12
+              orderReference: 201208095154570
       responses:
-        204:
-          description: "Message sent to LCDP"
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rfoi"
         400:
           description: "Bad Request"
         403:
           description: "Access denied"
         404:
-          description: "Laboratory / User or Order Reference not found"
+          description: "No order found with this reference"
+        409:
+          description: "A non processed request already exist for this order"
 
+  /rfois/{rfoiId}:
+    patch:
+      tags:
+        - "ManageRfoi"
+      summary: "Update an invoice request"
+      operationId: "updateRfoi"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: rfoiId
+          required: true
+          description: Request for order invoice Id
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Object to use in order to update the invoice request"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/RfoiUpdateParameters"
+            example:
+              processed: true
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rfoi"
+        403:
+          description: "Access denied"
+        404:
+          description: "RfoiId not found"
+        409:
+          description: "A non processed request already exist for this order"
 
 components:
   schemas:
@@ -227,13 +339,54 @@ components:
         - userId
         - laboratoryId
 
+    PaginatedRfoi:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Rfoi"
+          required:
+            - records
+
     RfoiCreationParameters:
       type: object
       properties:
         orderReference:
           type: string
+          description: Reference of the concerned order
       required:
         - orderReference
+
+    RfoiUpdateParameters:
+      type: object
+      properties:
+        processed:
+          type: boolean
+          description: The request has been processed or not
+
+    Rfoi:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        orderReference:
+          type: string
+          description: Reference of the concerned order
+        processed:
+          type: boolean
+          description: The request has been processed or not
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this request
+        udpatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this request (ie date of processing)
 
 
   securitySchemes:
