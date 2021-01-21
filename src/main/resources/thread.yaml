@@ -92,7 +92,7 @@ paths:
         403:
           description: "Access denied"
         404:
-          description: Comment not found
+          description: Thread not found
     post:
       tags:
         - manageThreadComment
