@@ -305,6 +305,46 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /orders/{orderReference}/status:
+    put:
+      tags:
+        - "manageOrderStatus"
+      summary: "Update order status"
+      description: ""
+      operationId: "updateOrderStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: orderReference
+          required: true
+          description: The ref of the order to update status.
+          schema:
+            type: string
+      requestBody:
+        description: "New order status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderStatus"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderStatus"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
   /orders:
     get:
       tags:
