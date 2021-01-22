@@ -151,7 +151,7 @@ paths:
       tags:
         - "SearchRfoi"
       summary: "Search invoice requests"
-      operationId: "getInvoiceRequests"
+      operationId: "getRfois"
       security:
         - bearerAuth: []
       x-restrict:
@@ -159,7 +159,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - in: query
-          name: id[eq]
+          name: ids[eq]
           description: Filter invoice requests by ids
           schema:
             type: array
@@ -167,10 +167,12 @@ paths:
               type: integer
               format: int64
         - in: query
-          name: orderReference[eq]
-          description: The order reference
+          name: orderReferences[eq]
+          description: order references
           schema:
-            type: string
+            type: array
+            items:
+              type: string
         - in: query
           name: buyerId[eq]
           description: Buyer Id who request the invoice
@@ -373,6 +375,8 @@ components:
         id:
           type: integer
           format: int64
+        buyer:
+          $ref: '#/components/schemas/UserLink'
         orderReference:
           type: string
           description: Reference of the concerned order
@@ -388,6 +392,25 @@ components:
           format: date-time
           description: Last update date of this request (ie date of processing)
 
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
+            nickname:
+              type: string
+              description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                name:
+                  type: string
+                  nullable: true
 
   securitySchemes:
     bearerAuth:
