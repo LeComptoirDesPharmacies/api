@@ -580,6 +580,45 @@ paths:
         412:
           description: "Precondition failed"
 
+  /orders/{orderReference}/items/{orderItemId}:
+    patch:
+      tags:
+        - "manageOrder"
+      summary: "Update order item"
+      description: |
+        Preconditions :
+          - Order has one of statuses: WAITING_FOR_ACCEPTANCE or ACCEPTANCE_DELAY
+      operationId: "updateOrderItem"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderItemUpdateParameter'
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/OrderItemIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderItem'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order or order item not found"
+        412:
+          description: "Precondition failed"
+
 components:
   parameters:
     OrderReferenceParameter:
@@ -590,6 +629,16 @@ components:
       required: true
       schema:
         type: string
+
+    OrderItemIdParameter:
+      in: path
+      name: "orderItemId"
+      description: |
+        Id of the order item
+      required: true
+      schema:
+        type: integer
+        format: int64
 
   schemas:
     PaginatedOrders:
@@ -773,6 +822,14 @@ components:
     OrderItem:
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
+          description: "Id of the order item"
+        order:
+          $ref: '#/components/schemas/OrderLink'
+        shoppingCart:
+          $ref: '#/components/schemas/shoppingCartLink'
         product:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
@@ -795,6 +852,25 @@ components:
           type: 'string'
           format: 'date-time'
 
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
+
+    shoppingCartLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Unique identifier for the shopping-cart"
+
     OrderItemPrices:
       type: object
       properties:
@@ -811,12 +887,9 @@ components:
           type: number
           description: "Total price including taxes for this order"
 
-    OrderItemCreationParameter:
+    OrderItemQuantityParameter:
       type: object
       properties:
-        offerReference:
-          type: string
-          description: "Reference of the sale offer"
         distributedRangeId:
           type: integer
           format: int64
@@ -824,10 +897,32 @@ components:
           default: null
         quantity:
           type: integer
-          description: "Quantity to add in the order"
+          description: "Quantity of the order item"
       required:
-        - offerReference
         - quantity
+
+    OrderItemCreationParameter:
+      allOf:
+        - $ref: '#/components/schemas/OrderItemQuantityParameter'
+        - type: object
+          properties:
+            offerReference:
+              type: string
+              description: "Reference of the sale offer"
+          required:
+            - offerReference
+
+    OrderItemUpdateParameter:
+      allOf:
+        - $ref: '#/components/schemas/OrderItemQuantityParameter'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of order item"
+          required:
+            - id
 
     OrderStatus:
       type: string
