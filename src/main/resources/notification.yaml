@@ -339,8 +339,8 @@ paths:
     post:
       tags:
         - "ManageNotificationType"
-      summary: "Upload new attachments"
-      operationId: "addNotificationTypeAttachments"
+      summary: "Upload new attachment"
+      operationId: "createNotificationTypeAttachment"
       security:
         - bearerAuth: []
       x-restrict:
@@ -352,7 +352,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/NotificationTypeAttachmentsCreationParameters"
+              $ref: "#/components/schemas/NotificationTypeAttachmentCreationParameters"
       responses:
         200:
           description: "successful operation"
@@ -615,8 +615,6 @@ components:
     NotificationTypeAttachments:
       type: object
       properties:
-        notificationId:
-          $ref: '#/components/schemas/NotificationTypeId'
         attachments:
           type: array
           items:
@@ -644,15 +642,13 @@ components:
           type: integer
           description: Weight of the alert
 
-    NotificationTypeAttachmentsCreationParameters:
+    NotificationTypeAttachmentCreationParameters:
       type: object
       properties:
         upload:
           description: File to upload related to notification type
-          type: array
-          items:
-            type: string
-            format: binary
+          type: string
+          format: binary
 
   securitySchemes:
     bearerAuth:
