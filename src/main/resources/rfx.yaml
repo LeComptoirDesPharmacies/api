@@ -377,6 +377,8 @@ components:
           format: int64
         buyer:
           $ref: '#/components/schemas/UserLink'
+        seller:
+          $ref: '#/components/schemas/UserLink'
         orderReference:
           type: string
           description: Reference of the concerned order
