@@ -360,16 +360,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/NotificationTypeAttachments"
+        400:
+          description: "Bad Request"
         403:
           description: "Access denied"
         404:
           description: "Notification type not found"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /notifications/types/{notificationTypeId}/attachments/{attachmentId}:
     get:
