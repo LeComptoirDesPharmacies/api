@@ -587,7 +587,7 @@ paths:
       summary: "Update order item"
       description: |
         Preconditions :
-          - Order has one of statuses: WAITING_FOR_ACCEPTANCE or ACCEPTANCE_DELAY
+          - Increase quantity not allow. Use addOrderItem instead.
       operationId: "updateOrderItem"
       security:
         - bearerAuth: []
