@@ -278,7 +278,7 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "RULE_NAME:asc", "RULE_NAME:desc", "RULE_TYPE:asc", "RULE_TYPE:desc"]
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "NAME:asc", "NAME:desc", "TYPE:asc", "TYPE:desc"]
             default: "RULE_NAME:asc"
         - in: "query"
           name: "p"
