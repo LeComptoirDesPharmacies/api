@@ -270,7 +270,7 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "ENABLED:asc", "ENABLED:desc", "DAYS_BEFORE_REVIVAL:asc", "DAYS_BEFORE_REVIVAL:desc", "WEIGHT:asc", "WEIGHT:desc"]
+            enum: ["NAME:asc", "NAME:desc", "DAYS_BEFORE_REVIVAL:asc", "DAYS_BEFORE_REVIVAL:desc", "WEIGHT:asc", "WEIGHT:desc"]
             default: "NAME:desc"
         - in: "query"
           name: "p"
