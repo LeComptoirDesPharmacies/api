@@ -265,6 +265,8 @@ paths:
       description: |
         Set the litigation flag for order identified by orderReference.
         # Preconditions :
+        - Order should be in litigation when body in false
+        - Order shouldn't be in litigation when body in true
         - 'paused' property is false
         - You are an Admin
       operationId: "setOrderInLitigation"
@@ -353,8 +355,6 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
-        429:
-          description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
 
 
   /orders/{orderReference}:
@@ -672,10 +672,10 @@ paths:
   /orders/{orderReference}/status:
     put:
       tags:
-        - "manageOrderStatus"
+        - "manageOrder"
       summary: "Update order status"
       description: |
-        Allow to update order status.
+        Allow to update order status directly.
         For LITIGATION use /orders/{orderReference}/litigation endpoint
         LITIGATION_RESOLVED is deprecated dont use it
       operationId: "updateOrderStatus"
