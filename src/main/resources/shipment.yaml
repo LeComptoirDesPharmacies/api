@@ -241,7 +241,7 @@ components:
         pickupDate:
           type: string
           format: date-time
-          description: "Pickup date for this shipment (UTC)"
+          description: "Pickup date for this shipment"
         parcels:
           type: array
           items:
