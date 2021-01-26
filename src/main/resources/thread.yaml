@@ -98,7 +98,7 @@ paths:
         - manageThreadComment
       summary: Create a comment in a thread
       description: Create a comment in a thread
-      operationId: "createComment"
+      operationId: "createThreadComment"
       security:
         - bearerAuth: []
       x-restrict:
@@ -135,7 +135,7 @@ paths:
       description: |
         Update content of a comment
         Only the author of the comment can update the comment.
-      operationId: "updateComment"
+      operationId: "updateThreadComment"
       security:
         - bearerAuth: []
       x-restrict:
@@ -148,7 +148,7 @@ paths:
         required: true
         description: "Comment to update"
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/CommentUpdateParameters"
       responses:
@@ -197,6 +197,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
       required:
         - id
+        - comments
 
     Comment:
       type: object
@@ -277,6 +278,13 @@ components:
           type: string
       required:
         - content
+
+    ThreadsObject:
+      type: object
+      properties:
+        admin:
+          $ref: '#/components/schemas/ThreadLink'
+
 
   securitySchemes:
     bearerAuth:

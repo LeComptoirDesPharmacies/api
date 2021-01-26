@@ -1941,8 +1941,10 @@ components:
         freeShippingFees:
           type: boolean
           description: True if user have free shipping fees, False if not
-        adminThread:
-          $ref: 'thread.yaml#/components/schemas/ThreadLink'
+        threads:
+          nullable: true
+          allOf:
+            - $ref: 'thread.yaml#/components/schemas/ThreadsObject'
         updatedAt:
           type: string
           format: date-time

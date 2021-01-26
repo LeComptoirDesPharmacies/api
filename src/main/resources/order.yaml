@@ -722,8 +722,10 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        adminThread:
-          $ref: 'thread.yaml#/components/schemas/ThreadLink'
+        threads:
+          nullable: true
+          allOf:
+            - $ref: 'thread.yaml#/components/schemas/ThreadsObject'
 
     OrderType:
       type: string
