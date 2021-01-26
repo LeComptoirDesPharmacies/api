@@ -191,6 +191,12 @@ paths:
           schema:
             type: boolean
         - in: "query"
+          name: "validFrom[lte]"
+          description: "Subscription from Less than or equal"
+          schema:
+            type: string
+            format: date
+        - in: "query"
           name: "validFrom[gte]"
           description: "Subscription date Greater than or equal"
           schema:
@@ -198,7 +204,13 @@ paths:
             format: date
         - in: "query"
           name: "validTo[lte]"
-          description: "Subscription date Less than or equal (null value is considered by the last possible date)"
+          description: "Subscription date Less than or equal (null value is considered as the last possible date)"
+          schema:
+            type: string
+            format: date
+        - in: "query"
+          name: "validTo[gte]"
+          description: "Subscription date Greater than or equal (null value is considered as the last possible date)"
           schema:
             type: string
             format: date
