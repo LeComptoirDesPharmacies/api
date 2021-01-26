@@ -279,7 +279,7 @@ components:
       required:
         - content
 
-    ThreadsObject:
+    Threads:
       type: object
       properties:
         admin:

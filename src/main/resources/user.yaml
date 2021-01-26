@@ -1944,7 +1944,7 @@ components:
         threads:
           nullable: true
           allOf:
-            - $ref: 'thread.yaml#/components/schemas/ThreadsObject'
+            - $ref: 'thread.yaml#/components/schemas/Threads'
         updatedAt:
           type: string
           format: date-time
