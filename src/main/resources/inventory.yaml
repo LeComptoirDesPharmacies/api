@@ -288,6 +288,21 @@ paths:
           schema:
             type: boolean
         - in: query
+          name: "forecast[gte]"
+          description: "Forecast is Greater than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
+          name: "forecast[lte]"
+          description: "Subscription date Less than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
+          name: "forecast[pr]"
+          description: "Filter overstock products if forecast is present or not"
+          schema:
+            type: boolean
+        - in: query
           name: "orderBy"
           schema:
             default: "PRODUCT_NAME:ASC"
@@ -405,6 +420,21 @@ paths:
         - in: query
           name: "bl[eq]"
           description: "Get blacklisted products or not"
+          schema:
+            type: boolean
+        - in: query
+          name: "forecast[gte]"
+          description: "Forecast is Greater than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
+          name: "forecast[lte]"
+          description: "Subscription date Less than or equal (null value is considered as infinite)"
+          schema:
+            type: integer
+        - in: query
+          name: "forecast[pr]"
+          description: "Filter overstock products if forecast is present or not"
           schema:
             type: boolean
         - in: query
@@ -774,7 +804,10 @@ components:
         forecast:
           type: integer
           nullable: true
-          description: "The forecast is the number of days client will take to get rid of all his product stock"
+          description: |
+            The forecast is the number of days client will take to get rid of all his product stock.
+            Important note : If forecast is 'null', it means that we can not compute this value as product was
+            unsold since more than one year.
 
     MisalignedProduct:
       type: object

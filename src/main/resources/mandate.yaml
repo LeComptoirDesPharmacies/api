@@ -89,7 +89,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
+        409:
+          description: "Mandate already exist"
     delete:
       summary: 'Delete mandate for current user'
       tags:
