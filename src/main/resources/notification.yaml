@@ -359,7 +359,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/NotificationTypeAttachments"
+                $ref: "#/components/schemas/NotificationTypeAttachment"
         400:
           description: "Bad Request"
         403:
@@ -607,14 +607,6 @@ components:
         version:
           type: integer
           format: int32
-
-    NotificationTypeAttachments:
-      type: object
-      properties:
-        attachments:
-          type: array
-          items:
-            $ref: '#/components/schemas/NotificationTypeAttachment'
 
     NotificationTypeUpdateParameters:
       type: object
