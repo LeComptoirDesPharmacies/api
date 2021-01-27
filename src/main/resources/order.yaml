@@ -871,6 +871,8 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        threads:
+          $ref: '#/components/schemas/OrderThreads'
 
     OrderType:
       type: string
@@ -898,6 +900,14 @@ components:
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this order"
+
+    OrderThreads:
+      type: object
+      properties:
+        admin:
+          nullable: true
+          allOf:
+            - $ref: 'thread.yaml#/components/schemas/ThreadLink'
 
     OrderItem:
       type: object
