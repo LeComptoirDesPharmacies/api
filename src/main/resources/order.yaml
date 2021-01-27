@@ -265,9 +265,6 @@ paths:
       description: |
         Set the litigation flag for order identified by orderReference.
         # Preconditions :
-        - Order should be in litigation when body in false
-        - Order shouldn't be in litigation when body in true
-        - 'paused' property is false
         - You are an Admin
       operationId: "setOrderInLitigation"
       security:
@@ -321,8 +318,6 @@ paths:
         Set the paused flag for order identified by orderReference.
         # Preconditions :
         - You are an admin
-        - If body is true order should not be in paused state
-        - If body is false order should not be in unpaused state
       operationId: "setOrderInPause"
       security:
         - bearerAuth: []
@@ -349,10 +344,6 @@ paths:
           description: "successful operation"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
@@ -680,7 +671,6 @@ paths:
       summary: "Update order status"
       description: |
         Allow to update order status directly.
-        Order should not be in the status in the body
       operationId: "updateOrderStatus"
       security:
         - bearerAuth: []
@@ -837,6 +827,9 @@ components:
         paused:
           type: boolean
           description: "True if the order is in pause state, false if not"
+        inLitigation:
+          type: boolean
+          description: "True if the order is in litigation state, false if not"
         estimatedDeliveryDate:
           type: string
           format: date
