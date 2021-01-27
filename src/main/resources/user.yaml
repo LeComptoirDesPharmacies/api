@@ -1857,6 +1857,8 @@ components:
           type: integer
           format: int64
           description: Id of the user
+        mangopayTarget:
+          $ref: '#/components/schemas/UserMangopayTarget'
         role:
           $ref: "#/components/schemas/UserRole"
         holidayModeEnabled:
@@ -1982,6 +1984,15 @@ components:
             name:
               type: string
               description: Group name
+
+    UserMangopayTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id on mangopay service"
 
     UserSocialNetwork:
       type: object
@@ -2191,7 +2202,7 @@ components:
           properties:
             id:
               type: string
-              description: "Mangopay bank account id"
+              description: "Id of the bank account"
 
     UserThirdPartyLink:
       allOf:

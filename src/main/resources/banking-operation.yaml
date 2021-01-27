@@ -23,6 +23,8 @@ tags:
     description: "Search Levy"
   - name: "searchOrderPayment"
     description: "Search Order Payment"
+  - name: "manageOrderPayment"
+    description: "Allow to act on order payment"
 paths:
   /levies:
     get:
@@ -201,7 +203,6 @@ paths:
         404:
           description: "Levy not found"
 
-
   /order-payments:
     get:
       tags:
@@ -252,10 +253,39 @@ paths:
         403:
           description: "Access denied"
 
+  /order-payments/{orderPaymentReference}/status:
+    put:
+      tags:
+      - "manageOrderPayment"
+      summary: "Allow to modify order payment status"
+      description: |
+        # Preconditions :
+          - 'status' can not go back in payment lifecycle
+        This method is mainly useful to re-do some order payment.
+        Note : Redoing order payment is done through setting status to "DONE"
+      operationId: "setOrderPaymentStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - $ref: "#/components/parameters/OrderPaymentReference"
+      requestBody:
+        description: "New order payment status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderPaymentStatus"
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+
 components:
-
   parameters:
-
     LevyIdParameter:
       in: path
       name: levyId
@@ -265,8 +295,15 @@ components:
         type: integer
         format: int64
 
-  schemas:
+    OrderPaymentReference:
+      in: path
+      name: orderReference
+      required: true
+      description: Referenc of this order payment
+      schema:
+        type: string
 
+  schemas:
     PaginatedLevies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -423,15 +460,24 @@ components:
         order:
           $ref: '#/components/schemas/OrderLink'
         buyerWallet:
-          type: string
-          description: "Id of the wallet used by the buyer for this order"
           nullable: true
+          description: "Wallet used by the buyer for this order"
+          allOf:
+            - $ref: "#/components/schemas/Wallet"
         sellerWallet:
-          type: string
-          description: "Id of the wallet used by the seller for this order"
           nullable: true
+          description: "Wallet used by the seller for this order"
+          allOf:
+            - $ref: "#/components/schemas/Wallet"
+        status:
+          $ref: '#/components/schemas/OrderPaymentStatus'
         transactions:
           $ref: '#/components/schemas/Transactions'
+
+    OrderPaymentStatus:
+      type: string
+      description: 'Order payment status'
+      enum:  ["IN_PROGRESS", "FAILED", "DONE"]
 
     Transactions:
       type: object
@@ -460,9 +506,8 @@ components:
     Transaction:
       type: object
       properties:
-        mangopayId:
-          type: string
-          description: 'Mangopay identifier for this transaction'
+        mangopayTarget:
+          $ref: '#/components/schemas/TransactionMangopayTarget'
         status:
           type: string
           enum: ["CREATED", "SUCCEEDED", "FAILED", "UNKNOWN"]
@@ -477,6 +522,30 @@ components:
           type: string
           format: date-time
           description: "Last date where transaction tried to be executed"
+
+    TransactionMangopayTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the mangopay transaction"
+
+    Wallet:
+      type: object
+      properties:
+        mangopayTarget:
+          $ref: '#/components/schemas/WalletMangopayTarget'
+
+    WalletMangopayTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the mangopay wallet"
 
     OrderLink:
       allOf:
