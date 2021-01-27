@@ -151,6 +151,10 @@ paths:
       tags:
         - "SearchRfoi"
       summary: "Search invoice requests"
+      description: |
+        # Preconditions :
+          - Connected User is the BUYER
+          - You are ADMINISTRATOR
       operationId: "getRfois"
       security:
         - bearerAuth: []
@@ -164,7 +168,7 @@ paths:
           - SELLER_BUYER
       parameters:
         - in: query
-          name: ids[eq]
+          name: id[eq]
           description: Filter invoice requests by ids
           schema:
             type: array
@@ -172,14 +176,14 @@ paths:
               type: integer
               format: int64
         - in: query
-          name: orderReferences[eq]
+          name: order[eq]
           description: order references
           schema:
             type: array
             items:
               type: string
         - in: query
-          name: buyerId[eq]
+          name: b[eq]
           description: Buyer Id who request the invoice
           schema:
             type: integer
@@ -193,9 +197,9 @@ paths:
           name: "orderBy"
           description: "Order invoice requests using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "RFOI_CREATED_AT:DESC"
+            default: "CREATED_AT:DESC"
             type: string
-            enum: ["BUYER_PHARMACY_NAME:ASC", "BUYER_PHARMACY_NAME:DESC", "SELLER_PHARMACY_NAME:ASC", "SELLER_PHARMACY_NAME:DESC", "PROCESSED:ASC", "PROCESSED:DESC", "RFOI_CREATED_AT:ASC", "RFOI_CREATED_AT:DESC", "RFOI_UPDATED_AT:ASC", "RFOI_UPDATED_AT:DESC"]
+            enum: ["BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC", "PROCESSED:ASC", "PROCESSED:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
         - in: query
           name: "p"
           schema:
@@ -213,7 +217,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedRfoi"
+                $ref: "#/components/schemas/PaginatedRfois"
         403:
           description: "Access denied"
     post:
@@ -346,7 +350,7 @@ components:
         - userId
         - laboratoryId
 
-    PaginatedRfoi:
+    PaginatedRfois:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -384,9 +388,8 @@ components:
           $ref: '#/components/schemas/UserLink'
         seller:
           $ref: '#/components/schemas/UserLink'
-        orderReference:
-          type: string
-          description: Reference of the concerned order
+        order:
+          $ref: '#/components/schemas/OrderLink'
         processed:
           type: boolean
           description: The request has been processed or not
@@ -418,6 +421,15 @@ components:
                 name:
                   type: string
                   nullable: true
+
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
 
   securitySchemes:
     bearerAuth:
