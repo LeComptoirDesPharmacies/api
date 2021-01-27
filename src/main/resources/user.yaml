@@ -2126,14 +2126,11 @@ components:
 
     UserAlert:
       description: |
-        Object representation of notification,
-        # User can only manage:
-        ORDER_CREATED_BUYER, AD_DAILY_MAIL, ORDER_DAILY_MAIL, AD_WISHLIST_LINE, CLIENT_HAS_A_REQUEST, DAILY_MAIL,
-        ORDER_VALIDATED_SELLER, ORDER_VALIDATED_BUYER, ORDER_CANCELED_BUYER'
+        Object representation of notification
       type: object
       properties:
         type:
-          $ref: "notification.yaml#/components/schemas/NotificationTypeId"
+          $ref: '#/components/schemas/UserAlertType'
         enabled:
           description: 'Notification is enabled by the client'
           type: boolean
@@ -2222,6 +2219,20 @@ components:
               type: integer
               format: int64
               description: "Identifier of the laboratory store"
+
+    UserAlertType:
+      description: 'Enum of alert type user can manage'
+      type: string
+      enum:
+        - ORDER_CREATED_BUYER
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - AD_WISHLIST_LINE
+        - CLIENT_HAS_A_REQUEST
+        - DAILY_MAIL
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
 
   securitySchemes:
     bearerAuth:

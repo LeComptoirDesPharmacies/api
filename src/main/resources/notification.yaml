@@ -246,7 +246,7 @@ paths:
       tags:
         - "SearchNotificationType"
       summary: "Search notifications types"
-      operationId: "searchNotificationsTypes"
+      operationId: "getNotificationTypes"
       security:
         - bearerAuth: []
       x-restrict:
