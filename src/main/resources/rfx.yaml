@@ -156,7 +156,12 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
       parameters:
         - in: query
           name: ids[eq]
