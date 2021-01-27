@@ -300,12 +300,6 @@ paths:
           description: "Access denied"
         404:
           description: "Not found"
-        412:
-          description: "Precondition failed if order state is unexpected"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         429:
           description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
 
@@ -348,8 +342,6 @@ paths:
           description: "Access denied"
         404:
           description: "Order not found"
-        412:
-          description: "Precondition failed"
 
 
   /orders/{orderReference}:
@@ -704,8 +696,6 @@ paths:
           description: "Access denied"
         404:
           description: "Order not found"
-        412:
-          description: "Precondition failed"
         429:
           description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
 
