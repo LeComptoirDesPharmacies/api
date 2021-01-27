@@ -279,12 +279,6 @@ components:
       required:
         - content
 
-    Threads:
-      type: object
-      properties:
-        admin:
-          $ref: '#/components/schemas/ThreadLink'
-
 
   securitySchemes:
     bearerAuth:

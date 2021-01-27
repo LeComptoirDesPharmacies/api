@@ -1942,9 +1942,7 @@ components:
           type: boolean
           description: True if user have free shipping fees, False if not
         threads:
-          nullable: true
-          allOf:
-            - $ref: 'thread.yaml#/components/schemas/Threads'
+          $ref: '#/components/schemas/UserThreads'
         updatedAt:
           type: string
           format: date-time
@@ -2068,6 +2066,14 @@ components:
         payment:
           description: 'Order payment'
           type: boolean
+
+    UserThreads:
+      type: object
+      properties:
+        admin:
+          nullable: true
+          allOf:
+            - $ref: 'thread.yaml#/components/schemas/ThreadLink'
 
     PaginatedUsers:
       allOf:
