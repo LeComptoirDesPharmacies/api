@@ -188,9 +188,9 @@ paths:
           name: "orderBy"
           description: "Order invoice requests using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            default: "RFOI_CREATED_AT:desc"
+            default: "RFOI_CREATED_AT:DESC"
             type: string
-            enum: ["PHARMACY_NAME:asc", "PHARMACY_NAME:desc", "PROCESSED:ASC", "PROCESSED:DESC", "RFOI_CREATED_AT:asc", "RFOI_CREATED_AT:desc", "RFOI_UPDATED_AT:asc", "RFOI_UPDATED_AT:desc"]
+            enum: ["BUYER_PHARMACY_NAME:ASC", "BUYER_PHARMACY_NAME:DESC", "SELLER_PHARMACY_NAME:ASC", "SELLER_PHARMACY_NAME:DESC", "PROCESSED:ASC", "PROCESSED:DESC", "RFOI_CREATED_AT:ASC", "RFOI_CREATED_AT:DESC", "RFOI_UPDATED_AT:ASC", "RFOI_UPDATED_AT:DESC"]
         - in: query
           name: "p"
           schema:
