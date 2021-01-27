@@ -297,7 +297,7 @@ components:
 
     OrderPaymentReference:
       in: path
-      name: orderReference
+      name: orderPaymentReference
       required: true
       description: Referenc of this order payment
       schema:
