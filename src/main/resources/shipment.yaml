@@ -226,7 +226,7 @@ components:
         desiredPickupDate:
           description: Desired pick up date
           type: string
-          format: date
+          format: date-time
 
     Shipment:
       type: object
@@ -240,7 +240,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         pickupDate:
           type: string
-          format: date
+          format: date-time
           description: "Pickup date for this shipment"
         parcels:
           type: array
