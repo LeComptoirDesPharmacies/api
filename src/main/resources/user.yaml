@@ -2135,7 +2135,8 @@ components:
             format: binary
 
     UserAlert:
-      description: 'Object representation of notification'
+      description: |
+        Object representation of notification
       type: object
       properties:
         type:
@@ -2143,20 +2144,6 @@ components:
         enabled:
           description: 'Notification is enabled by the client'
           type: boolean
-
-    UserAlertType:
-      description: 'Enum of alert type user can manage'
-      type: string
-      enum:
-        - ORDER_CREATED_BUYER
-        - AD_DAILY_MAIL
-        - ORDER_DAILY_MAIL
-        - AD_WISHLIST_LINE
-        - CLIENT_HAS_A_REQUEST
-        - DAILY_MAIL
-        - ORDER_VALIDATED_SELLER
-        - ORDER_VALIDATED_BUYER
-        - ORDER_CANCELED_BUYER
 
     UserThirdPartyUpdateParameters:
       type: object
@@ -2242,6 +2229,20 @@ components:
               type: integer
               format: int64
               description: "Identifier of the laboratory store"
+
+    UserAlertType:
+      description: 'Enum of alert type user can manage'
+      type: string
+      enum:
+        - ORDER_CREATED_BUYER
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - AD_WISHLIST_LINE
+        - CLIENT_HAS_A_REQUEST
+        - DAILY_MAIL
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
 
   securitySchemes:
     bearerAuth:
