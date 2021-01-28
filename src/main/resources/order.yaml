@@ -149,12 +149,7 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
       parameters:
         - in: path
           name: "orderReference"
