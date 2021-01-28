@@ -198,7 +198,7 @@ paths:
         503:
           description: "Service unavailable"
 
-  /orders/{orderReference}/deliveryConfirmed:
+  /orders/{orderReference}/delivery-confirmed:
     put:
       tags:
       - "manageOrder"
@@ -257,7 +257,7 @@ paths:
         429:
           description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
 
-  /orders/{orderReference}/litigation:
+  /orders/{orderReference}/in-litigation:
     put:
       tags:
       - "manageOrder"
@@ -312,7 +312,7 @@ paths:
         Set the paused flag for order identified by orderReference.
         # Preconditions :
         - You are an admin
-      operationId: "setOrderInPause"
+      operationId: "setOrderPaused"
       security:
         - bearerAuth: []
       x-restrict:
