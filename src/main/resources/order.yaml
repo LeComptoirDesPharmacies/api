@@ -144,7 +144,7 @@ paths:
       tags:
         - "manageOrder"
       summary: Update anomaly flag
-      operationId: "updateAnomaly"
+      operationId: "updateOrderAnomalies"
       security:
         - bearerAuth: []
       x-restrict:
@@ -168,10 +168,20 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Anomaly'
+              $ref: '#/components/schemas/AnomaliesUpdateParameters'
       responses:
         200:
           description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
 
   /orders/{orderReference}/accepted:
     put:
@@ -919,21 +929,21 @@ components:
         - subCartId
         - posAdvertisingAccepted
 
-    Anomaly:
+    AnomaliesUpdateParameters:
       type: object
       properties:
-        date:
-          nullable: true
+        lapsing_date:
           type: boolean
+          description: Error in the lapsing date
         quantity:
-          nullable: true
           type: boolean
+          description: Error in the quantity
         broken:
-          nullable: true
           type: boolean
+          description: Some products are broken
         delivery:
-          nullable: true
           type: boolean
+          description: Error during delivery
 
   securitySchemes:
     bearerAuth:
