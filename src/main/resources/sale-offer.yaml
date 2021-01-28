@@ -344,12 +344,27 @@ paths:
       tags:
         - "manageSaleOfferStatus"
       summary: "Update a sale offer status"
+      description: |
+        Set the status for sale offer, with following preconditions according destination :
+        # ARCHIVED :
+          - You are the owner or you are ADMINISTRATOR
+          - Sale offer in status (WAITING_FOR_PRODUCT, ENABLED, HOLIDAY, ASKING_FOR_INVOICE)
+        # OTHERS :
+          - You are ADMINISTRATOR
       operationId: "updateSaleOfferStatus"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
         - in: path
           name: saleOfferReference
@@ -373,14 +388,12 @@ paths:
                 $ref: "#/components/schemas/SaleOfferStatus"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
           description: "Sale Offer not found"
+        412:
+          description: "Precondition failed if sale offer status is unexpected"
 
   /sale-offers/{saleOfferReference}/versions:
     post:

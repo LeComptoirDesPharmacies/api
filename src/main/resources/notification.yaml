@@ -15,16 +15,20 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ManageNotifications"
+- name: "ManageNotificationType"
   description: ""
-- name: "SearchNotifications"
+- name: "SearchNotificationType"
+  description: ""
+- name: "ManageNotification"
+  description: ""
+- name: "SearchNotification"
   description: ""
 paths:
 
   /notifications/{notificationId}:
     get:
       tags:
-        - "SearchNotifications"
+        - "SearchNotification"
       summary: "Get notification link"
       operationId: "getNotification"
       security:
@@ -62,7 +66,7 @@ paths:
           description: "Notification not found"
     patch:
       tags:
-        - "ManageNotifications"
+        - "ManageNotification"
       summary: "Mark notification as readed or viewed"
       operationId: "updateNotification"
       security:
@@ -91,8 +95,12 @@ paths:
             schema:
               $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
-        204:
+        200:
           description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
         403:
           description: "Access denied"
           content:
@@ -105,7 +113,7 @@ paths:
   /notifications:
     get:
       tags:
-      - "SearchNotifications"
+      - "SearchNotification"
       summary: "Request all notifications"
       description: ""
       operationId: "getNotifications"
@@ -122,12 +130,12 @@ paths:
           - LITIGATION
       parameters:
       - in: "query"
-        name: "n[eq]"
-        description: "Filter on notification names"
+        name: "type[eq]"
+        description: "Filter on notification type"
         schema:
           type: array
           items:
-            $ref: '#/components/schemas/NotificationName'
+            $ref: '#/components/schemas/NotificationTypeId'
       - in: "query"
         name: "res[co]"
         description: "Filter on recipients in this value"
@@ -184,10 +192,9 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     patch:
       tags:
-        - "ManageNotifications"
+        - "ManageNotification"
       summary: "Update a list of notifications in one call"
       operationId: "updateNotifications"
       security:
@@ -203,13 +210,13 @@ paths:
           - LITIGATION
       parameters:
       - in: "query"
-        name: "n[eq]"
-        description: "Filter on notification names"
+        name: "type[eq]"
+        description: "Filter on notification type"
         required: false
         schema:
           type: array
           items:
-            $ref: '#/components/schemas/NotificationName'
+            $ref: '#/components/schemas/NotificationTypeId'
       - in: "query"
         name: "res[co]"
         description: "Filter on recipients in this value"
@@ -234,9 +241,223 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /notifications/types:
+    get:
+      tags:
+        - "SearchNotificationType"
+      summary: "Search notifications types"
+      operationId: "getNotificationTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: "query"
+          name: "id[eq]"
+          description: "Filter on notification id"
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/NotificationTypeId'
+        - in: "query"
+          name: "e[eq]"
+          description: "Filter on notification enabled"
+          schema:
+            type: boolean
+        - in: "query"
+          name: "orderBy"
+          description: Sort by
+          schema:
+            type: string
+            enum: ["NAME:asc", "NAME:desc", "DAYS_BEFORE_REVIVAL:asc", "DAYS_BEFORE_REVIVAL:desc", "WEIGHT:asc", "WEIGHT:desc"]
+            default: "NAME:desc"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of notifications types per page"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedNotificationTypes"
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /notifications/types/{notificationTypeId}:
+    patch:
+      tags:
+        - "ManageNotificationType"
+      summary: "Update notification type"
+      operationId: "updateNotificationType"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+      requestBody:
+        description: "Modifications to apply"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/NotificationTypeUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationType'
+        403:
+          description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Notification type not found"
+
+  /notifications/types/{notificationTypeId}/attachments:
+    post:
+      tags:
+        - "ManageNotificationType"
+      summary: "Upload new attachment"
+      operationId: "createNotificationTypeAttachment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/NotificationTypeAttachmentCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationTypeAttachment"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Notification type not found"
+
+  /notifications/types/{notificationTypeId}/attachments/{attachmentId}:
+    get:
+      tags:
+        - "SearchNotificationType"
+      summary: "Get an attachment"
+      operationId: "getNotificationTypeAttachment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+        - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationTypeAttachment"
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        404:
+          description: "Notification type not found"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+    delete:
+      tags:
+        - "ManageNotificationType"
+      summary: "Delete attachment"
+      operationId: "deleteNotificationTypeAttachment"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+        - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        404:
+          description: "Notification type not found"
+        403:
+          description: "Access denied"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
+  parameters:
+
+    NotificationTypeIdParameter:
+      in: "path"
+      name: "notificationTypeId"
+      required: true
+      description: The id of the notification type concerned by the request (Must be a NotificationTypeId)
+      schema:
+        $ref: '#/components/schemas/NotificationTypeId'
+
+
+    NotificationTypeAttachmentIdParameter:
+      in: "path"
+      name: "attachmentId"
+      required: true
+      description: The id of the attachment concerned by the request
+      schema:
+        type: integer
+        format: int64
+
   schemas:
+
     PaginatedNotifications:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -254,7 +475,7 @@ components:
           type: "integer"
           format: "int64"
         name:
-          $ref: '#/components/schemas/NotificationName'
+          $ref: '#/components/schemas/NotificationTypeId'
         recipients:
           type: array
           items:
@@ -268,49 +489,49 @@ components:
         target:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
-    NotificationName:
+    NotificationTypeId:
       type: string
       description: "Notification type name"
       enum:
-        - ORDER_CREATED_SELLER
-        - ORDER_CREATED_BUYER
-        - ORDER_ACCEPTED
-        - ORDER_SENT_BUYER
-        - ORDER_RECEIVED
-        - ORDER_ARCHIVED_BUYER
-        - ORDER_VALIDATED_SELLER
-        - ORDER_VALIDATED_BUYER
-        - ORDER_CANCELED_BUYER
         - AD_ARCHIVED
         - AD_ARCHIVED_BY_ADMIN
-        - AD_VALIDATED
+        - AD_DAILY_MAIL
         - AD_EXPIRED
         - AD_MANIFESTATION_INTERET
-        - AD_SOLD_OUT
-        - AD_PRICE_UPDATE_REFUSED
         - AD_PRICE_UPDATE_ACCEPTED
+        - AD_PRICE_UPDATE_REFUSED
+        - AD_SOLD_OUT
+        - AD_VALIDATED
         - AD_WISHLIST_LINE
-        - ORDER_ACCEPTATION_DELAY
-        - ORDER_SENDING_DELAY
+        - CLIENT_CREDIT_CARD_EXPIRATION
+        - CLIENT_FIRST_AD
+        - CLIENT_FIRST_BUY
+        - CLIENT_FIRST_SALE
+        - CLIENT_HAS_A_REQUEST
+        - CLIENT_KYC_LIMITED
         - CLIENT_SUBSCRIPTION_STEP_4_VALIDATED
         - CLIENT_SUBSCRIPTION_VALIDATED
         - CLIENT_TEST_ACCOUNT_EXPIRED
-        - CLIENT_KYC_LIMITED
-        - CLIENT_CREDIT_CARD_EXPIRATION
-        - CLIENT_FIRST_SALE
-        - CLIENT_FIRST_BUY
-        - CLIENT_FIRST_AD
         - DAILY_MAIL
-        - AD_DAILY_MAIL
-        - ORDER_DAILY_MAIL
-        - ORDER_TWICE_DAILY_MAIL
-        - CLIENT_HAS_A_REQUEST
         - DOCUMENT_EXPIRE
         - GLOBAL_COMMISSION_INVOICE
-        - PHARMAIDE_FIRST_SUBSCRIPTION
-        - PHARMAIDE_TEST_EXPIRATION
-        - PHARMAIDE_SB_TEST_EXPIRATION
         - MONTHLY_EMAIL_FOR_ACCOUNTANT
+        - ORDER_ACCEPTATION_DELAY
+        - ORDER_ACCEPTED
+        - ORDER_ARCHIVED_BUYER
+        - ORDER_CANCELED_BUYER
+        - ORDER_CREATED_BUYER
+        - ORDER_CREATED_SELLER
+        - ORDER_DAILY_MAIL
+        - ORDER_RECEIVED
+        - ORDER_SENDING_DELAY
+        - ORDER_SENT_BUYER
+        - ORDER_LABORATORY_DAILY_MAIL
+        - ORDER_VALIDATED_BUYER
+        - ORDER_VALIDATED_SELLER
+        - PHARMAIDE_FIRST_SUBSCRIPTION
+        - PHARMAIDE_SB_TEST_EXPIRATION
+        - PHARMAIDE_TEST_TEST_EXPIRATION
 
     NotificationUpdateParameters:
       type: object
@@ -319,6 +540,103 @@ components:
           type: boolean
         viewed:
           type: boolean
+
+    PaginatedNotificationTypes:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/NotificationType"
+
+    NotificationType:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/NotificationTypeId'
+        name:
+          type: string
+          description: Readable name
+        subject:
+          type: string
+          description: Alert email subject
+        contentTemplate:
+          type: string
+          description: Alert email content template
+        enabled:
+          type: boolean
+          description: Alert is enabled
+        daysBeforeRevival:
+          type: integer
+          description: Days before revival
+        weight:
+          type: integer
+          description: Weight of the alert
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationTypeAttachment'
+        templatePlaceholders:
+          type: array
+          items:
+            type: string
+          description: Templates placeholders
+
+    NotificationTypeAttachment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          description: document name
+        notificationTypeId:
+          $ref: '#/components/schemas/NotificationTypeId'
+        mimeType:
+          type: string
+          description: Mime-type of the attachment
+        creationDate:
+          type: string
+          format: date-time
+        updateDate:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          format: int32
+
+    NotificationTypeUpdateParameters:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Readable name
+        subject:
+          type: string
+          description: Alert email subject
+        contentTemplate:
+          type: string
+          description: Alert email content template
+        enabled:
+          type: boolean
+          description: Alert is enabled
+        daysBeforeRevival:
+          type: integer
+          description: Days before revival
+        weight:
+          type: integer
+          description: Weight of the alert
+
+    NotificationTypeAttachmentCreationParameters:
+      type: object
+      properties:
+        upload:
+          description: File to upload related to notification type
+          type: string
+          format: binary
 
   securitySchemes:
     bearerAuth:
