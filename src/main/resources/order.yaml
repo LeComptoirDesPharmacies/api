@@ -928,7 +928,8 @@ components:
         - posAdvertisingAccepted
 
     AnomaliesUpdateParameters:
-      $ref: '#/components/schemas/Anomalies'
+      allOf:
+        - $ref: '#/components/schemas/Anomalies'
 
     Anomalies:
       type: object
