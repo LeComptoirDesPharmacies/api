@@ -475,8 +475,14 @@ components:
 
     OrderPaymentStatus:
       type: string
-      description: 'Order payment status'
-      enum:  ["PENDING", "FUNDS_DEPOSIT_FAILED", "FUNDS_DEPOSIT_SUCCESS", "FUNDS_WITHDRAW_FAILED", "FUNDS_WITHDRAW_SUCCESS"]
+      description: |
+        Order payment status.
+         - PENDING : Payment have been created and no transaction failed/succeeded
+         - FUNDS_DEPOSIT_FAILED : Transaction required for funds deposit failed (eg: payin)
+         - FUNDS_DEPOSIT_SUCCEEDED : Transaction required for funds deposit succeeded (eg: payin)
+         - FUNDS_WITHDRAW_FAILED : Transaction required for funds withdrasw failed (eg : payout, transfer_seller, ...)
+         - FUNDS_WITHDRAW_SUCCEEDED : Transaction required for funds withdrasw succeeded (eg : payout, transfer_seller, ...)
+      enum:  ["PENDING", "FUNDS_DEPOSIT_FAILED", "FUNDS_DEPOSIT_SUCCEEDED", "FUNDS_WITHDRAW_FAILED", "FUNDS_WITHDRAW_SUCCEEDED"]
 
     Transactions:
       type: object
