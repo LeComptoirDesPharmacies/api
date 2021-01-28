@@ -476,7 +476,7 @@ components:
     OrderPaymentStatus:
       type: string
       description: 'Order payment status'
-      enum:  ["CREATED", "ESCROW_FUNDS_DEPOSITED", "ESCROW_FUNDS_WITHDRAWN"]
+      enum:  ["PENDING", "ESCROW_FUNDS_DEPOSITED", "ESCROW_FUNDS_WITHDRAWN"]
 
     Transactions:
       type: object
