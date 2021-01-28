@@ -64,7 +64,7 @@ components:
             - 'Cannot renew token'
             - 'Invalid User CGV'
             - 'Resource already exists'
-            - 'User is blocked or archived'
+            - 'User account is disabled'
             - 'UNUSED'
             - 'Wrong Address according CHRONOPOST'
             - 'Invalid Mangopay Mandate'
