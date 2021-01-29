@@ -42,5 +42,6 @@ services:
               {url: \"http://localhost:8081/api/vidal-proxy.yaml\", name: \"vidal-proxy\"},
               {url: \"http://localhost:8081/api/sale-offer-log.yaml\", name: \"sale-offer-log\"},
               {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"},
-              {url: \"http://localhost:8081/api/thread.yaml\", name: \"thread\"}
+              {url: \"http://localhost:8081/api/thread.yaml\", name: \"thread\"},
+              {url: \"http://localhost:8081/api/order-log.yaml\", name: \"order-log\"}
               ]"
