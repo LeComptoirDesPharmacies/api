@@ -444,7 +444,7 @@ paths:
         404:
           description: User not found
 
-  /users/me/holidayModeEnabled:
+  /users/me/holiday-mode-enabled:
     put:
       tags:
         - manageUser
@@ -486,7 +486,7 @@ paths:
         412:
           description: "Precondition failed"
 
-  /users/{userId}/holidayModeEnabled:
+  /users/{userId}/holiday-mode-enabled:
     put:
       tags:
         - manageUser
