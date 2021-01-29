@@ -259,9 +259,10 @@ paths:
       - "manageOrderPayment"
       summary: "Allow to modify order payment status"
       description: |
-        # Preconditions :
-          - 'status' can not go back or jump state in payment lifecycle
-        This method is mainly useful to re-do some order payment deposit/withdraw.
+        # Limitations :
+          - 'FUNDS_DEPOSIT_FAILED' -> FUNDS_DEPOSIT_PENDING' allow to retry order deposit
+          - 'FUNDS_WITHDRAW_FAILED' -> 'FUNDS_WITHDRAW_PENDING' allow to retry order withdraw
+          - Other transitions are forbidden
       operationId: "setOrderPaymentStatus"
       security:
         - bearerAuth: []
@@ -477,12 +478,13 @@ components:
       type: string
       description: |
         Order payment status.
-         - PENDING : Payment have been created and no transaction failed/succeeded
+         - FUNDS_DEPOSIT_PENDING : Deposit transactions not created or in progress (eg: payin)
          - FUNDS_DEPOSIT_FAILED : Transaction required for funds deposit failed (eg: payin)
-         - FUNDS_DEPOSIT_SUCCEEDED : Transaction required for funds deposit succeeded (eg: payin)
-         - FUNDS_WITHDRAW_FAILED : Transaction required for funds withdrasw failed (eg : payout, transfer_seller, ...)
-         - FUNDS_WITHDRAW_SUCCEEDED : Transaction required for funds withdrasw succeeded (eg : payout, transfer_seller, ...)
-      enum:  ["PENDING", "FUNDS_DEPOSIT_FAILED", "FUNDS_DEPOSIT_SUCCEEDED", "FUNDS_WITHDRAW_FAILED", "FUNDS_WITHDRAW_SUCCEEDED"]
+         - FUNDS_DEPOSIT_SUCCEEDED : Transaction required for funds deposit succeeded (eg: payin) and no withdraw transaction exists yet
+         - FUNDS_WITHDRAW_PENDING : Deposit succeeded (eg: payin) and transactions required for funds withdraw in progress (eg : payout, transfer_seller, ...)
+         - FUNDS_WITHDRAW_FAILED : Transaction required for funds withdraw failed (eg : payout, transfer_seller, ...)
+         - FUNDS_WITHDRAW_SUCCEEDED : Transaction required for funds withdraw succeeded (eg : payout, transfer_seller, ...)
+      enum:  ["FUNDS_DEPOSIT_PENDING", "FUNDS_DEPOSIT_FAILED", "FUNDS_DEPOSIT_SUCCEEDED", "FUNDS_WITHDRAW_PENDING", "FUNDS_WITHDRAW_FAILED", "FUNDS_WITHDRAW_SUCCEEDED"]
 
     Transactions:
       type: object
