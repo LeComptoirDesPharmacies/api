@@ -37,15 +37,15 @@ paths:
           schema:
             type: string
         - in: "query"
-          name: "oref[eq]"
-          description: "Order reference to include"
+          name: "order[eq]"
+          description: "Order to include"
           schema:
             type: array
             items:
               type: string
         - in: "query"
-          name: "oref[neq]"
-          description: "Order reference to exclude"
+          name: "order[neq]"
+          description: "Order to exclude"
           schema:
             type: array
             items:
