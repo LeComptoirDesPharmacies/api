@@ -37,7 +37,7 @@ paths:
           schema:
             type: string
         - in: "query"
-          name: "lsid[eq]"
+          name: "ls[eq]"
           description: "Laboratory store id to include"
           schema:
             type: array
@@ -45,7 +45,7 @@ paths:
               type: integer
               format: int64
         - in: "query"
-          name: "lsid[neq]"
+          name: "ls[neq]"
           description: "Laboratory store id to exclude"
           schema:
             type: array

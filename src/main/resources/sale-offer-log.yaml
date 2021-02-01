@@ -5,7 +5,7 @@ servers:
   - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
+  description: "This is the REST API of LCDP sale offer logs"
   version: "1.0.0"
   title: "lcdp-monolith-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
@@ -37,15 +37,15 @@ paths:
           schema:
             type: string
         - in: "query"
-          name: "sref[eq]"
-          description: "Sale offer reference to include"
+          name: "saleOffer[eq]"
+          description: "Sale offer to include"
           schema:
             type: array
             items:
               type: string
         - in: "query"
-          name: "sref[neq]"
-          description: "Sale offer reference to exclude"
+          name: "saleOffer[neq]"
+          description: "Sale offer to exclude"
           schema:
             type: array
             items:
