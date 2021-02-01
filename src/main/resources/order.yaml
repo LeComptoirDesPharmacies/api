@@ -1015,6 +1015,12 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        addedContent:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        removedContent:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        refundContent:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         threads:
           $ref: '#/components/schemas/OrderThreads'
 
