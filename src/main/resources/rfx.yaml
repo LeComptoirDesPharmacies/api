@@ -21,6 +21,8 @@ tags:
     description: "Client request for information about laboratory"
   - name: "ManageRfo"
     description: "Client make request for offisante"
+  - name: "ManageRfoi"
+    description: "Client request for order invoice"
 paths:
 
   /rfos:
@@ -144,6 +146,167 @@ paths:
         404:
           description: "Laboratory not found"
 
+  /rfois:
+    get:
+      tags:
+        - "SearchRfoi"
+      summary: "Search invoice requests"
+      description: |
+        # Preconditions :
+          - Connected User is the BUYER
+          - You are ADMINISTRATOR
+      operationId: "getRfois"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - in: query
+          name: id[eq]
+          description: Filter invoice requests by ids
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: order[eq]
+          description: order references
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: b[eq]
+          description: Buyer Id who request the invoice
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: processed[eq]
+          description: The request has been processed ?
+          schema:
+            type: boolean
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoice requests using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            default: "CREATED_AT:DESC"
+            type: string
+            enum: ["BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC", "PROCESSED:ASC", "PROCESSED:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedRfois"
+        403:
+          description: "Access denied"
+    post:
+      tags:
+        - "ManageRfoi"
+      summary: "Create request for order invoice. Administrator can request an invoice for another user"
+      description: |
+        # Preconditions :
+          - Connected User is the BUYER
+          - You are ADMINISTRATOR
+      operationId: "createRfoi"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      requestBody:
+        description: "Fields to use for rfoi creation"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RfoiCreationParameters"
+            example:
+              userId: 12
+              orderReference: 201208095154570
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rfoi"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "No order found with this reference"
+        409:
+          description: "A non processed request already exist for this order"
+
+  /rfois/{rfoiId}:
+    patch:
+      tags:
+        - "ManageRfoi"
+      summary: "Update an invoice request"
+      operationId: "updateRfoi"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: rfoiId
+          required: true
+          description: Request for order invoice Id
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: "Object to use in order to update the invoice request"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/RfoiUpdateParameters"
+            example:
+              processed: true
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rfoi"
+        403:
+          description: "Access denied"
+        404:
+          description: "RfoiId not found"
+        409:
+          description: "A non processed request already exist for this order"
+
 components:
   schemas:
 
@@ -187,6 +350,86 @@ components:
         - userId
         - laboratoryId
 
+    PaginatedRfois:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Rfoi"
+          required:
+            - records
+
+    RfoiCreationParameters:
+      type: object
+      properties:
+        orderReference:
+          type: string
+          description: Reference of the concerned order
+      required:
+        - orderReference
+
+    RfoiUpdateParameters:
+      type: object
+      properties:
+        processed:
+          type: boolean
+          description: The request has been processed or not
+
+    Rfoi:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        buyer:
+          $ref: '#/components/schemas/UserLink'
+        seller:
+          $ref: '#/components/schemas/UserLink'
+        order:
+          $ref: '#/components/schemas/OrderLink'
+        processed:
+          type: boolean
+          description: The request has been processed or not
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this request
+        udpatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this request (ie date of processing)
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
+            nickname:
+              type: string
+              description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                name:
+                  type: string
+                  nullable: true
+
+    OrderLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: "Unique identifier for this order"
 
   securitySchemes:
     bearerAuth:

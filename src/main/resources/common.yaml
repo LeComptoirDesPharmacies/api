@@ -9,11 +9,11 @@ components:
           description: >
             Unique code to identify an error :
             * `CODE000` - Using outdated resource
-            * `CODE001` - Login failed
+            * `CODE001` - Invalid credentials
             * `CODE002` - Cannot renew token
             * `CODE003` - Invalid User CGV
             * `CODE004` - Resource already exists
-            * `CODE005` - UNUSED
+            * `CODE005` - User account is disabled
             * `CODE006` - UNUSED
             * `CODE007` - Wrong Address according CHRONOPOST
             * `CODE008` - Invalid Mangopay Mandate
@@ -44,11 +44,11 @@ components:
           description: >
             Unique code to identify an error :
             * `MESSAGE000` - Using outdated resource
-            * `MESSAGE001` - Login failed
+            * `MESSAGE001` - Invalid credentials
             * `MESSAGE002` - Cannot renew token
             * `MESSAGE003` - Invalid User CGV
             * `MESSAGE004` - Resource already exists
-            * `MESSAGE005` - UNUSED
+            * `MESSAGE005` - User account is disabled
             * `MESSAGE006` - UNUSED
             * `MESSAGE007` - Wrong Address according CHRONOPOST
             * `MESSAGE008` - Invalid Mangopay Mandate
@@ -64,7 +64,7 @@ components:
             - 'Cannot renew token'
             - 'Invalid User CGV'
             - 'Resource already exists'
-            - 'UNUSED'
+            - 'User account is disabled'
             - 'UNUSED'
             - 'Wrong Address according CHRONOPOST'
             - 'Invalid Mangopay Mandate'

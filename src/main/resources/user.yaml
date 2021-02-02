@@ -444,7 +444,7 @@ paths:
         404:
           description: User not found
 
-  /users/me/holidayModeEnabled:
+  /users/me/holiday-mode-enabled:
     put:
       tags:
         - manageUser
@@ -486,7 +486,7 @@ paths:
         412:
           description: "Precondition failed"
 
-  /users/{userId}/holidayModeEnabled:
+  /users/{userId}/holiday-mode-enabled:
     put:
       tags:
         - manageUser
@@ -1943,6 +1943,8 @@ components:
         freeShippingFees:
           type: boolean
           description: True if user have free shipping fees, False if not
+        threads:
+          $ref: '#/components/schemas/UserThreads'
         updatedAt:
           type: string
           format: date-time
@@ -2076,6 +2078,14 @@ components:
           description: 'Order payment'
           type: boolean
 
+    UserThreads:
+      type: object
+      properties:
+        admin:
+          nullable: true
+          allOf:
+            - $ref: 'thread.yaml#/components/schemas/ThreadLink'
+
     PaginatedUsers:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -2136,7 +2146,8 @@ components:
             format: binary
 
     UserAlert:
-      description: 'Object representation of notification'
+      description: |
+        Object representation of notification
       type: object
       properties:
         type:
@@ -2144,20 +2155,6 @@ components:
         enabled:
           description: 'Notification is enabled by the client'
           type: boolean
-
-    UserAlertType:
-      description: 'Enum of alert type user can manage'
-      type: string
-      enum:
-        - ORDER_CREATED_BUYER
-        - AD_DAILY_MAIL
-        - ORDER_DAILY_MAIL
-        - AD_WISHLIST_LINE
-        - CLIENT_HAS_A_REQUEST
-        - DAILY_MAIL
-        - ORDER_VALIDATED_SELLER
-        - ORDER_VALIDATED_BUYER
-        - ORDER_CANCELED_BUYER
 
     UserThirdPartyUpdateParameters:
       type: object
@@ -2243,6 +2240,20 @@ components:
               type: integer
               format: int64
               description: "Identifier of the laboratory store"
+
+    UserAlertType:
+      description: 'Enum of alert type user can manage'
+      type: string
+      enum:
+        - ORDER_CREATED_BUYER
+        - AD_DAILY_MAIL
+        - ORDER_DAILY_MAIL
+        - AD_WISHLIST_LINE
+        - CLIENT_HAS_A_REQUEST
+        - DAILY_MAIL
+        - ORDER_VALIDATED_SELLER
+        - ORDER_VALIDATED_BUYER
+        - ORDER_CANCELED_BUYER
 
   securitySchemes:
     bearerAuth:

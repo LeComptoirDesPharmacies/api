@@ -198,7 +198,7 @@ paths:
         503:
           description: "Service unavailable"
 
-  /orders/{orderReference}/deliveryConfirmed:
+  /orders/{orderReference}/delivery-confirmed:
     put:
       tags:
       - "manageOrder"
@@ -256,6 +256,92 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         429:
           description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
+
+  /orders/{orderReference}/in-litigation:
+    put:
+      tags:
+      - "manageOrder"
+      summary: Set order litigation flag
+      description: |
+        Set the litigation flag for order identified by orderReference.
+        # Preconditions :
+        - You are an Admin
+      operationId: "setOrderInLitigation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: path
+        name: "orderReference"
+        description: |
+          Reference of the order
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: boolean
+              description: "New litigation flag value"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
+        429:
+          description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
+
+  /orders/{orderReference}/paused:
+    put:
+      tags:
+      - "manageOrder"
+      summary: Set order paused flag
+      description: |
+        Set the paused flag for order identified by orderReference.
+        # Preconditions :
+        - You are an admin
+      operationId: "setOrderPaused"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: path
+        name: "orderReference"
+        description: |
+          Reference of the order
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: boolean
+              description: "New paused flag value"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
 
 
   /orders/{orderReference}:
@@ -570,6 +656,49 @@ paths:
         404:
           description: "Order not found"
 
+  /orders/{orderReference}/status:
+    put:
+      tags:
+        - "manageOrder"
+      summary: "Update order status"
+      description: |
+        Allow to update order status directly.
+      operationId: "updateOrderStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: orderReference
+          required: true
+          description: The ref of the order to update status.
+          schema:
+            type: string
+      requestBody:
+        description: "New order status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrderStatusParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderStatus"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+        429:
+          description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
+
 components:
   schemas:
     PaginatedOrders:
@@ -688,6 +817,9 @@ components:
         paused:
           type: boolean
           description: "True if the order is in pause state, false if not"
+        inLitigation:
+          type: boolean
+          description: "True if the order is in litigation state, false if not"
         estimatedDeliveryDate:
           type: string
           format: date
@@ -722,6 +854,8 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        threads:
+          $ref: '#/components/schemas/OrderThreads'
 
     OrderType:
       type: string
@@ -749,6 +883,14 @@ components:
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this order"
+
+    OrderThreads:
+      type: object
+      properties:
+        admin:
+          nullable: true
+          allOf:
+            - $ref: 'thread.yaml#/components/schemas/ThreadLink'
 
     OrderItem:
       type: object
@@ -795,6 +937,11 @@ components:
       type: string
       enum: ["WAITING_FOR_ACCEPTANCE", "ACCEPTANCE_DELAY", "WAITING_FOR_SENDING", "SENDING_DELAY", "DELIVERY_ONGOING", "WAITING_FOR_VALIDATION", "LITIGATION", "LITIGATION_RESOLVED", "CANCELED", "ARCHIVED", "INVALIDATED", "WAITING_FOR_ADMIN_VALIDATION", "DELIVERY_LATE"]
       description: "Order global status"
+
+    UpdateOrderStatusParameters:
+      type: string
+      enum: ["WAITING_FOR_ACCEPTANCE", "ACCEPTANCE_DELAY", "WAITING_FOR_SENDING", "SENDING_DELAY", "DELIVERY_ONGOING", "WAITING_FOR_VALIDATION", "CANCELED", "ARCHIVED", "WAITING_FOR_ADMIN_VALIDATION", "DELIVERY_LATE"]
+      description: "Updatable order status"
 
     UserLink:
       allOf:
