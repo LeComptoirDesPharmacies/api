@@ -1893,6 +1893,8 @@ components:
           $ref: "#/components/schemas/Address"
         bankAccount:
           $ref: '#/components/schemas/UserBankAccountLink'
+        wallets:
+          $ref: '#/components/schemas/UserWallets'
         lastLogin:
           type: string
           format: date-time
@@ -2200,6 +2202,36 @@ components:
             id:
               type: string
               description: "Id of the bank account"
+
+    UserWallets:
+      description: "Every wallets linked to this user"
+      type: object
+      properties:
+        main:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+        levy:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+        subscription:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+        service:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+
+    UserWalletLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the wallet"
 
     UserThirdPartyLink:
       allOf:
