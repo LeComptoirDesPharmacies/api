@@ -1,8 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://localhost:8080/api/v1'
   - url: 'http://localhost:7072/api/v1'
+  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -17,6 +18,7 @@ tags:
 - name: "searchEnrichedSaleOffer"
   description: "Search Enriched Sale Offers"
 paths:
+
   /enriched-sale-offers:
     get:
       tags:
@@ -34,10 +36,20 @@ paths:
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
       - in: "query"
+        name: "q"
+        description: "Keyword to search on"
+        required: false
+        schema:
+          type: string
+      - in: "query"
         name: "ldate[gte]"
-        description: "Retrieve sale offers from this lapsing date (RFC 3339, section 5.6)"
+        description: "Retrieve sale offers from this lapsing date (RFC 3339, section 5.6) (null value is considered as infinite)"
         required: false
         schema:
           type: string
@@ -52,8 +64,8 @@ paths:
             type: integer
             format: int64
       - in: "query"
-        name: "s[eq]"
-        description: "Filter on seller id to include in the search (can be given multiple time which result in a OR condition)"
+        name: "o[eq]"
+        description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
         required: false
         schema:
           type: array
@@ -61,8 +73,8 @@ paths:
             type: integer
             format: int64
       - in: "query"
-        name: "s[neq]"
-        description: "Filter on seller id to exclude from the search (can be given multiple time which result in a AND condition)"
+        name: "o[neq]"
+        description: "Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)"
         required: false
         schema:
           type: array
@@ -86,24 +98,68 @@ paths:
           items:
             $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
       - in: "query"
-        name: "q"
-        description: "Keyword to search on"
+        name: "p[eq]"
+        description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
+        name: "p[neq]"
+        description: "Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)"
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
+        name: "pt[eq]"
+        description: "Product type to include"
         required: false
         schema:
           type: string
       - in: "query"
-        name: "pt"
-        description: "Product type to search on"
+        name: "pt[neq]"
+        description: "Product type to exclude"
         required: false
         schema:
           type: string
+      - in: "query"
+        name: "spt[eq]"
+        description: "Secondary product type to include"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "spt[neq]"
+        description: "Secondary product type to exclude"
+        required: false
+        schema:
+          type: string
+      - in: "query"
+        name: "ref[eq]"
+        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
+        name: "ref[neq]"
+        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
       - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-        required: true
         schema:
           type: string
-          enum: ["BEST_DISCOUNT", "BEST_SALES", "NEWEST", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_CIP:asc", "PRODUCT_CIP:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
+          enum: ["RELEVANCE:asc", "RELEVANCE:desc", "BEST_DISCOUNT:asc", "BEST_DISCOUNT:desc", "BEST_SALES:asc", "BEST_SALES:desc", "NEWEST:asc", "NEWEST:desc", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "SELLER:asc", "SELLER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "RANK:asc", "RANK:desc"]
+          default: "RELEVANCE:desc"
       - in: "query"
         name: "p"
         description: "Page number to search for (start at 0)"
@@ -139,13 +195,46 @@ components:
   schemas:
     PaginatedEnrichedSaleOffers:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: '#/components/schemas/PaginatedObjectWithReliability'
         - type: object
           properties:
             records:
               type: array
               items:
                 $ref: "#/components/schemas/EnrichedSaleOffer"
+          required:
+            - records
+
+    PaginatedObjectWithReliability:
+      description: An object which is not complete (only a specific page is available)
+      type: object
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PagingMetadataWithReliability"
+      required:
+        - metadata
+
+    OwnerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
+
+    PagingMetadataWithReliability:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PagingMetadata"
+        - type: "object"
+          properties:
+            isReliable:
+              type: boolean
+              description: The result is reliable or not
 
     EnrichedSaleOffer:
       type: object
@@ -155,17 +244,10 @@ components:
           description: "Unique identifier for this enriched sale offer"
         status:
           $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
-        type:
-          type: string
-          enum: ["PRODUCT", "PHARMACY"]
-          description: "Type of sale offer"
         product:
           $ref: "sale-offer.yaml#/components/schemas/ProductLink"
         stock:
           $ref: "sale-offer.yaml#/components/schemas/Stock"
-        canBeDuplicated:
-          type: boolean
-          description: "Indicate if this item can be duplicated"
         description:
           type: string
           description: "Description of the sale offer"
@@ -175,17 +257,22 @@ components:
           type: number
           description: "The minimal unit price for this sale offer."
         bestRebate:
-          type: string
+          type: integer
+          minimum: 0
+          maximum: 100
           description: "Best Rebate for this sale offer"
         owner:
-          $ref: "sale-offer.yaml#/components/schemas/OwnerLink"
+          $ref: "#/components/schemas/OwnerLink"
         updateDate:
           type: string
           format: date-time
           description: "Last update date time (RFC 3339, section 5.6)"
         images:
-          $ref: "sale-offer.yaml#/components/schemas/TaggedImageLinks"
-
+          $ref: "sale-offer.yaml#/components/schemas/Images"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
 
   securitySchemes:
     bearerAuth:

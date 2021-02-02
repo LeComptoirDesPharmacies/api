@@ -2,7 +2,7 @@ version: "3.5"
 services:
 
   swagger_ui:
-    image: swaggerapi/swagger-ui
+    image: swaggerapi/swagger-ui:v3.35.2
     volumes:
       - "../src/main/resources:/usr/share/nginx/html/api"
     ports:
@@ -10,16 +10,20 @@ services:
     environment:
       DISPLAY_OPERATION_ID: "true"
       URLS: "[{url: \"http://localhost:8081/api/auth.yaml\", name: \"auth\"},
+              {url: \"http://localhost:8081/api/banking-operation.yaml\", name: \"banking-operation\"},
               {url: \"http://localhost:8081/api/challenge.yaml\", name: \"challenge\"},
+              {url: \"http://localhost:8081/api/configuration.yaml\", name: \"configuration\"},
               {url: \"http://localhost:8081/api/content.yaml\", name: \"content\"},
               {url: \"http://localhost:8081/api/enriched-sale-offer.yaml\", name: \"enriched-sale-offer\"},
               {url: \"http://localhost:8081/api/geo.yaml\", name: \"geo\"},
+              {url: \"http://localhost:8081/api/group.yaml\", name: \"group\"},
               {url: \"http://localhost:8081/api/inventory.yaml\", name: \"inventory\"},
               {url: \"http://localhost:8081/api/invoice.yaml\", name: \"invoice\"},
               {url: \"http://localhost:8081/api/laboratory.yaml\", name: \"laboratory\"},
               {url: \"http://localhost:8081/api/laboratory-store.yaml\", name: \"laboratory-store\"},
+              {url: \"http://localhost:8081/api/lexicon.yaml\", name: \"lexicon\"},
               {url: \"http://localhost:8081/api/litigation.yaml\", name: \"litigation\"},
-              {url: \"http://localhost:8081/api/magic-basket.yaml\", name: \"magic-basket\"},
+              {url: \"http://localhost:8081/api/magic-cart.yaml\", name: \"magic-cart\"},
               {url: \"http://localhost:8081/api/mandate.yaml\", name: \"mandate\"},
               {url: \"http://localhost:8081/api/message.yaml\", name: \"message\"},
               {url: \"http://localhost:8081/api/notification.yaml\", name: \"notification\"},
@@ -31,8 +35,13 @@ services:
               {url: \"http://localhost:8081/api/sale-offer.yaml\", name: \"sale-offer\"},
               {url: \"http://localhost:8081/api/servant.yaml\", name: \"servant\"},
               {url: \"http://localhost:8081/api/shopping-cart.yaml\", name: \"shopping-cart\"},
-	            {url: \"http://localhost:8081/api/third-party.yaml\", name: \"third-party\"},
+              {url: \"http://localhost:8081/api/subscription.yaml\", name: \"subscription\"},
+              {url: \"http://localhost:8081/api/third-party.yaml\", name: \"third-party\"},
               {url: \"http://localhost:8081/api/ubo.yaml\", name: \"ubo\"},
-	            {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
+              {url: \"http://localhost:8081/api/user.yaml\", name: \"user\"},
               {url: \"http://localhost:8081/api/vidal-proxy.yaml\", name: \"vidal-proxy\"},
-              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"}]"
+              {url: \"http://localhost:8081/api/sale-offer-log.yaml\", name: \"sale-offer-log\"},
+              {url: \"http://localhost:8081/api/wish.yaml\", name: \"wish\"},
+              {url: \"http://localhost:8081/api/thread.yaml\", name: \"thread\"},
+              {url: \"http://localhost:8081/api/order-log.yaml\", name: \"order-log\"}
+              ]"
