@@ -253,17 +253,15 @@ paths:
         403:
           description: "Access denied"
 
-  /order-payments/{orderPaymentReference}/status:
+  /order-payments/{orderPaymentReference}/deposit:
     put:
       tags:
       - "manageOrderPayment"
-      summary: "Allow to modify order payment status"
+      summary: "Allow to trigger or retry order payment deposit"
       description: |
-        # Limitations :
-          - 'FUNDS_DEPOSIT_FAILED' -> FUNDS_DEPOSIT_PENDING' allow to retry order deposit
-          - 'FUNDS_WITHDRAW_FAILED' -> 'FUNDS_WITHDRAW_PENDING' allow to retry order withdraw
-          - Other transitions are forbidden
-      operationId: "setOrderPaymentStatus"
+        # Note :
+          - If a transaction is succeeded, it will be retained in the new deposit object
+      operationId: "createOrUpdateOrderPaymentDeposit"
       security:
         - bearerAuth: []
       x-restrict:
@@ -272,15 +270,52 @@ paths:
       parameters:
       - $ref: "#/components/parameters/OrderPaymentReference"
       requestBody:
-        description: "New order payment status"
+        description: "Parameters for order payment deposit creation"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OrderPaymentStatus"
+              $ref: "#/components/schemas/OrderPaymentDepositCreationParameters"
       responses:
-        204:
+        200:
           description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderPaymentDeposit"
+        403:
+          description: "Access denied"
+
+  /order-payments/{orderPaymentReference}/withdraw:
+    put:
+      tags:
+      - "manageOrderPayment"
+      summary: "Allow to trigger or retry order payment withdraw"
+      description: |
+        # Note :
+          - If a transaction is succeeded, it will be retained in the new withdraw object
+      operationId: "createOrUpdateOrderPaymentWithdraw"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - $ref: "#/components/parameters/OrderPaymentReference"
+      requestBody:
+        description: "Parameters for order payment withdraw creation"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderPaymentWithdrawCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderPaymentWithdraw"
         403:
           description: "Access denied"
 
@@ -299,7 +334,7 @@ components:
       in: path
       name: orderPaymentReference
       required: true
-      description: Referenc of this order payment
+      description: Reference of this order payment
       schema:
         type: string
 
@@ -459,40 +494,40 @@ components:
           description: "Reference of this order payment. Should be the same than order reference."
         order:
           $ref: '#/components/schemas/OrderLink'
-        buyerWallet:
+        wallets:
+          $ref: '#/components/schemas/OrderPaymentWallets'
+        deposit:
+          $ref: '#/components/schemas/OrderPaymentDeposit'
+        withdraw:
+          $ref: '#/components/schemas/OrderPaymentWithdraw'
+
+    OrderPaymentWallets:
+      type: object
+      properties:
+        buyer:
           nullable: true
           description: "Wallet used by the buyer for this order"
           allOf:
             - $ref: "#/components/schemas/Wallet"
-        sellerWallet:
+        seller:
           nullable: true
           description: "Wallet used by the seller for this order"
           allOf:
             - $ref: "#/components/schemas/Wallet"
-        status:
-          $ref: '#/components/schemas/OrderPaymentStatus'
-        transactions:
-          $ref: '#/components/schemas/Transactions'
 
-    OrderPaymentStatus:
-      type: string
-      description: |
-        Order payment status.
-         - FUNDS_DEPOSIT_PENDING : Deposit transactions not created or in progress (eg: payin)
-         - FUNDS_DEPOSIT_FAILED : Transaction required for funds deposit failed (eg: payin)
-         - FUNDS_DEPOSIT_SUCCEEDED : Transaction required for funds deposit succeeded (eg: payin) and no withdraw transaction exists yet
-         - FUNDS_WITHDRAW_PENDING : Deposit succeeded (eg: payin) and transactions required for funds withdraw in progress (eg : payout, transfer_seller, ...)
-         - FUNDS_WITHDRAW_FAILED : Transaction required for funds withdraw failed (eg : payout, transfer_seller, ...)
-         - FUNDS_WITHDRAW_SUCCEEDED : Transaction required for funds withdraw succeeded (eg : payout, transfer_seller, ...)
-      enum:  ["FUNDS_DEPOSIT_PENDING", "FUNDS_DEPOSIT_FAILED", "FUNDS_DEPOSIT_SUCCEEDED", "FUNDS_WITHDRAW_PENDING", "FUNDS_WITHDRAW_FAILED", "FUNDS_WITHDRAW_SUCCEEDED"]
-
-    Transactions:
+    OrderPaymentDeposit:
       type: object
+      description: "Transactions required to execute deposit"
       properties:
         payin:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Transaction'
+
+    OrderPaymentWithdraw:
+      type: object
+      description: "Transactions required to execute withdraw"
+      properties:
         refund:
           nullable: true
           allOf:
@@ -562,6 +597,12 @@ components:
             reference:
               type: string
               description: "Unique identifier for this order"
+
+    OrderPaymentDepositCreationParameters:
+      type: object
+
+    OrderPaymentWithdrawCreationParameters:
+      type: object
 
   securitySchemes:
     bearerAuth:
