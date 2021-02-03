@@ -525,9 +525,9 @@ paths:
       operationId: "deletePlanedInvoiceLine"
       security:
         - bearerAuth: []
-        x-restrict:
-          roles:
-            - ADMINISTRATOR
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
       parameters:
         - in: "path"
           name: "planedInvoiceLineId"
