@@ -139,6 +139,45 @@ paths:
         501:
           description: "Not implemented"
 
+  /orders/{orderReference}/anomalies:
+    patch:
+      tags:
+        - "manageOrder"
+      summary: Update anomaly flag
+      operationId: "updateOrderAnomalies"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: "orderReference"
+          description: |
+            Reference of the order
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/AnomaliesUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
+
   /orders/{orderReference}/accepted:
     put:
       tags:
@@ -856,6 +895,9 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         threads:
           $ref: '#/components/schemas/OrderThreads'
+        anomalies:
+          $ref: '#/components/schemas/Anomalies'
+
 
     OrderType:
       type: string
@@ -1021,6 +1063,26 @@ components:
       required:
         - subCartId
         - posAdvertisingAccepted
+
+    AnomaliesUpdateParameters:
+      allOf:
+        - $ref: '#/components/schemas/Anomalies'
+
+    Anomalies:
+      type: object
+      properties:
+        lapsing_date:
+          type: boolean
+          description: Error in the lapsing date
+        quantity:
+          type: boolean
+          description: Error in the quantity
+        broken:
+          type: boolean
+          description: Some products are broken
+        delivery:
+          type: boolean
+          description: Error during delivery
 
   securitySchemes:
     bearerAuth:
