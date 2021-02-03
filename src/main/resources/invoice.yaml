@@ -19,6 +19,10 @@ tags:
   description: "Send PDF by mail with invoices selected"
 - name: "ManageInvoice"
   description: "Create and modify invoices."
+- name: "ManageInvoiceLine"
+  description: "Manage invoices lines."
+- name: "SearchInvoiceLine"
+  description: "Search invoices lines."
 - name: "SearchInvoice"
   description: "Search invoices."
 - name: "SearchOrderTally"
@@ -415,6 +419,132 @@ paths:
         409:
           description: "Request asked already exist"
 
+  /planed-invoice-lines:
+    post:
+      tags:
+        - "ManageInvoiceLine"
+      summary: "Create a planed invoice line who will be in next invoice service"
+      operationId: "createPlanedInvoiceLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Planed invoice line creation parameters"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlanedInvoiceLineCreationParameters"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanedInvoiceLine"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
+    get:
+      tags:
+        - "SearchInvoiceLine"
+      summary: "Search planed invoice lines"
+      operationId: "searchPlanedInvoiceLines"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: "query"
+          name: "cu[eq]"
+          description: " charged user id should be equal to this"
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: "q"
+          description: "Keyword to search on"
+          schema:
+            type: string
+        - in: query
+          name: "createdAt[gte]"
+          description: "Invoice lines created after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: "createdAt[lte]"
+          description: "Invoice lines created before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - in: "query"
+          name: "orderBy"
+          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            default: "CREATED_AT:desc"
+            type: string
+            enum: ["TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+        - in: query
+          name: "p"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: "pp"
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedPlanedInvoiceLine"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
+
+  /planed-invoice-lines/{planedInvoiceLineId}:
+    delete:
+      tags:
+        - "ManageInvoiceLine"
+      summary: "Delete planed invoice line"
+      operationId: "deletePlanedInvoiceLine"
+      security:
+        - bearerAuth: []
+        x-restrict:
+          roles:
+            - ADMINISTRATOR
+      parameters:
+        - in: "path"
+          name: "planedInvoiceLineId"
+          required: true
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "Successfully deleted"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
+
 components:
   parameters:
     InvoiceTypeParameter:
@@ -544,6 +674,61 @@ components:
         - userId
         - fromDate
         - toDate
+
+    PlanedInvoiceLineCreationParameters:
+      type: object
+      properties:
+        userId:
+          description: "User Id to create line for"
+          type: integer
+          format: int64
+        wording:
+          description: "Wording of the invoice line"
+          type: string
+        totalExcludingTaxes:
+          description: "Price excluding taxes to charge"
+          type: number
+      required:
+        - userId
+        - wording
+        - totalExcludingTaxes
+
+    PlanedInvoiceLine:
+      type: object
+      properties:
+        id:
+          description: "Identifier for planed invoice line"
+          type: integer
+          format: int64
+        wording:
+          description: "Wording of the invoice line"
+        chargedUser:
+          $ref: '#/components/schemas/UserLink'
+        totalExcludingTaxes:
+          description: "Price excluding taxes to charge"
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+          description: "Creation date of this order"
+      required:
+        - id
+        - wording
+        - createdAt
+        - totalExcludingTaxes
+        - chargedUser
+
+    PaginatedPlanedInvoiceLine:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/PlanedInvoiceLine"
+          required:
+            - records
 
     OrderLink:
       allOf:
