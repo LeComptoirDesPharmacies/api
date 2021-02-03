@@ -139,7 +139,7 @@ paths:
         501:
           description: "Not implemented"
 
-  /order/{orderReference}/anomalies:
+  /orders/{orderReference}/anomalies:
     patch:
       tags:
         - "manageOrder"
