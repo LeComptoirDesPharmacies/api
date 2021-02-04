@@ -474,8 +474,8 @@ components:
         id:
           type: "integer"
           format: "int64"
-        name:
-          $ref: '#/components/schemas/NotificationTypeId'
+        type:
+          $ref: '#/components/schemas/NotificationType'
         recipients:
           type: array
           items:
@@ -593,8 +593,6 @@ components:
         name:
           type: string
           description: document name
-        notificationTypeId:
-          $ref: '#/components/schemas/NotificationTypeId'
         mimeType:
           type: string
           description: Mime-type of the attachment
