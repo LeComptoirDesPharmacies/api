@@ -463,11 +463,13 @@ paths:
       parameters:
         - in: "query"
           name: "cu[eq]"
-          description: " charged user id should be equal to this"
+          description: " charged user id should be in this"
           required: false
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: "q"
           description: "Keyword to search on"
@@ -487,11 +489,13 @@ paths:
             format: date
         - in: "query"
           name: "orderBy"
-          description: "Order invoices using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          description: Sort by
           schema:
-            default: "CREATED_AT:desc"
-            type: string
-            enum: ["TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            type: array
+            items:
+              type: string
+              enum: ["TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+              default: "CREATED_AT:desc"
         - in: query
           name: "p"
           schema:
