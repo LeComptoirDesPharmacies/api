@@ -1803,6 +1803,9 @@ components:
             description: other emails
         company:
           $ref: '#/components/schemas/UserCompany'
+        freeShippingFees:
+          type: boolean
+          description: True if user have free shipping fees, False if not
 
     UserCreationThirdPartyParameters:
       type: object
