@@ -438,7 +438,7 @@ paths:
             schema:
               $ref: "#/components/schemas/PlanedInvoiceLineCreationParameters"
       responses:
-        200:
+        201:
           description: "Success"
           content:
             application/json:
@@ -518,8 +518,6 @@ paths:
           description: "Bad Request"
         403:
           description: "Access denied"
-        404:
-          description: "Not found"
 
   /planed-invoice-lines/{planedInvoiceLineId}:
     delete:
