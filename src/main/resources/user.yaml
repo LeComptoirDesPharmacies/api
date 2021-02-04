@@ -1803,6 +1803,9 @@ components:
             description: other emails
         company:
           $ref: '#/components/schemas/UserCompany'
+        pickupEnabled:
+          type: boolean
+          description: True if user have pickup enabled, false if not
 
     UserCreationThirdPartyParameters:
       type: object
@@ -1941,6 +1944,9 @@ components:
         freeShippingFees:
           type: boolean
           description: True if user have free shipping fees, False if not
+        pickupEnabled:
+          type: boolean
+          description: True if user have pickup enabled, false if not
         threads:
           $ref: '#/components/schemas/UserThreads'
         updatedAt:
