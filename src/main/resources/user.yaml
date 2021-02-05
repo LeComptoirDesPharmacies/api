@@ -1935,10 +1935,6 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         transport:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        groups:
-          type: array
-          items:
-            $ref: '#/components/schemas/GroupLink'
         paymentDelay:
           type: integer
           description: Payment delay in days
@@ -1980,19 +1976,6 @@ components:
           type: integer
           nullable: true
           description: Delivery delay in days
-
-    GroupLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: Group Id
-            name:
-              type: string
-              description: Group name
 
     UserSocialNetwork:
       type: object
