@@ -1062,6 +1062,12 @@ components:
           $ref: '#/components/schemas/OrderThreads'
         anomalies:
           $ref: '#/components/schemas/Anomalies'
+        canRefundProduct:
+          type: boolean
+        canAddProduct:
+          type: boolean
+        canRemoveProduct:
+          type: boolean
 
 
     OrderType:
