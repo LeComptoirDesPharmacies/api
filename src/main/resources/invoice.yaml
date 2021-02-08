@@ -419,31 +419,31 @@ paths:
         409:
           description: "Request asked already exist"
 
-  /planed-invoice-lines:
+  /planned-invoice-lines:
     post:
       tags:
         - "ManageInvoiceLine"
-      summary: "Create a planed invoice line who will be in next invoice service"
-      operationId: "createPlanedInvoiceLine"
+      summary: "Create an invoice line who will be inserted in the next 'SERVICE' issued invoice"
+      operationId: "createPlannedInvoiceLine"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       requestBody:
-        description: "Planed invoice line creation parameters"
+        description: "Planned invoice line creation parameters"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PlanedInvoiceLineCreationParameters"
+              $ref: "#/components/schemas/PlannedInvoiceLineCreationParameters"
       responses:
         201:
           description: "Success"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PlanedInvoiceLine"
+                $ref: "#/components/schemas/PlannedInvoiceLine"
         400:
           description: "Bad Request"
         403:
@@ -453,8 +453,8 @@ paths:
     get:
       tags:
         - "SearchInvoiceLine"
-      summary: "Search planed invoice lines"
-      operationId: "searchPlanedInvoiceLines"
+      summary: "Search planned invoice lines"
+      operationId: "GetPlannedInvoiceLines"
       security:
         - bearerAuth: []
       x-restrict:
@@ -513,18 +513,18 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedPlanedInvoiceLine"
+                $ref: "#/components/schemas/PaginatedPlannedInvoiceLine"
         400:
           description: "Bad Request"
         403:
           description: "Access denied"
 
-  /planed-invoice-lines/{planedInvoiceLineId}:
+  /planned-invoice-lines/{plannedInvoiceLineId}:
     delete:
       tags:
         - "ManageInvoiceLine"
-      summary: "Delete planed invoice line"
-      operationId: "deletePlanedInvoiceLine"
+      summary: "Delete planned invoice line"
+      operationId: "deletePlannedInvoiceLine"
       security:
         - bearerAuth: []
       x-restrict:
@@ -532,7 +532,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - in: "path"
-          name: "planedInvoiceLineId"
+          name: "plannedInvoiceLineId"
           required: true
           schema:
             type: "integer"
@@ -677,7 +677,7 @@ components:
         - fromDate
         - toDate
 
-    PlanedInvoiceLineCreationParameters:
+    PlannedInvoiceLineCreationParameters:
       type: object
       properties:
         userId:
@@ -695,11 +695,11 @@ components:
         - wording
         - totalExcludingTaxes
 
-    PlanedInvoiceLine:
+    PlannedInvoiceLine:
       type: object
       properties:
         id:
-          description: "Identifier for planed invoice line"
+          description: "Identifier for planned invoice line"
           type: integer
           format: int64
         wording:
@@ -720,7 +720,7 @@ components:
         - totalExcludingTaxes
         - chargedUser
 
-    PaginatedPlanedInvoiceLine:
+    PaginatedPlannedInvoiceLine:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -728,7 +728,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/PlanedInvoiceLine"
+                $ref: "#/components/schemas/PlannedInvoiceLine"
           required:
             - records
 
