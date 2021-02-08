@@ -454,7 +454,7 @@ paths:
       tags:
         - "SearchInvoiceLine"
       summary: "Search planned invoice lines"
-      operationId: "GetPlannedInvoiceLines"
+      operationId: "getPlannedInvoiceLines"
       security:
         - bearerAuth: []
       x-restrict:
