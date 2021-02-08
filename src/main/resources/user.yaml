@@ -1803,6 +1803,12 @@ components:
             description: other emails
         company:
           $ref: '#/components/schemas/UserCompany'
+        freeShippingFees:
+          type: boolean
+          description: True if user have free shipping fees, False if not
+        pickupEnabled:
+          type: boolean
+          description: True if user have pickup enabled, false if not
 
     UserCreationThirdPartyParameters:
       type: object
@@ -1929,10 +1935,6 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         transport:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        groups:
-          type: array
-          items:
-            $ref: '#/components/schemas/GroupLink'
         paymentDelay:
           type: integer
           description: Payment delay in days
@@ -1941,6 +1943,9 @@ components:
         freeShippingFees:
           type: boolean
           description: True if user have free shipping fees, False if not
+        pickupEnabled:
+          type: boolean
+          description: True if user have pickup enabled, false if not
         threads:
           $ref: '#/components/schemas/UserThreads'
         updatedAt:
@@ -1971,19 +1976,6 @@ components:
           type: integer
           nullable: true
           description: Delivery delay in days
-
-    GroupLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: Group Id
-            name:
-              type: string
-              description: Group name
 
     UserSocialNetwork:
       type: object
