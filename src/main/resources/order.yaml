@@ -857,7 +857,7 @@ paths:
       description: |
         Quantity requested cannot be greater than current removed item quantity.
         The difference between current quantity and requested quantity will be added to order item.
-        If its set to 0 removed order item will be deleted.
+        Quantity should be greater than 0
       operationId: "updateOrderRemovedItem"
       security:
         - bearerAuth: []
@@ -885,6 +885,27 @@ paths:
           description: "Access denied"
         404:
           description: "Order not found"
+    delete:
+      tags:
+        - "manageOrderItem"
+      summary: "Delete removed items for order identified by orderReference"
+      operationId: "deleteOrderRemovedItem"
+      description: "Allow to delete a removed item"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/RemovedOrderItemIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Removed item not found"
 
   /orders/{orderReference}/refunded-items:
     get:
