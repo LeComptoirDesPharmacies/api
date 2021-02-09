@@ -676,9 +676,10 @@ paths:
       - "manageOrderItem"
       summary: "Add item to order identified by orderReference"
       description: |
-        Preconditions :
-          - Item's corresponding sale offer is owned by order seller
-          - Status in (WAITING_FOR_ACCEPTANCE or ACCEPTANCE_DELAY)
+        # Preconditions :
+          - Item's corresponding sale offer is owned by order seller and is actitive
+          - There is no global invoice for this order if seller has type LABO_NOTHING
+          - There is no payin or invoice for this order if seller has other types
       operationId: "createOrderItem"
       security:
         - bearerAuth: []
@@ -719,6 +720,8 @@ paths:
       description: |
         Restrictions :
           - Increase quantity not allow. Use addOrderItem instead.
+          - There is no global invoice for this order if seller has type LABO_NOTHING
+          - There is no payin or invoice for this order if seller has other types
       operationId: "updateOrderItem"
       security:
         - bearerAuth: []
@@ -741,6 +744,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OrderItem'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order or order item not found"
+        412:
+          description: "Precondition failed"
+    delete:
+      tags:
+        - "manageOrderItem"
+      summary: "Delete order item"
+      description: |
+        Restrictions :
+          - Increase quantity not allow. Use addOrderItem instead.
+          - There is no global invoice for this order if seller has type LABO_NOTHING
+          - There is no payin or invoice for this order if seller has other types
+      operationId: "deleteOrderItem"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/OrderItemIdParameter'
+      responses:
+        204:
+          description: "Successful operation"
         400:
           description: "Bad Request"
         403:
