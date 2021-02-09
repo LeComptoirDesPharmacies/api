@@ -469,25 +469,29 @@ components:
                 $ref: "#/components/schemas/Notification"
 
     Notification:
-      type: "object"
+      type: object
       properties:
         id:
-          type: "integer"
-          format: "int64"
-        name:
-          $ref: '#/components/schemas/NotificationTypeId'
+          type: integer
+          format: int64
+        type:
+          $ref: '#/components/schemas/NotificationType'
         recipients:
           type: array
           items:
             $ref: 'common.yaml#/components/schemas/HttpLink'
         duration:
-          type: "string"
+          type: string
         viewed:
-          type: "boolean"
+          type: boolean
         isRead:
-          type: "boolean"
+          type: boolean
         target:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this notification
 
     NotificationTypeId:
       type: string
@@ -593,8 +597,6 @@ components:
         name:
           type: string
           description: document name
-        notificationTypeId:
-          $ref: '#/components/schemas/NotificationTypeId'
         mimeType:
           type: string
           description: Mime-type of the attachment
