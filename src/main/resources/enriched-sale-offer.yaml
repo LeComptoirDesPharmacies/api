@@ -161,7 +161,7 @@ paths:
           enum: ["RELEVANCE:asc", "RELEVANCE:desc", "BEST_DISCOUNT:asc", "BEST_DISCOUNT:desc",
                  "BEST_SALES:asc", "BEST_SALES:desc", "NEWEST:asc", "NEWEST:desc",
                  "PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc",
-                 "OWNER:asc", "OWNER:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc",
+                 "OWNER_NICKNAME:asc", "OWNER_NICKNAME:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc",
                  "STOCK_LAPSING_DATE:asc", "STOCK_LAPSING_DATE:desc", "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc",
                  "RANK:asc", "RANK:desc"]
           default: "RELEVANCE:desc"
