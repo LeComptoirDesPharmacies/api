@@ -855,7 +855,7 @@ components:
       type: object
       properties:
         opportunity:
-          type: numberf
+          type: number
           description: "Total potential income by taking out of stock"
 
     ProductLink:
