@@ -928,7 +928,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/availableOrderItemsOperations'
+                type: array
+                items:
+                  $ref: "#/components/schemas/availableOrderItemsOperation"
         403:
           description: "Access denied"
         404:
@@ -1120,7 +1122,7 @@ components:
         anomalies:
           $ref: '#/components/schemas/Anomalies'
         availableItemsOperations:
-          $ref: '#/components/schemas/availableOrderItemsOperations'
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
 
     OrderType:
@@ -1204,10 +1206,6 @@ components:
       enum: ["REFUND", "REMOVE", "ADD"]
       description: "Available operations on order items"
 
-    availableOrderItemsOperations:
-      type: array
-      items:
-        $ref: "#/components/schemas/availableOrderItemsOperation"
 
     OrderItemPrices:
       type: object
