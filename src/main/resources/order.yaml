@@ -1071,7 +1071,7 @@ components:
     Anomalies:
       type: object
       properties:
-        lapsing_date:
+        lapsingDate:
           type: boolean
           description: Error in the lapsing date
         quantity:
