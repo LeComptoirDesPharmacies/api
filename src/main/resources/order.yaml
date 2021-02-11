@@ -1178,7 +1178,7 @@ components:
         This object contains information about sale offer item usage for this order.
         Note : Removed and Refunded items are still considered here as they should be released manually.
       properties:
-        reservationId:
+        id:
           type: string
           description: "Id of the reservation (same as sale offer reference linked to the reservation)"
         saleOffer:
