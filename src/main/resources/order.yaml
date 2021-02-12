@@ -1184,20 +1184,20 @@ components:
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
         total:
-          type: number
+          type: integer
           description: "Total number of item linked to this order (claimed + released)"
         claimed:
-          type: number
+          type: integer
           description: "Number of item claimed in the sale offer"
         released:
-          type: number
+          type: integer
           description: "Number of item re-inserted in the sale offer"
 
     ReservationUpdateParameters:
       type: object
       properties:
         released:
-          type: number
+          type: integer
           description: "Number of item re-inserted in the sale offer"
 
   securitySchemes:
