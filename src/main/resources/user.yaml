@@ -1863,6 +1863,8 @@ components:
           type: integer
           format: int64
           description: Id of the user
+        mangopayTarget:
+          $ref: '#/components/schemas/UserMangopayTarget'
         role:
           $ref: "#/components/schemas/UserRole"
         holidayModeEnabled:
@@ -1897,6 +1899,8 @@ components:
           $ref: "#/components/schemas/Address"
         bankAccount:
           $ref: '#/components/schemas/UserBankAccountLink'
+        wallets:
+          $ref: '#/components/schemas/UserWallets'
         lastLogin:
           type: string
           format: date-time
@@ -1976,6 +1980,15 @@ components:
           type: integer
           nullable: true
           description: Delivery delay in days
+
+    UserMangopayTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id on mangopay service"
 
     UserSocialNetwork:
       type: object
@@ -2180,7 +2193,37 @@ components:
           properties:
             id:
               type: string
-              description: "Mangopay bank account id"
+              description: "Id of the bank account"
+
+    UserWallets:
+      description: "Every wallets linked to this user"
+      type: object
+      properties:
+        main:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+        levy:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+        subscription:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+        service:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserWalletLink'
+
+    UserWalletLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the wallet"
 
     UserThirdPartyLink:
       allOf:
