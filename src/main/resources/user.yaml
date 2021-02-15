@@ -558,6 +558,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: "Object to use in order to update the custom user commission"
         content:
