@@ -23,8 +23,8 @@ components:
             * `CODE012` - Empty User Legal Name
             * `CODE013` - Invalid quantities
             * `CODE014` - Invalid Meta-Order
-            * `CODE015` - Can not release more than claimed
-            * `CODE016` - Can not negatively release
+            * `CODE015` - Can not release quantity greater than claimed
+            * `CODE016` - Can not release a negative quantity of items
           enum:
             - CODE000
             - CODE001
@@ -62,8 +62,8 @@ components:
             * `MESSAGE012` - Empty User Legal Name
             * `MESSAGE013` - Invalid quantities
             * `MESSAGE014` - Invalid Meta-Order
-            * `MESSAGE015` - Can not release more than claimed
-            * `MESSAGE016` - Can not negatively release
+            * `MESSAGE015` - Can not release quantity greater than claimed
+            * `MESSAGE016` - Can not release a negative quantity of items
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -80,8 +80,8 @@ components:
             - 'Empty User Legal Name'
             - 'Invalid quantities'
             - 'Invalid Meta-Order'
-            - 'Can not release more than claimed'
-            - 'Can not negatively release'
+            - 'Can not release quantity greater than claimed'
+            - 'Can not release a negative quantity of items'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
