@@ -460,7 +460,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Reservation"
         400:
-          description: "Bad Request"
+          description: |
+            Bad request with values :
+             - CODE015
+             - CODE016
           content:
             application/json:
               schema:
@@ -469,6 +472,10 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+        412:
+          description: |
+            Precondition failed if, for example, reservation exists on a non quantity limited sale offer
+            In day to day life, this should never occurs.
 
   /orders/{orderReference}:
     get:
