@@ -674,10 +674,10 @@ paths:
       - "manageOrderItem"
       summary: "Add item to order identified by orderReference"
       description: |
-        # Preconditions :
-          - Item's corresponding sale offer is owned by order seller and is actitive
-          - There is no global invoice for this order if seller has type LABO_NOTHING
-          - There is no payin or invoice for this order if seller has other types
+        Preconditions :
+          - Sale offer is owned by order seller and is active
+          - No invoice edited for this order
+          - No payment transaction linked to this order
       operationId: "createOrderItem"
       security:
         - bearerAuth: []
@@ -717,9 +717,10 @@ paths:
       summary: "Update order item"
       description: |
         Restrictions :
-          - Increase quantity not allow. Use addOrderItem instead.
-          - There is no global invoice for this order if seller has type LABO_NOTHING
-          - There is no payin or invoice for this order if seller has other types
+          - Order item new quantity should be less or equals the current one
+        Preconditions :
+          - No invoice edited for this order
+          - No payment transaction linked to this order
       operationId: "updateOrderItem"
       security:
         - bearerAuth: []
@@ -757,9 +758,9 @@ paths:
         - "manageOrderItem"
       summary: "Delete order item"
       description: |
-        Restrictions :
-          - There is no global invoice for this order if seller has type LABO_NOTHING
-          - There is no payin or invoice for this order if seller has other types
+        Preconditions :
+          - No invoice edited for this order
+          - No payment transaction linked to this order
       operationId: "deleteOrderItem"
       security:
         - bearerAuth: []
@@ -884,11 +885,13 @@ paths:
     patch:
       tags:
         - "manageOrderItem"
-      summary: "Update removed items for order identified by orderReference"
+      summary: "Update removed item removedItemId for order identified by orderReference"
       description: |
-        Quantity requested cannot be greater than current removed item quantity.
-        The difference between current quantity and requested quantity will be added to order item.
-        Quantity should be greater than 0
+        Restictions :
+          Quantity requested cannot be greater than current removed item quantity.
+          Quantity should be greater than 0
+        Side Effects :
+          The difference between current quantity and requested quantity will be added to order item.
       operationId: "updateOrderRemovedItem"
       security:
         - bearerAuth: []
@@ -897,14 +900,14 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
-        - $ref: '#/components/parameters/RemovedOrderItemIdParameter'
+        - $ref: '#/components/parameters/OrderRemovedItemIdParameter'
       requestBody:
         description: "Updated removed order item"
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OrderItemUpdateParameters"
+              $ref: "#/components/schemas/OrderRemovedItemUpdateParameters"
       responses:
         200:
           description: "successful operation"
@@ -925,7 +928,7 @@ paths:
     delete:
       tags:
         - "manageOrderItem"
-      summary: "Delete removed items for order identified by orderReference"
+      summary: "Delete removed item removedItemId for order identified by orderReference"
       operationId: "deleteOrderRemovedItem"
       description: "Allow to delete a removed item"
       security:
@@ -935,7 +938,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
-        - $ref: '#/components/parameters/RemovedOrderItemIdParameter'
+        - $ref: '#/components/parameters/OrderRemovedItemIdParameter'
       responses:
         204:
           description: "successful operation"
@@ -1021,7 +1024,7 @@ components:
         type: integer
         format: int64
 
-    RemovedOrderItemIdParameter:
+    OrderRemovedItemIdParameter:
       in: path
       name: "removedItemId"
       description: |
@@ -1305,6 +1308,10 @@ components:
           description: "Quantity of the order item"
       required:
         - quantity
+
+    OrderRemovedItemUpdateParameters:
+      allOf:
+        - $ref: "#/components/schemas/OrderItemUpdateParameters"
 
     OrderStatus:
       type: string
