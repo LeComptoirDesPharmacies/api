@@ -539,18 +539,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserCustomCommissions"
-        400:
-          description: Invalid ID supplied
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
     patch:
       tags:
         - manageUser
-      summary: "Update custom seller or buyer commission"
+      summary: "Update user custom commissions"
       description: ""
       operationId: "setCustomUserCommissions"
       security:
@@ -565,16 +559,12 @@ paths:
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/UserCustomCommissionUpdateParameters"
+              $ref: "#/components/schemas/UserCustomCommissionsUpdateParameters"
       responses:
         204:
           description: successful operation
-        4XX:
-          description: failed operation
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: User not found
 
 
   /users/me/social-networks:
@@ -2344,11 +2334,13 @@ components:
         purchase:
           type: number
           description: "Custom commission value (must be between 0 and 100)"
+          nullable: true
         sale:
           type: number
           description: "Custom commission value (must be between 0 and 100)"
+          nullable: true
 
-    UserCustomCommissionUpdateParameters:
+    UserCustomCommissionsUpdateParameters:
       type: object
       properties:
         purchase:
