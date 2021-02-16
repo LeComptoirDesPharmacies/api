@@ -2331,27 +2331,31 @@ components:
     UserCustomCommissions:
       type: object
       properties:
-        purchase:
+        buyer:
           type: number
-          description: "Custom commission value (must be between 0 and 100)"
+          description: "Custom buyer commission value (must be between 0 and 100)"
+          minimum: 0
+          maximum: 100
           nullable: true
-        sale:
+        seller:
           type: number
-          description: "Custom commission value (must be between 0 and 100)"
+          description: "Custom seller commission value (must be between 0 and 100)"
+          minimum: 0
+          maximum: 100
           nullable: true
 
     UserCustomCommissionsUpdateParameters:
       type: object
       properties:
-        purchase:
+        buyer:
           type: number
-          description: "Custom commission value (must be between 0 and 100)"
+          description: "Custom buyer commission value (must be between 0 and 100)"
           minimum: 0
           maximum: 100
           nullable: true
-        sale:
+        seller:
           type: number
-          description: "Custom commission value (must be between 0 and 100)"
+          description: "Custom seller commission value (must be between 0 and 100)"
           minimum: 0
           maximum: 100
           nullable: true
