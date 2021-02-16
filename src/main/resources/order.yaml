@@ -15,14 +15,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "searchMetaOrder"
-  description: "Search Meta-Order"
 - name: "manageMetaOrder"
   description: "Manage Meta-Order"
 - name: "searchOrder"
   description: "Search Order"
 - name: "manageOrder"
   description: "Manage Order"
+- name: "manageOrderItem"
+  description: "Manage Order Item"
+- name: "searchOrderItem"
+  description: "search Order Item"
 paths:
   /meta-orders/:
     post:
@@ -202,13 +204,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-      - in: path
-        name: "orderReference"
-        description: |
-          Reference of the order
-        required: true
-        schema:
-          type: string
+        - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
         required: true
         content:
@@ -260,13 +256,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-      - in: path
-        name: "orderReference"
-        description: |
-          Reference of the order
-        required: true
-        schema:
-          type: string
+        - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
         required: true
         content:
@@ -496,12 +486,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-      - in: path
-        name: orderReference
-        required: true
-        description: The ref of the order to get.
-        schema:
-          type: string
+        - $ref: '#/components/parameters/OrderReferenceParameter'
       responses:
         200:
           description: "successful operation"
@@ -712,12 +697,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-      - in: path
-        name: orderReference
-        required: true
-        description: The ref of the order to modify.
-        schema:
-          type: string
+        - $ref: '#/components/parameters/OrderReferenceParameter'
       responses:
         200:
           description: "successful operation"
@@ -740,7 +720,7 @@ paths:
   /orders/{orderReference}/items:
     get:
       tags:
-      - "searchOrder"
+      - "searchOrderItem"
       summary: "Get items for order identified by orderReference"
       description: ""
       operationId: "getOrderItems"
@@ -756,19 +736,14 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-      - in: path
-        name: orderReference
-        required: true
-        description: The ref of the order to get items on.
-        schema:
-          type: string
-      - in: "query"
-        name: "orderBy"
-        description: "Sort by"
-        schema:
-          type: string
-          enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
-          default: "CREATED_AT:ASC"
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "CREATED_AT:ASC"
       responses:
         200:
           description: "successful operation"
@@ -788,6 +763,118 @@ paths:
           description: "Access denied"
         404:
           description: "Order not found"
+    post:
+      tags:
+      - "manageOrderItem"
+      summary: "Add item to order identified by orderReference"
+      description: |
+        Preconditions :
+          - Sale offer is owned by order seller and is active
+          - No invoice edited for this order
+          - No payment transaction linked to this order
+      operationId: "createOrUpdateOrderItem"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderItem'
+        400:
+          description: "Bad Request"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+        412:
+          description: "Precondition failed"
+
+  /orders/{orderReference}/items/{orderItemId}:
+    patch:
+      tags:
+        - "manageOrderItem"
+      summary: "Update order item"
+      description: |
+        Restrictions :
+          - Order item new quantity should be less or equals the current one
+        Preconditions :
+          - No invoice edited for this order
+          - No payment transaction linked to this order
+      operationId: "updateOrderItem"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/OrderItemIdParameter'
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/OrderItemUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderItem'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Order or order item not found"
+        412:
+          description: "Precondition failed"
+    delete:
+      tags:
+        - "manageOrderItem"
+      summary: "Delete order item"
+      description: |
+        Preconditions :
+          - No invoice edited for this order
+          - No payment transaction linked to this order
+      operationId: "deleteOrderItem"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/OrderItemIdParameter'
+      responses:
+        204:
+          description: "Successful operation"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order or order item not found"
+        412:
+          description: "Precondition failed"
 
   /orders/{orderReference}/status:
     put:
@@ -832,7 +919,215 @@ paths:
         429:
           description: "Too many requests. This can occurs if multiple person try to modify this order at the same time."
 
+  /orders/{orderReference}/added-items:
+    get:
+      tags:
+        - "searchOrderItem"
+      summary: "Get added items for order identified by orderReference"
+      description: ""
+      operationId: "getOrderAddedItems"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderAddedItem'
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
+  /orders/{orderReference}/removed-items:
+    get:
+      tags:
+        - "searchOrderItem"
+      summary: "Get removed items for order identified by orderReference"
+      description: ""
+      operationId: "getOrderRemovedItems"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderRemovedItem'
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
+  /orders/{orderReference}/removed-items/{removedItemId}:
+    patch:
+      tags:
+        - "manageOrderItem"
+      summary: "Update removed item removedItemId for order identified by orderReference"
+      description: |
+        Restictions :
+          Quantity requested cannot be greater than current removed item quantity.
+          Quantity should be greater than 0
+        Side Effects :
+          The difference between current quantity and requested quantity will be added to order item.
+      operationId: "updateOrderRemovedItem"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/OrderRemovedItemIdParameter'
+      requestBody:
+        description: "Updated removed order item"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRemovedItemUpdateParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderRemovedItem'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        401:
+          description: "Unauthorized"
+        404:
+          description: "Order or order item not found"
+        412:
+          description: "Precondition failed"
+    delete:
+      tags:
+        - "manageOrderItem"
+      summary: "Delete removed item removedItemId for order identified by orderReference"
+      operationId: "deleteOrderRemovedItem"
+      description: "Allow to delete a removed item"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - $ref: '#/components/parameters/OrderRemovedItemIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Removed item not found"
+
+  /orders/{orderReference}/refunded-items:
+    get:
+      tags:
+        - "searchOrderItem"
+      summary: "Get refunded items for order identified by orderReference"
+      description: ""
+      operationId: "getOrderRefundedItems"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderRefundedItem'
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
+  /orders/{orderReference}/available-items-operations:
+    get:
+      tags:
+        - "searchOrderItem"
+      summary: "Get available operations on order items"
+      description: ""
+      operationId: "getAvailableOrderItemsOperations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/availableOrderItemsOperation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
 components:
+  parameters:
+    OrderReferenceParameter:
+      in: path
+      name: "orderReference"
+      description: |
+        Reference of the order
+      required: true
+      schema:
+        type: string
+
+    OrderItemIdParameter:
+      in: path
+      name: "orderItemId"
+      description: |
+        Id of the order item
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+    OrderRemovedItemIdParameter:
+      in: path
+      name: "removedItemId"
+      description: |
+        Id of the removed order item
+      required: true
+      schema:
+        type: integer
+        format: int64
+
   schemas:
     PaginatedOrders:
       allOf:
@@ -987,11 +1282,19 @@ components:
           $ref: '#/components/schemas/OrderPrices'
         items:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        addedItems:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        removedItems:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        refundedItems:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         threads:
           $ref: '#/components/schemas/OrderThreads'
         anomalies:
           $ref: '#/components/schemas/Anomalies'
         reservations:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        availableItemsOperations:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
     OrderType:
@@ -1032,6 +1335,10 @@ components:
     OrderItem:
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
+          description: "Id of the order item"
         product:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
@@ -1054,6 +1361,24 @@ components:
           type: 'string'
           format: 'date-time'
 
+    OrderAddedItem:
+      allOf:
+        - $ref: "#/components/schemas/OrderItem"
+
+    OrderRemovedItem:
+      allOf:
+        - $ref: "#/components/schemas/OrderItem"
+
+    OrderRefundedItem:
+      allOf:
+        - $ref: "#/components/schemas/OrderItem"
+
+    availableOrderItemsOperation:
+      type: string
+      enum: ["REFUND", "REMOVE", "ADD"]
+      description: "Available operations on order items"
+
+
     OrderItemPrices:
       type: object
       properties:
@@ -1069,6 +1394,19 @@ components:
         totalIncludingTaxes:
           type: number
           description: "Total price including taxes for this order"
+
+    OrderItemUpdateParameters:
+      type: object
+      properties:
+        quantity:
+          type: integer
+          description: "Quantity of the order item"
+      required:
+        - quantity
+
+    OrderRemovedItemUpdateParameters:
+      allOf:
+        - $ref: "#/components/schemas/OrderItemUpdateParameters"
 
     OrderStatus:
       type: string
