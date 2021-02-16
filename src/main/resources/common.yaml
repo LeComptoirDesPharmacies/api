@@ -23,6 +23,8 @@ components:
             * `CODE012` - Empty User Legal Name
             * `CODE013` - Invalid quantities
             * `CODE014` - Invalid Meta-Order
+            * `CODE015` - Can not release quantity greater than claimed
+            * `CODE016` - Can not release a negative quantity of items
           enum:
             - CODE000
             - CODE001
@@ -39,6 +41,8 @@ components:
             - CODE012
             - CODE013
             - CODE014
+            - CODE015
+            - CODE016
         message:
           type: string
           description: >
@@ -58,6 +62,8 @@ components:
             * `MESSAGE012` - Empty User Legal Name
             * `MESSAGE013` - Invalid quantities
             * `MESSAGE014` - Invalid Meta-Order
+            * `MESSAGE015` - Can not release quantity greater than claimed
+            * `MESSAGE016` - Can not release a negative quantity of items
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -74,6 +80,8 @@ components:
             - 'Empty User Legal Name'
             - 'Invalid quantities'
             - 'Invalid Meta-Order'
+            - 'Can not release quantity greater than claimed'
+            - 'Can not release a negative quantity of items'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -90,10 +98,11 @@ components:
             - MESSAGE012
             - MESSAGE013
             - MESSAGE014
+            - MESSAGE015
+            - MESSAGE016
       required:
         - code
         - message
-
 
     HttpLink:
       description: A base type of objects representing links to resources.
