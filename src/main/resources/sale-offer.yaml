@@ -150,7 +150,7 @@ paths:
                    "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_BATCH:asc", "STOCK_BATCH:desc",
                    "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
                    "STATUS:asc", "STATUS:desc","DISTRIBUTION_MODE_TYPE:asc", "DISTRIBUTION_MODE_TYPE:desc",
-                   "OWNER_COMPANY_NAME:asc","OWNER_COMPANY_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+                   "OWNER_COMPANY_COMMERCIAL_NAME:asc","OWNER_COMPANY_COMMERCIAL_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
             default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "distinctBy"
@@ -732,7 +732,7 @@ components:
               type: object
               description: Infos about the user company
               properties:
-                name:
+                commercialName:
                   type: string
                   nullable: true
 

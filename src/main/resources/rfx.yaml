@@ -44,7 +44,8 @@ paths:
           - User email
           - User address
           - User phone number
-          - User Company name
+          - User Company commercial name
+          - User Company legal name
           - User Company CIP
           - User Company finess
           - User Company management software
@@ -199,7 +200,8 @@ paths:
           schema:
             default: "CREATED_AT:DESC"
             type: string
-            enum: ["BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC", "PROCESSED:ASC", "PROCESSED:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            enum: ["BUYER_COMPANY_COMMERCIAL_NAME:ASC", "BUYER_COMPANY_COMMERCIAL_NAME:DESC", "SELLER_COMPANY_COMMERCIAL_NAME:ASC", "SELLER_COMPANY_COMMERCIAL_NAME:DESC",
+                   "PROCESSED:ASC", "PROCESSED:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
         - in: query
           name: "p"
           schema:
@@ -418,7 +420,7 @@ components:
               type: object
               description: Infos about the user company
               properties:
-                name:
+                commercialName:
                   type: string
                   nullable: true
 

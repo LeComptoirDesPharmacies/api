@@ -566,8 +566,8 @@ paths:
         schema:
           type: string
           enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_ITEMS_INCLUDING_TAXES:ASC", "TOTAL_ITEMS_INCLUDING_TAXES:DESC",
-                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
-                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
+                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_COMMERCIAL_NAME:ASC", "BUYER_COMPANY_COMMERCIAL_NAME:DESC",
+                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_COMMERCIAL_NAME:ASC", "SELLER_COMPANY_COMMERCIAL_NAME:DESC",
                  "STATUS:ASC", "STATUS:DESC"]
           default: "CREATED_AT:desc"
       - in: "query"
@@ -1001,7 +1001,7 @@ components:
               type: object
               description: Infos about the user company
               properties:
-                name:
+               commercialName:
                   type: string
                   nullable: true
 
