@@ -552,7 +552,7 @@ paths:
         - manageUser
       summary: "Update custom seller or buyer commission"
       description: ""
-      operationId: "setCustomUserCommission"
+      operationId: "setCustomUserCommissions"
       security:
         - bearerAuth: []
       x-restrict:
@@ -561,7 +561,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: "Object to use in order to update the custom user commission"
+        description: "Object to use in order to update the custom user commissions"
         content:
           application/merge-patch+json:
             schema:
@@ -2356,11 +2356,13 @@ components:
           description: "Custom commission value (must be between 0 and 100)"
           minimum: 0
           maximum: 100
+          nullable: true
         sale:
           type: number
           description: "Custom commission value (must be between 0 and 100)"
           minimum: 0
           maximum: 100
+          nullable: true
 
   securitySchemes:
     bearerAuth:
