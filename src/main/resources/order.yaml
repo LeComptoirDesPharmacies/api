@@ -678,7 +678,7 @@ paths:
           - Sale offer is owned by order seller and is active
           - No invoice edited for this order
           - No payment transaction linked to this order
-      operationId: "createOrderItem"
+      operationId: "createOrUpdateOrderItem"
       security:
         - bearerAuth: []
       x-restrict:
