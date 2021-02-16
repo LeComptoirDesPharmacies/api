@@ -978,7 +978,7 @@ paths:
   /orders/{orderReference}/available-items-operations:
     get:
       tags:
-        - "manageOrder"
+        - "searchOrderItem"
       summary: "Get available operations on order items"
       description: ""
       operationId: "getAvailableOrderItemsOperations"
