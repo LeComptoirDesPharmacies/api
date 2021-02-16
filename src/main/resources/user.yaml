@@ -518,7 +518,7 @@ paths:
         404:
           description: Not found
 
-  /users/{userId}/custom-commission:
+  /users/{userId}/custom-commissions:
     get:
       tags:
         - searchUser
@@ -538,7 +538,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CustomUserCommissions"
+                $ref: "#/components/schemas/UserCustomCommissions"
         400:
           description: Invalid ID supplied
           content:
@@ -547,12 +547,12 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
-    put:
+    patch:
       tags:
         - manageUser
       summary: "Update custom seller or buyer commission"
       description: ""
-      operationId: "updateCustomUserCommission"
+      operationId: "setCustomUserCommission"
       security:
         - bearerAuth: []
       x-restrict:
@@ -563,9 +563,9 @@ paths:
       requestBody:
         description: "Object to use in order to update the custom user commission"
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/CustomUserCommissionUpdateParameters"
+              $ref: "#/components/schemas/UserCustomCommissionUpdateParameters"
       responses:
         204:
           description: successful operation
@@ -2338,42 +2338,29 @@ components:
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
 
-    CustomUserCommission:
+    UserCustomCommissions:
       type: object
       properties:
-        enabled:
-          type: boolean
-          description: "Custom commission is enabled"
-        customCommission:
+        purchase:
+          type: number
+          description: "Custom commission value (must be between 0 and 100)"
+        sale:
           type: number
           description: "Custom commission value (must be between 0 and 100)"
 
-    CustomUserCommissions:
+    UserCustomCommissionUpdateParameters:
       type: object
       properties:
-        buyerCommission:
-          $ref: '#/components/schemas/CustomUserCommission'
-        sellerCommission:
-          $ref: '#/components/schemas/CustomUserCommission'
-
-    CustomUserCommissionUpdateParameters:
-      type: object
-      properties:
-        userType:
-          $ref: '#/components/schemas/CustomCommissionUserType'
-        enabled:
-          type: boolean
-          description: "Custom commission is enabled for this user type"
-        customCommission:
+        purchase:
           type: number
           description: "Custom commission value (must be between 0 and 100)"
-
-    CustomCommissionUserType:
-      description: 'Enum of user type for custom commission (COMMISSION_SELLER or COMMISSION_BUYER)'
-      type: string
-      enum:
-        - COMMISSION_SELLER
-        - COMMISSION_BUYER
+          minimum: 0
+          maximum: 100
+        sale:
+          type: number
+          description: "Custom commission value (must be between 0 and 100)"
+          minimum: 0
+          maximum: 100
 
   securitySchemes:
     bearerAuth:
