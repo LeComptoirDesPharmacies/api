@@ -1192,7 +1192,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         removedItems:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        refunddItems:
+        refundedItems:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         threads:
           $ref: '#/components/schemas/OrderThreads'
