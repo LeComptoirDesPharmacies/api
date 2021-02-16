@@ -546,7 +546,7 @@ paths:
         - manageUser
       summary: "Update user custom commissions"
       description: ""
-      operationId: "setCustomUserCommissions"
+      operationId: "setUserCustomCommissions"
       security:
         - bearerAuth: []
       x-restrict:
