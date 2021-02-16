@@ -442,7 +442,7 @@ paths:
         - in: path
           name: "reservationId"
           description: |
-            Id of the reservation (same as sale offer reference linked to the reservation)
+            Id of the reservation. To be uniquely identified, it will match the following pattern : {order.reference}-{saleOffer.reference}
           required: true
           schema:
             type: string
@@ -1187,7 +1187,7 @@ components:
       properties:
         id:
           type: string
-          description: "Id of the reservation (same as sale offer reference linked to the reservation)"
+          description: "Id of the reservation. To be uniquely identified, it will match the following pattern : {order.reference}-{saleOffer.reference}"
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
         total:
