@@ -1785,9 +1785,8 @@ components:
           type: boolean
         gender:
           nullable: true
-          type: string
-          enum: ["MALE", "FEMALE"]
-          description: Wether user is male or female. Null value means not specified.
+          allOf:
+            - $ref: "#/components/schemas/Gender"
         firstname:
           type: string
           description: User firstname
@@ -1896,9 +1895,8 @@ components:
           type: boolean
         gender:
           nullable: true
-          type: string
-          enum: ["MALE", "FEMALE"]
-          description: Wether user is male or female. Null value means not specified.
+          allOf:
+            - $ref: "#/components/schemas/Gender"
         firstname:
           type: string
           description: User firstname
@@ -2015,6 +2013,11 @@ components:
             id:
               type: string
               description: "Id on mangopay service"
+
+    Gender:
+      type: string
+      enum: ["MALE", "FEMALE"]
+      description: Do you need me to draw you a picture?
 
     UserSocialNetwork:
       type: object
