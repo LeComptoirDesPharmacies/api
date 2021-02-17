@@ -404,7 +404,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordParameters'
+              $ref: '#/components/schemas/myPasswordUpdateParameters'
       responses:
         204:
           description: successful operation
@@ -431,7 +431,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordMinimalParameters'
+              $ref: '#/components/schemas/someonePasswordUpdateParameters'
       responses:
         204:
           description: successful operation
@@ -2234,7 +2234,7 @@ components:
               type: string
               description: "Identifier of the third party of this user"
 
-    UpdatePasswordParameters:
+    myPasswordUpdateParameters:
       description: 'Field to update user password'
       type: object
       properties:
@@ -2245,7 +2245,7 @@ components:
           description: "User new password"
           type: string
 
-    UpdatePasswordMinimalParameters:
+    someonePasswordUpdateParameters:
       description: 'Field to update user password'
       type: object
       properties:
