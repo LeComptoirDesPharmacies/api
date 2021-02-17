@@ -415,7 +415,7 @@ paths:
 
   /users/{userId}/password:
     put:
-      summary: 'Change user password'
+      summary: 'Change user password (only new password is needed)'
       operationId: setUserPassword
       tags:
         - managePassword
@@ -431,7 +431,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordParameters'
+              $ref: '#/components/schemas/UpdatePasswordMinimalParameters'
       responses:
         204:
           description: successful operation
@@ -2241,6 +2241,14 @@ components:
         oldPassword:
           description: "User old password"
           type: string
+        newPassword:
+          description: "User new password"
+          type: string
+
+    UpdatePasswordMinimalParameters:
+      description: 'Field to update user password'
+      type: object
+      properties:
         newPassword:
           description: "User new password"
           type: string
