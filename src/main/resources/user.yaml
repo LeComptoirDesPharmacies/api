@@ -1796,6 +1796,7 @@ components:
         birthdate:
           type: string
           format: date
+          nullable: true
           description: Date of birth
         email:
           type: string
@@ -1805,8 +1806,10 @@ components:
           description: User phone number
         fax:
           type: string
+          nullable: true
         pollQuestion:
           type: string
+          nullable: true
         shippingAddress:
           nullable: true
           allOf:
@@ -1906,6 +1909,7 @@ components:
         birthdate:
           type: string
           format: date
+          nullable: true
           description: Date of birth
         email:
           type: string
@@ -1915,8 +1919,10 @@ components:
           type: string
         fax:
           type: string
+          nullable: true
         pollQuestion:
           type: string
+          nullable: true
         shippingAddress:
           nullable: true
           allOf:
