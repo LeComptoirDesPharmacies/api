@@ -810,6 +810,9 @@ paths:
         - "manageOrderItem"
       summary: "Update order item"
       description: |
+        Important note :
+          As a business concern, it is best to use "deleteOrderItem" when possible to free up the line in the order.
+          See OrderItemsOperations to check when "deleteOrderItem" can be called.
         Restrictions :
           - Order item new quantity should be less or equals the current one
         Preconditions :
@@ -853,6 +856,7 @@ paths:
       summary: "Delete order item"
       description: |
         Preconditions :
+          - Order items can be removed (If refund is needed, deletion will be forbidden)
           - No invoice edited for this order
           - No payment transaction linked to this order
       operationId: "deleteOrderItem"
@@ -1074,7 +1078,10 @@ paths:
       tags:
         - "searchOrderItem"
       summary: "Get available operations on order items"
-      description: ""
+      description: |
+        This is a convenient endpoint to get available operations on order items.
+        Each operation in the returned list ensure that preconditions are met to do it.
+        See description of returned object for more details about each operation.
       operationId: "getAvailableOrderItemsOperations"
       security:
         - bearerAuth: []
@@ -1091,7 +1098,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/availableOrderItemsOperation"
+                  $ref: "#/components/schemas/OrderItemsOperation"
         403:
           description: "Access denied"
         404:
@@ -1373,11 +1380,14 @@ components:
       allOf:
         - $ref: "#/components/schemas/OrderItem"
 
-    availableOrderItemsOperation:
+    OrderItemsOperation:
       type: string
       enum: ["REFUND", "REMOVE", "ADD"]
-      description: "Available operations on order items"
-
+      description: |
+        Available operations on order items.
+        - REFUND : You can use 'updateOrderItem'
+        - REMOVE : You can use 'updateOrderItem', 'deleteOrderItem' and 'updateOrderRemovedItem'
+        - ADD : You can use 'createOrUpdateOrderItem'
 
     OrderItemPrices:
       type: object
