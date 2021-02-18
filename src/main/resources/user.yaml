@@ -1146,12 +1146,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserRole'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Fields modification forbidden"
         404:
           description: Not found
         412:
