@@ -404,7 +404,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordParameters'
+              $ref: '#/components/schemas/MyPasswordUpdateParameters'
       responses:
         204:
           description: successful operation
@@ -415,7 +415,7 @@ paths:
 
   /users/{userId}/password:
     put:
-      summary: 'Change user password'
+      summary: 'Change user password (only new password is needed)'
       operationId: setUserPassword
       tags:
         - managePassword
@@ -431,7 +431,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordParameters'
+              $ref: '#/components/schemas/SomeonePasswordUpdateParameters'
       responses:
         204:
           description: successful operation
@@ -2234,13 +2234,21 @@ components:
               type: string
               description: "Identifier of the third party of this user"
 
-    UpdatePasswordParameters:
+    MyPasswordUpdateParameters:
       description: 'Field to update user password'
       type: object
       properties:
         oldPassword:
           description: "User old password"
           type: string
+        newPassword:
+          description: "User new password"
+          type: string
+
+    SomeonePasswordUpdateParameters:
+      description: 'Field to update user password'
+      type: object
+      properties:
         newPassword:
           description: "User new password"
           type: string
