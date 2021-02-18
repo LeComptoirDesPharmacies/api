@@ -2506,7 +2506,7 @@ components:
     UserRestrictedProductTypeCreationParameter:
       type: object
       properties:
-        featureId:
+        productTypeId:
           type: integer
           format: int64
           description: Product type id
