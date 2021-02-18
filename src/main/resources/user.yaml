@@ -1863,12 +1863,16 @@ components:
       properties:
         name:
           type: string
+          nullable: true
         street:
           type: string
+          nullable: true
         city:
           type: string
+          nullable: true
         zipCode:
           type: string
+          nullable: true
 
     User:
       type: object
