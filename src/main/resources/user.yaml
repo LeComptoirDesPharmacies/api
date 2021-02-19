@@ -518,6 +518,55 @@ paths:
         404:
           description: Not found
 
+  /users/{userId}/custom-commissions:
+    get:
+      tags:
+        - searchUser
+      summary: "Retrieve user custom commissions"
+      description: ""
+      operationId: "getUserCustomCommissions"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserCustomCommissions"
+        404:
+          description: User not found
+    patch:
+      tags:
+        - manageUser
+      summary: "Update user custom commissions"
+      description: ""
+      operationId: "setUserCustomCommissions"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Object to use in order to update the custom user commissions"
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/UserCustomCommissionsUpdateParameters"
+      responses:
+        204:
+          description: successful operation
+        404:
+          description: User not found
+
+
   /users/me/social-networks:
     get:
       tags:
@@ -2286,6 +2335,38 @@ components:
         - ORDER_VALIDATED_SELLER
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
+
+    UserCustomCommissions:
+      type: object
+      properties:
+        buyer:
+          type: number
+          description: "Custom buyer commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
+        seller:
+          type: number
+          description: "Custom seller commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
+
+    UserCustomCommissionsUpdateParameters:
+      type: object
+      properties:
+        buyer:
+          type: number
+          description: "Custom buyer commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
+        seller:
+          type: number
+          description: "Custom seller commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
 
   securitySchemes:
     bearerAuth:
