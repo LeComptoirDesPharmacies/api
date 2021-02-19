@@ -2333,13 +2333,13 @@ components:
       properties:
         buyer:
           type: number
-          description: "Custom buyer commission value (must be between 0 and 100)"
+          description: "Custom buyer commission value"
           minimum: 0
           maximum: 100
           nullable: true
         seller:
           type: number
-          description: "Custom seller commission value (must be between 0 and 100)"
+          description: "Custom seller commission value"
           minimum: 0
           maximum: 100
           nullable: true
@@ -2349,13 +2349,13 @@ components:
       properties:
         buyer:
           type: number
-          description: "Custom buyer commission value (must be between 0 and 100)"
+          description: "Custom buyer commission value"
           minimum: 0
           maximum: 100
           nullable: true
         seller:
           type: number
-          description: "Custom seller commission value (must be between 0 and 100)"
+          description: "Custom seller commission value"
           minimum: 0
           maximum: 100
           nullable: true
