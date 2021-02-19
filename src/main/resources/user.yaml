@@ -666,7 +666,7 @@ paths:
           Creating bank account on user that already have a bank account will replace the previous one.
         Preconditions :
           - User profile 'company.address' is completed
-          - User profile legal name ('firstname', 'lastname' and 'company.ame') is completed
+          - User profile legal name ('firstname', 'lastname' and 'company.commercialName') is completed
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []
