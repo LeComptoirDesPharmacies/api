@@ -1062,7 +1062,7 @@ paths:
   /users/{userId}/documents/{documentType}/status:
     put:
       tags:
-      - "createOrUpdateUserDocument"
+      - manageUserDocument
       summary: "Update document status"
       description: ""
       operationId: "updateUserDocumentStatus"
