@@ -1727,7 +1727,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRestrictedFeatures'
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFeature'
         403:
           description: "Access denied"
     post:
@@ -1808,7 +1810,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserRestrictedProductTypes'
+                type: array
+                items:
+                  $ref: 'product.yaml#/components/schemas/ProductType'
         403:
           description: "Access denied"
     post:
@@ -2476,22 +2480,6 @@ components:
         name:
           type: string
           description: "Readable name for display"
-
-    UserRestrictedFeatures:
-      type: object
-      properties:
-        features:
-          type: array
-          items:
-            $ref: '#/components/schemas/UserFeature'
-
-    UserRestrictedProductTypes:
-      type: object
-      properties:
-        productTypes:
-          type: array
-          items:
-            $ref: 'product.yaml#/components/schemas/ProductType'
 
     UserRestrictedFeatureCreationParameter:
       type: object
