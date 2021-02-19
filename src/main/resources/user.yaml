@@ -2227,7 +2227,7 @@ components:
 
     UpdateUserDocumentStatusParameters:
       type: string
-      enum: ["UNKNOWN", "CREATED", "VALIDATED", "REFUSED"]
+      enum: [ "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
       description: "Status of the document"
 
     UserBankAccountLink:
