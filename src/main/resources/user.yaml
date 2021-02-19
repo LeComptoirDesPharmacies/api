@@ -1059,6 +1059,42 @@ paths:
         404:
           description: User or Document not found
 
+  /users/{userId}/documents/{documentType}/status:
+    put:
+      tags:
+      - "createOrUpdateUserDocument"
+      summary: "Update document status"
+      description: ""
+      operationId: "updateUserDocumentStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      requestBody:
+        description: "New document status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserDocumentStatusParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDocumentStatus"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Document not found"
+
   /users/me/forbidden-sellers:
     get:
       tags:
@@ -2170,9 +2206,7 @@ components:
         type: string
         description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
-        type: string
-        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
-        description: "Status of the document"
+        $ref: '#/components/schemas/UserDocumentStatus'
       statusReason:
         type: string
         enum: ["DOCUMENT_MISSING", "DOCUMENT_UNREADABLE", "DOCUMENT_NOT_ACCEPTED",
@@ -2185,6 +2219,15 @@ components:
         format: date
         description: "Is filed when document is an perishable document"
 
+    UserDocumentStatus:
+      type: string
+      enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
+      description: "Status of the document"
+
+    UpdateUserDocumentStatusParameters:
+      type: string
+      enum: ["UNKNOWN", "CREATED", "VALIDATED", "REFUSED"]
+      description: "Status of the document"
 
     UserBankAccountLink:
       allOf:
