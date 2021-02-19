@@ -1756,12 +1756,6 @@ paths:
           description: "Feature added to user restricted features"
         403:
           description: "Access denied"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         409:
           description: "This feature already exist in user restricted features"
 
@@ -1784,12 +1778,6 @@ paths:
           description: "Feature deleted from user restricted features"
         403:
           description: "Access denied"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /users/{userId}/restricted-product-types:
     get:
@@ -1839,12 +1827,6 @@ paths:
           description: "Product type added to user restricted product types"
         403:
           description: "Access denied"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         409:
           description: "This product type already exist in user product types"
 
@@ -1867,12 +1849,6 @@ paths:
           description: "Product type deleted from user restricted product types"
         403:
           description: "Access denied"
-        405:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
   parameters:
