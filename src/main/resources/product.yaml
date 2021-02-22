@@ -361,7 +361,7 @@ paths:
         403:
           description: "Bad request"
         413:
-          description: "Image too large maximum allowed is 10 Mb"
+          description: "Image too large maximum allowed is 10 MB"
         415:
           description: "Wrong media type"
 

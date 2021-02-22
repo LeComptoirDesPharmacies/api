@@ -911,7 +911,7 @@ paths:
         404:
           description: User not found
         413:
-          description: Document too large maximum allowed is 7 Mb
+          description: Document too large maximum allowed is 7 MB
         415:
           description: Wrong media type
 
@@ -1032,7 +1032,7 @@ paths:
         404:
           description: User not found
         413:
-          description: Document too large maximum allowed is 7 Mb
+          description: Document too large maximum allowed is 7 MB
         415:
           description: Wrong media type
 
