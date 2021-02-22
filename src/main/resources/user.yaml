@@ -249,6 +249,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
         404:
           description: User not found
     delete:
@@ -348,6 +350,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
         404:
           description: User not found
     delete:
@@ -513,14 +517,12 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
         404:
           description: Not found
+        412:
+          description: Precondition failed
 
   /users/me/social-networks:
     get:
@@ -742,16 +744,19 @@ paths:
                 $ref: '#/components/schemas/UserBankAccountLink'
         400:
           description: Wrong request parameters
+        403:
+          description: Access denied
+        404:
+          description: Not found
         412:
           description: |
             Precondition failed with values :
              - CODE_011
+             - CODE_012
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        4XX:
-          description: Client error
 
   /users/me/documents:
     get:
@@ -1370,14 +1375,12 @@ paths:
                 type: "array"
                 items:
                   $ref: '#/components/schemas/UserAlert'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        400:
+          description: "Bad request"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
 
   /users/{userId}/third-party:
     put:
@@ -1402,6 +1405,8 @@ paths:
       responses:
         200:
           description: Third party linked
+        403:
+          description: Access denied
         404:
           description: Third party not found
 
