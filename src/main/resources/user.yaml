@@ -450,8 +450,9 @@ paths:
         - manageUser
       summary: 'Set user holiday mode'
       description: |
-        Preconditions :
-         - User with userId should be from role 'ADMINISTRATOR'
+        Restrictions :
+         - You should not have orders in progress
+         - You should not be from role 'ADMINISTRATOR'
       operationId: setCurrentUserHolidayModeEnabled
       security:
         - bearerAuth: []
@@ -491,6 +492,9 @@ paths:
       tags:
         - manageUser
       summary: 'Set user holiday mode'
+      description: |
+        Restrictions :
+         - Updated user should not be from role 'ADMINISTRATOR'
       operationId: setUserHolidayModeEnabled
       security:
         - bearerAuth: []
