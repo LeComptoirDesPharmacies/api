@@ -408,7 +408,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordParameters'
+              $ref: '#/components/schemas/MyPasswordUpdateParameters'
       responses:
         204:
           description: successful operation
@@ -419,7 +419,7 @@ paths:
 
   /users/{userId}/password:
     put:
-      summary: 'Change user password'
+      summary: 'Change user password (only new password is needed)'
       operationId: setUserPassword
       tags:
         - managePassword
@@ -435,7 +435,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePasswordParameters'
+              $ref: '#/components/schemas/SomeonePasswordUpdateParameters'
       responses:
         204:
           description: successful operation
@@ -521,6 +521,55 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
+
+  /users/{userId}/custom-commissions:
+    get:
+      tags:
+        - searchUser
+      summary: "Retrieve user custom commissions"
+      description: ""
+      operationId: "getUserCustomCommissions"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserCustomCommissions"
+        404:
+          description: User not found
+    patch:
+      tags:
+        - manageUser
+      summary: "Update user custom commissions"
+      description: ""
+      operationId: "setUserCustomCommissions"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Object to use in order to update the custom user commissions"
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/UserCustomCommissionsUpdateParameters"
+      responses:
+        204:
+          description: successful operation
+        404:
+          description: User not found
+
 
   /users/me/social-networks:
     get:
@@ -866,7 +915,7 @@ paths:
         404:
           description: User not found
         413:
-          description: Document too large maximum allowed is 7 Mb
+          description: Document too large maximum allowed is 7 MB
         415:
           description: Wrong media type
 
@@ -987,7 +1036,7 @@ paths:
         404:
           description: User not found
         413:
-          description: Document too large maximum allowed is 7 Mb
+          description: Document too large maximum allowed is 7 MB
         415:
           description: Wrong media type
 
@@ -2402,13 +2451,21 @@ components:
               type: string
               description: "Identifier of the third party of this user"
 
-    UpdatePasswordParameters:
+    MyPasswordUpdateParameters:
       description: 'Field to update user password'
       type: object
       properties:
         oldPassword:
           description: "User old password"
           type: string
+        newPassword:
+          description: "User new password"
+          type: string
+
+    SomeonePasswordUpdateParameters:
+      description: 'Field to update user password'
+      type: object
+      properties:
         newPassword:
           description: "User new password"
           type: string
@@ -2446,6 +2503,38 @@ components:
         - ORDER_VALIDATED_SELLER
         - ORDER_VALIDATED_BUYER
         - ORDER_CANCELED_BUYER
+
+    UserCustomCommissions:
+      type: object
+      properties:
+        buyer:
+          type: number
+          description: "Custom buyer commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
+        seller:
+          type: number
+          description: "Custom seller commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
+
+    UserCustomCommissionsUpdateParameters:
+      type: object
+      properties:
+        buyer:
+          type: number
+          description: "Custom buyer commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
+        seller:
+          type: number
+          description: "Custom seller commission value"
+          minimum: 0
+          maximum: 100
+          nullable: true
 
     UserFeature:
       type: object
