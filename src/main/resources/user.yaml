@@ -189,6 +189,35 @@ paths:
         503:
           description: User creation is temporary out of service
 
+  /users/features:
+    get:
+      tags:
+        - "searchUserFeature"
+      summary: "Get features relatives to an user"
+      operationId: "getUserFeatures"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Features found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/UserFeature"
+        403:
+          description: "Access denied"
+
   /users/{userId}:
     get:
       tags:
@@ -1759,35 +1788,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
-  /users/features:
-    get:
-      tags:
-        - "searchUserFeature"
-      summary: "Get features relatives to an user"
-      operationId: "getUserFeatures"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Features found"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/UserFeature"
-        403:
-          description: "Access denied"
 
   /users/{userId}/restricted-features:
     get:
