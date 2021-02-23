@@ -15,6 +15,8 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+- name: searchUserFeature
+  description: Search in user features
 - name: manageUser
   description: Manage users account
 - name: searchUser
@@ -47,8 +49,6 @@ tags:
   description: Search in user restrictions (restricted features and restricted product types)
 - name: manageUserRestriction
   description: Manage in user restrictions (restricted features and restricted product types)
-- name: searchUserFeature
-  description: Search in user features
 
 
 paths:
