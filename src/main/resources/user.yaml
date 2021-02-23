@@ -1064,7 +1064,11 @@ paths:
       tags:
       - manageUserDocument
       summary: "Update document status"
-      description: ""
+      description: |
+        Restriction :
+          Available status for document type :
+            - GMP -> VALIDATED / VALIDATION_ASKED
+            - Other -> All status
       operationId: "updateUserDocumentStatus"
       security:
         - bearerAuth: []
@@ -1080,7 +1084,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateUserDocumentStatusParameters"
+              $ref: "#/components/schemas/UserDocumentStatus"
       responses:
         200:
           description: "successful operation"
@@ -2222,12 +2226,7 @@ components:
 
     UserDocumentStatus:
       type: string
-      enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
-      description: "Status of the document"
-
-    UpdateUserDocumentStatusParameters:
-      type: string
-      enum: [ "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
+      enum: ["CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
       description: "Status of the document"
 
     UserBankAccountLink:
