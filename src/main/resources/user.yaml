@@ -47,6 +47,9 @@ tags:
   description: Search in user restrictions (restricted features and restricted product types)
 - name: manageUserRestriction
   description: Manage in user restrictions (restricted features and restricted product types)
+- name: searchUserFeature
+  description: Search in user features
+
 
 paths:
   /users:
@@ -1756,6 +1759,35 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+
+  /users/features:
+    get:
+      tags:
+        - "searchUserFeature"
+      summary: "Get user features"
+      operationId: "getUserFeatures"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Product's types found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/UserFeature"
+        403:
+          description: "Access denied"
 
   /users/{userId}/restricted-features:
     get:
