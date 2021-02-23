@@ -1967,8 +1967,7 @@ components:
       required: true
       description: Feature Id
       schema:
-        type: integer
-        format: int64
+        type: string
 
     ProductTypeIdParameter:
       in: "path"
@@ -1976,8 +1975,7 @@ components:
       required: true
       description: Product type Id
       schema:
-        type: integer
-        format: int64
+        type: string
 
   schemas:
 
@@ -2582,8 +2580,7 @@ components:
       type: object
       properties:
         featureId:
-          type: integer
-          format: int64
+          type: string
           description: Feature id
       required:
         - featureId
@@ -2592,8 +2589,7 @@ components:
       type: object
       properties:
         productTypeId:
-          type: integer
-          format: int64
+          type: string
           description: Product type id
       required:
         - productTypeId
