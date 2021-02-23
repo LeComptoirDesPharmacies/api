@@ -1764,7 +1764,7 @@ paths:
     get:
       tags:
         - "searchUserFeature"
-      summary: "Get user features"
+      summary: "Get features relatives to an user"
       operationId: "getUserFeatures"
       security:
         - bearerAuth: []
@@ -1779,7 +1779,7 @@ paths:
           - LITIGATION
       responses:
         200:
-          description: "Product's types found"
+          description: "Features found"
           content:
             application/json:
               schema:
