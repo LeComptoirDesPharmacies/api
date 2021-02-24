@@ -2210,8 +2210,7 @@ components:
         type: string
         description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
-        allOf:
-          - $ref: '#/components/schemas/UserDocumentStatus'
+        $ref: '#/components/schemas/UserDocumentStatus'
       statusReason:
         type: string
         enum: ["DOCUMENT_MISSING", "DOCUMENT_UNREADABLE", "DOCUMENT_NOT_ACCEPTED",
