@@ -15,6 +15,8 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+- name: searchUserFeature
+  description: Search in user features
 - name: manageUser
   description: Manage users account
 - name: searchUser
@@ -43,6 +45,11 @@ tags:
   description: Search in user laboratory stores favorites
 - name: manageUserFavoriteLaboratoryStore
   description: Manage user laboratory stores favorites
+- name: searchUserRestriction
+  description: Search in user restrictions (restricted features and restricted product types)
+- name: manageUserRestriction
+  description: Manage in user restrictions (restricted features and restricted product types)
+
 
 paths:
   /users:
@@ -181,6 +188,35 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         503:
           description: User creation is temporary out of service
+
+  /users/features:
+    get:
+      tags:
+        - "searchUserFeature"
+      summary: "Get features relatives to an user"
+      operationId: "getUserFeatures"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Features found"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/UserFeature"
+        403:
+          description: "Access denied"
 
   /users/{userId}:
     get:
@@ -1753,6 +1789,148 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /users/{userId}/restricted-features:
+    get:
+      tags:
+        - "searchUserRestriction"
+      summary: "Get user restricted features"
+      operationId: "getUserRestrictedFeatures"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFeature'
+        403:
+          description: "Access denied"
+    post:
+      tags:
+        - "manageUserRestriction"
+      summary: "Add this feature in restricted user features"
+      operationId: "createUserRestrictedFeature"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: ""
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRestrictedFeatureCreationParameter"
+      responses:
+        204:
+          description: "Feature added to user restricted features"
+        403:
+          description: "Access denied"
+        409:
+          description: "This feature already exist in user restricted features"
+
+  /users/{userId}/restricted-features/{featureId}:
+    delete:
+      tags:
+        - "manageUserRestriction"
+      summary: "Delete this feature from restricted user features"
+      operationId: "deleteUserRestrictedFeature"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/FeatureIdParameter'
+      responses:
+        204:
+          description: "Feature deleted from user restricted features"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/restricted-product-types:
+    get:
+      tags:
+        - "searchUserRestriction"
+      summary: "Get user restricted product types"
+      operationId: "getUserRestrictedProductTypes"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'product.yaml#/components/schemas/ProductType'
+        403:
+          description: "Access denied"
+    post:
+      tags:
+        - "manageUserRestriction"
+      summary: "Add this product type in restricted user product types"
+      operationId: "createUserRestrictedProductType"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: ""
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRestrictedProductTypeCreationParameter"
+      responses:
+        204:
+          description: "Product type added to user restricted product types"
+        403:
+          description: "Access denied"
+        409:
+          description: "This product type already exist in user product types"
+
+  /users/{userId}/restricted-product-types/{productTypeId}:
+    delete:
+      tags:
+        - "manageUserRestriction"
+      summary: "Delete this product type from restricted user product types"
+      operationId: "deleteUserRestrictedProductType"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/ProductTypeIdParameter'
+      responses:
+        204:
+          description: "Product type deleted from user restricted product types"
+        403:
+          description: "Access denied"
+
 components:
   parameters:
 
@@ -1782,6 +1960,22 @@ components:
       schema:
         type: integer
         format: int64
+
+    FeatureIdParameter:
+      in: "path"
+      name: "featureId"
+      required: true
+      description: Feature Id
+      schema:
+        type: string
+
+    ProductTypeIdParameter:
+      in: "path"
+      name: "productTypeId"
+      required: true
+      description: Product type Id
+      schema:
+        type: string
 
   schemas:
 
@@ -2001,6 +2195,10 @@ components:
           description: True if user have pickup enabled, false if not
         threads:
           $ref: '#/components/schemas/UserThreads'
+        restrictedFeatures:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        restrictedProductTypes:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         updatedAt:
           type: string
           format: date-time
@@ -2367,6 +2565,34 @@ components:
           minimum: 0
           maximum: 100
           nullable: true
+
+    UserFeature:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Id of the feature (machine name)"
+        name:
+          type: string
+          description: "Readable name for display"
+
+    UserRestrictedFeatureCreationParameter:
+      type: object
+      properties:
+        featureId:
+          type: string
+          description: Feature id
+      required:
+        - featureId
+
+    UserRestrictedProductTypeCreationParameter:
+      type: object
+      properties:
+        productTypeId:
+          type: string
+          description: Product type id
+      required:
+        - productTypeId
 
   securitySchemes:
     bearerAuth:
