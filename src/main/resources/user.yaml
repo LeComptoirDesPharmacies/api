@@ -1,7 +1,7 @@
 openapi: "3.0.0"
 servers:
   - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
   - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
 info:
@@ -1143,6 +1143,46 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User or Document not found
+
+  /users/{userId}/documents/{documentType}/status:
+    put:
+      tags:
+      - manageUserDocument
+      summary: "Update document status"
+      description: |
+        Restriction :
+          Available status for document type :
+            - GMP -> VALIDATED / VALIDATION_ASKED
+            - Other -> All status
+      operationId: "updateUserDocumentStatus"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      requestBody:
+        description: "New document status"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserDocumentStatus"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDocumentStatus"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Document not found"
 
   /users/me/forbidden-sellers:
     get:
@@ -2417,9 +2457,7 @@ components:
         type: string
         description: "Type of the document. See #DocumentTypeParameter for possible values"
       status:
-        type: string
-        enum: ["UNKNOWN", "CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
-        description: "Status of the document"
+        $ref: '#/components/schemas/UserDocumentStatus'
       statusReason:
         type: string
         enum: ["DOCUMENT_MISSING", "DOCUMENT_UNREADABLE", "DOCUMENT_NOT_ACCEPTED",
@@ -2432,6 +2470,10 @@ components:
         format: date
         description: "Is filed when document is an perishable document"
 
+    UserDocumentStatus:
+      type: string
+      enum: ["CREATED", "VALIDATION_ASKED", "VALIDATED", "REFUSED", "OUTDATED"]
+      description: "Status of the document"
 
     UserBankAccountLink:
       allOf:
