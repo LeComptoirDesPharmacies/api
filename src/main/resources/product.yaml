@@ -552,7 +552,9 @@ components:
           nullable: true
         unitWeight:
           type: number
+          minimum: 1
           nullable: true
+          description: "Weight of a single unit in grams"
         unitPrice:
           type: number
           nullable: true
@@ -701,7 +703,9 @@ components:
           nullable: true
         unitWeight:
           type: number
+          minimum: 1
           nullable: true
+          description: "Weight of a single unit in grams"
         unitPrice:
           type: number
           nullable: true
