@@ -1536,6 +1536,8 @@ components:
         id:
           type: string
           description: "Id of the reservation. To be uniquely identified, it will match the following pattern : {order.reference}-{saleOffer.reference}"
+        product:
+          $ref: '#/components/schemas/ProductLink'
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
         total:
