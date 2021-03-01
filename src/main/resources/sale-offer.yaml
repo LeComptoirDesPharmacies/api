@@ -145,7 +145,12 @@ paths:
           type: array
           items:
             type: string
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "LAPSING:asc", "LAPSING:desc", "REBATE:asc", "REBATE:desc", "BATCH:asc", "BATCH:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc", "STATUS:asc", "STATUS:desc", "DISTRIBUTION:asc", "DISTRIBUTION:desc","OWNER_COMPANY_NAME:asc","OWNER_COMPANY_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc",
+                   "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "STOCK_LAPSING_DATE:asc", "STOCK_LAPSING_DATE:desc",
+                   "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_BATCH:asc", "STOCK_BATCH:desc",
+                   "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
+                   "STATUS:asc", "STATUS:desc","DISTRIBUTION_MODE_TYPE:asc", "DISTRIBUTION_MODE_TYPE:desc",
+                   "OWNER_COMPANY_NAME:asc","OWNER_COMPANY_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
             default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "distinctBy"
@@ -464,7 +469,7 @@ components:
   examples:
     distributionMode:
       value:
-        distributionType: UNITARY
+        type: UNITARY
         unitPrice: 3.52
         minimalQuantity: 12
       summary: Example for unitary distribution mode
@@ -571,7 +576,7 @@ components:
         - $ref: "#/components/schemas/QuotationDistributionMode"
         - $ref: "#/components/schemas/UnitaryDistributionMode"
       discriminator:
-        propertyName: distributionType
+        propertyName: type
         mapping:
           RANGE: "#/components/schemas/RangeDistributionMode"
           QUOTATION: "#/components/schemas/QuotationDistributionMode"
@@ -585,7 +590,7 @@ components:
         - $ref: "#/components/schemas/QuotationDistributionMode"
         - $ref: "#/components/schemas/UnitaryDistributionMode"
       discriminator:
-        propertyName: distributionType
+        propertyName: type
         mapping:
           RANGE: "#/components/schemas/IdentifiedRangeDistributionMode"
           QUOTATION: "#/components/schemas/QuotationDistributionMode"
@@ -596,9 +601,9 @@ components:
     DistributionMode:
       type: object
       required:
-        - distributionType
+        - type
       properties:
-        distributionType:
+        type:
           type: string
           description: "Type of distribution for this ad"
           pattern: "^(RANGE|QUOTATION|UNITARY)$"
