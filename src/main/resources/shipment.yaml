@@ -246,6 +246,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ShipmentParcel'
+        createdAt:
+          type: string
+          format: date-time
 
     ShipmentParcel:
       type: object
