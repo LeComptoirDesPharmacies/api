@@ -307,7 +307,7 @@ paths:
           schema:
             default: "PRODUCT_NAME:ASC"
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "OPPORTUNITY:DESC", "OPPORTUNITY:ASC", "FORECAST:DESC", "FORECAST:ASC"]
         - in: query
           name: "p"
           schema:
@@ -442,7 +442,7 @@ paths:
           schema:
             default: "PRODUCT_NAME:ASC"
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "STORAGE_COST:DESC", "STORAGE_COST:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "STATUS:ASC", "STATUS:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "OPPORTUNITY:DESC", "OPPORTUNITY:ASC", "FORECAST:DESC", "FORECAST:ASC"]
         - in: query
           name: "p"
           schema:
@@ -795,9 +795,9 @@ components:
         currentOverstock:
           type: integer
           description: "Stock the user should take out of stock"
-        storageCost:
+        opportunity:
           type: number
-          description: "Cost of the overstock ( overstock quantity * product price )"
+          description: "Retail value of the overstock ( overstock quantity * product price )"
         blacklisted:
           type: boolean
           description: "If product is in the black listed product"

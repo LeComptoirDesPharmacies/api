@@ -23,6 +23,8 @@ tags:
     description: "Search Levy"
   - name: "searchOrderPayment"
     description: "Search Order Payment"
+  - name: "manageOrderPayment"
+    description: "Allow to act on order payment"
 paths:
   /levies:
     get:
@@ -81,7 +83,7 @@ paths:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/PaymentStatus'
+              $ref: '#/components/schemas/LevyPaymentStatus'
         - in: query
           name: st[eq]
           description: Search by levy status equal
@@ -201,7 +203,6 @@ paths:
         404:
           description: "Levy not found"
 
-
   /order-payments:
     get:
       tags:
@@ -252,10 +253,74 @@ paths:
         403:
           description: "Access denied"
 
+  /order-payments/{orderPaymentReference}/deposit:
+    put:
+      tags:
+      - "manageOrderPayment"
+      summary: "Allow to trigger or retry order payment deposit"
+      description: |
+        # Note :
+          - If a transaction is succeeded, it will be retained in the new deposit object
+      operationId: "createOrUpdateOrderPaymentDeposit"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - $ref: "#/components/parameters/OrderPaymentReference"
+      requestBody:
+        description: "Parameters for order payment deposit creation"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderPaymentDepositCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderPaymentDeposit"
+        403:
+          description: "Access denied"
+
+  /order-payments/{orderPaymentReference}/withdraw:
+    put:
+      tags:
+      - "manageOrderPayment"
+      summary: "Allow to trigger or retry order payment withdraw"
+      description: |
+        # Note :
+          - If a transaction is succeeded, it will be retained in the new withdraw object
+      operationId: "createOrUpdateOrderPaymentWithdraw"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - $ref: "#/components/parameters/OrderPaymentReference"
+      requestBody:
+        description: "Parameters for order payment withdraw creation"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderPaymentWithdrawCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderPaymentWithdraw"
+        403:
+          description: "Access denied"
+
 components:
-
   parameters:
-
     LevyIdParameter:
       in: path
       name: levyId
@@ -265,8 +330,15 @@ components:
         type: integer
         format: int64
 
-  schemas:
+    OrderPaymentReference:
+      in: path
+      name: orderPaymentReference
+      required: true
+      description: Reference of this order payment
+      schema:
+        type: string
 
+  schemas:
     PaginatedLevies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -286,7 +358,7 @@ components:
           type: string
           description: Payment Id
         status:
-          $ref: '#/components/schemas/PaymentStatus'
+          $ref: '#/components/schemas/LevyPaymentStatus'
 
     Levy:
       type: object
@@ -328,7 +400,7 @@ components:
         - fees
         - debitedFunds
 
-    PaymentStatus:
+    LevyPaymentStatus:
       type: string
       description: Payment status values
       enum:
@@ -422,24 +494,40 @@ components:
           description: "Reference of this order payment. Should be the same than order reference."
         order:
           $ref: '#/components/schemas/OrderLink'
-        buyerWallet:
-          type: string
-          description: "Id of the wallet used by the buyer for this order"
-          nullable: true
-        sellerWallet:
-          type: string
-          description: "Id of the wallet used by the seller for this order"
-          nullable: true
-        transactions:
-          $ref: '#/components/schemas/Transactions'
+        wallets:
+          $ref: '#/components/schemas/OrderPaymentWallets'
+        deposit:
+          $ref: '#/components/schemas/OrderPaymentDeposit'
+        withdraw:
+          $ref: '#/components/schemas/OrderPaymentWithdraw'
 
-    Transactions:
+    OrderPaymentWallets:
       type: object
+      properties:
+        buyer:
+          nullable: true
+          description: "Wallet used by the buyer for this order"
+          allOf:
+            - $ref: "#/components/schemas/Wallet"
+        seller:
+          nullable: true
+          description: "Wallet used by the seller for this order"
+          allOf:
+            - $ref: "#/components/schemas/Wallet"
+
+    OrderPaymentDeposit:
+      type: object
+      description: "Transactions required to execute deposit"
       properties:
         payin:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Transaction'
+
+    OrderPaymentWithdraw:
+      type: object
+      description: "Transactions required to execute withdraw"
+      properties:
         refund:
           nullable: true
           allOf:
@@ -460,9 +548,8 @@ components:
     Transaction:
       type: object
       properties:
-        mangopayId:
-          type: string
-          description: 'Mangopay identifier for this transaction'
+        mangopayTarget:
+          $ref: '#/components/schemas/TransactionMangopayTarget'
         status:
           type: string
           enum: ["CREATED", "SUCCEEDED", "FAILED", "UNKNOWN"]
@@ -478,6 +565,30 @@ components:
           format: date-time
           description: "Last date where transaction tried to be executed"
 
+    TransactionMangopayTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the mangopay transaction"
+
+    Wallet:
+      type: object
+      properties:
+        mangopayTarget:
+          $ref: '#/components/schemas/WalletMangopayTarget'
+
+    WalletMangopayTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: "Id of the mangopay wallet"
+
     OrderLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -486,6 +597,12 @@ components:
             reference:
               type: string
               description: "Unique identifier for this order"
+
+    OrderPaymentDepositCreationParameters:
+      type: object
+
+    OrderPaymentWithdrawCreationParameters:
+      type: object
 
   securitySchemes:
     bearerAuth:
