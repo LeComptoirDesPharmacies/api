@@ -1738,6 +1738,9 @@ paths:
       tags:
         - manageUserRule
       summary: "Create new user rule"
+      description: |
+        Preconditions :
+         - If attributeId is "CLIENT", comparator "comparatorId" cant be "START_WITH"
       operationId: "createUserRule"
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
