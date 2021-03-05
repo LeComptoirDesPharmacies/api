@@ -126,6 +126,38 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /disposable-tokens:
+    post:
+      tags:
+        - "auth"
+      summary: "Create disposable token"
+      description: ""
+      operationId: "createDisposableToken"
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "User for which to create disposable token"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  description: "User Id to create account token"
+                  type: integer
+                  format: int64
+      responses:
+        201:
+          description: "Session created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DisposableCredential"
+        404:
+          description: "User not found"
+
 components:
   schemas:
     # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
