@@ -142,19 +142,14 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                userId:
-                  description: "User Id to create account token"
-                  type: integer
-                  format: int64
+              $ref: '#/components/schemas/DisposableTokenCreationParameters'
       responses:
-        201:
-          description: "Session created"
+        200:
+          description: "Disposable token generated"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/DisposableCredential"
+                $ref: "#/components/schemas/DisposableToken"
         404:
           description: "User not found"
 
@@ -213,12 +208,15 @@ components:
     DisposableCredential:
       allOf:
         - $ref: "#/components/schemas/AuthenticationCredential"
-        - type: object
-          properties:
-            disposableToken:
-              type: string
-          required:
-            - disposableToken
+        - $ref: "#/components/schemas/DisposableToken"
+
+    DisposableToken:
+      type: object
+      properties:
+        disposableToken:
+          type: string
+      required:
+        - disposableToken
 
     Session:
       type: object
@@ -310,6 +308,14 @@ components:
       required:
         - type
         - externalId
+
+    DisposableTokenCreationParameters:
+      type: object
+      properties:
+        userId:
+          description: "User Id to create account token"
+          type: integer
+          format: int64
 
   securitySchemes:
     bearerAuth:
