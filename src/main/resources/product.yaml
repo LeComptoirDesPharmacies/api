@@ -743,8 +743,7 @@ components:
           allOf:
             - $ref: '#/components/schemas/ProductMarketStatus'
         status:
-          allOf:
-            - $ref: '#/components/schemas/ProductStatus'
+          $ref: '#/components/schemas/ProductStatus'
         dispensationPlace:
           nullable: true
           allOf:
