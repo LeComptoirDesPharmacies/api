@@ -2019,6 +2019,10 @@ components:
           type: integer
           nullable: true
           description: Delivery delay in days
+        showMinimumPrice:
+          type: integer
+          nullable: true
+          description: Can show minimum price
 
     UserMangopayTarget:
       allOf:
@@ -2096,6 +2100,10 @@ components:
           type: string
           nullable: true
           description: Company VAT number
+        enableIntercommunityVat:
+          type: boolean
+          nullable: true
+          description: Enable VAT for this company
         turnover:
           type: string
           nullable: true
