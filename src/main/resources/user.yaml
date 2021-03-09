@@ -1835,6 +1835,8 @@ components:
         pickupEnabled:
           type: boolean
           description: True if user have pickup enabled, false if not
+        delegatedServices:
+          $ref: '#/components/schemas/UserDelegatedServices'
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2020,7 +2022,7 @@ components:
           nullable: true
           description: Delivery delay in days
         showMinimumPrice:
-          type: integer
+          type: boolean
           nullable: true
           description: Can show minimum price
 
@@ -2125,6 +2127,14 @@ components:
         Service delegated by the client to lcdp.
         TRUE : Client use LCDP service
         FALSE : Client use its own service
+
+        Only this combinations are accepted:
+
+        Payment + Billing   => payment = true, billing = true, transport = false
+        Transport + Billing => payment = false, billing = true, transport = true
+        Payment             => payment = true, billing = false, transport = false
+        Nothing             => payment = false, billing = false, transport = false
+
       properties:
         transport:
           description: 'Parcel shipping'
