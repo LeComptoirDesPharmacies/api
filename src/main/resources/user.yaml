@@ -2078,11 +2078,13 @@ components:
           description: Pharmacy phone number
         accountantEmail:
           type: string
+          pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
           description: Email of accountant
         additionalEmails:
           type: array
           items:
             type: string
+            pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
             description: other emails
         company:
           $ref: '#/components/schemas/UserCompany'
@@ -2111,6 +2113,7 @@ components:
       properties:
         email:
           type: string
+          pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
           description: Email to which send the mail to renew password
       required:
         - email
@@ -2206,6 +2209,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
           type: string
+          format: email
           description: Email of accountant
         alerts:
           $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -2213,6 +2217,7 @@ components:
           type: array
           items:
             type: string
+            format: email
             description: other emails
         documents:
           $ref: 'common.yaml#/components/schemas/HttpLink'
