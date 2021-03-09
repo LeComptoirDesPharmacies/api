@@ -131,7 +131,8 @@ paths:
       tags:
         - "auth"
       summary: "Create disposable token"
-      description: ""
+      description: |
+        Create a disposable token that could be used on "/tokens" route in order to authenticate a user
       operationId: "createDisposableToken"
       x-restrict:
         roles:
@@ -150,6 +151,10 @@ paths:
             text/plain:
               schema:
                 $ref: "#/components/schemas/DisposableToken"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
         404:
           description: "User not found"
 
@@ -211,12 +216,13 @@ components:
         - type: object
           properties:
             disposableToken:
-              type: string
+              $ref: "#/components/schemas/DisposableToken"
           required:
             - disposableToken
 
     DisposableToken:
       type: string
+      description: "Token that could be used only once to connect a user"
 
     Session:
       type: object
