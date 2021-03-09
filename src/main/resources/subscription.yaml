@@ -254,6 +254,8 @@ paths:
         Create subscription for a specific user.
         # Preconditions :
           - If plan 'price' > 0, client 'mandate' of id 'clientId' should exists.
+        # Limitations :
+          - 'isTrial' can only be true if no subscription on the user yet or executor is ADMINISTRATOR
       operationId: "createSubscription"
       security:
         - bearerAuth: []
