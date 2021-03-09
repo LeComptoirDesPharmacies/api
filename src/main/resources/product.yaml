@@ -742,6 +742,10 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ProductMarketStatus'
+        status:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStatus'
         dispensationPlace:
           nullable: true
           allOf:
