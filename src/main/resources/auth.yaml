@@ -134,6 +134,8 @@ paths:
       description: |
         Create a disposable token that could be used on "/tokens" route in order to authenticate a user
       operationId: "createDisposableToken"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
