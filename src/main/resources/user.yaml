@@ -2100,7 +2100,7 @@ components:
           type: string
           nullable: true
           description: Company VAT number
-        enableIntercommunityVat:
+        vatEnabled:
           type: boolean
           nullable: true
           description: Enable VAT for this company

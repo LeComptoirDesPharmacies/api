@@ -433,9 +433,6 @@ components:
         type:
           type: string
           description: "Functional category"
-        productClass:
-          type: string
-          description: "Laboratory product class, ie: MEDICAMENT or OTHER"
         featured:
           type: boolean
           description: "If true, will be displayed first"
