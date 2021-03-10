@@ -742,8 +742,8 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
-            default: "CREATED_AT:ASC"
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
