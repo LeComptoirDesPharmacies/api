@@ -2112,6 +2112,7 @@ components:
             description: other emails
         paymentDelay:
           type: integer
+          nullable: true
           description: Payment delay in days
         company:
           $ref: '#/components/schemas/UserCompany'
