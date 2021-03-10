@@ -2035,6 +2035,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserRule'
+        400:
+          description: "Bad Request"
         403:
           description: "Access denied"
 
