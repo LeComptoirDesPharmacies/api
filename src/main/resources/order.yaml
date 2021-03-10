@@ -937,6 +937,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -965,6 +972,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -1059,6 +1073,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
