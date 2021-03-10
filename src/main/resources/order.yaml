@@ -915,7 +915,7 @@ paths:
         200:
           description: "successful operation"
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: "#/components/schemas/OrderStatus"
         400:

@@ -1183,7 +1183,7 @@ paths:
         200:
           description: "successful operation"
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: "#/components/schemas/UserDocumentStatus"
         400:
