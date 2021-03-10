@@ -1,7 +1,7 @@
 openapi: "3.0.0"
 servers:
   - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
   - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
 info:
@@ -361,7 +361,7 @@ paths:
         403:
           description: "Bad request"
         413:
-          description: "Image too large maximum allowed is 10 Mb"
+          description: "Image too large maximum allowed is 10 MB"
         415:
           description: "Wrong media type"
 
@@ -552,7 +552,9 @@ components:
           nullable: true
         unitWeight:
           type: number
+          minimum: 1
           nullable: true
+          description: "Weight of a single unit in grams"
         unitPrice:
           type: number
           nullable: true
@@ -701,7 +703,9 @@ components:
           nullable: true
         unitWeight:
           type: number
+          minimum: 1
           nullable: true
+          description: "Weight of a single unit in grams"
         unitPrice:
           type: number
           nullable: true

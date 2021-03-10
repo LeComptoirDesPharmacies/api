@@ -1,7 +1,7 @@
 openapi: "3.0.0"
 servers:
   - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://localhost:8080/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
   - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
 info:
@@ -301,7 +301,7 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
         413:
-          description: "Image too large maximum allowed is 3 Mb"
+          description: "Image too large maximum allowed is 3 MB"
         415:
           description: "Wrong media type"
 
