@@ -1976,6 +1976,97 @@ paths:
         403:
           description: "Access denied"
 
+  /users/{userId}/rules:
+    get:
+      tags:
+        - searchUserRule
+      summary: "Get user rules"
+      operationId: "getUserRules"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserRule'
+        403:
+          description: "Access denied"
+        405:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - manageUserRule
+      summary: "Create new user rule"
+      description: |
+        Limitations :
+         - Can not use "CLIENT" attribute with "START_WITH" comparator
+      operationId: "createUserRule"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Object to use in order to create the rule"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRuleCreationParameters"
+            example:
+              actionId: "BLOCKED"
+              attributeId: "ZIP_CODE"
+              comparatorId: "EQUAL"
+              value: 31200
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRule'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/rules/{ruleId}:
+    delete:
+      tags:
+        - manageUserRule
+      summary: "Delete existing user rule"
+      operationId: "deleteUserRule"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/RuleIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Rule not found"
+
 components:
   parameters:
 
@@ -2021,6 +2112,15 @@ components:
       description: Product type Id
       schema:
         type: string
+
+    RuleIdParameter:
+      in: "path"
+      name: "ruleId"
+      required: true
+      description: The id of the rule concerned by the request
+      schema:
+        type: integer
+        format: int64
 
   schemas:
 
@@ -2270,6 +2370,8 @@ components:
           description: True if user have pickup enabled, false if not
         threads:
           $ref: '#/components/schemas/UserThreads'
+        rules:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedFeatures:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
@@ -2675,6 +2777,58 @@ components:
           minimum: 0
           maximum: 100
           nullable: true
+
+    UserRule:
+      type: object
+      description: 'Rule description'
+      properties:
+        id:
+          description: "User rule Id"
+          type: integer
+          format: int64
+        actionId:
+          $ref: '#/components/schemas/UserRuleActionEnum'
+        attributeId:
+          $ref: '#/components/schemas/UserRuleAttributeEnum'
+        comparatorId:
+          $ref: '#/components/schemas/UserRuleComparatorEnum'
+        value:
+          description: "Rule value"
+          type: string
+
+    UserRuleCreationParameters:
+      type: object
+      description: 'Fields to create user rule'
+      properties:
+        actionId:
+          $ref: '#/components/schemas/UserRuleActionEnum'
+        attributeId:
+          $ref: '#/components/schemas/UserRuleAttributeEnum'
+        comparatorId:
+          $ref: '#/components/schemas/UserRuleComparatorEnum'
+        value:
+          description: 'Value associated'
+          type: string
+      required:
+        - actionId
+        - attributeId
+        - comparatorId
+        - value
+
+    UserRuleActionEnum:
+      type: string
+      enum: ["BLOCKED"]
+      description: "Associated Action"
+
+    UserRuleAttributeEnum:
+      type: string
+      enum: ["ZIP_CODE", "CLIENT"]
+      description: "Associated Attribute"
+
+    UserRuleComparatorEnum:
+      type: string
+      enum: ["EQUAL", "START_WITH"]
+      description: "Associated Comparator"
 
     UserFeature:
       type: object
