@@ -2006,8 +2006,8 @@ paths:
         - manageUserRule
       summary: "Create new user rule"
       description: |
-        Preconditions :
-         - If attributeId is "CLIENT", comparator "comparatorId" cant be "START_WITH"
+        Limitations :
+         - Can not use "CLIENT" attribute with "START_WITH" comparator
       operationId: "createUserRule"
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
