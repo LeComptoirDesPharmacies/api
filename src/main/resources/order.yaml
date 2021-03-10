@@ -742,8 +742,8 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
-            default: "CREATED_AT:ASC"
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -937,6 +937,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -965,6 +972,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -1059,6 +1073,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -1324,12 +1345,21 @@ components:
         totalShippingFeesExcludingTaxes:
           type: number
           description: "Total shipping feeds excluding taxes for this order"
+        totalShippingFeesIncludingTaxes:
+          type: number
+          description: "Total shipping feeds including taxes for this order"
         totalBuyerCommissionExcludingTaxes:
           type: number
           description: "Total buyer commission excluding taxes for this order"
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this order"
+        totalSellerCommissionIncludingTaxes:
+          type: number
+          description: "Total buyer commission including taxes for this order"
+        totalSellerCommissionExcludingTaxes:
+          type: number
+          description: "Total buyer commission excluding taxes for this order"
 
     OrderThreads:
       type: object
