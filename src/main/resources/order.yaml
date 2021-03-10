@@ -942,7 +942,7 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC"]
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
             default: "PRODUCT_NAME:ASC"
       responses:
         200:
@@ -977,7 +977,7 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC"]
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
             default: "PRODUCT_NAME:ASC"
       responses:
         200:
@@ -1078,7 +1078,7 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC"]
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
             default: "PRODUCT_NAME:ASC"
       responses:
         200:
