@@ -2018,7 +2018,7 @@ paths:
       summary: "Create new user rule"
       description: |
         Limitations :
-         - Can not use "CLIENT" attribute with "START_WITH" comparator
+         - Can not use "USER" attribute with "START_WITH" comparator
       operationId: "createUserRule"
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
@@ -2755,7 +2755,7 @@ components:
 
     UserRuleAttributeEnum:
       type: string
-      enum: ["ZIP_CODE", "CLIENT"]
+      enum: ["ZIP_CODE", "USER"]
       description: "Associated Attribute"
 
     UserRuleComparatorEnum:
