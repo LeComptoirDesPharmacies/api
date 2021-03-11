@@ -430,9 +430,9 @@ components:
         description:
           type: string
           description: "Public description"
-        category:
+        type:
           type: string
-          description: "Functional category"
+          description: "Laboratory store type"
         featured:
           type: boolean
           description: "If true, will be displayed first"

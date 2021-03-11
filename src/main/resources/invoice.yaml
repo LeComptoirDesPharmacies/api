@@ -230,7 +230,7 @@ paths:
           schema:
             default: "CHARGE_DATE:desc"
             type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_NAME:asc", "OWNER_COMPANY_NAME:desc"]
+            enum: ["REFERENCE:asc", "REFERENCE:desc", "CHARGE_DATE:asc", "CHARGE_DATE:desc", "TOTAL_EXCLUDING_TAXES:asc", "TOTAL_EXCLUDING_TAXES:desc", "TOTAL_INCLUDING_TAXES:asc", "TOTAL_INCLUDING_TAXES:desc", "OWNER_COMPANY_COMMERCIAL_NAME:asc", "OWNER_COMPANY_COMMERCIAL_NAME:desc"]
         - in: query
           name: "p"
           schema:
@@ -761,7 +761,7 @@ components:
               type: object
               description: "Infos about the user company"
               properties:
-                name:
+                commercialName:
                   type: string
                   nullable: true
 

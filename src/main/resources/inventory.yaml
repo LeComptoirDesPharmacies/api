@@ -197,10 +197,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedActiveProducts"
-        401:
-          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Access denied"
+          description: "Access denied (no pharmaide access)"
         404:
           description: "User or product not found"
     patch:
@@ -239,10 +237,8 @@ paths:
       responses:
         200:
           description: "successful operation"
-        401:
-          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Access denied"
+          description: "Access denied (no pharmaide access)"
         404:
           description: "User or product not found"
 
@@ -467,10 +463,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        401:
-          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Access denied"
+          description: "Access denied (no pharmaide access)"
         404:
           description: "User or product not found"
     patch:
@@ -509,10 +503,8 @@ paths:
       responses:
         204:
           description: "Product added to black list"
-        401:
-          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Access denied"
+          description: "Access denied (no pharmaide access)"
         404:
           description: "User or product not found"
 
@@ -645,10 +637,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedMisalignedProducts'
-        401:
-          description: "Unhauthorized (no pharmaide access)"
         403:
-          description: "Access denied"
+          description: "Access denied (no pharmaide access)"
         404:
           description: "User or product not found"
 
@@ -711,7 +701,6 @@ paths:
           description: "Access denied"
         404:
           description: "User not found"
-
 
 components:
   schemas:
