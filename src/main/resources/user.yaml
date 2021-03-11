@@ -94,12 +94,23 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "id[eq]"
+        description: "User id to include from search"
+        required: false
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
         name: "id[neq]"
         description: "User id to exclude from search"
         required: false
         schema:
-          type: integer
-          format: int64
+          type: array
+          items:
+            type: integer
+            format: int64
       - in: "query"
         name: "role[eq]"
         description: Get user who have the role in list
