@@ -2515,7 +2515,7 @@ components:
         Only this combinations are accepted:
 
         Payment + Billing   => payment = true, billing = true, transport = false
-        Transport + Billing => payment = false, billing = true, transport = true
+        Transport + Billing => payment = true, billing = true, transport = true
         Payment             => payment = true, billing = false, transport = false
         Nothing             => payment = false, billing = false, transport = false
 
