@@ -2359,6 +2359,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentDelay:
           type: integer
+          nullable: true
           description: Payment delay in days
         favoriteLaboratoryStores:
           $ref: 'common.yaml#/components/schemas/HttpLink'
