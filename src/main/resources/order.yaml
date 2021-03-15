@@ -681,6 +681,41 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+    post:
+      tags:
+      - "manageOrder"
+      summary: Create a new order
+      description: |
+        Create a new order.
+        *IMPORTANT NOTE :
+        As for the moment, this route can only create order from another one (clone).
+        In order to create new order from shopping cart, please use "meta-order" creation.
+      operationId: "createOrder"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "query"
+        name: "from"
+        description: "Reference of the order to clone from"
+        required: true
+        schema:
+          type: string
+      responses:
+        201:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        400:
+          description: "Bad Request"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
 
   /orders/{orderReference}/delivery-voucher:
     get:
