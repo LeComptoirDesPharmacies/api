@@ -311,6 +311,32 @@ paths:
       tags:
         - "ManageSubscription"
       summary: "Update user subscription"
+      description: |
+        # Preconditions :
+          - You are the subscriber or ADMINISTRATOR
+          - 'nextBillingDate' > 'validFrom'
+          - 'nextBillingDate' <= 'validTo'
+          - 'validTo' > 'validFrom'
+        # Limitations (Subscriber) :
+          - Can only update current subscription
+          - Can only update 'validTo' or set 'isTrial' false
+        # How to "Extend trial period" :
+          - Delete next subscription
+          - Update current subscription :
+            - billingPrice = 0
+            - validTo = Any date to set trial end date
+            - isTrial = true
+        # How to "Unsubscribe immediately" : (Warning : No billing will occured)
+          - Delete next subscription
+          - Update current subscription :
+            - validTo = today
+            - nextBillingDate = null
+            - isTrial = false
+        # How to "Unsubscribe at subscription end" :
+          - Delete next subscription
+          - Update current subscription :
+            - validTo = subscription.nextBillingDate
+            - isTrial = false
       operationId: "updateSubscription"
       security:
         - bearerAuth: []
@@ -346,6 +372,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        412:
+          description: "Precondition failed"
     delete:
       tags:
         - "ManageSubscription"
