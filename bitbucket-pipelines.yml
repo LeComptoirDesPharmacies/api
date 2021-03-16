@@ -31,6 +31,8 @@ pipelines:
             - docker-compose run -T swagger_ui
             - docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
             - docker-compose down
+          services:
+            - docker
           artifacts:
             - dist/*
       - step:
