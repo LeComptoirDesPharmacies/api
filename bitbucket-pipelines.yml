@@ -1,4 +1,8 @@
-image: atlassian/default-image:2
+image:
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node-awscli:latest
+  aws:
+    access-key: $AWS_STAGING_ACCESS_KEY_ID
+    secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
 
 pipelines:
   tags:
@@ -33,6 +37,28 @@ pipelines:
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
             - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
             - npm publish
+      - step:
+          name: Build static html
+          script:
+            - script/installCompose.sh
+            - mkdir dist
+            - docker-compose run -T swagger_ui
+            - docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
+            - docker-compose down
+          artifacts:
+            - dist/*
+      - step:
+          name: Deploy to S3
+          deployment: production
+          script:
+            - pipe: atlassian/aws-s3-deploy:0.3.8
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: 'lcdp-staging-openapi'
+                LOCAL_PATH: 'dist/'
+                ACL: 'public-read'
   custom:
     perform-release:
       - step:
