@@ -31,7 +31,7 @@ paths:
       parameters:
         - in: "query"
           name: "eventType"
-          description: "Mongopay event type : https://docs.mangopay.com/endpoints/v2/events#e251_the-event-object"
+          description: "Mangopay event type"
           required: true
           schema:
             type: string
@@ -45,6 +45,7 @@ paths:
           name: "date"
           description: "Current timestamp"
           required: false
+          example: 1615909631
           schema:
             type: string
       responses:
