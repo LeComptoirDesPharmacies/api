@@ -24,20 +24,6 @@ pipelines:
   branches:
     '{develop,feature/*,bugfix/*}':
       - step:
-          caches:
-            - maven
-          name: Build & Deploy the LCDP API to Maven
-          script:
-            # build and deploy jar
-            - mvn deploy
-      - step:
-          name: Build & Deploy the LCDP API to NPM
-          script:
-            # build and deploy npm
-            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
-            - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
-            - npm publish
-      - step:
           name: Build static html
           script:
             - script/installCompose.sh
