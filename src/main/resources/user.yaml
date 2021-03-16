@@ -1361,12 +1361,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Transport'
-        4XX:
-          description: Rest error
+        404:
+          description: "User not found"
+        403:
+          description: "Access denied"
+    patch:
+      tags:
+        - manageUserTransport
+      summary: 'Update user transport'
+      operationId: 'updateUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Partial information to on transport update"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/TransportUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: '#/components/schemas/Transport'
+        404:
+          description: "User not found"
         403:
           description: "Access denied"
 
@@ -2420,6 +2446,10 @@ components:
           type: boolean
           nullable: true
           description: Can show minimum price
+
+    TransportUpdateParameters:
+      allOf:
+        - $ref: '#/components/schemas/Transport'
 
     UserMangopayTarget:
       allOf:
