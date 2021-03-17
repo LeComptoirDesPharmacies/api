@@ -45,27 +45,6 @@ pipelines:
   branches:
     '{develop,feature/*,bugfix/*}':
       - step:
-          name: Build static html
-          script:
-            - ./build.sh
-          services:
-            - docker
-          artifacts:
-            - dist/**
-      - step:
-          name: Deploy to S3
-          deployment: production
-          script:
-            - pipe: atlassian/aws-s3-deploy:0.3.8
-              variables:
-                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
-                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
-                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
-                S3_BUCKET: 'lcdp-openapi'
-                LOCAL_PATH: 'dist/'
-                DELETE_FLAG: 'true'
-                ACL: 'public-read'
-      - step:
           caches:
             - maven
           name: Build & Deploy the LCDP API to Maven
