@@ -54,10 +54,11 @@ pipelines:
           script:
             - script/installCompose.sh
             - mkdir dist
-            - cp -r src/main/resources dist/api
             - docker-compose up -d swagger_ui
             - docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
             - docker-compose down
+            - cp -r src/main/resources dist/api
+            - ls dist
           services:
             - docker
           artifacts:
