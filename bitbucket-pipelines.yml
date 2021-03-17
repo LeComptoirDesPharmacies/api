@@ -24,7 +24,7 @@ pipelines:
       - step:
           name: Build static html
           script:
-            - build.sh
+            - ./build.sh
           services:
             - docker
           artifacts:
@@ -47,7 +47,7 @@ pipelines:
       - step:
           name: Build static html
           script:
-            - build.sh
+            - ./build.sh
           services:
             - docker
           artifacts:
