@@ -4,6 +4,30 @@ image:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
 
+definitions:
+  services:
+    docker:
+      memory: 1024
+  steps:
+    - step: &build-and-deploy-to-s3
+        name: Build static html and deploy to s3
+        deployment: production
+        script:
+          # Build html
+          - ./build.sh
+          # Deploy
+          - pipe: atlassian/aws-s3-deploy:0.3.8
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+              AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+              S3_BUCKET: 'lcdp-openapi'
+              LOCAL_PATH: 'dist/'
+              DELETE_FLAG: 'true'
+              ACL: 'public-read'
+        services:
+          - docker
+
 pipelines:
   tags:
     '*':
@@ -21,27 +45,8 @@ pipelines:
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
             - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
             - npm publish
-      - step:
-          name: Build static html
-          script:
-            - ./build.sh
-          services:
-            - docker
-          artifacts:
-            - dist/**
-      - step:
-          name: Deploy to S3
-          deployment: production
-          script:
-            - pipe: atlassian/aws-s3-deploy:0.3.8
-              variables:
-                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
-                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
-                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
-                S3_BUCKET: 'lcdp-openapi'
-                LOCAL_PATH: 'dist/'
-                DELETE_FLAG: 'true'
-                ACL: 'public-read'
+      - step: *build-and-deploy-to-s3
+
   branches:
     '{develop,feature/*,bugfix/*}':
       - step:
@@ -95,7 +100,5 @@ pipelines:
             - git push
             # Delete release branch
             - git push origin --delete ${BITBUCKET_BRANCH}
-definitions:
-  services:
-    docker:
-      memory: 1024
+    deploy-to-S3:
+      - step: *build-and-deploy-to-s3
