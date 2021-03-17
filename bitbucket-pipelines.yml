@@ -26,6 +26,7 @@ pipelines:
           script:
             - script/installCompose.sh
             - mkdir dist
+            - cp -r scr/main/ressources dist/api
             - docker-compose up -d swagger_ui
             - docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
             - docker-compose down
@@ -67,6 +68,7 @@ pipelines:
           script:
             - script/installCompose.sh
             - mkdir dist
+            - cp -r scr/main/ressources dist/api
             - docker-compose up -d swagger_ui
             - docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
             - docker-compose down
