@@ -3,8 +3,9 @@ services:
 
   swagger_ui:
     image: swaggerapi/swagger-ui:v3.35.2
+    container_name: "swagger_ui"
     volumes:
-      - "../src/main/resources:/usr/share/nginx/html/api"
+      - "./src/main/resources:/usr/share/nginx/html/api"
     ports:
       - 8081:8080
     environment:
