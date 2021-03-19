@@ -1,9 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://www.lcdp.local/api/v1'
-  - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -540,6 +540,9 @@ components:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/VidalPackageLink"
+        vidalSyncEnabled:
+          type: boolean
+          description: "Indicates if synchronisation to vidal is enabled"
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -680,17 +683,20 @@ components:
     ProductCreationOrUpdateParameters:
       type: object
       description: |
-        If vidalPackageId is set:
+        If vidalPackageId is set and vidalSyncEnabled is true:
           - Product will be created/synchronized from vidal data.
           - More fields can be added to override data (after sync)
-        If vidalPackageId is not set:
+        If vidalPackageId is not set or vidalSyncEnabled is false:
           - Given product is created/updated without vidal sync
       properties:
         vidalPackageId:
           type: integer
           format: int64
           nullable: true
-          description: "Set a value if this product is synchronized with vidal"
+          description: "Set a value to sync product to vidal if this product has attribute vidalSyncEnabled at true"
+        vidalSyncEnabled:
+          type: boolean
+          description: "Indicates if synchronisation to vidal is enabled"
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -742,6 +748,8 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ProductMarketStatus'
+        status:
+          $ref: '#/components/schemas/ProductStatus'
         dispensationPlace:
           nullable: true
           allOf:
