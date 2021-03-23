@@ -250,7 +250,7 @@ components:
         status:
           $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
         product:
-          $ref: "sale-offer.yaml#/components/schemas/ProductLink"
+          $ref: "#/components/schemas/ProductLink"
         stock:
           $ref: "sale-offer.yaml#/components/schemas/Stock"
         description:
@@ -278,6 +278,28 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the product"
+            name:
+              type: string
+              description: "Name of the product"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
+            unitPrice:
+              type: number
+              description: "Public price of the product"
+            manufacturerPrice:
+              type: number
+              description: "Manufacturer price of the product"
+
 
   securitySchemes:
     bearerAuth:
