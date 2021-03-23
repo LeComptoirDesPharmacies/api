@@ -30,19 +30,19 @@ paths:
       operationId: "hook"
       parameters:
         - in: "query"
-          name: "eventType"
+          name: "EventType"
           description: "Mangopay event type"
           required: true
           schema:
             type: string
         - in: "query"
-          name: "ressourceId"
+          name: "RessourceId"
           description: "Mangopay ressource identifier"
           required: true
           schema:
             type: string
         - in: "query"
-          name: "date"
+          name: "Date"
           description: "Current timestamp"
           required: false
           example: 1615909631
