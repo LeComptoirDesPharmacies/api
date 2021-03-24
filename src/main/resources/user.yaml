@@ -2414,6 +2414,8 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        customCommissions:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         updatedAt:
           type: string
           format: date-time
