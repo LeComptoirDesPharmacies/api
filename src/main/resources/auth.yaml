@@ -21,6 +21,47 @@ tags:
   - name: "auth"
     description: "Authentication/Authorization of users"
 paths:
+
+  /login:
+    post:
+      tags:
+        - "auth"
+      summary: "Create a new session"
+      description: ""
+      operationId: "loginM6"
+      security:
+        - apiKeyAuth: []
+      requestBody:
+        description: "Credentials to use in order to create the session"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnyAuthenticationCredential"
+            example:
+              login: "example@example.fr"
+              password: "mymagicpassword"
+              grantType: "password"
+      responses:
+        201:
+          description: "Session created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        4XX:
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        5XX:
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
   /tokens:
     post:
       tags:
@@ -330,3 +371,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-recaptcha-token
