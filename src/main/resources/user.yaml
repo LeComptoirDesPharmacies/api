@@ -1,9 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://www.lcdp.local/api/v1'
-  - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -76,7 +76,7 @@ paths:
         description: |
           Search for users. WARNING : There is some special restrictions according the user that search other user
           # Administrator :
-          - Can search Lastname, Firstname, Nickname, Company name, Phone, Fax, Email, Extra Emails, City, Zip Code, Siret, Id and Pharmacy CIP of the user to found
+          - Can search Lastname, Firstname, Nickname, Company commercial name, Phone, Fax, Email, Extra Emails, City, Zip Code, Siret, Id and Company CIP of the user to found
           # Others roles :
           - Can only search on the Nickname field
         schema:
@@ -94,12 +94,23 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "id[eq]"
+        description: "User id to include from search"
+        required: false
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
         name: "id[neq]"
         description: "User id to exclude from search"
         required: false
         schema:
-          type: integer
-          format: int64
+          type: array
+          items:
+            type: integer
+            format: int64
       - in: "query"
         name: "role[eq]"
         description: Get user who have the role in list
@@ -125,7 +136,7 @@ paths:
         description: Sort by
         schema:
           type: string
-          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_NAME:asc", "COMPANY_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_COMMERCIAL_NAME:asc", "COMPANY_COMMERCIAL_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
           default: "NICKNAME:asc"
       - in: "query"
         name: "p"
@@ -285,6 +296,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
         404:
           description: User not found
     delete:
@@ -384,6 +397,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: Access denied
         404:
           description: User not found
     delete:
@@ -486,8 +501,9 @@ paths:
         - manageUser
       summary: 'Set user holiday mode'
       description: |
-        Preconditions :
-         - User with userId should be from role 'ADMINISTRATOR'
+        Restrictions :
+         - You should not have orders in progress
+         - You should not be from role 'ADMINISTRATOR'
       operationId: setCurrentUserHolidayModeEnabled
       security:
         - bearerAuth: []
@@ -527,6 +543,9 @@ paths:
       tags:
         - manageUser
       summary: 'Set user holiday mode'
+      description: |
+        Restrictions :
+         - Updated user should not be from role 'ADMINISTRATOR'
       operationId: setUserHolidayModeEnabled
       security:
         - bearerAuth: []
@@ -545,14 +564,12 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
         404:
           description: Not found
+        412:
+          description: Precondition failed
 
   /users/{userId}/custom-commissions:
     get:
@@ -750,8 +767,8 @@ paths:
           A user can only have one bank account at a time.
           Creating bank account on user that already have a bank account will replace the previous one.
         Preconditions :
-          - User profile 'pharmacyAddress' is completed
-          - User profile legal name ('firstname', 'lastname' and 'pharmacyName') is completed
+          - User profile 'company.address' is completed
+          - User profile legal name ('firstname', 'lastname' and 'company.commercialName') is completed
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []
@@ -823,16 +840,19 @@ paths:
                 $ref: '#/components/schemas/UserBankAccountLink'
         400:
           description: Wrong request parameters
+        403:
+          description: Access denied
+        404:
+          description: Not found
         412:
           description: |
             Precondition failed with values :
              - CODE_011
+             - CODE_012
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        4XX:
-          description: Client error
 
   /users/me/documents:
     get:
@@ -1174,7 +1194,7 @@ paths:
         200:
           description: "successful operation"
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: "#/components/schemas/UserDocumentStatus"
         400:
@@ -1271,12 +1291,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserRole'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Fields modification forbidden"
         404:
           description: Not found
         412:
@@ -1345,12 +1361,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Transport'
-        4XX:
-          description: Rest error
+        404:
+          description: "User not found"
+        403:
+          description: "Access denied"
+    patch:
+      tags:
+        - manageUserTransport
+      summary: 'Update user transport'
+      operationId: 'updateUserTransport'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Partial information to on transport update"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/TransportUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: '#/components/schemas/Transport'
+        404:
+          description: "User not found"
         403:
           description: "Access denied"
 
@@ -1495,14 +1537,12 @@ paths:
                 type: "array"
                 items:
                   $ref: '#/components/schemas/UserAlert'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        400:
+          description: "Bad request"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
 
   /users/{userId}/third-party:
     put:
@@ -1527,6 +1567,8 @@ paths:
       responses:
         200:
           description: Third party linked
+        403:
+          description: Access denied
         404:
           description: Third party not found
 
@@ -1971,6 +2013,97 @@ paths:
         403:
           description: "Access denied"
 
+  /users/{userId}/rules:
+    get:
+      tags:
+        - searchUserRule
+      summary: "Get user rules"
+      operationId: "getUserRules"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/UserRule'
+        403:
+          description: "Access denied"
+        405:
+          description: Rest error
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - manageUserRule
+      summary: "Create new user rule"
+      description: |
+        Limitations :
+         - Can not use "USER" attribute with "START_WITH" comparator
+      operationId: "createUserRule"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: "Object to use in order to create the rule"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRuleCreationParameters"
+            example:
+              actionId: "BLOCKED"
+              attributeId: "ZIP_CODE"
+              comparatorId: "EQUAL"
+              value: 31200
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRule'
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+
+  /users/{userId}/rules/{ruleId}:
+    delete:
+      tags:
+        - manageUserRule
+      summary: "Delete existing user rule"
+      operationId: "deleteUserRule"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/RuleIdParameter'
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Rule not found"
+
 components:
   parameters:
 
@@ -2017,6 +2150,15 @@ components:
       schema:
         type: string
 
+    RuleIdParameter:
+      in: "path"
+      name: "ruleId"
+      required: true
+      description: The id of the rule concerned by the request
+      schema:
+        type: integer
+        format: int64
+
   schemas:
 
     UserFavoriteLaboratoryStoreCreationParameter:
@@ -2039,9 +2181,7 @@ components:
           type: string
           description: User lastname
         email:
-          type: string
-          pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
-          description: User email
+          $ref: 'common.yaml#/components/schemas/Email'
         phone:
           type: string
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
@@ -2061,29 +2201,51 @@ components:
     UserUpdateParameters:
       type: object
       properties:
+        soletrader:
+          type: boolean
+        gender:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Gender"
         firstname:
           type: string
           description: User firstname
         lastname:
           type: string
           description: User lastname
-        email:
+        birthdate:
           type: string
-          description: User email
+          format: date
+          nullable: true
+          description: Date of birth
+        email:
+          $ref: 'common.yaml#/components/schemas/Email'
         nickname:
           type: string
           description: User nickname
         phone:
           type: string
-          description: Pharmacy phone number
-        accountantEmail:
+          description: User phone number
+        fax:
           type: string
-          description: Email of accountant
+          nullable: true
+        pollQuestion:
+          type: string
+          nullable: true
+        shippingAddress:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Address"
+        accountantEmail:
+          $ref: 'common.yaml#/components/schemas/Email'
         additionalEmails:
           type: array
           items:
-            type: string
-            description: other emails
+            $ref: 'common.yaml#/components/schemas/Email'
+        paymentDelay:
+          type: integer
+          nullable: true
+          description: Payment delay in days
         company:
           $ref: '#/components/schemas/UserCompany'
         freeShippingFees:
@@ -2092,6 +2254,8 @@ components:
         pickupEnabled:
           type: boolean
           description: True if user have pickup enabled, false if not
+        delegatedServices:
+          $ref: '#/components/schemas/UserDelegatedServices'
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2110,8 +2274,7 @@ components:
       type: object
       properties:
         email:
-          type: string
-          description: Email to which send the mail to renew password
+          $ref: 'common.yaml#/components/schemas/Email'
       required:
         - email
 
@@ -2129,12 +2292,16 @@ components:
       properties:
         name:
           type: string
+          nullable: true
         street:
           type: string
+          nullable: true
         city:
           type: string
+          nullable: true
         zipCode:
           type: string
+          nullable: true
 
     User:
       type: object
@@ -2158,6 +2325,10 @@ components:
           description: User nickname
         soletrader:
           type: boolean
+        gender:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Gender"
         firstname:
           type: string
           description: User firstname
@@ -2167,19 +2338,22 @@ components:
         birthdate:
           type: string
           format: date
+          nullable: true
           description: Date of birth
         email:
-          type: string
-          format: email
-          description: User email
+          $ref: 'common.yaml#/components/schemas/Email'
         phone:
           type: string
         fax:
           type: string
+          nullable: true
         pollQuestion:
           type: string
+          nullable: true
         shippingAddress:
-          $ref: "#/components/schemas/Address"
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Address"
         bankAccount:
           $ref: '#/components/schemas/UserBankAccountLink'
         wallets:
@@ -2205,15 +2379,13 @@ components:
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
-          type: string
-          description: Email of accountant
+          $ref: 'common.yaml#/components/schemas/Email'
         alerts:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         additionalEmails:
           type: array
           items:
-            type: string
-            description: other emails
+            $ref: 'common.yaml#/components/schemas/Email'
         documents:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         delegatedServices:
@@ -2224,6 +2396,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentDelay:
           type: integer
+          nullable: true
           description: Payment delay in days
         favoriteLaboratoryStores:
           $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -2235,9 +2408,13 @@ components:
           description: True if user have pickup enabled, false if not
         threads:
           $ref: '#/components/schemas/UserThreads'
+        rules:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedFeatures:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        customCommissions:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         updatedAt:
           type: string
@@ -2267,6 +2444,14 @@ components:
           type: integer
           nullable: true
           description: Delivery delay in days
+        showMinimumPrice:
+          type: boolean
+          nullable: true
+          description: Can show minimum price
+
+    TransportUpdateParameters:
+      allOf:
+        - $ref: '#/components/schemas/Transport'
 
     UserMangopayTarget:
       allOf:
@@ -2276,6 +2461,11 @@ components:
             id:
               type: string
               description: "Id on mangopay service"
+
+    Gender:
+      type: string
+      enum: ["MALE", "FEMALE"]
+      description: Do you need me to draw you a picture?
 
     UserSocialNetwork:
       type: object
@@ -2307,7 +2497,10 @@ components:
       description: >
         Infos about the user company
       properties:
-        name:
+        commercialName:
+          type: string
+          nullable: true
+        legalName:
           type: string
           nullable: true
         siret:
@@ -2335,10 +2528,23 @@ components:
         intercommunityVat:
           type: string
           nullable: true
-          description: Pharmacy VAT number
+          description: Company VAT number
+        vatEnabled:
+          type: boolean
+          nullable: true
+          description: Enable VAT for this company
+        turnover:
+          type: string
+          nullable: true
+          description: The amount of money taken by the company in one year
         group:
           type: string
           nullable: true
+          description: Company can be linked to a group which will federate them or provide collective purchase order
+        category:
+          type: string
+          nullable: true
+          description: Anything that can categorize a company. ie. pharmacies are splitted in categories by letter 'A', 'B', ...
         offisanteStatus:
           $ref: '#/components/schemas/OffisanteStatus'
 
@@ -2348,6 +2554,14 @@ components:
         Service delegated by the client to lcdp.
         TRUE : Client use LCDP service
         FALSE : Client use its own service
+
+        Only this combinations are accepted:
+
+        Payment + Billing   => payment = true, billing = true, transport = false
+        Transport + Billing => payment = true, billing = true, transport = true
+        Payment             => payment = true, billing = false, transport = false
+        Nothing             => payment = false, billing = false, transport = false
+
       properties:
         transport:
           description: 'Parcel shipping'
@@ -2607,6 +2821,58 @@ components:
           minimum: 0
           maximum: 100
           nullable: true
+
+    UserRule:
+      type: object
+      description: 'Rule description'
+      properties:
+        id:
+          description: "User rule Id"
+          type: integer
+          format: int64
+        actionId:
+          $ref: '#/components/schemas/UserRuleActionEnum'
+        attributeId:
+          $ref: '#/components/schemas/UserRuleAttributeEnum'
+        comparatorId:
+          $ref: '#/components/schemas/UserRuleComparatorEnum'
+        value:
+          description: "Rule value"
+          type: string
+
+    UserRuleCreationParameters:
+      type: object
+      description: 'Fields to create user rule'
+      properties:
+        actionId:
+          $ref: '#/components/schemas/UserRuleActionEnum'
+        attributeId:
+          $ref: '#/components/schemas/UserRuleAttributeEnum'
+        comparatorId:
+          $ref: '#/components/schemas/UserRuleComparatorEnum'
+        value:
+          description: 'Value associated'
+          type: string
+      required:
+        - actionId
+        - attributeId
+        - comparatorId
+        - value
+
+    UserRuleActionEnum:
+      type: string
+      enum: ["BLOCKED"]
+      description: "Associated Action"
+
+    UserRuleAttributeEnum:
+      type: string
+      enum: ["ZIP_CODE", "USER"]
+      description: "Associated Attribute"
+
+    UserRuleComparatorEnum:
+      type: string
+      enum: ["EQUAL", "START_WITH"]
+      description: "Associated Comparator"
 
     UserFeature:
       type: object

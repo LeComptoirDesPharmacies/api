@@ -3,7 +3,8 @@
 
 openapi: "3.0.0"
 servers:
-  - url: "https://lecomptoirdespharmacies.fr/api/v1"
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7072/api/v1"
 info:
@@ -96,7 +97,8 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["DEBITED_USER_COMPANY_NAME:asc", "DEBITED_USER_COMPANY_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc", "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            enum: ["DEBITED_USER_COMPANY_COMMERCIAL_NAME:asc", "DEBITED_USER_COMPANY_COMMERCIAL_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc",
+                   "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
             default: "CREATED_AT:desc"
         - in: query
           name: p
@@ -467,7 +469,7 @@ components:
               type: object
               description: "Infos about the user company"
               properties:
-                name:
+                commercialName:
                   type: string
                   nullable: true
           required:

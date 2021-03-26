@@ -1,9 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://www.lcdp.local/api/v1'
-  - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP Laboratory Stores"
   version: "1.0.0"
@@ -430,9 +430,9 @@ components:
         description:
           type: string
           description: "Public description"
-        category:
+        type:
           type: string
-          description: "Functional category"
+          description: "Laboratory store type"
         featured:
           type: boolean
           description: "If true, will be displayed first"

@@ -1,9 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://www.lcdp.local/api/v1'
-  - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP orders"
   version: "1.0.0"
@@ -325,6 +325,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
         404:
@@ -367,6 +369,8 @@ paths:
           description: "successful operation"
         400:
           description: "Bad Request"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
         404:
@@ -645,8 +649,8 @@ paths:
         schema:
           type: string
           enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_ITEMS_INCLUDING_TAXES:ASC", "TOTAL_ITEMS_INCLUDING_TAXES:DESC",
-                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_NAME:ASC", "BUYER_COMPANY_NAME:DESC",
-                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_NAME:ASC", "SELLER_COMPANY_NAME:DESC",
+                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_COMMERCIAL_NAME:ASC", "BUYER_COMPANY_COMMERCIAL_NAME:DESC",
+                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_COMMERCIAL_NAME:ASC", "SELLER_COMPANY_COMMERCIAL_NAME:DESC",
                  "STATUS:ASC", "STATUS:DESC"]
           default: "CREATED_AT:desc"
       - in: "query"
@@ -675,6 +679,41 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    post:
+      tags:
+      - "manageOrder"
+      summary: Create a new order
+      description: |
+        Create a new order.
+        *IMPORTANT NOTE :
+        As for the moment, this route can only create order from another one (clone).
+        In order to create new order from shopping cart, please use "meta-order" creation.
+      operationId: "createOrder"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+      - in: "query"
+        name: "from"
+        description: "Reference of the order to clone from"
+        required: true
+        schema:
+          type: string
+      responses:
+        201:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        400:
+          description: "Bad Request"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
 
@@ -742,8 +781,8 @@ paths:
           description: "Sort by"
           schema:
             type: string
-            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
-            default: "CREATED_AT:ASC"
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -911,11 +950,13 @@ paths:
         200:
           description: "successful operation"
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: "#/components/schemas/OrderStatus"
         400:
           description: "Bad Request"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
         404:
@@ -937,6 +978,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -965,6 +1013,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -1059,6 +1114,13 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: string
+            enum: ["PRODUCT_NAME:ASC","PRODUCT_NAME:DESC","CREATED_AT:ASC", "CREATED_AT:DESC", "UPDATED_AT:ASC", "UPDATED_AT:DESC"]
+            default: "PRODUCT_NAME:ASC"
       responses:
         200:
           description: "successful operation"
@@ -1324,12 +1386,21 @@ components:
         totalShippingFeesExcludingTaxes:
           type: number
           description: "Total shipping feeds excluding taxes for this order"
+        totalShippingFeesIncludingTaxes:
+          type: number
+          description: "Total shipping feeds including taxes for this order"
         totalBuyerCommissionExcludingTaxes:
           type: number
           description: "Total buyer commission excluding taxes for this order"
         totalBuyerCommissionIncludingTaxes:
           type: number
           description: "Total buyer commission including taxes for this order"
+        totalSellerCommissionIncludingTaxes:
+          type: number
+          description: "Total buyer commission including taxes for this order"
+        totalSellerCommissionExcludingTaxes:
+          type: number
+          description: "Total buyer commission excluding taxes for this order"
 
     OrderThreads:
       type: object
@@ -1444,7 +1515,7 @@ components:
               type: object
               description: Infos about the user company
               properties:
-                name:
+               commercialName:
                   type: string
                   nullable: true
 

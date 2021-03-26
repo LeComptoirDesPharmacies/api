@@ -3,10 +3,10 @@
 
 openapi: "3.0.0"
 servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
   - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7072/api/v1"
-  - url: 'https://www.lcdp.ovh/api/v1'
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -167,6 +167,40 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /disposable-tokens:
+    post:
+      tags:
+        - "auth"
+      summary: "Create disposable token"
+      description: |
+        Create a disposable token that could be used on "/tokens" route in order to authenticate a user
+      operationId: "createDisposableToken"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "User for which to create disposable token"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisposableTokenCreationParameters'
+      responses:
+        201:
+          description: "Disposable token generated"
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/DisposableToken"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+
 components:
   schemas:
     # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
@@ -225,9 +259,13 @@ components:
         - type: object
           properties:
             disposableToken:
-              type: string
+              $ref: "#/components/schemas/DisposableToken"
           required:
             - disposableToken
+
+    DisposableToken:
+      type: string
+      description: "Token that could be used only once to connect a user"
 
     Session:
       type: object
@@ -319,6 +357,14 @@ components:
       required:
         - type
         - externalId
+
+    DisposableTokenCreationParameters:
+      type: object
+      properties:
+        userId:
+          description: "User Id to create account token"
+          type: integer
+          format: int64
 
   securitySchemes:
     bearerAuth:

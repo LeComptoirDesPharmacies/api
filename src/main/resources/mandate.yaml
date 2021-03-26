@@ -1,9 +1,9 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://www.lcdp.local/api/v1'
-  - url: 'http://localhost:7072/api/v1'
   - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
 info:
   description: "This is the REST API of LCDP products"
   version: "1.0.0"
@@ -48,6 +48,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
 
@@ -116,6 +118,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
 
@@ -159,6 +163,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
         403:
           description: "Access denied"
 
