@@ -332,13 +332,13 @@ paths:
         # How to "Unsubscribe immediately" : (Warning : No billing will occured)
           - Delete next subscription
           - Update current subscription :
-            - validTo = today
+            - validTo = TODAY
             - nextBillingDate = null
             - isTrial = false
         # How to "Unsubscribe at subscription end" :
           - Delete next subscription
           - Update current subscription :
-            - validTo = subscription.nextBillingDate
+            - validTo = subscription.validTo || subscription.nextBillingDate || TODAY
             - isTrial = false
       operationId: "updateSubscription"
       security:
