@@ -1,0 +1,205 @@
+components:
+  schemas:
+    # Schema for error response body
+    RestError:
+      type: object
+      properties:
+        code:
+          type: string
+          description: >
+            Unique code to identify an error :
+            * `CODE000` - Using outdated resource
+            * `CODE001` - Invalid credentials
+            * `CODE002` - Cannot renew token
+            * `CODE003` - Invalid User CGV
+            * `CODE004` - Resource already exists
+            * `CODE005` - User account is disabled
+            * `CODE006` - UNUSED
+            * `CODE007` - Wrong Address according CHRONOPOST
+            * `CODE008` - Invalid Mangopay Mandate
+            * `CODE009` - Invalid Status
+            * `CODE010` - Empty Meta-Order
+            * `CODE011` - Empty User Address
+            * `CODE012` - Empty User Legal Name
+            * `CODE013` - Invalid quantities
+            * `CODE014` - Invalid Meta-Order
+            * `CODE015` - Can not release quantity greater than claimed
+            * `CODE016` - Can not release a negative quantity of items
+          enum:
+            - CODE000
+            - CODE001
+            - CODE002
+            - CODE003
+            - CODE004
+            - CODE005
+            - CODE006
+            - CODE007
+            - CODE008
+            - CODE009
+            - CODE010
+            - CODE011
+            - CODE012
+            - CODE013
+            - CODE014
+            - CODE015
+            - CODE016
+        message:
+          type: string
+          description: >
+            Unique code to identify an error :
+            * `MESSAGE000` - Using outdated resource
+            * `MESSAGE001` - Invalid credentials
+            * `MESSAGE002` - Cannot renew token
+            * `MESSAGE003` - Invalid User CGV
+            * `MESSAGE004` - Resource already exists
+            * `MESSAGE005` - User account is disabled
+            * `MESSAGE006` - UNUSED
+            * `MESSAGE007` - Wrong Address according CHRONOPOST
+            * `MESSAGE008` - Invalid Mangopay Mandate
+            * `MESSAGE009` - Invalid Status
+            * `MESSAGE010` - Empty Meta-Order
+            * `MESSAGE011` - Empty User Address
+            * `MESSAGE012` - Empty User Legal Name
+            * `MESSAGE013` - Invalid quantities
+            * `MESSAGE014` - Invalid Meta-Order
+            * `MESSAGE015` - Can not release quantity greater than claimed
+            * `MESSAGE016` - Can not release a negative quantity of items
+          enum:
+            - 'Using outdated resource'
+            - 'Login failed'
+            - 'Cannot renew token'
+            - 'Invalid User CGV'
+            - 'Resource already exists'
+            - 'User account is disabled'
+            - 'UNUSED'
+            - 'Wrong Address according CHRONOPOST'
+            - 'Invalid Mangopay Mandate'
+            - 'Invalid Status'
+            - 'Empty Meta-Order'
+            - 'Empty User Address'
+            - 'Empty User Legal Name'
+            - 'Invalid quantities'
+            - 'Invalid Meta-Order'
+            - 'Can not release quantity greater than claimed'
+            - 'Can not release a negative quantity of items'
+          x-enum-varnames:
+            - MESSAGE000
+            - MESSAGE001
+            - MESSAGE002
+            - MESSAGE003
+            - MESSAGE004
+            - MESSAGE005
+            - MESSAGE006
+            - MESSAGE007
+            - MESSAGE008
+            - MESSAGE009
+            - MESSAGE010
+            - MESSAGE011
+            - MESSAGE012
+            - MESSAGE013
+            - MESSAGE014
+            - MESSAGE015
+            - MESSAGE016
+      required:
+        - code
+        - message
+
+    HttpLink:
+      description: A base type of objects representing links to resources.
+      type: object
+      properties:
+        href:
+          description: Any URI that is using http or https protocol
+          type: string
+          format: uri
+      required:
+        - href
+
+    ImageVersions:
+      type: object
+      properties:
+        xsmall:
+          description: URI to S3 file (width 100px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        small:
+          description: URI to S3 file (width 350px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        medium:
+          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        large:
+          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        xlarge:
+          description: URI to S3 file (width 3840px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        original:
+          description: URI to S3 file (Original size)
+          type: string
+          format: uri
+
+    PaginatedObject:
+      description: An object which is not complete (only a specific page is available)
+      type: object
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PagingMetadata"
+      required:
+        - metadata
+
+    PagingMetadata:
+      description: All information about current and available pages
+      type: object
+      properties:
+        page:
+          description: Current page requested. Start at 0.
+          type: integer
+          minimum: 0
+        perPage:
+          description: Number of item per page
+          type: integer
+          minimum: 1
+        totalVisible:
+          description: Total number of item visible by the client in the request
+          type: integer
+          minimum: 0
+        totalFound:
+          description: Total number of item found in database
+          type: integer
+          minimum: 0
+      required:
+        - page
+        - perPage
+        - totalVisible
+        - totalFound
+
+    Log:
+      description: An object for ressource log
+      type: object
+      properties:
+        id:
+          description: Log unique identifier
+          type: integer
+          format: int64
+        content:
+          description: Log content
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this log
+      required:
+        - id
+        - content
+        - createdAt
+
+    Email:
+      type: string
+      format: email
+      pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
+      description: An email in conformity with pattern

@@ -1,0 +1,179 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "SearchLexicon"
+    description: "Search informations about pharmacy"
+paths:
+
+  /pharmacy-software:
+    get:
+      tags:
+        - "SearchLexicon"
+      summary: "List all available software"
+      operationId: "getPharmacySoftware"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "name[sw]"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PharmacySoftware"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /pharmacy-groups:
+    get:
+      tags:
+        - "SearchLexicon"
+      summary: "List all availables groups"
+      operationId: "getPharmacyGroups"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "name[sw]"
+          schema:
+            type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PharmacyGroup"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /pharmacy-locations:
+    get:
+      tags:
+        - "SearchLexicon"
+      summary: "List all availables location"
+      operationId: "getPharmacyLocations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PharmacyLocation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    PharmacySoftware:
+      type: object
+      properties:
+        id:
+          description: Software's ID
+          type: integer
+          format: int64
+        name:
+          description: Software's name
+          type: string
+
+    PharmacyGroup:
+      type: object
+      properties:
+        id:
+          description: Group's ID
+          type: integer
+          format: int64
+        name:
+          description: Group's name
+          type: string
+
+    PharmacyLocation:
+      type: object
+      properties:
+        id:
+          description: Location's ID
+          type: integer
+          format: int64
+        name:
+          description: Location's name
+          type: string
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

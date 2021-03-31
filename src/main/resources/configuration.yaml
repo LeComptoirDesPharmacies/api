@@ -1,0 +1,447 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-monolith-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "ManageVariable"
+  description: "Modify variables"
+- name: "SearchVariable"
+  description: "Get variables"
+- name: "ManageVat"
+  description: "Modify Vats"
+- name: "SearchVat"
+  description: "Get Vats"
+- name: "ManageShippingFee"
+  description: "Modify shipping fees"
+- name: "SearchShippingFee"
+  description: "Get shipping fees"
+paths:
+
+  /variables:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get all variables"
+      operationId: "getVariables"
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Variable'
+        403:
+          description: "Access denied"
+
+
+  /variables/{variableId}:
+    get:
+      tags:
+        - "SearchVariable"
+      summary: "Get variable value"
+      operationId: "getVariable"
+      parameters:
+        - $ref: '#/components/parameters/VariableIdParameter'
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variable'
+        403:
+          description: "Access denied"
+        404:
+          description: "Variable name not found"
+
+  /variables/{variableId}/value:
+    put:
+      tags:
+        - "ManageVariable"
+      summary: "Update variable value"
+      operationId: "setVariableValue"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/VariableIdParameter'
+      requestBody:
+        description: "New variable value"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
+      responses:
+        204:
+          description: "Succeed"
+        403:
+          description: "Access denied"
+        404:
+          description: "Variable not found"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /vats:
+    get:
+      tags:
+        - "SearchVat"
+      summary: "Get all vats"
+      operationId: "getVats"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+
+  /vats/{vatId}:
+    get:
+      tags:
+        - "SearchVat"
+      summary: "Get a specific VAT"
+      operationId: "getVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/VatIdParameter'
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vat'
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+    delete:
+      tags:
+        - "ManageVat"
+      summary: "Delete existing Vat"
+      operationId: "deleteVat"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/VatIdParameter'
+      responses:
+        204:
+          description: "Succeed"
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+
+  /vats/{vatId}/value:
+    put:
+      tags:
+        - "ManageVat"
+      summary: "Update specific VAT value"
+      operationId: "setVatValue"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/VatIdParameter'
+      requestBody:
+        description: "New Vat value"
+        required: true
+        content:
+          application/json:
+            schema:
+              type: number
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vat'
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Vat not found"
+
+  /shipping-fees:
+    get:
+      tags:
+        - "SearchShippingFee"
+      summary: "Get all shippingFees"
+      operationId: "getShippingFees"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: '#/components/schemas/ShippingFee'
+        403:
+          description: "Access denied"
+
+  /shipping-fees/{shippingFeeId}:
+    get:
+      tags:
+        - "SearchShippingFee"
+      summary: "Get shippingFee by Id"
+      operationId: "getShippingFee"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/SheepingFeeIdParameter'
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShippingFee'
+        403:
+          description: "Access denied"
+        404:
+          description: "ShippingFee not found"
+    patch:
+      tags:
+        - "ManageShippingFee"
+      summary: "Update existing shipping fee"
+      operationId: "updateShippingFee"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/SheepingFeeIdParameter'
+      requestBody:
+        description: "Informations to update"
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/ShippingFeeUpdateParameters"
+      responses:
+        200:
+          description: "Succeed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShippingFee'
+        403:
+          description: "Access denied"
+        404:
+          description: "Shipping fee not found"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+
+
+components:
+  parameters:
+    VariableIdParameter:
+      in: path
+      name: variableId
+      required: true
+      description: Variable identifier
+      schema:
+        type: string
+        enum: [CHRONOPOST_CLOSING_DATE_TIME,
+               CHRONOPOST_RETRIEVAL_DATE_TIME,
+               CHRONOPOST_DELIVERY_DELAY,
+               LCDP_VAT,
+               SELLER_COMMISSION,
+               BUYER_COMMISSION,
+               ORDER_WORKFLOW_ACCEPTANCE_DELAY,
+               ORDER_WORKFLOW_SENDING_DELAY,
+               ORDER_WORKFLOW_VALIDATION_DELAY,
+               ORDER_WORKFLOW_ADMIN_VALIDATION_DELAY,
+               ORDER_WORKFLOW_DELIVERY_LATE_DELAY,
+               SUBSCRIPTION_AMOUNT,
+               LCDP_ADDRESS_STREET,
+               LCDP_ADDRESS_CITY,
+               LCDP_ADDRESS_ZIP_CODE,
+               LCDP_CONTACT_PHONE_NUMBER,
+               LCDP_CONTACT_EMAIL,
+               LCDP_SERVICE_BILL_NAME,
+               LCDP_VAT_NUMBER,
+               LCDP_SIRET_NUMBER,
+               NOTIFICATION_BCC,
+               NOTIFICATION_FROM,
+               META_TAG_KEYWORDS,
+               META_TAG_DESCRIPTION,
+               META_TITLE,
+               EXPIRATION_NOTIFICATION_DELAY,
+               NOTIFICATION_MANGOPAY_MAIL,
+               SHIPPING_FEES,
+               SHIPPING_FEES_INCREMENT,
+               LANDING_VIDEO_URL,
+               NOTIFICATION_LABORATORY_MAIL,
+               ADMIN_MAIL,
+               OFFISANTE_EMAIL,
+               OFFISANTE_CGU,
+               INVOICE_ASKING_DELAY,
+               NUMBER_ASKED_INVOICE,
+               PROBABILITY_ASK_INVOICE,
+               REGULATORY_MAIL,
+               PHARMAIDE_VIDEO_URL,
+               FACEBOOK_URL,
+               TWITTER_URL,
+               LINKEDIN_URL,
+               ELASTIC_QUEUE_SIZE]
+
+    VatIdParameter:
+      in: path
+      name: vatId
+      required: true
+      description: Vat identifier
+      schema:
+        type: string
+
+    SheepingFeeIdParameter:
+      in: path
+      name: shippingFeeId
+      required: true
+      description: Shipping fee identifier
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+
+    Variable:
+      type: object
+      properties:
+        id:
+          description: variable identifier
+          type: string
+        value:
+          description: variable value
+          type: string
+
+    ShippingFee:
+      type: object
+      properties:
+        id:
+          description: shipping fee id
+          type: integer
+          format: int64
+        threshold:
+          description: threshold value
+          type: number
+        discount:
+          description: discount value
+          type: number
+
+    Vat:
+      type: object
+      properties:
+        id:
+          description: Vat Id
+          type: string
+        name:
+          description: Vat name
+          type: string
+        value:
+          description: Vat value
+          type: number
+
+    ShippingFeeUpdateParameters:
+      type: object
+      properties:
+        threshold:
+          description: threshold value
+          type: number
+        discount:
+          description: discount value
+          type: number
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
