@@ -25,10 +25,10 @@ tags:
   description: "Search products images"
 - name: "ManageProductImage"
   description: "Modify products images"
-- name: "ManageBlockedProductBatch"
-  description: "Modify product batch"
-- name: "SearchBlockedProductBatch"
-  description: "Search products batch"
+- name: "ManageProductProscription"
+  description: "Modify product proscription"
+- name: "SearchProductProscription"
+  description: "Search products proscription"
 paths:
 
   # Product
@@ -496,12 +496,12 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /products/{productId}/blocked-batchs:
+  /products/{productId}/proscriptions:
     get:
       tags:
-        - "SearchBlockedProductBatch"
-      summary: "Get product batchs blocked"
-      operationId: "getBlockedProductBatchs"
+        - "SearchProductProscription"
+      summary: "Get product proscriptions"
+      operationId: "getProductProscriptions"
       security:
         - bearerAuth: []
       x-restrict:
@@ -517,7 +517,7 @@ paths:
             minimum: 0
         - in: "query"
           name: "pp"
-          description: "Number of blocked batch per page"
+          description: "Number of proscriptions per page"
           schema:
             type: integer
             maximum: 50
@@ -528,7 +528,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedBlockedProductBatchs"
+                $ref: "#/components/schemas/PaginatedProductProscriptions"
         403:
           description: "Access denied"
         404:
@@ -541,11 +541,11 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
     post:
       tags:
-        - "ManageBlockedProductBatch"
-      summary: "Block sale for this batch number"
+        - "ManageProductProscription"
+      summary: "Add a product proscription"
       description: |
         **! WARNING !** this method can change the status of one or more sales-offers
-      operationId: "addBlockedProductBatch"
+      operationId: "addProductProscription"
       security:
         - bearerAuth: []
       x-restrict:
@@ -557,14 +557,14 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/BlockedProductBatchCreationParameters"
+              $ref: "#/components/schemas/ProductProscriptionCreationParameters"
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BlockedProductBatch"
+                $ref: "#/components/schemas/ProductProscription"
         403:
           description: "Access denied"
         404:
@@ -576,12 +576,12 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
-  /products/{productId}/blocked-batchs/{batchId}:
+  /products/{productId}/proscriptions/{proscriptionId}:
     delete:
       tags:
-        - "ManageBlockedProductBatch"
-      summary: "Remove block sale for this batch number"
-      operationId: "removeBlockedProductBatch"
+        - "ManageProductProscription"
+      summary: "Remove this product proscription"
+      operationId: "removeProductProscription"
       security:
         - bearerAuth: []
       x-restrict:
@@ -589,14 +589,14 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
-        - $ref: '#/components/parameters/ProductBatchIdParameter'
+        - $ref: '#/components/parameters/ProductProscriptionIdParameter'
       responses:
         204:
           description: "successful operation"
         403:
           description: "Access denied"
         404:
-          description: "Product or Batch not found"
+          description: "Product or Proscription Id not found"
         405:
           description: "Bad Request"
           content:
@@ -624,11 +624,11 @@ components:
         type: integer
         format: int64
 
-    ProductBatchIdParameter:
+    ProductProscriptionIdParameter:
       in: "path"
-      name: "batchId"
+      name: "proscriptionId"
       required: true
-      description: The id of the product batch
+      description: The id of the product proscription
       schema:
         type: integer
         format: int64
@@ -639,7 +639,7 @@ components:
     # Entities
     ########################
 
-    PaginatedBlockedProductBatchs:
+    PaginatedProductProscriptions:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -647,7 +647,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/BlockedProductBatch"
+                $ref: "#/components/schemas/ProductProscription"
           required:
             - records
 
@@ -663,7 +663,7 @@ components:
           required:
             - records
 
-    BlockedProductBatch:
+    ProductProscription:
       type: object
       properties:
         id:
@@ -761,7 +761,7 @@ components:
         restricted:
           type: boolean
           description: "If True, can only be sold by LABORATORY. If False, it can be sold by anyone."
-        blockedBatchs:
+        proscriptions:
           $ref: 'common.yaml#/components/schemas/HttpLink'
 
     Statistics:
@@ -930,10 +930,10 @@ components:
           format: int64
           description: Vidal package to set
 
-    BlockedProductBatchCreationParameters:
+    ProductProscriptionCreationParameters:
       type: object
       properties:
-        blockedBatch:
+        batch:
           type: string
           description: The batch value
 
