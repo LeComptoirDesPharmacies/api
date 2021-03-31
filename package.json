@@ -1,6 +1,6 @@
 {
   "name": "@vm/api",
-  "version": "1.0.35",
+  "version": "10.0.0",
   "description": "LCDP APIs",
   "keywords": [
     "openapi",
