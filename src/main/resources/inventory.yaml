@@ -870,6 +870,7 @@ components:
         lastSynchronizationDate:
           type: string
           format: date-time
+          nullable: true
           description: Last successful synchronization date for this source
         synchronizationScheduled:
           type: boolean
