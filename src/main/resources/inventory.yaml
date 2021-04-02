@@ -675,7 +675,7 @@ paths:
         Allow to retrieve synchronizations ate of inventory.
         Note : 'synchroneity' is not mispelled !
       summary: "Get synchronization state of inventory"
-      operationId: "getInventoryStatistics"
+      operationId: "getInventorySynchroneity"
       security:
         - bearerAuth: []
       x-restrict:
