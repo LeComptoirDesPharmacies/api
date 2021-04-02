@@ -510,6 +510,13 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
         - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: "string"
+            enum: ["BATCH:asc", "BATCH:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: "BATCH:asc"
+        - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
           schema:
