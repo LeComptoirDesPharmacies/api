@@ -562,7 +562,7 @@ paths:
         - $ref: '#/components/parameters/ProductIdParameter'
       requestBody:
         content:
-          multipart/form-data:
+          application/json:
             schema:
               $ref: "#/components/schemas/ProductProscriptionCreationParameters"
       responses:
