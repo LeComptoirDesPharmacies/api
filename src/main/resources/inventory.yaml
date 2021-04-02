@@ -667,6 +667,39 @@ paths:
         404:
           description: "Inventory not found"
 
+  /inventories/me/synchroneity:
+    get:
+      tags:
+        - "SearchInventory"
+      description: |
+        Allow to retrieve synchronizations ate of inventory.
+        Note : 'synchroneity' is not mispelled !
+      summary: "Get synchronization state of inventory"
+      operationId: "getCurrentInventorySynchroneity"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Synchroneity'
+        403:
+          description: "Access denied"
+        404:
+          description: "Inventory not found"
+
   /inventories/{inventoryId}/synchroneity:
     get:
       tags:
