@@ -667,7 +667,7 @@ paths:
         404:
           description: "Inventory not found"
 
-  /inventories/{userId}/synchroneity:
+  /inventories/{inventoryId}/synchroneity:
     get:
       tags:
         - "SearchInventory"
@@ -675,6 +675,7 @@ paths:
         Allow to retrieve synchronizations ate of inventory.
         Note : 'synchroneity' is not mispelled !
       summary: "Get synchronization state of inventory"
+      operationId: "getInventoryStatistics"
       security:
         - bearerAuth: []
       x-restrict:
