@@ -549,10 +549,10 @@ paths:
     post:
       tags:
         - "ManageProductProscription"
-      summary: "Add a product proscription"
+      summary: "Create a product proscription"
       description: |
         **! WARNING !** this method can change the status of one or more sales-offers
-      operationId: "addProductProscription"
+      operationId: "createProductProscription"
       security:
         - bearerAuth: []
       x-restrict:
@@ -587,8 +587,8 @@ paths:
     delete:
       tags:
         - "ManageProductProscription"
-      summary: "Remove this product proscription"
-      operationId: "removeProductProscription"
+      summary: "Delete this product proscription"
+      operationId: "deleteProductProscription"
       security:
         - bearerAuth: []
       x-restrict:
