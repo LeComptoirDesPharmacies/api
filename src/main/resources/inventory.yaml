@@ -135,7 +135,7 @@ paths:
     get:
       tags:
         - "SearchInventory"
-      summary: "Search products with params for a user"
+      summary: "Search products with params for an inventory"
       operationId: "getInventoryActiveProducts"
       security:
         - bearerAuth: []
@@ -145,13 +145,7 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - in: path
-          name: inventoryId
-          description: "User's ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: "#/components/parameters/InventoryIdParameter"
         - in: query
           name: q
           description: "Product's name, cip, cip13 or ean start with"
@@ -204,7 +198,7 @@ paths:
     patch:
       tags:
         - "ManageInventory"
-      summary: "Allows to enable / disable automatic update on products for a user"
+      summary: "Allows to enable / disable automatic update on products for an inventory"
       operationId: "updateInventoryActiveProducts"
       security:
         - bearerAuth: []
@@ -214,13 +208,7 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - in: path
-          name: inventoryId
-          description: "User's ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: "#/components/parameters/InventoryIdParameter"
         - in: query
           name: p[eq]
           description: "Product equals to this id"
@@ -389,13 +377,7 @@ paths:
         capabilities:
           - PHARMAIDE_SELL
       parameters:
-        - in: path
-          name: "inventoryId"
-          description: "User's ID"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: "#/components/parameters/InventoryIdParameter"
         - in: query
           name: "q"
           schema:
@@ -480,13 +462,7 @@ paths:
         capabilities:
           - PHARMAIDE_SELL
       parameters:
-        - in: "path"
-          name: "inventoryId"
-          description: "User's Id"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: "#/components/parameters/InventoryIdParameter"
         - in: "query"
           name: "p[eq]"
           description: "Product equals to this id"
@@ -589,13 +565,7 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - in: path
-          name: "inventoryId"
-          description: "User's Id"
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: "#/components/parameters/InventoryIdParameter"
         - in: query
           name: "q"
           schema:
@@ -666,11 +636,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/InventoryStatistics'
+                $ref: '#/components/schemas/Statistics'
         403:
           description: "Access denied"
 
-  /inventories/{userId}/statistics:
+  /inventories/{inventoryId}/statistics:
     get:
       tags:
         - "SearchInventory"
@@ -684,27 +654,96 @@ paths:
         capabilities:
           - PHARMAIDE_READ
       parameters:
-        - in: path
-          name: userId
-          required: true
-          schema:
-            type: integer
-            format: int64
+        - $ref: "#/components/parameters/InventoryIdParameter"
       responses:
         200:
           description: "Success"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/InventoryStatistics'
+                $ref: '#/components/schemas/Statistics'
         403:
           description: "Access denied"
         404:
-          description: "User not found"
+          description: "Inventory not found"
+
+  /inventories/me/synchroneity:
+    get:
+      tags:
+        - "SearchInventory"
+      description: |
+        Allow to retrieve informations about synchronization between the inventory and its sources.
+        Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
+        Note : 'synchroneity' is not mispelled !
+      summary: "Get synchronization state of inventory"
+      operationId: "getCurrentInventorySynchroneity"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMAIDE_READ
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Synchroneity'
+        403:
+          description: "Access denied"
+        404:
+          description: "Inventory not found"
+
+  /inventories/{inventoryId}/synchroneity:
+    get:
+      tags:
+        - "SearchInventory"
+      description: |
+        Allow to retrieve informations about synchronization between the inventory and its sources.
+        Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
+        Note : 'synchroneity' is not mispelled !
+      summary: "Get synchronization state of inventory"
+      operationId: "getInventorySynchroneity"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
+      parameters:
+        - $ref: "#/components/parameters/InventoryIdParameter"
+      responses:
+        200:
+          description: "Success"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Synchroneity'
+        403:
+          description: "Access denied"
+        404:
+          description: "Inventory not found"
 
 components:
-  schemas:
+  parameters:
+    InventoryIdParameter:
+      in: "path"
+      name: "inventoryId"
+      description: "Inventory id, match user id"
+      required: true
+      schema:
+        type: integer
+        format: int64
 
+  schemas:
     PaginatedActiveProducts:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
@@ -813,17 +852,17 @@ components:
           type: integer
           description: "Quantity of product currently available in user stock"
 
-    InventoryStatistics:
+    Statistics:
       type: object
       properties:
         activeProducts:
-          $ref: '#/components/schemas/InventoryStatisticsActiveProducts'
+          $ref: '#/components/schemas/StatisticsActiveProducts'
         misalignedProducts:
-          $ref: '#/components/schemas/InventoryStatisticsMisalignedProducts'
+          $ref: '#/components/schemas/StatisticsMisalignedProducts'
         overstockProducts:
-          $ref: '#/components/schemas/InventoryStatisticsOverstockProducts'
+          $ref: '#/components/schemas/StatisticsOverstockProducts'
 
-    InventoryStatisticsActiveProducts:
+    StatisticsActiveProducts:
       type: object
       properties:
         totalActive:
@@ -833,19 +872,45 @@ components:
           type: integer
           description: "Number of products for which automatic updating is activated"
 
-    InventoryStatisticsMisalignedProducts:
+    StatisticsMisalignedProducts:
       type: object
       properties:
         totalMisalignedSaleOffers:
           type: integer
           description: "Number of sale offers that require a user decision"
 
-    InventoryStatisticsOverstockProducts:
+    StatisticsOverstockProducts:
       type: object
       properties:
         opportunity:
           type: number
           description: "Total potential income by taking out of stock"
+
+    Synchroneity:
+      type: object
+      properties:
+        offisante:
+          type: object
+          properties:
+            stock:
+              $ref: '#/components/schemas/SynchroneitySource'
+            overstock:
+             $ref: '#/components/schemas/SynchroneitySource'
+            unsold:
+              $ref: '#/components/schemas/SynchroneitySource'
+
+    SynchroneitySource:
+      type: object
+      description: This object contain informations about synchronization between our data and the source.
+      properties:
+        lastSynchronizationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last successful synchronization date for this source
+        synchronizationScheduled:
+          type: boolean
+          description: If true, the source will be synrchonized ASAP
 
     ProductLink:
       allOf:
