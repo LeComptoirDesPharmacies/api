@@ -582,6 +582,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "Proscription already exist"
 
   /products/{productId}/proscriptions/{proscriptionId}:
     delete:
