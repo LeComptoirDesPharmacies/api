@@ -672,7 +672,8 @@ paths:
       tags:
         - "SearchInventory"
       description: |
-        Allow to retrieve synchronizations ate of inventory.
+        Allow to retrieve informations about synchronization between the inventory and its sources.
+        Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
         Note : 'synchroneity' is not mispelled !
       summary: "Get synchronization state of inventory"
       operationId: "getCurrentInventorySynchroneity"
@@ -705,7 +706,8 @@ paths:
       tags:
         - "SearchInventory"
       description: |
-        Allow to retrieve synchronizations ate of inventory.
+        Allow to retrieve informations about synchronization between the inventory and its sources.
+        Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
         Note : 'synchroneity' is not mispelled !
       summary: "Get synchronization state of inventory"
       operationId: "getInventorySynchroneity"
@@ -899,6 +901,7 @@ components:
 
     SynchroneitySource:
       type: object
+      description: This object contain informations about synchronization between our data and the source.
       properties:
         lastSynchronizationDate:
           type: string
