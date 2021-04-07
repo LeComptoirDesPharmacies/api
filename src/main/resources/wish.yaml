@@ -376,6 +376,10 @@ components:
           description: "Update date of this wish"
         owner:
           $ref: "#/components/schemas/OwnerLink"
+        sellerId:
+          type: integer
+          description: "Prefered seller"
+          format: int64
         rebate:
           description: "Rebate rate"
           type: integer
