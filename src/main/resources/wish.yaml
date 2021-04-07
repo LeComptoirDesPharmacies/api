@@ -209,6 +209,34 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
   /wishes/{wishId}:
+    get:
+      tags:
+        - "SearchWish"
+      summary: "Retrieve a wish with ID"
+      operationId: "getWish"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/WishIdParameter'
+      responses:
+        200:
+          description: "Wish found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wish"
+        403:
+          description: "Access denied"
+        404:
+          description: "Wish not found"
     patch:
       tags:
         - "ManageWish"
