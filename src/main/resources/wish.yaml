@@ -274,7 +274,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     delete:
       tags:
         - "ManageWish"
@@ -394,20 +393,10 @@ components:
           format: int64
         product:
           $ref: '#/components/schemas/ProductLink'
-        createdAt:
-          type: string
-          format: date-time
-          description: "Create date of this wish"
-        updatedAt:
-          type: string
-          format: date-time
-          description: "Update date of this wish"
         owner:
           $ref: "#/components/schemas/OwnerLink"
-        sellerId:
-          type: integer
-          description: "Prefered seller"
-          format: int64
+        seller:
+          $ref: "#/components/schemas/OwnerLink"
         rebate:
           description: "Rebate rate"
           type: integer
@@ -419,6 +408,14 @@ components:
         status:
           description: "Wish status"
           type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: "Create date of this wish"
+        updatedAt:
+          type: string
+          format: date-time
+          description: "Update date of this wish"
 
     WishCreationParameters:
       type: object
@@ -484,6 +481,13 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                commercialName:
+                  type: string
+                  nullable: true
 
   securitySchemes:
     bearerAuth:
