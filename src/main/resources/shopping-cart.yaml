@@ -251,6 +251,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
         5XX:
           description: "Server error"
           content:
@@ -416,12 +418,10 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
         5XX:
           description: "Server error"
           content:
@@ -434,7 +434,6 @@ paths:
       summary: "Delete user cart line"
       description: |
         Permit to delete a shopping cart line who is in current user shopping cart
-        Cannot delete lines who are linked to an order
       operationId: "deleteCurrentCartSubCartLine"
       parameters:
         - name: subCartId
