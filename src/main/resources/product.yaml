@@ -25,6 +25,10 @@ tags:
   description: "Search products images"
 - name: "ManageProductImage"
   description: "Modify products images"
+- name: "ManageProductProscription"
+  description: "Modify product proscription"
+- name: "SearchProductProscription"
+  description: "Search products proscription"
 paths:
 
   # Product
@@ -58,7 +62,7 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
-        4XX:
+        405:
           description: "Bad Request"
           content:
             application/json:
@@ -107,7 +111,7 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
-        4XX:
+        405:
           description: "Bad Request"
           content:
             application/json:
@@ -492,6 +496,123 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+  /products/{productId}/proscriptions:
+    get:
+      tags:
+        - "SearchProductProscription"
+      summary: "Get product proscriptions"
+      operationId: "getProductProscriptions"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: "string"
+            enum: ["BATCH:asc", "BATCH:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: "BATCH:asc"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of proscriptions per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedProductProscriptions"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+    post:
+      tags:
+        - "ManageProductProscription"
+      summary: "Create a product proscription"
+      description: |
+        **! WARNING !** this method can change the status of one or more sales-offers
+      operationId: "createProductProscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductProscriptionCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductProscription"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Batch not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "Proscription already exist"
+
+  /products/{productId}/proscriptions/{proscriptionId}:
+    delete:
+      tags:
+        - "ManageProductProscription"
+      summary: "Delete this product proscription"
+      operationId: "deleteProductProscription"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ProductProscriptionIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Proscription Id not found"
+        405:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
 components:
   parameters:
     ProductIdParameter:
@@ -512,11 +633,32 @@ components:
         type: integer
         format: int64
 
+    ProductProscriptionIdParameter:
+      in: "path"
+      name: "proscriptionId"
+      required: true
+      description: The id of the product proscription
+      schema:
+        type: integer
+        format: int64
+
   schemas:
 
     ########################
     # Entities
     ########################
+
+    PaginatedProductProscriptions:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProductProscription"
+          required:
+            - records
 
     PaginatedProducts:
       allOf:
@@ -529,6 +671,18 @@ components:
                 $ref: "#/components/schemas/Product"
           required:
             - records
+
+    ProductProscription:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        batch:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
 
     Product:
       type: object
@@ -616,6 +770,8 @@ components:
         restricted:
           type: boolean
           description: "If True, can only be sold by LABORATORY. If False, it can be sold by anyone."
+        proscriptions:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
 
     Statistics:
       type: object
@@ -782,6 +938,13 @@ components:
           type: integer
           format: int64
           description: Vidal package to set
+
+    ProductProscriptionCreationParameters:
+      type: object
+      properties:
+        batch:
+          type: string
+          description: The batch value
 
     ########################
     # Links
