@@ -452,6 +452,13 @@ components:
             nickname:
               type: string
               description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                commercialName:
+                  type: string
+                  nullable: true
 
   securitySchemes:
     bearerAuth:
