@@ -209,6 +209,34 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
 
   /wishes/{wishId}:
+    get:
+      tags:
+        - "SearchWish"
+      summary: "Retrieve a wish with ID"
+      operationId: "getWish"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/WishIdParameter'
+      responses:
+        200:
+          description: "Wish found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wish"
+        403:
+          description: "Access denied"
+        404:
+          description: "Wish not found"
     patch:
       tags:
         - "ManageWish"
@@ -246,7 +274,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
     delete:
       tags:
         - "ManageWish"
@@ -366,16 +393,10 @@ components:
           format: int64
         product:
           $ref: '#/components/schemas/ProductLink'
-        createdAt:
-          type: string
-          format: date-time
-          description: "Create date of this wish"
-        updatedAt:
-          type: string
-          format: date-time
-          description: "Update date of this wish"
         owner:
           $ref: "#/components/schemas/OwnerLink"
+        desiredSeller:
+          $ref: "#/components/schemas/DesiredSellerLink"
         rebate:
           description: "Rebate rate"
           type: integer
@@ -387,6 +408,14 @@ components:
         status:
           description: "Wish status"
           type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: "Create date of this wish"
+        updatedAt:
+          type: string
+          format: date-time
+          description: "Update date of this wish"
 
     WishCreationParameters:
       type: object
@@ -398,13 +427,13 @@ components:
         quantity:
           type: integer
           description: "Asked quantity"
-        buyerId:
+        ownerId:
           type: integer
           description: "User who search the product"
           format: int64
-        sellerId:
+        desiredSellerId:
           type: integer
-          description: "Prefered seller"
+          description: "Desired seller"
           format: int64
           nullable: true
         rebate:
@@ -422,9 +451,9 @@ components:
         quantity:
           type: integer
           description: "Asked quantity"
-        sellerId:
+        desiredSellerId:
           type: integer
-          description: "Prefered seller"
+          description: "Desired seller"
           format: int64
           nullable: true
         rebate:
@@ -441,6 +470,7 @@ components:
       enum: ["WAITING_FOR_VALIDATION", "ACTIVE", "ARCHIVED"]
 
     OwnerLink:
+      description: Owner of the wish
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
@@ -449,6 +479,27 @@ components:
               type: integer
               format: int64
               description: "Id of the owner"
+            nickname:
+              type: string
+              description: "User nickname"
+            company:
+              type: object
+              description: Infos about the user company
+              properties:
+                commercialName:
+                  type: string
+                  nullable: true
+
+    DesiredSellerLink:
+      description: Desired seller of the wish
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the seller"
             nickname:
               type: string
               description: "User nickname"
