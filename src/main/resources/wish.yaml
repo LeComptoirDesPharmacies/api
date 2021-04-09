@@ -396,7 +396,7 @@ components:
         owner:
           $ref: "#/components/schemas/OwnerLink"
         desiredSeller:
-          $ref: "#/components/schemas/SellerLink"
+          $ref: "#/components/schemas/DesiredSellerLink"
         rebate:
           description: "Rebate rate"
           type: integer
@@ -427,11 +427,11 @@ components:
         quantity:
           type: integer
           description: "Asked quantity"
-        buyerId:
+        ownerId:
           type: integer
           description: "User who search the product"
           format: int64
-        sellerId:
+        desiredSellerId:
           type: integer
           description: "Desired seller"
           format: int64
@@ -451,7 +451,7 @@ components:
         quantity:
           type: integer
           description: "Asked quantity"
-        sellerId:
+        desiredSellerId:
           type: integer
           description: "Desired seller"
           format: int64
@@ -490,7 +490,7 @@ components:
                   type: string
                   nullable: true
 
-    SellerLink:
+    DesiredSellerLink:
       description: Desired seller of the wish
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
