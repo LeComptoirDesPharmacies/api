@@ -511,9 +511,14 @@ components:
           type: string
           description: Pub name
           nullable: true
-        tag:
+        AnalyticTag:
           type: string
-          description: Pub tag
+          description: Analytic tag to collect number of clic on the pub
+        tags:
+          description: Labels of the pub
+          type: array
+          items:
+            $ref: "lexicon.yaml#/components/schemas/Tag"
         location:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         active:

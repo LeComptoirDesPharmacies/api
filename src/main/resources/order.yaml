@@ -1365,6 +1365,11 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         availableItemsOperations:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        tags:
+          description: Labels of the order
+          type: array
+          items:
+            $ref: "lexicon.yaml#/components/schemas/Tag"
 
     OrderType:
       type: string
