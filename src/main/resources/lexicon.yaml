@@ -210,6 +210,14 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+      parameters:
+        - in: path
+          required: true
+          name: "tagId"
+          description: "Tag unique Identifier"
+          schema:
+            type: "integer"
+            format: "int64"
       responses:
         200:
           description: "successful operation"
