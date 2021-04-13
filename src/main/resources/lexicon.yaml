@@ -157,6 +157,7 @@ paths:
           schema:
             type: "integer"
             minimum: 0
+            default: 0
         - in: "query"
           name: "pp"
           description: "Number of items per page"
@@ -172,9 +173,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/PaginatedIdentifiedTag"
+                $ref: "#/components/schemas/PaginatedIdentifiedTag"
         400:
           description: "Bad Request"
           content:
