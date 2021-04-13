@@ -144,6 +144,28 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+      parameters:
+        - in: "query"
+          name: "name[sw]"
+          description: "Name start with"
+          schema:
+            type: string
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of items per page"
+          required: false
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+            default: 10
       responses:
         200:
           description: "successful operation"
@@ -152,7 +174,7 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: "#/components/schemas/IdentifiedTag"
+                  $ref: "#/components/schemas/PaginatedIdentifiedTag"
         400:
           description: "Bad Request"
           content:
@@ -287,6 +309,19 @@ components:
         name:
           description: Unique name of the tag
           type: string
+
+
+    PaginatedIdentifiedTag:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/IdentifiedTag"
+          required:
+            - records
 
   securitySchemes:
     bearerAuth:
