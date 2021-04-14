@@ -14,7 +14,7 @@ components:
             * `CODE003` - Invalid User CGV
             * `CODE004` - Resource already exists
             * `CODE005` - User account is disabled
-            * `CODE006` - UNUSED
+            * `CODE006` - Invalid scheduling
             * `CODE007` - Wrong Address according CHRONOPOST
             * `CODE008` - Invalid Mangopay Mandate
             * `CODE009` - Invalid Status
@@ -53,7 +53,7 @@ components:
             * `MESSAGE003` - Invalid User CGV
             * `MESSAGE004` - Resource already exists
             * `MESSAGE005` - User account is disabled
-            * `MESSAGE006` - UNUSED
+            * `MESSAGE006` - Invalid scheduling
             * `MESSAGE007` - Wrong Address according CHRONOPOST
             * `MESSAGE008` - Invalid Mangopay Mandate
             * `MESSAGE009` - Invalid Status
@@ -71,7 +71,7 @@ components:
             - 'Invalid User CGV'
             - 'Resource already exists'
             - 'User account is disabled'
-            - 'UNUSED'
+            - 'Invalid scheduling'
             - 'Wrong Address according CHRONOPOST'
             - 'Invalid Mangopay Mandate'
             - 'Invalid Status'

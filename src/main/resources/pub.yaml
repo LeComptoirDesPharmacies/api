@@ -69,7 +69,7 @@ paths:
           schema:
             type: "string"
             default: "RANDOM"
-            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc", "ENABLED_DATE:asc", "ENABLED_DATE:desc", "DISABLED_DATE:asc", "DISABLED_DATE:desc"]
+            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -92,16 +92,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedPubs"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
     post:
       tags:
         - "ManagePub"
@@ -126,16 +126,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Pub"
-        403:
-          description: "Access denied"
-        404:
-          description: "Location not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Location not found"
 
   /pubs/{pubId}:
     get:
@@ -171,16 +171,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Pub"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
-          description: "Bad Request"
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE006
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
     patch:
       tags:
         - "ManagePub"
@@ -213,16 +215,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Pub"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
-          description: "Bad Request"
+        400:
+          description: |
+            Bad request failed with potential values :
+             - CODE006
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
     delete:
       tags:
         - "ManagePub"
@@ -246,16 +250,16 @@ paths:
       responses:
         204:
           description: "Pub deletion successful"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
 
   /pubs/{pubId}/image:
     put:
@@ -290,16 +294,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Pub"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
         413:
           description: "Image too large maximum allowed is 3 MB"
         415:
@@ -355,16 +359,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedPubStatistics'
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
 
   /pubs/{pubId}/clicks:
     post:
@@ -403,17 +407,16 @@ paths:
       responses:
         204:
           description: "Success"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
 
 components:
 
@@ -444,7 +447,9 @@ components:
           $ref: '#/components/schemas/PubLocationEnum'
         active:
           type: boolean
-          description: Pub is active or not
+          description: Value is 'True' if pub is activated, 'False' if not
+        schedule:
+          $ref: '#/components/schemas/PubSchedule'
       required:
         - name
         - target
@@ -464,7 +469,9 @@ components:
           $ref: '#/components/schemas/PubLocationEnum'
         active:
           type: boolean
-          description: Pub is active or not
+          description: Value is 'True' if pub is activated, 'False' if not
+        schedule:
+          $ref: '#/components/schemas/PubSchedule'
 
     PubClickCreationParameters:
       type: object
@@ -518,7 +525,9 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         active:
           type: boolean
-          description: Is pub active ?
+          description: Value is 'True' if pub is activated, 'False' if not
+        schedule:
+          $ref: '#/components/schemas/PubSchedule'
         image:
           $ref: '#/components/schemas/Image'
         target:
@@ -526,14 +535,28 @@ components:
         clickCount:
           type: integer
           description: Total click count
-        enabledDate:
-          type: string
-          format: date
-        disabledDate:
-          type: string
-          format: date
         statistics:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+
+    PubSchedule:
+      type: object
+      description: |
+        Contain informations about date related triggers which will apply modifications on Pub.
+        # Null meaning :
+          In this context, null date are not considered as a point in time but disable the associated trigger.
+        # Assertions :
+          - 'activationDate' < 'deactivationDate' (nulls ignored)
+      properties:
+        activationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Property 'active' of the Pub will be set to 'True' when date reached
+        deactivationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Property 'active' of the Pub will be set to 'False' when date reached
 
     PubStatistics:
       type: object

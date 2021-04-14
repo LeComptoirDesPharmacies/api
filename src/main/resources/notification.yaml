@@ -397,16 +397,16 @@ paths:
               schema:
                 type: string
                 format: binary
-        404:
-          description: "Notification type not found"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Notification type not found"
+        403:
+          description: "Access denied"
 
     delete:
       tags:
@@ -424,16 +424,16 @@ paths:
       responses:
         204:
           description: "successful operation"
-        404:
-          description: "Notification type not found"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Notification type not found"
+        403:
+          description: "Access denied"
 
 components:
   parameters:

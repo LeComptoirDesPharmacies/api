@@ -124,14 +124,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LaboratoryStore'
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /laboratory-stores/{laboratoryStoreId}:
     get:

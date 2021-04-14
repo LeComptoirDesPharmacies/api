@@ -1717,14 +1717,14 @@ paths:
       responses:
         204:
           description: "Laboratory store added to user favorites"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
         409:
           description: "This laboratory store already exist in user favorites"
 
@@ -1753,14 +1753,14 @@ paths:
       responses:
         204:
           description: "Laboratory store removed from user favorites"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /users/me/favorite-laboratory-stores:
     get:
@@ -1827,14 +1827,14 @@ paths:
       responses:
         204:
           description: "Laboratory store added to user favorites"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
         409:
           description: "This laboratory store already exist in user favorites"
 
@@ -1862,14 +1862,14 @@ paths:
       responses:
         204:
           description: "Laboratory store removed from user favorites"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /users/{userId}/restricted-features:
     get:
@@ -2035,14 +2035,14 @@ paths:
                 type: "array"
                 items:
                   $ref: '#/components/schemas/UserRule'
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: Rest error
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
     post:
       tags:
         - manageUserRule

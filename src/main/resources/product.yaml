@@ -58,16 +58,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Product"
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
     patch:
       tags:
       - "ManageProduct"
@@ -107,16 +107,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
 
   /products:
     get:
@@ -536,16 +536,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedProductProscriptions"
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product not found"
     post:
       tags:
         - "ManageProductProscription"
@@ -572,16 +572,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProductProscription"
-        403:
-          description: "Access denied"
-        404:
-          description: "Product or Batch not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Batch not found"
         409:
           description: "Proscription already exist"
 
@@ -602,16 +602,16 @@ paths:
       responses:
         204:
           description: "successful operation"
-        403:
-          description: "Access denied"
-        404:
-          description: "Product or Proscription Id not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Product or Proscription Id not found"
 
 components:
   parameters:
