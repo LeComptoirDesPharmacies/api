@@ -201,7 +201,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Tag"
+              $ref: "#/components/schemas/TagCreationParameters"
       responses:
         200:
           description: "successful operation"
@@ -288,6 +288,13 @@ components:
           format: int64
         name:
           description: Location's name
+          type: string
+
+    TagCreationParameters:
+      type: object
+      properties:
+        name:
+          description: Unique name of the tag
           type: string
 
     Tag:
