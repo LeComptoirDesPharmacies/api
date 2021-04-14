@@ -2260,7 +2260,7 @@ components:
           description: Labels of the client
           type: array
           items:
-            $ref: "lexicon.yaml#/components/schemas/Tag"
+            type: string
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2424,7 +2424,7 @@ components:
         tags:
           type: array
           items:
-            $ref: "lexicon.yaml#/components/schemas/Tag"
+            type: string
         updatedAt:
           type: string
           format: date-time

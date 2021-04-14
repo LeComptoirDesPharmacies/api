@@ -1369,7 +1369,7 @@ components:
           description: Labels of the order
           type: array
           items:
-            $ref: "lexicon.yaml#/components/schemas/Tag"
+            type: string
 
     OrderType:
       type: string

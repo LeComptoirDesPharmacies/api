@@ -173,7 +173,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedIdentifiedTag"
+                $ref: "#/components/schemas/PaginatedTag"
         400:
           description: "Bad Request"
           content:
@@ -208,9 +208,7 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/IdentifiedTag"
+                $ref: "#/components/schemas/Tag"
         400:
           description: "Bad Request"
           content:
@@ -292,25 +290,19 @@ components:
           description: Location's name
           type: string
 
-    IdentifiedTag:
-      allOf:
-        - $ref: "#/components/schemas/Tag"
-        - type: object
-          properties:
-            id:
-              description: Unique identifier of the tag
-              type: integer
-              format: int64
-
     Tag:
       type: object
       properties:
+        id:
+          description: Unique identifier of the tag
+          type: integer
+          format: int64
         name:
           description: Unique name of the tag
           type: string
 
 
-    PaginatedIdentifiedTag:
+    PaginatedTag:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
@@ -318,7 +310,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/IdentifiedTag"
+                $ref: "#/components/schemas/Tag"
           required:
             - records
 
