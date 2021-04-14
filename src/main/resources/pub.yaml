@@ -541,22 +541,26 @@ components:
     PubSchedule:
       type: object
       description: |
-        Contain informations about date related triggers which will apply modifications on Pub.
+        Informations about date related triggers which will apply modifications on the associated Pub.
+        Note that triggers are executed based on a periodic timer and keep running the whole life of the Pub.
+        Thus, triggers can overwrite manual modifications.
+        Ex. If we are beyond 'deactivationDate' and we set 'active' value to 'True', it will come back to value 'False' on next trigger execution.
         # Null meaning :
           In this context, null date are not considered as a point in time but disable the associated trigger.
         # Assertions :
           - 'activationDate' < 'deactivationDate' (nulls ignored)
+          - Trigger execution order is the same as listed here
       properties:
         activationDate:
           type: string
           format: date-time
           nullable: true
-          description: Property 'active' of the Pub will be set to 'True' when date reached
+          description: Beyond this date, Pub 'active' property will be set to 'True'
         deactivationDate:
           type: string
           format: date-time
           nullable: true
-          description: Property 'active' of the Pub will be set to 'False' when date reached
+          description: Beyond this date, Pub 'active' property will be set to 'False'
 
     PubStatistics:
       type: object
