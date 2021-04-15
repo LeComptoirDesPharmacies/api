@@ -238,7 +238,7 @@ paths:
             type: "integer"
             format: "int64"
       responses:
-        200:
+        204:
           description: "successful operation"
         400:
           description: "Bad Request"

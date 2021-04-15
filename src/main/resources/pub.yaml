@@ -465,6 +465,11 @@ components:
         active:
           type: boolean
           description: Pub is active or not
+        tags:
+          description: Labels of the pub
+          type: array
+          items:
+            type: string
 
     PubClickCreationParameters:
       type: object
