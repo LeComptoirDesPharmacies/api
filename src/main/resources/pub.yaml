@@ -53,11 +53,6 @@ paths:
           description: "Name of the pub"
           schema:
             type: "string"
-        - in: "query"
-          name: "tag[sw]"
-          description: "Tag of the pub"
-          schema:
-            type: "string"
         - in : "query"
           name: "active[eq]"
           description: "Pub active or not"
