@@ -687,6 +687,13 @@ paths:
         schema:
           type: boolean
       - in: "query"
+        name: "tag[eq]"
+        description: "Filter on tags equals this values"
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
         name: "orderBy"
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:

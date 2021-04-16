@@ -132,6 +132,13 @@ paths:
           type: integer
           format: int64
       - in: "query"
+        name: "tag[eq]"
+        description: "Filter on tags equals this values"
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
