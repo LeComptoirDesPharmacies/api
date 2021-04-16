@@ -2237,7 +2237,9 @@ components:
           allOf:
             - $ref: "#/components/schemas/Address"
         accountantEmail:
-          $ref: 'common.yaml#/components/schemas/Email'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/Email'
         additionalEmails:
           type: array
           items:
@@ -2379,7 +2381,9 @@ components:
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
-          $ref: 'common.yaml#/components/schemas/Email'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/Email'
         alerts:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         additionalEmails:
