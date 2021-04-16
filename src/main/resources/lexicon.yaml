@@ -217,6 +217,10 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        409:
+          description: "Tag already exist"
+        412:
+          description: "Precondition failed"
 
   /tags/{tagId}:
     delete:
@@ -246,6 +250,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Not found"
         403:
           description: "Access denied"
 
