@@ -761,7 +761,7 @@ components:
               type: object
               description: "Infos about the user company"
               properties:
-                commercialName:
+                legalName:
                   type: string
                   nullable: true
 
