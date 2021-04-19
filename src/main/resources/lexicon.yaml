@@ -176,10 +176,6 @@ paths:
                 $ref: "#/components/schemas/PaginatedTag"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -189,6 +185,9 @@ paths:
       summary: "Create a new tag"
       description: |
         Tag should be register in this API to be reuse more easely
+        Precondition :
+          - Tag should not be null or an empty string
+          - Tag should be less than 25 characters
       operationId: "createTag"
       security:
         - bearerAuth: []
@@ -211,10 +210,6 @@ paths:
                 $ref: "#/components/schemas/Tag"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         409:
@@ -246,10 +241,6 @@ paths:
           description: "successful operation"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "Not found"
         403:
@@ -315,7 +306,7 @@ components:
           type: string
 
 
-    PaginatedTag:
+    PaginatedTags:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object

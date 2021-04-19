@@ -132,8 +132,8 @@ paths:
           type: integer
           format: int64
       - in: "query"
-        name: "tag[eq]"
-        description: "Filter on tags equals this values"
+        name: "tag[co]"
+        description: "Filter on tags contains this values"
         schema:
           type: array
           items:
