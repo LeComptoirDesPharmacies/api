@@ -88,6 +88,12 @@ paths:
         schema:
           type: string
       - in: "query"
+        name: "un[ili]"
+        description: "User nickname ilike this value"
+        required: false
+        schema:
+          type: string
+      - in: "query"
         name: "um[eq]"
         description: "User email equal (only for Administrator role)"
         required: false
