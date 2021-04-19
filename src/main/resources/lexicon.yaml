@@ -173,7 +173,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedTag"
+                $ref: "#/components/schemas/PaginatedTags"
         400:
           description: "Bad Request"
         403:
