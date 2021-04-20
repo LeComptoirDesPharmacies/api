@@ -69,7 +69,9 @@ paths:
           schema:
             type: "string"
             default: "RANDOM"
-            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc"]
+            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "NAME:asc", "NAME:desc",
+                   "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc",
+                   "HISTORY_LAST_ACTIVATION_DATE:asc", "HISTORY_LAST_ACTIVATION_DATE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
