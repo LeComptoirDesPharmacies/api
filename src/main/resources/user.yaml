@@ -142,7 +142,10 @@ paths:
         description: Sort by
         schema:
           type: string
-          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc", "COMPANY_COMMERCIAL_NAME:asc", "COMPANY_COMMERCIAL_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc", "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+          enum: ["NICKNAME:asc", "NICKNAME:desc", "TOTAL_ACTIVE:asc", "TOTAL_ACTIVE:desc", "LASTNAME_FIRSTNAME:asc", "LASTNAME_FIRSTNAME:desc",
+                 "COMPANY_LEGAL_NAME:asc", "COMPANY_LEGAL_NAME:desc",
+                 "COMPANY_COMMERCIAL_NAME:asc", "COMPANY_COMMERCIAL_NAME:desc", "COMPANY_ADDRESS_CITY:asc", "COMPANY_ADDRESS_CITY:desc",
+                 "CREATED_AT:asc", "CREATED_AT:desc", "ROLE:asc", "ROLE:desc", "ID:asc", "ID:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
           default: "NICKNAME:asc"
       - in: "query"
         name: "p"
@@ -774,7 +777,7 @@ paths:
           Creating bank account on user that already have a bank account will replace the previous one.
         Preconditions :
           - User profile 'company.address' is completed
-          - User profile legal name ('firstname', 'lastname' and 'company.commercialName') is completed
+          - User profile legal name ('firstname', 'lastname' and 'company.legalName') is completed
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []

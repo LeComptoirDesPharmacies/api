@@ -97,7 +97,7 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["DEBITED_USER_COMPANY_COMMERCIAL_NAME:asc", "DEBITED_USER_COMPANY_COMMERCIAL_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc",
+            enum: ["DEBITED_USER_COMPANY_LEGAL_NAME:asc", "DEBITED_USER_COMPANY_LEGAL_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc",
                    "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
             default: "CREATED_AT:desc"
         - in: query
@@ -469,7 +469,7 @@ components:
               type: object
               description: "Infos about the user company"
               properties:
-                commercialName:
+                legalName:
                   type: string
                   nullable: true
           required:
