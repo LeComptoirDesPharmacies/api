@@ -71,7 +71,8 @@ paths:
             default: "RANDOM"
             enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "NAME:asc", "NAME:desc",
                    "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc",
-                   "HISTORY_LAST_ACTIVATION_DATE:asc", "HISTORY_LAST_ACTIVATION_DATE:desc"]
+                   "TIMECARD_ACTIVATION_DATE:asc", "TIMECARD_ACTIVATION_DATE:desc",
+                   "TIMECARD_DEACTIVATION_DATE:asc", "TIMECARD_DEACTIVATION_DATE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -118,7 +119,7 @@ paths:
           - PUB_READ
       requestBody:
         content:
-          multipart/form-data:
+          application/json:
             schema:
               $ref: "#/components/schemas/PubCreationParameters"
       responses:
@@ -138,7 +139,14 @@ paths:
           description: "Access denied"
         404:
           description: "Location not found"
-
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE006
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
   /pubs/{pubId}:
     get:
       tags:
@@ -522,8 +530,8 @@ components:
           description: Value is 'True' if pub is activated, 'False' if not
         schedule:
           $ref: '#/components/schemas/PubSchedule'
-        history:
-          $ref: '#/components/schemas/PubHistory'
+        timecard:
+          $ref: '#/components/schemas/PubTimecard'
         image:
           $ref: '#/components/schemas/Image'
         target:
@@ -558,21 +566,22 @@ components:
           nullable: true
           description: Beyond this date, Pub 'active' property will be set to 'False'
 
-    PubHistory:
+    PubTimecard:
       type: object
       description: |
-        Depending business use case, these informations may be replaced with logs in the future
+        Depending business use case, these informations may be replaced with logs in the future.
+        Note : When Pub is re-activated, deactivationDate is reset to null.
       properties:
-        lastActivationDate:
+        activationDate:
           type: string
           format: date-time
           nullable: true
-          description: Last time pub was activated
-        lastDeactivationDate:
+          description: Date when pub was activated
+        deactivationDate:
           type: string
           format: date-time
           nullable: true
-          description: Last time pub was deactivated
+          description: Date when pub was deactivated
 
     PubStatistics:
       type: object
