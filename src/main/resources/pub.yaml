@@ -171,14 +171,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Pub"
-        400:
-          description: |
-            Bad request failed with potential values :
-             - CODE006
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
         404:
@@ -215,18 +207,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Pub"
-        400:
+        403:
+          description: "Access denied"
+        404:
+          description: "Pub not found"
+        412:
           description: |
-            Bad request failed with potential values :
+            Precondition failed with values :
              - CODE006
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-        404:
-          description: "Pub not found"
     delete:
       tags:
         - "ManagePub"
@@ -546,7 +538,7 @@ components:
         Thus, triggers can overwrite manual modifications.
         Ex. If we are beyond 'deactivationDate' and we set 'active' value to 'True', it will come back to value 'False' on next trigger execution.
         # Null meaning :
-          In this context, null date are not considered as a point in time but disable the associated trigger.
+          In this context, null is considered as infinite which means associated trigger will never run.
         # Assertions :
           - 'activationDate' < 'deactivationDate' (nulls ignored)
           - Trigger execution order is the same as listed here
