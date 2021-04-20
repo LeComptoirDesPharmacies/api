@@ -520,6 +520,8 @@ components:
           description: Value is 'True' if pub is activated, 'False' if not
         schedule:
           $ref: '#/components/schemas/PubSchedule'
+        history:
+          $ref: '#/components/schemas/PubHistory'
         image:
           $ref: '#/components/schemas/Image'
         target:
@@ -553,6 +555,22 @@ components:
           format: date-time
           nullable: true
           description: Beyond this date, Pub 'active' property will be set to 'False'
+
+    PubHistory:
+      type: object
+      description: |
+        Depending business use case, these informations may be replaced with logs in the future
+      properties:
+        lastActivationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last time pub was activated
+        lastDeactivationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last time pub was deactivated
 
     PubStatistics:
       type: object
