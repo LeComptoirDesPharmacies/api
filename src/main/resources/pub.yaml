@@ -49,8 +49,8 @@ paths:
           schema:
             $ref: '#/components/schemas/PubLocationEnum'
         - in: "query"
-          name: "name[sw]"
-          description: "Name of the pub"
+          name: "name[ili]"
+          description: "Name of the pub ilike this"
           schema:
             type: "string"
         - in: "query"
