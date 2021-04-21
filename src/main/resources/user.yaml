@@ -138,6 +138,13 @@ paths:
           type: integer
           format: int64
       - in: "query"
+        name: "tag[co]"
+        description: "Filter on tags contains this values"
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
@@ -2267,6 +2274,11 @@ components:
           description: True if user have pickup enabled, false if not
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        tags:
+          description: Labels of the client
+          type: array
+          items:
+            type: string
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2429,6 +2441,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         customCommissions:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        tags:
+          type: array
+          items:
+            type: string
         updatedAt:
           type: string
           format: date-time

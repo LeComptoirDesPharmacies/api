@@ -53,23 +53,25 @@ paths:
           description: "Name of the pub"
           schema:
             type: "string"
-        - in: "query"
-          name: "tag[sw]"
-          description: "Tag of the pub"
-          schema:
-            type: "string"
         - in : "query"
           name: "active[eq]"
           description: "Pub active or not"
           schema:
             type: "boolean"
         - in: "query"
+          name: "tag[co]"
+          description: "Filter on tags contains this values"
+          schema:
+            type: array
+            items:
+              type: string
+        - in: "query"
           name: "orderBy"
           description: "Order pubs list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: "string"
             default: "RANDOM"
-            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc", "ENABLED_DATE:asc", "ENABLED_DATE:desc", "DISABLED_DATE:asc", "DISABLED_DATE:desc"]
+            enum: ["RANDOM", "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "LAST_CLICK_DATE:asc", "LAST_CLICK_DATE:desc", "NAME:asc", "NAME:desc", "ANALYTIC_TAG:asc", "ANALYTIC_TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc", "ENABLED_DATE:asc", "ENABLED_DATE:desc", "DISABLED_DATE:asc", "DISABLED_DATE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -465,6 +467,11 @@ components:
         active:
           type: boolean
           description: Pub is active or not
+        tags:
+          description: Labels of the pub
+          type: array
+          items:
+            type: string
 
     PubClickCreationParameters:
       type: object
@@ -511,9 +518,14 @@ components:
           type: string
           description: Pub name
           nullable: true
-        tag:
+        analyticTag:
           type: string
-          description: Pub tag
+          description: Analytic tag to collect number of clic on the pub
+        tags:
+          description: Labels of the pub
+          type: array
+          items:
+            type: string
         location:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         active:
