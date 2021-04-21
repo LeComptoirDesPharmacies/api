@@ -60,25 +60,25 @@ paths:
             type: "boolean"
         - in: query
           name: "scheduleActivationDate[gte]"
-          description: "Schedule activation date time after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          description: "Schedule activation date time after this date. RFC 3339, section 5.6"
           schema:
             type: string
             format: date-time
         - in: query
           name: "scheduleActivationDate[lte]"
-          description: "Schedule activation date time before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          description: "Schedule activation date time before this date. RFC 3339, section 5.6"
           schema:
             type: string
             format: date-time
         - in: query
           name: "timecardActivationDate[gte]"
-          description: "Timecard activation date time after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          description: "Timecard activation date time after this date. RFC 3339, section 5.6"
           schema:
             type: string
             format: date-time
         - in: query
           name: "timecardActivationDate[lte]"
-          description: "Timecard activation date time before this date. RFC 3339, section 5.6 (format YYYY-MM-DD)"
+          description: "Timecard activation date time before this date. RFC 3339, section 5.6"
           schema:
             type: string
             format: date-time
