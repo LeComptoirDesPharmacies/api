@@ -586,7 +586,6 @@ components:
         Ex. If we are beyond 'deactivationDate' and we set 'active' value to 'True', it will come back to value 'False' on next trigger execution.
         # Assertions :
           - 'activationDate' < 'deactivationDate' (nulls ignored)
-          - Trigger execution order is the same as listed here
       properties:
         activationDate:
           type: string
