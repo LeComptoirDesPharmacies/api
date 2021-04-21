@@ -145,6 +145,11 @@ paths:
           items:
             type: string
       - in: "query"
+        name: "kycl[eq]"
+        description: "KYC level equal to search on"
+        schema:
+          $ref: '#/components/schemas/KycLevel'
+      - in: "query"
         name: "orderBy"
         description: Sort by
         schema:
@@ -2388,9 +2393,7 @@ components:
         cgvAccepted:
           type: boolean
         kycLevel:
-          type: string
-          enum: ["LIGHT", "REGULAR"]
-          description: Kyc level for this user. User can sell only if it is REGULAR.
+          $ref: '#/components/schemas/KycLevel'
         comment:
           type: string
         thirdParty:
@@ -2930,6 +2933,13 @@ components:
           description: Product type id
       required:
         - productTypeId
+
+    KycLevel:
+      type: string
+      description: Kyc level for this user. User can sell only if it is REGULAR.
+      enum:
+        - LIGHT
+        - REGULAR
 
   securitySchemes:
     bearerAuth:
