@@ -573,8 +573,6 @@ components:
         Note that triggers are executed based on a periodic timer and keep running the whole life of the Pub.
         Thus, triggers can overwrite manual modifications.
         Ex. If we are beyond 'deactivationDate' and we set 'active' value to 'True', it will come back to value 'False' on next trigger execution.
-        # Null meaning :
-          In this context, null is considered as infinite which means associated trigger will never run.
         # Assertions :
           - 'activationDate' < 'deactivationDate' (nulls ignored)
           - Trigger execution order is the same as listed here
@@ -583,12 +581,12 @@ components:
           type: string
           format: date-time
           nullable: true
-          description: Beyond this date, Pub 'active' property will be set to 'True'
+          description: Beyond this date, Pub 'active' property will be set to 'True' (null value is considered as infinite which means associated trigger will never run)
         deactivationDate:
           type: string
           format: date-time
           nullable: true
-          description: Beyond this date, Pub 'active' property will be set to 'False'
+          description: Beyond this date, Pub 'active' property will be set to 'False' (null value is considered as infinite which means associated trigger will never run)
 
     PubTimecard:
       type: object
