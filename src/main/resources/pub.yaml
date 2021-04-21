@@ -97,7 +97,7 @@ paths:
                    "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "NAME:asc", "NAME:desc",
                    "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc",
                    "SCHEDULE_ACTIVATION_DATE:asc", "SCHEDULE_ACTIVATION_DATE:desc",
-                   "SCHEDULE_DEACTIVATION_DATE:asc", "SCHEDULE_DEACTIVATION_DATE:desc"
+                   "SCHEDULE_DEACTIVATION_DATE:asc", "SCHEDULE_DEACTIVATION_DATE:desc",
                    "TIMECARD_ACTIVATION_DATE:asc", "TIMECARD_ACTIVATION_DATE:desc",
                    "TIMECARD_DEACTIVATION_DATE:asc", "TIMECARD_DEACTIVATION_DATE:desc"]
         - in: "query"
