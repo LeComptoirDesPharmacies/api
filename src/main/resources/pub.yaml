@@ -83,6 +83,13 @@ paths:
             type: string
             format: date-time
         - in: "query"
+          name: "tag[co]"
+          description: "Filter on tags contains this values"
+          schema:
+            type: array
+            items:
+              type: string
+        - in: "query"
           name: "orderBy"
           description: "Order pubs list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
@@ -90,7 +97,8 @@ paths:
             default: "RANDOM"
             enum: ["RANDOM", "CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc",
                    "CLICKS_COUNT:asc", "CLICKS_COUNT:desc", "NAME:asc", "NAME:desc",
-                   "TAG:asc", "TAG:desc", "LOCATION:asc", "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc",
+                   "ANALYTIC_TAG:asc", "ANALYTIC_TAG:desc", "LOCATION:asc", 
+		   "LOCATION:desc", "ACTIVE:asc", "ACTIVE:desc",
                    "SCHEDULE_ACTIVATION_DATE:asc", "SCHEDULE_ACTIVATION_DATE:desc",
                    "SCHEDULE_DEACTIVATION_DATE:asc", "SCHEDULE_DEACTIVATION_DATE:desc",
                    "TIMECARD_ACTIVATION_DATE:asc", "TIMECARD_ACTIVATION_DATE:desc",
@@ -496,6 +504,11 @@ components:
           description: Value is 'True' if pub is activated, 'False' if not
         schedule:
           $ref: '#/components/schemas/PubSchedule'
+        tags:
+          description: Labels of the pub
+          type: array
+          items:
+            type: string
 
     PubClickCreationParameters:
       type: object
@@ -542,9 +555,14 @@ components:
           type: string
           description: Pub name
           nullable: true
-        tag:
+        analyticTag:
           type: string
-          description: Pub tag
+          description: Analytic tag to collect number of clic on the pub
+        tags:
+          description: Labels of the pub
+          type: array
+          items:
+            type: string
         location:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         active:
