@@ -78,14 +78,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedProductEnthusiasms"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /wishes:
     get:
@@ -166,14 +166,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedWishes"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
     post:
       tags:
         - "ManageWish"
@@ -199,14 +199,14 @@ paths:
       responses:
         204:
           description: "Wish created"
-        403:
-          description: "Access denied"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
 
   /wishes/{wishId}:
     get:
@@ -264,16 +264,16 @@ paths:
       responses:
         204:
           description: "Wish updated"
-        403:
-          description: "Access denied"
-        404:
-          description: "Wish not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Wish not found"
     delete:
       tags:
         - "ManageWish"
@@ -294,16 +294,16 @@ paths:
       responses:
         204:
           description: "Wish deleted"
-        403:
-          description: "Access denied"
-        404:
-          description: "Wish not found"
-        405:
+        400:
           description: "Bad Request"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Wish not found"
 
 components:
 
