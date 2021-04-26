@@ -117,6 +117,8 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
+        409:
+          description: "Product with same barcode already exists"
 
   /products:
     get:
