@@ -204,8 +204,9 @@ paths:
           - Sale offer should have at least one item in quantity
           - Can not set images on sale offers
           - Can not create sale offers without stock
-          - Can create sale offer onlfy for legal allowed products
+          - Can create sale offer only for legal allowed products
           - Batch should be auhtorized by ANSM/DGCCRF
+          - Lapsing date of stock must be after today
         # Laboratory :
           - Can not create a sale offer on a product that already have an existing non-disabled sale offer
           - Can create sale offer without lapsing
