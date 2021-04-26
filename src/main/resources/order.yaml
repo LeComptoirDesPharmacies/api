@@ -513,6 +513,40 @@ paths:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
 
+    patch:
+      tags:
+        - "manageOrder"
+      summary: "Update an order"
+      description: ""
+      operationId: "updateOrder"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/OrderUpdateParameters'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        400:
+          description: "Bad Request"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
   /orders:
     get:
       tags:
@@ -644,13 +678,20 @@ paths:
         schema:
           type: boolean
       - in: "query"
+        name: "tag[co]"
+        description: "Filter on tags contains this values"
+        schema:
+          type: array
+          items:
+            type: string
+      - in: "query"
         name: "orderBy"
         description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
           type: string
           enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC", "TOTAL_ITEMS_INCLUDING_TAXES:ASC", "TOTAL_ITEMS_INCLUDING_TAXES:DESC",
-                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_COMMERCIAL_NAME:ASC", "BUYER_COMPANY_COMMERCIAL_NAME:DESC",
-                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_COMMERCIAL_NAME:ASC", "SELLER_COMPANY_COMMERCIAL_NAME:DESC",
+                 "BUYER_NICKNAME:ASC", "BUYER_NICKNAME:DESC", "BUYER_COMPANY_LEGAL_NAME:ASC", "BUYER_COMPANY_LEGAL_NAME:DESC",
+                 "SELLER_NICKNAME:ASC", "SELLER_NICKNAME:DESC", "SELLER_COMPANY_LEGAL_NAME:ASC", "SELLER_COMPANY_LEGAL_NAME:DESC",
                  "STATUS:ASC", "STATUS:DESC"]
           default: "CREATED_AT:desc"
       - in: "query"
@@ -1365,6 +1406,11 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         availableItemsOperations:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        tags:
+          description: Labels of the order
+          type: array
+          items:
+            type: string
 
     OrderType:
       type: string
@@ -1515,7 +1561,7 @@ components:
               type: object
               description: Infos about the user company
               properties:
-               commercialName:
+               legalName:
                   type: string
                   nullable: true
 
@@ -1627,6 +1673,15 @@ components:
         released:
           type: integer
           description: "Number of item re-inserted in the sale offer"
+
+    OrderUpdateParameters:
+      type: object
+      properties:
+        tags:
+          description: Labels of the order
+          type: array
+          items:
+            type: string
 
   securitySchemes:
     bearerAuth:

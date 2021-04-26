@@ -16,7 +16,9 @@ info:
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
   - name: "SearchLexicon"
-    description: "Search informations about pharmacy"
+    description: "Search in business LCDP dictionary"
+  - name: "ManageLexicon"
+    description: "Manage business LCDP dictionary"
 paths:
 
   /pharmacy-software:
@@ -131,6 +133,119 @@ paths:
         403:
           description: "Access denied"
 
+  /tags:
+    get:
+      tags:
+        - "SearchLexicon"
+      summary: "List of all available tags"
+      operationId: "getTags"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: "query"
+          name: "name[sw]"
+          description: "Name start with"
+          schema:
+            type: string
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 0
+            default: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of items per page"
+          required: false
+          schema:
+            type: "integer"
+            maximum: 50
+            minimum: 1
+            default: 10
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedTags"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+
+    post:
+      tags:
+        - "ManageLexicon"
+      summary: "Create a new tag"
+      description: |
+        Tag should be register in this API to be reuse more easely
+        Precondition :
+          - Tag should not be null or an empty string
+          - Tag should be less than 25 characters
+      operationId: "createTag"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Name of the tag to create"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TagCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tag"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        409:
+          description: "Tag already exist"
+        412:
+          description: "Precondition failed"
+
+  /tags/{tagId}:
+    delete:
+      tags:
+        - "ManageLexicon"
+      summary: "Delete a tag"
+      operationId: "deleteTag"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          required: true
+          name: "tagId"
+          description: "Tag unique Identifier"
+          schema:
+            type: "integer"
+            format: "int64"
+      responses:
+        204:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+        404:
+          description: "Not found"
+        403:
+          description: "Access denied"
+
 components:
 
   schemas:
@@ -171,6 +286,37 @@ components:
         name:
           description: Location's name
           type: string
+
+    TagCreationParameters:
+      type: object
+      properties:
+        name:
+          description: Unique name of the tag
+          type: string
+
+    Tag:
+      type: object
+      properties:
+        id:
+          description: Unique identifier of the tag
+          type: integer
+          format: int64
+        name:
+          description: Unique name of the tag
+          type: string
+
+
+    PaginatedTags:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Tag"
+          required:
+            - records
 
   securitySchemes:
     bearerAuth:
