@@ -118,7 +118,7 @@ paths:
         404:
           description: "Product not found"
         409:
-          description: "Product with same barcode already exists"
+          description: "Product already exist"
 
   /products:
     get:
