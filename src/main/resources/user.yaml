@@ -2284,6 +2284,10 @@ components:
           type: array
           items:
             type: string
+        mangoPayLegalFieldsSync:
+          description: False if user have some fields to send to MangoPay, True if no fields to send
+          type: boolean
+          nullable: true
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2448,6 +2452,10 @@ components:
           type: array
           items:
             type: string
+        mangoPayLegalFieldsSync:
+          description: False if user have some fields to send to MangoPay, True if no fields to send
+          type: boolean
+          nullable: true
         updatedAt:
           type: string
           format: date-time
@@ -2456,6 +2464,7 @@ components:
           type: string
           format: date-time
           description: Created date
+
 
     Transport:
       type: object
