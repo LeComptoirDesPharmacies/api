@@ -2465,7 +2465,6 @@ components:
           format: date-time
           description: Created date
 
-
     Transport:
       type: object
       properties:
