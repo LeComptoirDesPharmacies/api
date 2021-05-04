@@ -2284,8 +2284,8 @@ components:
           type: array
           items:
             type: string
-        mangoPayLegalFieldsSync:
-          description: False if user have some fields to send to MangoPay, True if no fields to send
+        isMangopaySynced:
+          description: False if user is not Synced with MangoPay, True if synced
           type: boolean
           nullable: true
 
@@ -2452,8 +2452,8 @@ components:
           type: array
           items:
             type: string
-        mangoPayLegalFieldsSync:
-          description: False if user have some fields to send to MangoPay, True if no fields to send
+        isMangopaySynced:
+          description: False if user is not Synced with MangoPay, True if synced
           type: boolean
           nullable: true
         updatedAt:
