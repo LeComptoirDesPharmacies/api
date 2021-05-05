@@ -2284,6 +2284,9 @@ components:
           type: array
           items:
             type: string
+        isMangopaySynced:
+          description: False if user is not Synced with MangoPay, True if synced
+          type: boolean
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2449,6 +2452,9 @@ components:
           type: array
           items:
             type: string
+        isMangopaySynced:
+          description: False if user is not Synced with MangoPay, True if synced
+          type: boolean
         updatedAt:
           type: string
           format: date-time
