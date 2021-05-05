@@ -2333,6 +2333,7 @@ components:
           nullable: true
         zipCode:
           type: string
+          maxLength: 10
           nullable: true
 
     User:
