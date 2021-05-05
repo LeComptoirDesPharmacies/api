@@ -2287,7 +2287,6 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
-          nullable: true
 
     UserCreationThirdPartyParameters:
       type: object
@@ -2456,7 +2455,6 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
-          nullable: true
         updatedAt:
           type: string
           format: date-time
