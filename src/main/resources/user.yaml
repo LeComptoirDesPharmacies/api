@@ -149,6 +149,12 @@ paths:
         description: "KYC level equal to search on"
         schema:
           $ref: '#/components/schemas/KycLevel'
+      - in: query
+        name: "salesCount[gte]"
+        description: "Sales count greater than or equal"
+        schema:
+          type: integer
+          format: int32
       - in: "query"
         name: "orderBy"
         description: Sort by
