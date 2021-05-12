@@ -149,6 +149,12 @@ paths:
         description: "KYC level equal to search on"
         schema:
           $ref: '#/components/schemas/KycLevel'
+      - in: query
+        name: "sSaleCount[gte]"
+        description: "Sale count greater than or equal (the sale is an order whose status isn't INVALIDATED)"
+        schema:
+          type: integer
+          format: int32
       - in: "query"
         name: "orderBy"
         description: Sort by
@@ -2455,6 +2461,8 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
+        statistics:
+          $ref: '#/components/schemas/Statistics'
         updatedAt:
           type: string
           format: date-time
@@ -2463,6 +2471,15 @@ components:
           type: string
           format: date-time
           description: Created date
+
+    Statistics:
+      type: object
+      properties:
+        saleCount:
+          type: integer
+          format: int32
+          nullable: true
+          description: Number of sales for orders with a status other than INVALIDATED
 
     Transport:
       type: object
