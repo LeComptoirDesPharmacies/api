@@ -221,6 +221,8 @@ components:
         parcelQuantity:
           description: Number of parcels to generate
           type: integer
+          minimum: 1
+          maximum: 100
         customReference:
           description: Custom reference for this shipment
           type: string
@@ -310,6 +312,8 @@ components:
       properties:
         parcelQuantity:
           type: integer
+          minimum: 1
+          maximum: 100
           description: "Quantity of parcels in this shipment"
 
     OrderCarriage:
