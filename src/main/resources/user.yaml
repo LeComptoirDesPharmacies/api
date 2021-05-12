@@ -2476,9 +2476,10 @@ components:
       type: object
       properties:
         saleCount:
-          description: Number of sales for orders with a status other than INVALIDATED
           type: integer
           format: int32
+          nullable: true
+          description: Number of sales for orders with a status other than INVALIDATED
 
     Transport:
       type: object
