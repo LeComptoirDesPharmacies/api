@@ -49,7 +49,7 @@ pipelines:
           name: Build & Deploy the LCDP API to PyPI Artifactory repo
           script:
             # build and deploy PyPi
-            - python setup.py sdist
+            - python3 setup.py sdist
             - twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
       - step: *build-and-deploy-to-s3
 
@@ -73,7 +73,7 @@ pipelines:
           name: Build & Deploy the LCDP API to PyPI Artifactory repo
           script:
             # build and deploy PyPi
-            - python setup.py sdist
+            - python3 setup.py sdist
             - twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
   custom:
     perform-release:
