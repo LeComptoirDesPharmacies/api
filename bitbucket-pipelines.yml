@@ -50,7 +50,7 @@ pipelines:
           script:
             # build and deploy PyPi
             - python3 setup.py sdist
-            - twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+            - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
       - step: *build-and-deploy-to-s3
 
   branches:
@@ -74,7 +74,7 @@ pipelines:
           script:
             # build and deploy PyPi
             - python3 setup.py sdist
-            - twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+            - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
   custom:
     perform-release:
       - step:
