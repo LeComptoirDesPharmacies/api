@@ -45,6 +45,12 @@ pipelines:
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
             - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
             - npm publish
+      - step:
+          name: Build & Deploy the LCDP API to PyPI Artifactory repo
+          script:
+            # build and deploy PyPi
+            - python setup.py sdist
+            - twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
       - step: *build-and-deploy-to-s3
 
   branches:
@@ -63,6 +69,12 @@ pipelines:
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
             - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
             - npm publish
+      - step:
+          name: Build & Deploy the LCDP API to PyPI Artifactory repo
+          script:
+            # build and deploy PyPi
+            - python setup.py sdist
+            - twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
   custom:
     perform-release:
       - step:
