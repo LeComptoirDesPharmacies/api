@@ -74,7 +74,6 @@ pipelines:
           script:
             # build and deploy PyPi
             - python3 setup.py sdist
-            - python3 -m pip install twine
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
   custom:
     perform-release:
