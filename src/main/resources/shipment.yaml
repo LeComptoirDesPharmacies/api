@@ -90,6 +90,70 @@ paths:
         503:
           description: "Service unavailable"
 
+  /order-carriages:
+    get:
+      tags:
+        - "searchOrderCarriage"
+      summary: "Get carriages for order"
+      description: ""
+      operationId: "getOrderCarriages"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - in: query
+          name: ref[eq]
+          description: Filter on orderCarriageReference to include in the search (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: orderBy
+          description: "Order carriages using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: string
+            enum: ["REFERENCE:ASC", "REFERENCE:DESC", "CREATED_AT:ASC", "CREATED_AT:DESC"]
+            default: CREATED_AT:desc
+        - in: query
+          name: p
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of orders per page
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedOrderCarriages"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Order not found"
+
   /order-carriages/{orderCarriageReference}:
     get:
       tags:
@@ -202,6 +266,19 @@ components:
         format: int64
 
   schemas:
+
+    PaginatedOrderCarriages:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/OrderCarriage"
+          required:
+            - records
+
     ShipmentCreationParameters:
       type: object
       required:
