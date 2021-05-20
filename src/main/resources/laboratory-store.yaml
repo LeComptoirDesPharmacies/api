@@ -400,6 +400,7 @@ components:
           description: "Text on contact button"
         informationMessage:
           type: string
+          maxLength: 512
           description: "Custom text"
         featured:
           type: boolean
@@ -450,6 +451,7 @@ components:
           description: "Text on contact button"
         informationMessage:
           type: string
+          maxLength: 512
           description: "Custom text"
         active:
           type: boolean
@@ -485,6 +487,7 @@ components:
               description: "Id of the owner"
             nickname:
               type: string
+              maxLength: 64
               description: "User nickname"
 
   securitySchemes:

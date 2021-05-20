@@ -2249,6 +2249,7 @@ components:
           $ref: 'common.yaml#/components/schemas/Email'
         nickname:
           type: string
+          maxLength: 64
           description: User nickname
         phone:
           type: string
@@ -2360,6 +2361,7 @@ components:
           description: "True if user have holiday mode enabled, False if not"
         nickname:
           type: string
+          maxLength: 64
           description: User nickname
         soletrader:
           type: boolean

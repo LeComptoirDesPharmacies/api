@@ -464,6 +464,7 @@ components:
               format: int64
             nickname:
               type: string
+              maxLength: 64
               description: User nickname
             company:
               type: object
