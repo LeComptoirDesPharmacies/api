@@ -2463,6 +2463,8 @@ components:
           type: boolean
         statistics:
           $ref: '#/components/schemas/Statistics'
+        journal:
+          $ref: '#/components/schemas/Journal'
         updatedAt:
           type: string
           format: date-time
@@ -2480,6 +2482,14 @@ components:
           format: int32
           nullable: true
           description: Number of sales for orders with a status other than INVALIDATED
+
+    Journal:
+      type: object
+      properties:
+        limitedKycMailSent:
+          type: string
+          format: date-time
+          description: Date of the email limited by KYC was sent
 
     Transport:
       type: object
