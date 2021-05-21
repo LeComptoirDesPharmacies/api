@@ -583,6 +583,7 @@ components:
               description: "Unique identifier of the seller"
             nickname:
               type: string
+              maxLength: 64
               description: "User nickname"
             role:
               $ref: 'user.yaml#/components/schemas/UserRole'

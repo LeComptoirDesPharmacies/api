@@ -1554,6 +1554,7 @@ components:
               description: "Id of the user"
             nickname:
               type: string
+              maxLength: 64
               description: "User nickname"
             company:
               type: object
