@@ -698,7 +698,7 @@ components:
             - $ref: "#/components/schemas/VidalPackageLink"
         isAutomaticVidalSyncEnabled:
           type: boolean
-          description: "Indicates if automatic synchronisation to vidal is enabled"
+          description: "Indicates if automatic synchronization to vidal is enabled"
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -860,7 +860,7 @@ components:
           type: boolean
           description: |
             Set automatic synchronization to vidal enabled or not.
-            Triggers synchronisation to vidal if set to true.
+            Triggers synchronization to vidal if set to true.
             Restrictions :
               - You should not be from role 'ADMINISTRATOR' to change its value. Otherwise,
                 you can just set it from true to true to trigger a (single) vidal synchronization.
