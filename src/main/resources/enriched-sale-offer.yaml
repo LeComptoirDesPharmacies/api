@@ -154,6 +154,13 @@ paths:
           items:
             type: string
       - in: "query"
+        name: "format"
+        description: "STANDARD : Return records and metadata. WITH_AGGREGATION : Standard + Aggregations"
+        schema:
+          type: string
+          enum: ["STANDARD", "WITH_AGGREGATION"]
+          default: "STANDARD"
+      - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
