@@ -154,12 +154,13 @@ paths:
           items:
             type: string
       - in: "query"
-        name: "format"
-        description: "STANDARD : Return records and metadata. WITH_AGGREGATION : Standard + Aggregations"
+        name: "facet"
+        description: "Facet to add to metadata"
         schema:
-          type: string
-          enum: ["STANDARD", "WITH_AGGREGATION"]
-          default: "STANDARD"
+          type: array
+          items:
+            type: string
+            enum: ["LABORATORIES"]
       - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -238,10 +239,10 @@ components:
               description: Unique laboratories founds in the search
               type: array
               items:
-                $ref: "#/components/schemas/TermsAggregationEntry"
+                $ref: "#/components/schemas/Facet"
 
-    TermsAggregationEntry:
-      description: "A term with ID and occurrence count"
+    Facet:
+      description: "A facet with ID and occurrence count"
       type: object
       properties:
         id:
