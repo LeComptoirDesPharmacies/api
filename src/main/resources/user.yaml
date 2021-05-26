@@ -2482,6 +2482,11 @@ components:
           format: int32
           nullable: true
           description: Number of sales for orders with a status other than INVALIDATED
+        laboratories:
+          type: array
+          items:
+            type: integer
+            format: int64
 
     Journal:
       type: object
