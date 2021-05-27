@@ -187,7 +187,7 @@ paths:
       parameters:
         - in: query
           name: "q"
-          description: "Name or public par of the hidden API key contains 'q'"
+          description: "Name or public part of the hidden API key contains 'q'"
           schema:
             type: string
         - in: query
@@ -240,8 +240,8 @@ paths:
           description: "Order logs using specific sorting"
           schema:
             type: string
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "LAST_USE_AT:asc", "LAST_USE_AT:desc"]
-            default: "LAST_USE_AT:desc"
+            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "LAST_USED_AT:asc", "LAST_USED_AT:desc"]
+            default: "LAST_USED_AT:desc"
       responses:
         200:
           description: "Successful operation"
@@ -527,7 +527,7 @@ components:
           type: integer
           format: int64
 
-    ApiKey:
+    HiddenApiKey:
       type: object
       properties:
         id:
@@ -537,32 +537,25 @@ components:
           description: "Api key name"
           type: string
         ownerId:
-          type: integer
-          format: int64
+          $ref: '#/components/schemas/UserLink'
         isInternal:
           type: boolean
           description: "Indicates if the API key is for internal use in our company"
         createdAt:
           type: string
           format: date-time
-        LastUseAt:
+        lastUsedAt:
           type: string
           format: date-time
+        hiddenKey:
+          type: string
 
     RevealedApiKey:
       allOf:
-        - $ref: "#/components/schemas/ApiKey"
+        - $ref: "#/components/schemas/HiddenApiKey"
       type: object
       properties:
         revealedKey:
-          type: string
-
-    HiddenApiKey:
-      allOf:
-        - $ref: "#/components/schemas/ApiKey"
-      type: object
-      properties:
-        hiddenKey:
           type: string
 
     PaginatedHiddenApiKeys:
@@ -591,6 +584,27 @@ components:
           description: "Indicates if the API key is for internal use in our company"
       required:
         - ownerId
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+        properties:
+          id:
+            type: integer
+            format: int64
+            description: "Id of the user"
+          nickname:
+            type: string
+            maxLength: 64
+            description: "User nickname"
+          company:
+            type: object
+            description: "Infos about the user company"
+            properties:
+              legalName:
+                type: string
+                nullable: true
 
   securitySchemes:
     bearerAuth:
