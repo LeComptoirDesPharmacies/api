@@ -658,7 +658,7 @@ paths:
           format: date-time
       - in: "query"
         name: "cdate[lte]"
-        description: "Filter on creation date lesser than (equals) to this date"
+        description: "Filter on creation date less than (equals) to this date"
         schema:
           type: string
           format: date-time
