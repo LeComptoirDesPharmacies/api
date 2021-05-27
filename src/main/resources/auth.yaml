@@ -20,6 +20,10 @@ info:
 tags:
   - name: "auth"
     description: "Authentication/Authorization of users"
+  - name: "ManageApiKey"
+    description: "Management of api keys"
+  - name: "SearchApiKey"
+    description: "Search of api keys"
 paths:
   /tokens:
     post:
@@ -160,7 +164,203 @@ paths:
         404:
           description: "User not found"
 
+  /api-keys:
+    post:
+      tags:
+        - "ManageApiKey"
+      description: "Create api key"
+      operationId: "createApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiKeyCreationParameters'
+      responses:
+        201:
+          description: "Api key created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+
+  /api-keys/{apiKeyId}:
+    get:
+      tags:
+        - "SearchApiKey"
+      description: "Get api key"
+      operationId: "getApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
+        403:
+          description: "Access denied"
+        404:
+          description: "Api key not found"
+    patch:
+      tags:
+        - "ManageApiKey"
+      description: "Update api key"
+      operationId: "updateApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiKeyUpdateParameters'
+      responses:
+        200:
+          description: "Api key updated"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
+        403:
+          description: "Access denied"
+        404:
+          description: "Api key not found"
+    delete:
+      tags:
+        - "ManageApiKey"
+      description: "Delete api key"
+      operationId: "deleteApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      responses:
+        204:
+          description: "Api key deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Api key not found"
+
+  /api-keys/me:
+    get:
+      tags:
+        - "SearchApiKey"
+      description: "Get current user api keys"
+      operationId: "getCurrentUserApiKeys"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiKey'
+
+  /api-keys/me/{apiKeyId}:
+    patch:
+      tags:
+        - "ManageApiKey"
+      description: "Update current user api key"
+      operationId: "updateCurrentUserApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiKeyUpdateParameters'
+      responses:
+        200:
+          description: "Api key updated"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
+        404:
+          description: "Api key not found"
+    delete:
+      tags:
+        - "ManageApiKey"
+      description: "Delete current user api key"
+      operationId: "deleteCurrentUserApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      responses:
+        204:
+          description: "Api key deleted"
+        404:
+          description: "Api key not found"
+
 components:
+  parameters:
+    ApiKeyIdParameter:
+      in: path
+      name: apiKeyId
+      required: true
+      description: "The id of the api key"
+      schema:
+        type: integer
+        format: int64
   schemas:
     # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
     # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
@@ -324,6 +524,45 @@ components:
           description: "User Id to create account token"
           type: integer
           format: int64
+
+    ApiKey:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          description: "Api key name"
+          type: string
+        userId:
+          type: integer
+          format: int64
+        isInternal:
+          type: boolean
+          description: "Indicates if the api key is for internal use in our company"
+      required:
+        - userId
+
+    ApiKeyCreationParameters:
+      type: object
+      properties:
+        name:
+          description: "Api key name"
+          type: string
+        userId:
+          type: integer
+          format: int64
+      required:
+        - userId
+
+    ApiKeyUpdateParameters:
+      type: object
+      properties:
+        name:
+          description: "Api key name"
+          type: string
+        isInternal:
+          type: boolean
 
   securitySchemes:
     bearerAuth:
