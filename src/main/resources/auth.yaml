@@ -172,7 +172,7 @@ paths:
         Search for API keys
         Restrictions :
          - You must be owner of the API key (except role 'ADMINISTRATOR')
-      operationId: "searchApiKey"
+      operationId: "getApiKeys"
       security:
         - bearerAuth: []
       x-restrict:
@@ -260,7 +260,7 @@ paths:
         Create API key
         Restrictions :
          - You must set yourself as owner of the API key (except role 'ADMINISTRATOR')
-         - You cannot set the value of isInternal to true if you're not from role 'ADMINISTRATOR'
+         - You cannot set the value of isInternal to true (except role 'ADMINISTRATOR')
       operationId: "createApiKey"
       security:
         - bearerAuth: []
@@ -298,7 +298,7 @@ paths:
       description: |
         Get API key
         Restrictions :
-         - You must be owner of the API key or from role 'ADMINISTRATOR'
+         - You must be owner of the API key (except role 'ADMINISTRATOR')
       operationId: "getApiKey"
       security:
         - bearerAuth: []
@@ -330,7 +330,7 @@ paths:
       description: |
         Delete API key
         Restrictions :
-         - You must be owner of the API key or from role 'ADMINISTRATOR'
+         - You must be owner of the API key (except role 'ADMINISTRATOR')
       operationId: "deleteApiKey"
       security:
         - bearerAuth: []
@@ -542,6 +542,12 @@ components:
         isInternal:
           type: boolean
           description: "Indicates if the API key is for internal use in our company"
+        createdAt:
+          type: string
+          format: date-time
+        LastUseAt:
+          type: string
+          format: date-time
 
     RevealedApiKey:
       allOf:
