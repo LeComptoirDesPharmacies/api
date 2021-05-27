@@ -292,6 +292,39 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ApiKey'
+    post:
+      tags:
+        - "ManageApiKey"
+      description: "Create api key for current user"
+      operationId: "createCurrentUerApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  description: "Api key name"
+                  type: string
+      responses:
+        201:
+          description: "Api key created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
 
   /api-keys/me/{apiKeyId}:
     patch:
@@ -540,8 +573,6 @@ components:
         isInternal:
           type: boolean
           description: "Indicates if the api key is for internal use in our company"
-      required:
-        - userId
 
     ApiKeyCreationParameters:
       type: object
@@ -552,6 +583,9 @@ components:
         userId:
           type: integer
           format: int64
+        isInternal:
+          type: boolean
+          description: "Indicates if the api key is for internal use in our company"
       required:
         - userId
 
@@ -563,6 +597,7 @@ components:
           type: string
         isInternal:
           type: boolean
+          description: "Indicates if the api key is for internal use in our company"
 
   securitySchemes:
     bearerAuth:
