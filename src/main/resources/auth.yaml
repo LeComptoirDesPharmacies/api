@@ -207,7 +207,7 @@ paths:
               type: integer
               format: int64
         - in: "query"
-          name: "isint[eq]"
+          name: "isinter[eq]"
           description: "Filter on isInternal equals this value"
           schema:
             type: boolean
@@ -554,7 +554,7 @@ components:
         - $ref: "#/components/schemas/ApiKey"
       type: object
       properties:
-        revealedApiKey:
+        revealedKey:
           type: string
 
     HiddenApiKey:
@@ -562,7 +562,7 @@ components:
         - $ref: "#/components/schemas/ApiKey"
       type: object
       properties:
-        hiddenApiKey:
+        hiddenKey:
           type: string
 
     PaginatedHiddenApiKeys:
