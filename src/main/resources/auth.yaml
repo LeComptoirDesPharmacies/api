@@ -522,7 +522,7 @@ components:
     DisposableTokenCreationParameters:
       type: object
       properties:
-        ownerId:
+        userId:
           description: "User Id to create account token"
           type: integer
           format: int64
