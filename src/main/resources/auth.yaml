@@ -240,8 +240,21 @@ paths:
           description: "Order logs using specific sorting"
           schema:
             type: string
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "LAST_USED_AT:asc", "LAST_USED_AT:desc"]
+            enum: ["NAME:asc", "NAME:desc", "CREATED_AT:asc", "CREATED_AT:desc", "LAST_USED_AT:asc", "LAST_USED_AT:desc"]
             default: "LAST_USED_AT:desc"
+        - in: query
+          name: p
+          description: "Page number"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: "Number of api keys per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
       responses:
         200:
           description: "Successful operation"
@@ -536,7 +549,7 @@ components:
         name:
           description: "Api key name"
           type: string
-        ownerId:
+        owner:
           $ref: '#/components/schemas/UserLink'
         isInternal:
           type: boolean
@@ -549,7 +562,7 @@ components:
           format: date-time
         hiddenValue:
           type: string
-          description: "Indicates if the API key is for internal use in our company"
+          description: "Hidden value of the API key"
 
     RevealedApiKey:
       allOf:
