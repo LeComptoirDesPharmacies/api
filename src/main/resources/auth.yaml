@@ -319,7 +319,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HiddenApiKey'
+                $ref: '#/components/schemas/ApiKey'
         403:
           description: "Access denied"
         404:
@@ -527,7 +527,7 @@ components:
           type: integer
           format: int64
 
-    HiddenApiKey:
+    ApiKey:
       type: object
       properties:
         id:
@@ -547,15 +547,16 @@ components:
         lastUsedAt:
           type: string
           format: date-time
-        hiddenKey:
+        hiddenValue:
           type: string
+          description: "Indicates if the API key is for internal use in our company"
 
     RevealedApiKey:
       allOf:
-        - $ref: "#/components/schemas/HiddenApiKey"
+        - $ref: "#/components/schemas/ApiKey"
       type: object
       properties:
-        revealedKey:
+        value:
           type: string
 
     PaginatedHiddenApiKeys:
@@ -566,7 +567,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/HiddenApiKey"
+                $ref: "#/components/schemas/ApiKey"
           required:
             - records
 
