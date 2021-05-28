@@ -187,7 +187,7 @@ paths:
       parameters:
         - in: query
           name: "q"
-          description: "Name or public part of the hidden API key contains 'q'"
+          description: "Name or public part of the hidden API key value contains 'q'"
           schema:
             type: string
         - in: query
@@ -248,7 +248,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedHiddenApiKeys'
+                $ref: '#/components/schemas/PaginatedApiKeys'
         403:
           description: "Access denied"
         404:
@@ -559,7 +559,7 @@ components:
         value:
           type: string
 
-    PaginatedHiddenApiKeys:
+    PaginatedApiKeys:
       allOf:
         - $ref: "common.yaml#/components/schemas/PaginatedObject"
         - type: object
@@ -590,22 +590,22 @@ components:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
-        properties:
-          id:
-            type: integer
-            format: int64
-            description: "Id of the user"
-          nickname:
-            type: string
-            maxLength: 64
-            description: "User nickname"
-          company:
-            type: object
-            description: "Infos about the user company"
-            properties:
-              legalName:
-                type: string
-                nullable: true
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
+            nickname:
+              type: string
+              maxLength: 64
+              description: "User nickname"
+            company:
+              type: object
+              description: "Infos about the user company"
+              properties:
+                legalName:
+                  type: string
+                  nullable: true
 
   securitySchemes:
     bearerAuth:
