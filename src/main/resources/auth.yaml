@@ -567,10 +567,10 @@ components:
     RevealedApiKey:
       allOf:
         - $ref: "#/components/schemas/ApiKey"
-      type: object
-      properties:
-        value:
-          type: string
+        - type: object
+          properties:
+            value:
+              type: string
 
     PaginatedApiKeys:
       allOf:
