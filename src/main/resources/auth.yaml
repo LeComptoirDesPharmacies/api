@@ -171,7 +171,7 @@ paths:
       description: |
         Search for API keys
         Restrictions :
-         - You must be owner of the API key (except role 'ADMINISTRATOR')
+         - Getting API keys of other users is forbidden (except role 'ADMINISTRATOR')
       operationId: "getApiKeys"
       security:
         - bearerAuth: []
@@ -299,6 +299,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RevealedApiKey'
+        400:
+          description: "Bad request"
         403:
           description: "Access denied"
         404:
@@ -598,6 +600,8 @@ components:
           description: "Indicates if the API key is for internal use in our company"
       required:
         - ownerId
+        - name
+        - isInternal
 
     UserLink:
       allOf:
