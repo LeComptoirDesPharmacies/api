@@ -139,6 +139,12 @@ paths:
           type: string
           format: date-time
       - in: "query"
+        name: "noSaleOfferOnProduct"
+        description: "Filter when owner dont have active sale offer on products"
+        schema:
+          type: boolean
+          default: false
+      - in: "query"
         name: "orderBy"
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
