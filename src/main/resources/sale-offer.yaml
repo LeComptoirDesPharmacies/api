@@ -139,8 +139,8 @@ paths:
           type: string
           format: date-time
       - in: "query"
-        name: "noSaleOfferOnProduct"
-        description: "Filter when owner dont have active sale offer on products"
+        name: "allNonEnabledSaleOffer"
+        description: "Filter on product who have all non enabled sale offer. Need to be used with distinctBy (PRODUCT:LATEST_CREATED). WARNING: At less one owner o[eq] must be specified. "
         schema:
           type: boolean
           default: false
