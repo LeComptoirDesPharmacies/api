@@ -160,7 +160,7 @@ paths:
           type: array
           items:
             type: string
-            enum: ["LABORATORIES"]
+            enum: ["LABORATORIES", "SELLERS"]
       - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -237,6 +237,11 @@ components:
               description: The result is reliable or not (only a specific page is available)
             laboratories:
               description: Unique laboratories founds in the search
+              type: array
+              items:
+                $ref: "#/components/schemas/Facet"
+            sellers:
+              description: Unique sellers founds in the search
               type: array
               items:
                 $ref: "#/components/schemas/Facet"
