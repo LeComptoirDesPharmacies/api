@@ -20,6 +20,10 @@ info:
 tags:
   - name: "auth"
     description: "Authentication/Authorization of users"
+  - name: "ManageApiKey"
+    description: "Management of API keys"
+  - name: "SearchApiKey"
+    description: "Search of API keys"
 paths:
   /tokens:
     post:
@@ -160,7 +164,221 @@ paths:
         404:
           description: "User not found"
 
+  /api-keys:
+    get:
+      tags:
+        - "SearchApiKey"
+      description: |
+        Search for API keys
+        Restrictions :
+         - Getting API keys of other users is forbidden (except role 'ADMINISTRATOR')
+      operationId: "getApiKeys"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "q"
+          description: "Name or public part of the hidden API key value contains 'q'"
+          schema:
+            type: string
+        - in: query
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "o[neq]"
+          description: "Filter on owner id to exclude in the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "isinter[eq]"
+          description: "Filter on isInternal equals this value"
+          schema:
+            type: boolean
+        - in: query
+          name: "cdate[gte]"
+          description: "Filter on creation date greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "cdate[lte]"
+          description: "Filter on creation date less than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: "ludate[gte]"
+          description: "Filter on last use date greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "ludate[lte]"
+          description: "Filter on last use date less than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "orderBy"
+          description: "Order logs using specific sorting"
+          schema:
+            type: string
+            enum: ["NAME:asc", "NAME:desc", "CREATED_AT:asc", "CREATED_AT:desc", "LAST_USED_AT:asc", "LAST_USED_AT:desc"]
+            default: "LAST_USED_AT:desc"
+        - in: query
+          name: p
+          description: "Page number"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: "Number of api keys per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedApiKeys'
+        403:
+          description: "Access denied"
+        404:
+          description: "Api key not found"
+    post:
+      tags:
+        - "ManageApiKey"
+      description: |
+        Create API key
+        Restrictions :
+         - You must set yourself as owner of the API key (except role 'ADMINISTRATOR')
+         - You cannot set the value of isInternal to true (except role 'ADMINISTRATOR')
+      operationId: "createApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiKeyCreationParameters'
+      responses:
+        201:
+          description: "Api key created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevealedApiKey'
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+
+  /api-keys/{apiKeyId}:
+    get:
+      tags:
+        - "SearchApiKey"
+      description: |
+        Get API key
+        Restrictions :
+         - You must be owner of the API key (except role 'ADMINISTRATOR')
+      operationId: "getApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
+        403:
+          description: "Access denied"
+        404:
+          description: "Api key not found"
+    delete:
+      tags:
+        - "ManageApiKey"
+      description: |
+        Delete API key
+        Restrictions :
+         - You must be owner of the API key (except role 'ADMINISTRATOR')
+         - You cannot delete internal API keys (except role 'ADMINISTRATOR')
+      operationId: "deleteApiKey"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/ApiKeyIdParameter'
+      responses:
+        204:
+          description: "Api key deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Api key not found"
+
 components:
+  parameters:
+    ApiKeyIdParameter:
+      in: path
+      name: apiKeyId
+      required: true
+      description: "The id of the API key"
+      schema:
+        type: integer
+        format: int64
   schemas:
     # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
     # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
@@ -324,6 +542,88 @@ components:
           description: "User Id to create account token"
           type: integer
           format: int64
+
+    ApiKey:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          description: "Api key name"
+          type: string
+        owner:
+          $ref: '#/components/schemas/UserLink'
+        isInternal:
+          type: boolean
+          description: "Indicates if the API key is for internal use in our company"
+        createdAt:
+          type: string
+          format: date-time
+        lastUsedAt:
+          type: string
+          format: date-time
+        hiddenValue:
+          type: string
+          description: "Hidden value of the API key"
+
+    RevealedApiKey:
+      allOf:
+        - $ref: "#/components/schemas/ApiKey"
+        - type: object
+          properties:
+            value:
+              type: string
+
+    PaginatedApiKeys:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/ApiKey"
+          required:
+            - records
+
+    ApiKeyCreationParameters:
+      type: object
+      properties:
+        name:
+          description: "Api key name"
+          type: string
+        ownerId:
+          type: integer
+          format: int64
+        isInternal:
+          type: boolean
+          description: "Indicates if the API key is for internal use in our company"
+      required:
+        - ownerId
+        - name
+        - isInternal
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
+            nickname:
+              type: string
+              maxLength: 64
+              description: "User nickname"
+            company:
+              type: object
+              description: "Infos about the user company"
+              properties:
+                legalName:
+                  type: string
+                  nullable: true
 
   securitySchemes:
     bearerAuth:
