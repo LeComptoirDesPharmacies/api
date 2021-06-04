@@ -172,7 +172,6 @@ paths:
         Search for API keys
         Restrictions :
          - Getting API keys of other users is forbidden (except role 'ADMINISTRATOR')
-         - You cannot get internal API keys (except role 'ADMINISTRATOR')
       operationId: "getApiKeys"
       security:
         - bearerAuth: []
@@ -315,7 +314,6 @@ paths:
         Get API key
         Restrictions :
          - You must be owner of the API key (except role 'ADMINISTRATOR')
-         - You cannot get internal API keys (except role 'ADMINISTRATOR')
       operationId: "getApiKey"
       security:
         - bearerAuth: []
