@@ -32,9 +32,13 @@ paths:
       summary: "Create a new session"
       description: ""
       operationId: "login"
+      parameters:
+        - in: header
+          name: x-api-key
+          schema:
+            type: string
       requestBody:
         description: "Credentials to use in order to create the session"
-        required: true
         content:
           application/json:
             schema:
@@ -369,28 +373,6 @@ paths:
         404:
           description: "Api key not found"
 
-  /api-key-tokens:
-    post:
-      tags:
-        - "auth"
-      description: "Create session from API key"
-      requestBody:
-        description: "API key value"
-        required: true
-        content:
-          text/plain:
-            schema:
-              $ref: "#/components/schemas/ApiKeyValue"
-      responses:
-        201:
-          description: "Session generated from API key"
-          content:
-            text/plain:
-              schema:
-                $ref: "#/components/schemas/Session"
-        401:
-          description: "Unauthorized"
-
 components:
   parameters:
     ApiKeyIdParameter:
@@ -595,11 +577,8 @@ components:
         - type: object
           properties:
             value:
-              $ref: "#/components/schemas/ApiKeyValue"
-
-    ApiKeyValue:
-      type: string
-      description: "Value of API key"
+              type: string
+              description: "Value of API key"
 
     PaginatedApiKeys:
       allOf:
