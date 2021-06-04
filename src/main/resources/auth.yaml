@@ -346,6 +346,7 @@ paths:
         Delete API key
         Restrictions :
          - You must be owner of the API key (except role 'ADMINISTRATOR')
+         - You cannot delete internal API keys (except role 'ADMINISTRATOR')
       operationId: "deleteApiKey"
       security:
         - bearerAuth: []
