@@ -140,7 +140,7 @@ paths:
           format: date-time
       - in: "query"
         name: "onlySoldOutProduct"
-        description: "Filter on product who have all non active sale offer (non active = archived, refused or disabled)"
+        description: "Filter on product who doesnt have an active sale offer (non active = archived, refused or disabled)"
         schema:
           type: boolean
           default: false
