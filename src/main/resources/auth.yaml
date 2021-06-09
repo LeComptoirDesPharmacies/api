@@ -30,16 +30,11 @@ paths:
       tags:
         - "auth"
       summary: "Create a new session"
-      description: "Create a new session with API key given in request header or with credentials given in request body."
+      description: "Create a new session with credentials given in request body."
       operationId: "login"
-      parameters:
-        - in: header
-          name: x-api-key
-          description: "API key to use in order to create the session"
-          schema:
-            type: string
       requestBody:
         description: "Credentials to use in order to create the session"
+        required: true
         content:
           application/json:
             schema:
@@ -393,12 +388,14 @@ components:
         - $ref: "#/components/schemas/LoginCredential"
         - $ref: "#/components/schemas/RefreshCredential"
         - $ref: "#/components/schemas/DisposableCredential"
+        - $ref: "#/components/schemas/ApiKeyCredential"
       discriminator:
         propertyName: grantType
         mapping:
           password: "#/components/schemas/LoginCredential"
           refresh_token: "#/components/schemas/RefreshCredential"
           disposable_token: "#/components/schemas/DisposableCredential"
+          api_key: "#/components/schemas/ApiKeyCredential"
 
     AuthenticationCredential:
       type: object
@@ -408,7 +405,7 @@ components:
         grantType:
           type: string
           description: "Action allowed by the request"
-          pattern: "^(password|refresh_token|disposable_token)$"
+          pattern: "^(password|refresh_token|disposable_token|api_key)$"
 
     LoginCredential:
       allOf:
@@ -448,6 +445,20 @@ components:
     DisposableToken:
       type: string
       description: "Token that could be used only once to connect a user"
+
+    ApiKeyCredential:
+      allOf:
+        - $ref: "#/components/schemas/AuthenticationCredential"
+        - type: object
+          properties:
+            apiKey:
+              $ref: "#/components/schemas/ApiKeyValue"
+          required:
+            - apiKey
+
+    ApiKeyValue:
+      type: string
+      description: "Value of API key"
 
     Session:
       type: object
@@ -578,8 +589,7 @@ components:
         - type: object
           properties:
             value:
-              type: string
-              description: "Value of API key"
+              $ref: "#/components/schemas/ApiKeyValue"
 
     PaginatedApiKeys:
       allOf:
