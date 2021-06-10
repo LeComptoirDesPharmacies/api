@@ -236,12 +236,12 @@ components:
               type: boolean
               description: The result is reliable or not (only a specific page is available)
             laboratories:
-              description: Unique laboratories founds in the search
+              description: Unique laboratories found in the search
               type: array
               items:
                 $ref: "#/components/schemas/Facet"
             sellers:
-              description: Unique sellers founds in the search
+              description: Unique sellers found in the search
               type: array
               items:
                 $ref: "#/components/schemas/Facet"
