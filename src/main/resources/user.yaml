@@ -155,6 +155,14 @@ paths:
         schema:
           type: integer
           format: int32
+      - in: query
+        name: "sLaboratories[eq]"
+        description: "Filter on laboratories statistics"
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
       - in: "query"
         name: "orderBy"
         description: Sort by
@@ -2484,6 +2492,12 @@ components:
           format: int32
           nullable: true
           description: Number of sales for orders with a status other than INVALIDATED
+        laboratories:
+          type: array
+          description: Laboratories with at less 1 active sale offer
+          items:
+            type: integer
+            format: int64
 
     Journal:
       type: object

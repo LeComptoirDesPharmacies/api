@@ -56,6 +56,14 @@ paths:
           type: integer
           format: int64
       - in: "query"
+        name: "id[eq]"
+        description: "Filter laboratories by ids"
+        schema:
+          type: "array"
+          items:
+            type: integer
+            format: int64
+      - in: "query"
         name: "orderBy"
         description: "Order laboratories using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:

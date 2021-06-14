@@ -154,6 +154,14 @@ paths:
           items:
             type: string
       - in: "query"
+        name: "facet"
+        description: "Facet to add to metadata"
+        schema:
+          type: array
+          items:
+            type: string
+            enum: ["LABORATORIES", "SELLERS"]
+      - in: "query"
         name: "orderBy"
         description: "Order results using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
@@ -200,7 +208,7 @@ components:
   schemas:
     PaginatedEnrichedSaleOffers:
       allOf:
-        - $ref: '#/components/schemas/PaginatedObjectWithReliability'
+        - $ref: '#/components/schemas/PaginatedObjectEnrichedSaleOffers'
         - type: object
           properties:
             records:
@@ -210,14 +218,47 @@ components:
           required:
             - records
 
-    PaginatedObjectWithReliability:
-      description: An object which is not complete (only a specific page is available)
+    PaginatedObjectEnrichedSaleOffers:
+      description: A paginated object for enriched sale offers
       type: object
       properties:
         metadata:
-          $ref: "#/components/schemas/PagingMetadataWithReliability"
+          $ref: "#/components/schemas/PagingMetadataEnrichedSaleOffers"
       required:
         - metadata
+
+    PagingMetadataEnrichedSaleOffers:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PagingMetadata"
+        - type: "object"
+          properties:
+            isReliable:
+              type: boolean
+              description: The result is reliable or not (only a specific page is available)
+            laboratories:
+              description: Unique laboratories found in the search
+              type: array
+              items:
+                $ref: "#/components/schemas/Facet"
+            sellers:
+              description: Unique sellers found in the search
+              type: array
+              items:
+                $ref: "#/components/schemas/Facet"
+
+    Facet:
+      description: "A facet with ID and occurrence count"
+      type: object
+      properties:
+        id:
+          description: "id of the object"
+          type: integer
+          format: int64
+        count:
+          description: "approximate count of occurrence (https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-terms-aggregation.html#search-aggregations-bucket-terms-aggregation-approximate-counts)"
+          type: integer
+          format: int64
+
 
     OwnerLink:
       allOf:
@@ -232,15 +273,6 @@ components:
               type: string
               maxLength: 64
               description: "User nickname"
-
-    PagingMetadataWithReliability:
-      allOf:
-        - $ref: "common.yaml#/components/schemas/PagingMetadata"
-        - type: "object"
-          properties:
-            isReliable:
-              type: boolean
-              description: The result is reliable or not
 
     EnrichedSaleOffer:
       type: object
