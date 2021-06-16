@@ -276,7 +276,6 @@ components:
             saleOfferCount:
               type: integer
               format: int32
-              nullable: true
               description: Number of ACTIVE sale offer
 
     EnrichedSaleOffer:
