@@ -156,6 +156,12 @@ paths:
           type: integer
           format: int32
       - in: query
+        name: "sSaleOfferCount[gte]"
+        description: "Actives Sale offer count greater than or equal"
+        schema:
+          type: integer
+          format: int32
+      - in: query
         name: "sLaboratories[eq]"
         description: "Filter on laboratories statistics"
         schema:
@@ -2492,6 +2498,11 @@ components:
           format: int32
           nullable: true
           description: Number of sales for orders with a status other than INVALIDATED
+        saleOfferCount:
+          type: integer
+          format: int32
+          nullable: true
+          description: Number of ACTIVE sale offer
         laboratories:
           type: array
           description: Laboratories with at less 1 active sale offer
