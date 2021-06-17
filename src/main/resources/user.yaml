@@ -156,7 +156,7 @@ paths:
           type: integer
           format: int32
       - in: query
-        name: "sSaleOfferCount[gte]"
+        name: "sActiveSaleOfferCount[gte]"
         description: "Actives Sale offer count greater than or equal"
         schema:
           type: integer
@@ -2498,7 +2498,7 @@ components:
           format: int32
           nullable: true
           description: Number of sales for orders with a status other than INVALIDATED
-        saleOfferCount:
+        activeSaleOfferCount:
           type: integer
           format: int32
           nullable: true
