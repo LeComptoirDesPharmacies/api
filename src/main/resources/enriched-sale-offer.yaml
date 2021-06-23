@@ -273,6 +273,10 @@ components:
               type: string
               maxLength: 64
               description: "User nickname"
+            activeSaleOfferCount:
+              type: integer
+              format: int32
+              description: Number of ACTIVE sale offer
 
     EnrichedSaleOffer:
       type: object
