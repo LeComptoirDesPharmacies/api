@@ -15,11 +15,10 @@ def format_branch_name(branch_name):
 setup(
     name='lcdp-api',
     version_config={
-        "dirty_template": "{branch}.dev{ccount}",
         "dev_template": "{branch}.dev{ccount}",
         "branch_formatter": format_branch_name,
     },
-    setup_requires=['setuptools-git-versioning'],
+    setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
     license='Apache-2.0',
     description='Rest api specification for Le Comptoir Des Pharmacies',
     long_description='Rest api specification for Le Comptoir Des Pharmacies',
