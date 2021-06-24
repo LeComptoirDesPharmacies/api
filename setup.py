@@ -1,8 +1,4 @@
-import os
 from setuptools import setup
-
-CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-
 
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(branch_name):
