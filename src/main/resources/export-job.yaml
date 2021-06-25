@@ -1,0 +1,66 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP to import and export resources (legally)"
+  version: "1.0.0"
+  title: "lcdp-smuggler"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "ManageSaleOfferExportJob"
+    description: "Manage export sale offer job"
+  - name: "SearchSaleOfferExportJob"
+    description: "Seach export sale offer job"
+
+paths:
+  /export-jobs/sale-offers/:
+    get:
+      tags:
+        - "SearchSaleOfferExportJob"
+      summary:
+      operationId:
+      parameters:
+        -
+      responses:
+
+    post:
+      tags:
+        - "ManageSaleOfferExportJob"
+      operationId: ""
+      parameters:
+        -
+      responses:
+
+  /export-jobs/sale-offers/{jobId}:
+    get:
+      summary:
+      operationId:
+      parameters:
+        -
+      responses:
+
+
+  /export-jobs/sale-offers/{jobId}/result:
+    get:
+      summary:
+      operationId:
+      parameters:
+        -
+      responses:
+
+    delete:
+      summary:
+      operationId:
+      parameters:
+        -
+      responses:
+
+

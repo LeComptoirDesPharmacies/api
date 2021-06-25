@@ -203,3 +203,14 @@ components:
       format: email
       pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
       description: An email in conformity with pattern
+
+    Job:
+      description: Information about the task
+      type: object
+      properties:
+        id:
+          description: Job unique identifier
+          type: string
+          format: uuid
+
+        
