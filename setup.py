@@ -1,16 +1,17 @@
 from setuptools import setup
-
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(branch_name):
     return branch_name.replace("/", "-")
 
 setup(
-    name='lcdp-api',
+    name='lcdp_api',
     version_config={
         "dev_template": "{branch}.dev{ccount}",
         "branch_formatter": format_branch_name,
     },
     setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
+    packages=['src.main.resources'],
+    package_data={'src.main.resources': ['*.yaml']},
     license='Apache-2.0',
     description='Rest api specification for Le Comptoir Des Pharmacies',
     long_description='Rest api specification for Le Comptoir Des Pharmacies',
