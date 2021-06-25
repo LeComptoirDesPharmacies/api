@@ -15,42 +15,55 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "ManageSaleOfferExportJob"
-    description: "Manage export sale offer job"
-  - name: "SearchSaleOfferExportJob"
-    description: "Seach export sale offer job"
+  - name: "ManageExportJobTask"
+    description: "Manage export job"
+  - name: "SearchExportJobTask"
+    description: "Seach export job"
 
 paths:
-  /export-jobs/sale-offers/:
+  /export-jobs/:
     get:
-      tags:
-        - "SearchSaleOfferExportJob"
-      summary:
+      description: "Get available Jobs"
       operationId:
       parameters:
         -
       responses:
 
+  /export-jobs/{jobId}/tasks:
+    get:
+      tags:
+        - "SearchExportJobTask"
+      description: "Search task in job"
+      operationId:
+      parameters:
+        -
+      responses:
     post:
       tags:
-        - "ManageSaleOfferExportJob"
-      operationId: ""
+        - "ManageExportJobTask"
+      operationId: "Create an new task"
       parameters:
         -
       responses:
 
-  /export-jobs/sale-offers/{jobId}:
+  /export-jobs/{jobId}/tasks/{taskId}:
     get:
-      summary:
+      description: "Get a task"
+      operationId:
+      parameters:
+        -
+      responses:
+    delete:
+      description: "Stop a task"
       operationId:
       parameters:
         -
       responses:
 
 
-  /export-jobs/sale-offers/{jobId}/result:
+  /export-jobs/{jobId}/tasks/{taskId}/result:
     get:
-      summary:
+      description: "Get result of my task"
       operationId:
       parameters:
         -

@@ -204,13 +204,76 @@ components:
       pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
       description: An email in conformity with pattern
 
+    # Commentaire pour celui qui reprend :
+    # Un job est un travail et une task est une tache dans le travail
     Job:
-      description: Information about the task
+      description: Information about the Job
       type: object
       properties:
         id:
           description: Job unique identifier
           type: string
           format: uuid
+        name:
+          description: Job name
+          type: string
+        description:
+          description: Job description
+          type: string
 
-        
+    Task:
+      description: Information about the task
+      type: object
+      properties:
+        id:
+          description: task unique identifier
+          type: string
+          format: uuid
+        job:
+          allOf:
+            - $ref: '#/components/schemas/HttpLink'
+            - type: object
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                  description: "Id of the job"
+        owner:
+          allOf:
+            - $ref: '#/components/schemas/HttpLink'
+            - type: object
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                  description: "Id of the owner"
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        totalSteps:
+          type: integer
+          descrition: "Number of steps"
+        successfulSteps:
+          type: integer
+          descrition: "Number of done steps"
+        failedSteps:
+          type: integer
+          descrition: "Number of failed steps"
+        updatedAt:
+          type: string
+          format: date-time
+          description: Update date of this job
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this job
+
+    TaskStatus:
+      type: string
+      description: Payment status values
+      enum:
+        - PENDING
+        - PROCESSING_INPUT
+        - PROCESSING_OUTPUT
+        - INSUFFICIENT_CREDENTIALS
+        - FAILED
+        - DONE

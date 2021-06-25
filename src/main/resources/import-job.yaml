@@ -15,14 +15,13 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "ManageSaleOfferImportJob"
-    description: "Manage sale offer import job"
+  - name: "ManageImportJobTask"
+    description: "Manage import job task"
 paths:
-  /import-jobs/sale-offers/:
+  /import-jobs/{jobId}/tasks:
     post:
       tags:
-        - "ManageSaleOfferImportJob"
-      summary:
+        - "ManageImportJobTask"
       operationId:
       parameters:
         -
