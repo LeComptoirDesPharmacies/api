@@ -31,7 +31,6 @@ paths:
       operationId: "getThread"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -58,7 +57,6 @@ paths:
       operationId: "getThreadComments"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -103,7 +101,6 @@ paths:
       operationId: "createThreadComment"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -141,7 +138,6 @@ paths:
       operationId: "updateThreadComment"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -289,7 +285,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

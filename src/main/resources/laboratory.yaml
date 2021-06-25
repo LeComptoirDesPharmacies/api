@@ -29,7 +29,6 @@ paths:
       operationId: "getLaboratories"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -106,7 +105,6 @@ paths:
       operationId: "createLaboratory"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -143,7 +141,6 @@ paths:
       operationId: "getLaboratory"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -222,7 +219,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

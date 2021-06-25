@@ -36,7 +36,6 @@ paths:
       operationId: "getLevies"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -130,7 +129,6 @@ paths:
       operationId:  "createLevy"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -161,7 +159,6 @@ paths:
       operationId: "getLevy"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -186,7 +183,6 @@ paths:
       operationId: "updateLevy"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -218,7 +214,6 @@ paths:
       operationId: "getOrderPayments"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -271,7 +266,6 @@ paths:
       operationId: "createOrUpdateOrderPaymentDeposit"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -305,7 +299,6 @@ paths:
       operationId: "createOrUpdateOrderPaymentWithdraw"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -619,7 +612,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

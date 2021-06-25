@@ -29,7 +29,6 @@ paths:
       operationId: "getSaleOffers"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -221,7 +220,6 @@ paths:
       operationId: "createSaleOffer"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - HOLLIDAYS
@@ -274,7 +272,6 @@ paths:
       operationId: "getSaleOffer"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -318,7 +315,6 @@ paths:
       operationId: "deleteSaleOffer"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - HOLLIDAYS
@@ -370,7 +366,6 @@ paths:
       operationId: "updateSaleOfferStatus"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - HOLLIDAYS
@@ -424,7 +419,6 @@ paths:
       operationId: "createSaleOfferVersion"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - HOLLIDAYS
@@ -832,7 +826,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

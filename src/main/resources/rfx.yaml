@@ -55,7 +55,6 @@ paths:
       operationId: "createRfo"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -94,7 +93,6 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-        - recaptchaApiKeyAuth: []
       requestBody:
         required: true
         description: "Form data"
@@ -122,7 +120,6 @@ paths:
       operationId: "createRfil"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -162,7 +159,6 @@ paths:
       operationId: "getRfois"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -237,7 +233,6 @@ paths:
       operationId: "createRfoi"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -280,7 +275,6 @@ paths:
       operationId: "updateRfoi"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -445,11 +439,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    recaptchaApiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-recaptcha-token
     apiKeyAuth:
       type: apiKey
       in: header
-      name: x-api-key
+      name: x-recaptcha-token
