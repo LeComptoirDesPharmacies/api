@@ -40,6 +40,7 @@ paths:
               desiredPickupDate: "2020-04-30"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -67,6 +68,7 @@ paths:
       operationId: "cancelShipmentParcel"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -99,6 +101,7 @@ paths:
       operationId: "getOrderCarriages"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -163,6 +166,7 @@ paths:
       operationId: "getOrderCarriage"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -208,6 +212,7 @@ paths:
       operationId: "createOrderCarriageShipment"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -420,3 +425,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
