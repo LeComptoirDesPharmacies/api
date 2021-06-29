@@ -1,0 +1,357 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP long jobs (Ex: Invoices export)"
+  version: "1.0.0"
+  title: "lcdp-jobs-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "searchJob"
+  description: "Search job"
+- name: "manageJob"
+  description: "Manage job"
+paths:
+  /jobs:
+    get:
+      tags:
+      - "searchJob"
+      summary: "Search jobs"
+      description: ""
+      operationId: "getJobs"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: "jtid[eq]"
+          description: "Filter on job type id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "jtid[neq]"
+          description: "Filter on job type id to exclude in the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "o[neq]"
+          description: "Filter on owner id to exclude in the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "o[neq]"
+          description: "Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "st[eq]"
+          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/JobStatus"
+        - in: "query"
+          name: "st[neq]"
+          description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/JobStatus"
+        - in: query
+          name: "cdate[gte]"
+          description: "Filter on creation date greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "cdate[lte]"
+          description: "Filter on creation date less than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: "udate[gte]"
+          description: "Filter on update date greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "udate[lte]"
+          description: "Filter on update date less than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "orderBy"
+          description: "Order logs using specific sorting"
+          schema:
+            type: string
+            enum: ["TOTAL_STEPS:asc", "TOTAL_STEPS:desc", "CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+            default: "UPDATED_AT:desc"
+        - in: query
+          name: p
+          description: "Page number"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: "Number of jobs per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedJobs"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    post:
+      tags:
+      - "manageJob"
+      summary: "Create a job"
+      description: ""
+      operationId: "createJob"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobCreationParameters'
+          application/pdf:
+            schema:
+              type: string
+              format: binary
+          application/vnd.ms-excel:
+            schema:
+              type: string
+              format: binary
+          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+            schema:
+              type: string
+              format: binary
+          text/csv:
+            schema:
+              type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+  /jobs/{jobId}:
+    get:
+      tags:
+        - "searchJob"
+      description: |
+        Get a job
+        Restrictions :
+         - You must be owner of the job (except role 'ADMINISTRATOR')
+      operationId: "getJob"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/JobIdParameter'
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        403:
+          description: "Access denied"
+        404:
+          description: "Job not found"
+    delete:
+      tags:
+        - "manageJob"
+      description: |
+        Delete job
+        Restrictions :
+         - You must be owner of the job (except role 'ADMINISTRATOR')
+      operationId: "deleteJob"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/JobIdParameter'
+      responses:
+        204:
+          description: "Job deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Job not found"
+
+components:
+  parameters:
+    JobIdParameter:
+      in: path
+      name: jobId
+      required: true
+      description: "The id of the job"
+      schema:
+        type: integer
+        format: int64
+  schemas:
+    PaginatedJobs:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Job"
+    Job:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        JobTypeId:
+          description: "Job id of the job"
+          type: string
+        jobVersion:
+          description: "Version which started processing the job"
+          type: string
+        owner:
+          $ref: '#/components/schemas/UserLink'
+        status:
+          $ref: '#/components/schemas/JobStatus'
+        totalSteps:
+          type: integer
+          description: "Number of steps"
+        successfulSteps:
+          type: integer
+          description: "Number of done steps"
+        result:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        failedSteps:
+          type: integer
+          description: "Number of failed steps"
+        input:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        updatedAt:
+          type: string
+          format: date-time
+          description: Update date of this job
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this job
+  
+    JobStatus:
+      type: string
+      description: Payment status values
+      enum:
+          - PENDING
+          - PROCESSING_INPUT
+          - PROCESSING_OUTPUT
+          - INSUFFICIENT_CREDENTIALS
+          - FAILED
+          - DONE
+
+    JobCreationParameters:
+      type: object
+      properties:
+        JobTypeId:
+          description: "Type id of the job"
+          type: string
+        inputURL:
+          type: string
+          description: URL of the input
+      required:
+        - JobTypeId
+        - input
+    
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
