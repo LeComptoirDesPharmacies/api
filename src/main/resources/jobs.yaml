@@ -66,14 +66,6 @@ paths:
               type: integer
               format: int64
         - in: "query"
-          name: "o[neq]"
-          description: "Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)"
-          schema:
-            type: array
-            items:
-              type: integer
-              format: int64
-        - in: "query"
           name: "st[eq]"
           description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
           schema:
