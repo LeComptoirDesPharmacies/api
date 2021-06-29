@@ -169,10 +169,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/JobCreationParameters'
-          application/pdf:
-            schema:
-              type: string
-              format: binary
           application/vnd.ms-excel:
             schema:
               type: string
@@ -333,9 +329,7 @@ components:
         JobTypeId:
           description: "Type id of the job"
           type: string
-        inputURL:
-          type: string
-          description: URL of the input
+        input: {}
       required:
         - JobTypeId
         - input
