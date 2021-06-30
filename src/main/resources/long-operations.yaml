@@ -5,9 +5,9 @@ servers:
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7072/api/v1"
 info:
-  description: "This is the REST API of LCDP long jobs (Ex: Invoices export)"
+  description: "This is the REST API of LCDP long operations (Ex: Invoices export)"
   version: "1.0.0"
-  title: "lcdp-jobs-service"
+  title: "lcdp-long-operations-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
     email: "contact@lecomptoirdespharmacies.fr"
@@ -15,12 +15,78 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
+  - name: "searchOperation"
+    description: "Search operation"
 - name: "searchJob"
+  description: "Search job"
+- name: "searchJobResult"
   description: "Search job"
 - name: "manageJob"
   description: "Manage job"
 paths:
-  /jobs:
+  /long-operations:
+    get:
+      tags:
+        - "searchOperation"
+      summary: "Get operations"
+      description: ""
+      operationId: "getOperations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Operation'
+        403:
+          description: "Access denied"
+
+  /long-operations/{operationId}:
+    get:
+      tags:
+        - "searchOperation"
+      summary: "Get an operation"
+      description: ""
+      operationId: "getOperation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/OperationIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Operation not found"
+
+  /long-operations/jobs:
     get:
       tags:
       - "searchJob"
@@ -32,18 +98,24 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
       parameters:
         - in: query
-          name: "jtid[eq]"
-          description: "Filter on job type id to include in the search (can be given multiple time which result in a OR condition)"
+          name: "opid[eq]"
+          description: "Filter on operation id to include in the search (can be given multiple time which result in a OR condition)"
           schema:
             type: array
             items:
               type: integer
               format: int64
         - in: query
-          name: "jtid[neq]"
-          description: "Filter on job type id to exclude in the search (can be given multiple time which result in a AND condition)"
+          name: "opid[neq]"
+          description: "Filter on operation id to exclude in the search (can be given multiple time which result in a AND condition)"
           schema:
             type: array
             items:
@@ -132,12 +204,10 @@ paths:
                 $ref: "#/components/schemas/PaginatedJobs"
         400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+
+  /long-operations/{operationId}/jobs:
     post:
       tags:
       - "manageJob"
@@ -155,6 +225,8 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/OperationIdParameter'
       requestBody:
         required: true
         content:
@@ -175,16 +247,16 @@ paths:
       responses:
         200:
           description: "successful operation"
-        400:
-          description: "Bad Request"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "#/components/schemas/Job"
+        400:
+          description: "Bad Request"
         403:
           description: "Access denied"
 
-  /jobs/{jobId}:
+  /long-operations/jobs/{jobId}:
     get:
       tags:
         - "searchJob"
@@ -220,11 +292,83 @@ paths:
     delete:
       tags:
         - "manageJob"
+      description: "Delete job"
+      operationId: "deleteJob"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/JobIdParameter'
+      responses:
+        204:
+          description: "Job deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Job not found"
+
+  /long-operations/jobs/{jobId}/result:
+    get:
+      tags:
+        - "searchJobResult"
       description: |
-        Delete job
+        Download a job result
         Restrictions :
          - You must be owner of the job (except role 'ADMINISTRATOR')
-      operationId: "deleteJob"
+      operationId: "getJobResult"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/JobIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                type: string
+        403:
+          description: "Access denied"
+        404:
+          description: "Job not found"
+
+  /long-operations/jobs/{jobId}/cancel:
+    post:
+      tags:
+        - "manageJob"
+      description: |
+        Cancel a job
+        Restrictions :
+         - You must be owner of the job (except role 'ADMINISTRATOR')
+      operationId: "cancelJob"
       security:
         - bearerAuth: []
       x-restrict:
@@ -240,7 +384,37 @@ paths:
         - $ref: '#/components/parameters/JobIdParameter'
       responses:
         204:
-          description: "Job deleted"
+          description: "successful operation"
+        403:
+          description: "Access denied"
+        404:
+          description: "Job not found"
+
+  /long-operations/jobs/{jobId}/restart:
+    post:
+      tags:
+        - "manageJob"
+      description: |
+        Restart a job
+        Restrictions :
+         - You must be owner of the job (except role 'ADMINISTRATOR')
+      operationId: "restartJob"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/JobIdParameter'
+      responses:
+        204:
+          description: "successful operation"
         403:
           description: "Access denied"
         404:
@@ -256,7 +430,27 @@ components:
       schema:
         type: integer
         format: int64
+
+    OperationIdParameter:
+      in: path
+      name: operationId
+      required: true
+      description: "UUID of the operation"
+      schema:
+        type: string
+
   schemas:
+
+    Operation:
+      type: object
+      properties:
+        operationId:
+          type: string
+          description: "UUID of the operation"
+        description:
+          description: "Description of the operation"
+          type: string
+
     PaginatedJobs:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -272,9 +466,9 @@ components:
         id:
           type: integer
           format: int64
-        JobTypeId:
-          description: "Job id of the job"
+        operationId:
           type: string
+          description: "UUID of the operation"
         jobVersion:
           description: "Version which started processing the job"
           type: string
@@ -318,12 +512,8 @@ components:
     JobCreationParameters:
       type: object
       properties:
-        JobTypeId:
-          description: "Type id of the job"
-          type: string
         input: {}
       required:
-        - JobTypeId
         - input
     
     UserLink:
