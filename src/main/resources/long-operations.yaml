@@ -17,12 +17,12 @@ info:
 tags:
   - name: "searchOperation"
     description: "Search operation"
-- name: "searchJob"
-  description: "Search job"
-- name: "searchJobResult"
-  description: "Search job"
-- name: "manageJob"
-  description: "Manage job"
+  - name: "searchJob"
+    description: "Search job"
+  - name: "searchJobResult"
+    description: "Search job"
+  - name: "manageJob"
+    description: "Manage job"
 paths:
   /long-operations:
     get:
