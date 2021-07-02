@@ -30,7 +30,6 @@ paths:
       operationId: "getProductEnthusiasms"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -96,7 +95,6 @@ paths:
       operationId: "getWishes"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -183,7 +181,6 @@ paths:
       operationId: "createWish"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -219,7 +216,6 @@ paths:
       operationId: "getWish"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -248,7 +244,6 @@ paths:
       operationId: "updateWish"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -286,7 +281,6 @@ paths:
       operationId: "deleteWish"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -524,7 +518,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

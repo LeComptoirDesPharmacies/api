@@ -76,7 +76,6 @@ paths:
       operationId: "setVariableValue"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -111,7 +110,6 @@ paths:
       operationId: "getVats"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -141,7 +139,6 @@ paths:
       operationId: "getVat"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -171,7 +168,6 @@ paths:
       operationId: "deleteVat"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -193,7 +189,6 @@ paths:
       operationId: "setVatValue"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -232,7 +227,6 @@ paths:
       operationId: "getShippingFees"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -262,7 +256,6 @@ paths:
       operationId: "getShippingFee"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -292,7 +285,6 @@ paths:
       operationId: "updateShippingFee"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -453,7 +445,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

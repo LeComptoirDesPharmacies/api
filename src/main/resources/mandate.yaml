@@ -26,7 +26,6 @@ paths:
       operationId: getCurrentUserMandate
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -61,7 +60,6 @@ paths:
       operationId: createCurrentUserMandate
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -102,7 +100,6 @@ paths:
       operationId: deleteCurrentUserMandate
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -137,7 +134,6 @@ paths:
       operationId: createMandateChallenge
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -227,7 +223,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key

@@ -31,7 +31,6 @@ paths:
       operationId: "getLaboratoryStores"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -115,7 +114,6 @@ paths:
               $ref: "#/components/schemas/LaboratoryStoreCreationParameters"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -143,7 +141,6 @@ paths:
       operationId: "getLaboratoryStore"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -175,7 +172,6 @@ paths:
       operationId: "updateLaboratoryStore"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -208,7 +204,6 @@ paths:
       operationId: "createOrUpdateLaboratoryStoreCover"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -250,7 +245,6 @@ paths:
       operationId: "deleteLaboratoryStoreCover"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -281,7 +275,6 @@ paths:
       operationId: "createOrUpdateLaboratoryStoreLogo"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -323,7 +316,6 @@ paths:
       operationId: "deleteLaboratoryStoreLogo"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -503,7 +495,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key
