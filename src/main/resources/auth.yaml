@@ -70,7 +70,6 @@ paths:
       operationId: "logout"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       responses:
         204:
           description: "Session deleted"
@@ -141,7 +140,6 @@ paths:
       operationId: "createDisposableToken"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -177,7 +175,6 @@ paths:
       operationId: "getApiKeys"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -280,7 +277,6 @@ paths:
       operationId: "createApiKey"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -321,7 +317,6 @@ paths:
       operationId: "getApiKey"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -355,7 +350,6 @@ paths:
       operationId: "deleteApiKey"
       security:
         - bearerAuth: []
-        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -652,7 +646,3 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    apiKeyAuth:
-      type: apiKey
-      in: header
-      name: x-api-key
