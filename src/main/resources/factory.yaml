@@ -19,8 +19,6 @@ tags:
     description: "Search assembly line"
   - name: "searchAssembly"
     description: "Search assembly"
-  - name: "searchAssemblyResult"
-    description: "Search assembly result"
   - name: "manageAssembly"
     description: "Manage assembly"
 paths:
@@ -311,12 +309,63 @@ paths:
   /assemblies/{assemblyId}/result:
     get:
       tags:
-        - "searchAssemblyResult"
+        - "searchAssembly"
       description: |
         Download a assembly result
         Restrictions :
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: "getAssemblyResult"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                type: string
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+  /assemblies/{assemblyId}/input:
+    get:
+      tags:
+        - "searchAssembly"
+      description: |
+        Download a assembly input
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyInput"
       security:
         - bearerAuth: []
       x-restrict:
@@ -390,6 +439,15 @@ components:
           description: "Description of the assembly line"
           type: string
 
+    AssemblyLineLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            assemblyLineId:
+              type: string
+              description: "UUID of the assembly line"
+
     PaginatedAssemblies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -405,12 +463,8 @@ components:
         id:
           type: integer
           format: int64
-        assemblyLineId:
-          type: string
-          description: "UUID of the assembly line"
-        assemblyVersion:
-          description: "Version which started processing the assembly"
-          type: string
+        assemblyLine:
+          $ref: '#/components/schemas/AssemblyLineLink'
         owner:
           $ref: '#/components/schemas/UserLink'
         status:
@@ -421,11 +475,11 @@ components:
         successfulSteps:
           type: integer
           description: "Number of done steps"
-        result:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
         failedSteps:
           type: integer
           description: "Number of failed steps"
+        result:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         input:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         updatedAt:
