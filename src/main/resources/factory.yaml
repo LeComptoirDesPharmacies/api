@@ -524,27 +524,6 @@ paths:
           description: "Access denied"
         404:
           description: "Assembly not found"
-    delete:
-      tags:
-        - "manageAssemblyOperation"
-      description: |
-        Delete assembly operation
-      operationId: "deleteAssemblyOperation"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/AssemblyIdParameter'
-        - $ref: '#/components/parameters/AssemblyOperationIdParameter'
-      responses:
-        204:
-          description: "Assembly operation deleted"
-        403:
-          description: "Access denied"
-        404:
-          description: "Assembly not found"
 
 components:
   parameters:
@@ -607,6 +586,7 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/Assembly"
+
     Assembly:
       type: object
       properties:
