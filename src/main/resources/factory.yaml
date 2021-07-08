@@ -632,6 +632,8 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         input:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        operations:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         updatedAt:
           type: string
           format: date-time
@@ -650,17 +652,8 @@ components:
         - PROCESSING_OUTPUT
         - INSUFFICIENT_CREDENTIALS
         - FAILED
-        - DONE
-
-    AssemblyLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: "Id of the assembly"
+        - SUCCEEDED
+        - CANCELED
 
     AssemblyOperation:
       type: object
@@ -668,9 +661,7 @@ components:
         id:
           type: integer
           format: int64
-        assembly:
-          $ref: '#/components/schemas/AssemblyLink'
-        operationType:
+        type:
           $ref: '#/components/schemas/AssemblyOperationType'
         status:
           $ref: '#/components/schemas/AssemblyOperationStatus'
@@ -688,10 +679,10 @@ components:
       type: string
       description: assembly operation status values
       enum:
-          - PENDING
-          - PROCESSING
-          - FAILED
-          - SUCCEDEED
+        - PENDING
+        - PROCESSING
+        - FAILED
+        - SUCCEEDED
 
     UserLink:
       allOf:
