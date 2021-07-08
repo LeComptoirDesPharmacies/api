@@ -5,9 +5,9 @@ servers:
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7072/api/v1"
 info:
-  description: "This is the REST API of LCDP long operations (Ex: Invoices export)"
+  description: "This is the REST API of LCDP factory"
   version: "1.0.0"
-  title: "lcdp-long-operations-service"
+  title: "lcdp-factory-service"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
     email: "contact@lecomptoirdespharmacies.fr"
@@ -15,22 +15,22 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "searchOperation"
-    description: "Search operation"
-  - name: "searchJob"
-    description: "Search job"
-  - name: "searchJobResult"
-    description: "Search job"
-  - name: "manageJob"
-    description: "Manage job"
+  - name: "searchAssemblyLine"
+    description: "Search assembly line"
+  - name: "searchAssembly"
+    description: "Search assembly"
+  - name: "searchAssemblyResult"
+    description: "Search assembly result"
+  - name: "manageAssembly"
+    description: "Manage assembly"
 paths:
-  /long-operations:
+  /assembly-lines:
     get:
       tags:
-        - "searchOperation"
-      summary: "Get operations"
+        - "searchAssemblyLine"
+      summary: "Get assembly lines"
       description: ""
-      operationId: "getOperations"
+      operationId: "getAssemblyLines"
       security:
         - bearerAuth: []
       x-restrict:
@@ -50,17 +50,17 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Operation'
+                  $ref: '#/components/schemas/AssemblyLine'
         403:
           description: "Access denied"
 
-  /long-operations/{operationId}:
+  /assembly-lines/{assemblyLineId}:
     get:
       tags:
-        - "searchOperation"
-      summary: "Get an operation"
+        - "searchAssemblyLine"
+      summary: "Get an assembly line"
       description: ""
-      operationId: "getOperation"
+      operationId: "getAssemblyLine"
       security:
         - bearerAuth: []
       x-restrict:
@@ -73,26 +73,26 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/OperationIdParameter'
+        - $ref: '#/components/parameters/assemblyLineIdParameter'
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Operation'
+                $ref: '#/components/schemas/AssemblyLine'
         403:
           description: "Access denied"
         404:
-          description: "Operation not found"
+          description: "Assembly line not found"
 
-  /long-operations/jobs:
+  /assemblies:
     get:
       tags:
-      - "searchJob"
-      summary: "Search jobs"
+      - "searchAssembly"
+      summary: "Search assemblies"
       description: ""
-      operationId: "getJobs"
+      operationId: "getAssemblies"
       security:
         - bearerAuth: []
       x-restrict:
@@ -106,16 +106,16 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "opid[eq]"
-          description: "Filter on operation id to include in the search (can be given multiple time which result in a OR condition)"
+          name: "alid[eq]"
+          description: "Filter on assembly line id to include in the search (can be given multiple time which result in a OR condition)"
           schema:
             type: array
             items:
               type: integer
               format: int64
         - in: query
-          name: "opid[neq]"
-          description: "Filter on operation id to exclude in the search (can be given multiple time which result in a AND condition)"
+          name: "alid[neq]"
+          description: "Filter on assembly line id to exclude in the search (can be given multiple time which result in a AND condition)"
           schema:
             type: array
             items:
@@ -143,14 +143,14 @@ paths:
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/JobStatus"
+              $ref: "#/components/schemas/AssemblyStatus"
         - in: "query"
           name: "st[neq]"
           description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/JobStatus"
+              $ref: "#/components/schemas/AssemblyStatus"
         - in: query
           name: "cdate[gte]"
           description: "Filter on creation date greater than (equals) to this date"
@@ -190,7 +190,7 @@ paths:
             minimum: 0
         - in: query
           name: pp
-          description: "Number of jobs per page"
+          description: "Number of assemblies per page"
           schema:
             type: integer
             maximum: 50
@@ -201,19 +201,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedJobs"
+                $ref: "#/components/schemas/PaginatedAssemblies"
         400:
           description: "Bad Request"
         403:
           description: "Access denied"
 
-  /long-operations/{operationId}/jobs:
+  /assembly-lines/{assemblyLineId}/assemblies:
     post:
       tags:
-      - "manageJob"
-      summary: "Create a job"
+      - "manageAssembly"
+      summary: "Create a assembly"
       description: ""
-      operationId: "createJob"
+      operationId: "createAssembly"
       security:
         - bearerAuth: []
       x-restrict:
@@ -226,13 +226,12 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/OperationIdParameter'
+        - $ref: '#/components/parameters/assemblyLineIdParameter'
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              $ref: '#/components/schemas/JobCreationParameters'
+            schema: {}
           application/vnd.ms-excel:
             schema:
               type: string
@@ -250,21 +249,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Job"
+                $ref: "#/components/schemas/Assembly"
         400:
           description: "Bad Request"
         403:
           description: "Access denied"
 
-  /long-operations/jobs/{jobId}:
+  /assemblies/{assemblyId}:
     get:
       tags:
-        - "searchJob"
+        - "searchAssembly"
       description: |
-        Get a job
+        Get a assembly
         Restrictions :
-         - You must be owner of the job (except role 'ADMINISTRATOR')
-      operationId: "getJob"
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyId"
       security:
         - bearerAuth: []
       x-restrict:
@@ -277,47 +276,47 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/JobIdParameter'
+        - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
         200:
           description: "Successful operation"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Job'
+                $ref: '#/components/schemas/Assembly'
         403:
           description: "Access denied"
         404:
-          description: "Job not found"
+          description: "Assembly not found"
     delete:
       tags:
-        - "manageJob"
-      description: "Delete job"
-      operationId: "deleteJob"
+        - "manageAssembly"
+      description: "Delete assembly"
+      operationId: "deleteAssembly"
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/JobIdParameter'
+        - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
         204:
-          description: "Job deleted"
+          description: "Assembly deleted"
         403:
           description: "Access denied"
         404:
-          description: "Job not found"
+          description: "Assembly not found"
 
-  /long-operations/jobs/{jobId}/result:
+  /assemblies/{assemblyId}/result:
     get:
       tags:
-        - "searchJobResult"
+        - "searchAssemblyResult"
       description: |
-        Download a job result
+        Download a assembly result
         Restrictions :
-         - You must be owner of the job (except role 'ADMINISTRATOR')
-      operationId: "getJobResult"
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyResult"
       security:
         - bearerAuth: []
       x-restrict:
@@ -330,7 +329,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/JobIdParameter'
+        - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
         200:
           description: "successful operation"
@@ -358,100 +357,40 @@ paths:
         403:
           description: "Access denied"
         404:
-          description: "Job not found"
-
-  /long-operations/jobs/{jobId}/cancel:
-    post:
-      tags:
-        - "manageJob"
-      description: |
-        Cancel a job
-        Restrictions :
-         - You must be owner of the job (except role 'ADMINISTRATOR')
-      operationId: "cancelJob"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: '#/components/parameters/JobIdParameter'
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-        404:
-          description: "Job not found"
-
-  /long-operations/jobs/{jobId}/restart:
-    post:
-      tags:
-        - "manageJob"
-      description: |
-        Restart a job
-        Restrictions :
-         - You must be owner of the job (except role 'ADMINISTRATOR')
-      operationId: "restartJob"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: '#/components/parameters/JobIdParameter'
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-        404:
-          description: "Job not found"
+          description: "Assembly not found"
 
 components:
   parameters:
-    JobIdParameter:
+    AssemblyIdParameter:
       in: path
-      name: jobId
+      name: assemblyId
       required: true
-      description: "The id of the job"
+      description: "The id of the assembly"
       schema:
         type: integer
         format: int64
 
-    OperationIdParameter:
+    assemblyLineIdParameter:
       in: path
-      name: operationId
+      name: assemblyLineId
       required: true
-      description: "UUID of the operation"
+      description: "UUID of the assembly line"
       schema:
         type: string
 
   schemas:
 
-    Operation:
+    AssemblyLine:
       type: object
       properties:
-        operationId:
+        assemblyLineId:
           type: string
-          description: "UUID of the operation"
+          description: "UUID of the assembly line"
         description:
-          description: "Description of the operation"
+          description: "Description of the assembly line"
           type: string
 
-    PaginatedJobs:
+    PaginatedAssemblies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
@@ -459,23 +398,23 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Job"
-    Job:
+                $ref: "#/components/schemas/Assembly"
+    Assembly:
       type: object
       properties:
         id:
           type: integer
           format: int64
-        operationId:
+        assemblyLineId:
           type: string
-          description: "UUID of the operation"
-        jobVersion:
-          description: "Version which started processing the job"
+          description: "UUID of the assembly line"
+        assemblyVersion:
+          description: "Version which started processing the assembly"
           type: string
         owner:
           $ref: '#/components/schemas/UserLink'
         status:
-          $ref: '#/components/schemas/JobStatus'
+          $ref: '#/components/schemas/AssemblyStatus'
         totalSteps:
           type: integer
           description: "Number of steps"
@@ -492,15 +431,15 @@ components:
         updatedAt:
           type: string
           format: date-time
-          description: Update date of this job
+          description: Update date of this assembly
         createdAt:
           type: string
           format: date-time
-          description: Creation date of this job
-  
-    JobStatus:
+          description: Creation date of this assembly
+
+    AssemblyStatus:
       type: string
-      description: Payment status values
+      description: assembly status values
       enum:
           - PENDING
           - PROCESSING_INPUT
@@ -508,13 +447,6 @@ components:
           - INSUFFICIENT_CREDENTIALS
           - FAILED
           - DONE
-
-    JobCreationParameters:
-      type: object
-      properties:
-        input: {}
-      required:
-        - input
     
     UserLink:
       allOf:
