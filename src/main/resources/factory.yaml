@@ -21,6 +21,11 @@ tags:
     description: "Search assembly"
   - name: "manageAssembly"
     description: "Manage assembly"
+  - name: "searchAssemblyOperation"
+    description: "Search assembly operation"
+  - name: "manageAssemblyOperation"
+    description: "Manage assembly operation"
+
 paths:
   /assembly-lines:
     get:
@@ -250,6 +255,8 @@ paths:
                 $ref: "#/components/schemas/Assembly"
         400:
           description: "Bad Request"
+        409:
+          description: "Assembly already exists"
         403:
           description: "Access denied"
 
@@ -408,6 +415,137 @@ paths:
         404:
           description: "Assembly not found"
 
+  /assemblies/{assemblyId}/operations:
+    get:
+      tags:
+        - "searchAssemblyOperation"
+      description: |
+        Get assembly operations
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyOperations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssemblyOperation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+    post:
+      tags:
+        - "manageAssemblyOperation"
+      description: |
+        Create assembly operation
+      operationId: "createAssemblyOperation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      requestBody:
+        required: true
+        description: Assembly operation
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssemblyOperationType'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssemblyOperation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+  /assemblies/{assemblyId}/operations/{assemblyOperationId}:
+    get:
+      tags:
+        - "searchAssemblyOperation"
+      description: |
+        Get assembly operation
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyOperation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+        - $ref: '#/components/parameters/AssemblyOperationIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssemblyOperation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+    delete:
+      tags:
+        - "manageAssemblyOperation"
+      description: |
+        Delete assembly operation
+      operationId: "deleteAssemblyOperation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+        - $ref: '#/components/parameters/AssemblyOperationIdParameter'
+      responses:
+        204:
+          description: "Assembly operation deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
 components:
   parameters:
     AssemblyIdParameter:
@@ -427,6 +565,15 @@ components:
       schema:
         type: string
 
+    AssemblyOperationIdParameter:
+      in: path
+      name: assemblyOperationId
+      required: true
+      description: "The id of the assembly operation"
+      schema:
+        type: integer
+        format: int64
+
   schemas:
 
     AssemblyLine:
@@ -437,6 +584,9 @@ components:
           description: "UUID of the assembly line"
         description:
           description: "Description of the assembly line"
+          type: string
+        version:
+          description: "Version of the assembly line"
           type: string
 
     AssemblyLineLink:
@@ -495,13 +645,54 @@ components:
       type: string
       description: assembly status values
       enum:
+        - PENDING
+        - PROCESSING_INPUT
+        - PROCESSING_OUTPUT
+        - INSUFFICIENT_CREDENTIALS
+        - FAILED
+        - DONE
+
+    AssemblyLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the assembly"
+
+    AssemblyOperation:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        assembly:
+          $ref: '#/components/schemas/AssemblyLink'
+        operationType:
+          $ref: '#/components/schemas/AssemblyOperationType'
+        status:
+          $ref: '#/components/schemas/AssemblyOperationStatus'
+
+    AssemblyOperationType:
+      type: string
+      description: assembly operation types
+      enum:
+        - RESTART
+        - PAUSE
+        - RESUME
+        - CANCEL
+
+    AssemblyOperationStatus:
+      type: string
+      description: assembly operation status values
+      enum:
           - PENDING
-          - PROCESSING_INPUT
-          - PROCESSING_OUTPUT
-          - INSUFFICIENT_CREDENTIALS
+          - PROCESSING
           - FAILED
-          - DONE
-    
+          - SUCCEDEED
+
     UserLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
