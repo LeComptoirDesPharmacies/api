@@ -209,8 +209,6 @@ paths:
           description: "Bad Request"
         403:
           description: "Access denied"
-
-  /assembly-lines/{assemblyLineId}/assemblies:
     post:
       tags:
       - "manageAssembly"
@@ -233,19 +231,9 @@ paths:
       requestBody:
         required: true
         content:
-          application/json:
-            schema: {}
-          application/vnd.ms-excel:
+          multipart/form-data:
             schema:
-              type: string
-              format: binary
-          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
-            schema:
-              type: string
-              format: binary
-          text/csv:
-            schema:
-              type: string
+              $ref: "#/components/schemas/AssemblyCreationParameters"
       responses:
         200:
           description: "successful operation"
@@ -268,7 +256,7 @@ paths:
         Get a assembly
         Restrictions :
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
-      operationId: "getAssemblyId"
+      operationId: "getAssembly"
       security:
         - bearerAuth: []
       x-restrict:
@@ -313,15 +301,15 @@ paths:
         404:
           description: "Assembly not found"
 
-  /assemblies/{assemblyId}/result:
+  /assemblies/{assemblyId}/output:
     get:
       tags:
         - "searchAssembly"
       description: |
-        Download a assembly result
+        Download a assembly output
         Restrictions :
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
-      operationId: "getAssemblyResult"
+      operationId: "getAssemblyOutput"
       security:
         - bearerAuth: []
       x-restrict:
@@ -608,7 +596,7 @@ components:
         failedSteps:
           type: integer
           description: "Number of failed steps"
-        result:
+        output:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         input:
           $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -634,6 +622,19 @@ components:
         - FAILED
         - SUCCEEDED
         - CANCELED
+
+    AssemblyCreationParameters:
+      type: object
+      properties:
+        input: {}
+          description: assembly input can be anything
+        assemblyLineId:
+          type: string
+        ownerId:
+          type: integer
+          format: int64
+      required:
+        - input
 
     AssemblyOperation:
       type: object
