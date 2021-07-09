@@ -627,7 +627,6 @@ components:
       type: object
       properties:
         input: {}
-          description: assembly input can be anything
         assemblyLineId:
           type: string
         ownerId:
@@ -635,6 +634,8 @@ components:
           format: int64
       required:
         - input
+        - ownerId
+        - assemblyLineId
 
     AssemblyOperation:
       type: object
