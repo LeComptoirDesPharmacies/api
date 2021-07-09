@@ -226,8 +226,6 @@ paths:
           - HOLLIDAYS
           - UNPAID
           - LITIGATION
-      parameters:
-        - $ref: '#/components/parameters/assemblyLineIdParameter'
       requestBody:
         required: true
         content:
