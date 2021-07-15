@@ -1,0 +1,201 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP product recommendation"
+  version: "1.0.0"
+  title: "lcdp-data-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "SearchProductRecommendation"
+    description: "Get product recommendation"
+  - name: "ManageProductRecommendationFeedback"
+    description: "Manage feedback on product recommendation"
+paths:
+  /product-recommendations:
+    get:
+      tags:
+        - "SearchProductRecommendation"
+      summary: "Get product recommendation"
+      operationId: "getProductRecommendations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId"
+          description: "Targeted user"
+          schema:
+            type: integer
+            format: int64
+            description: |
+              Identifier of the targeted user.
+              - If set : will send recommendation personnalized for the user
+              - If not set : will send default recommendation
+        - in: "query"
+          name: "type"
+          description: "Type of the recommendation"
+          required: true
+          schema:
+            $ref: '#/components/schemas/ProductRecommendationType'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: array
+            items:
+              type: string
+              enum: ["RELEVANCE:asc", "RELEVANCE:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: ["CREATED_AT:desc", "RELEVANCE:desc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of proscriptions per page"
+          schema:
+            type: integer
+            maximum: 30
+            minimum: 1
+            default: 30
+      responses:
+        200:
+          description: "Product recommendation list found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedProductRecommendations"
+        403:
+          description: "Access denied"
+        4XX:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+
+  /product-recommendations/{productRecommandationId}/feedbacks:
+    post:
+      tags:
+        - "ManageProductRecommendationFeedback"
+      summary: "Create product recommendation feedback"
+      operationId: "createProductRecommendationFeedback"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: productRecommandationId
+          required: true
+          description: The id of the product recommendation concerned by the request
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecommendationFeedbackCreationParameters"
+      responses:
+        201:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Recommendation not found"
+
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+    PaginatedProductRecommendations:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProductRecommendation"
+          required:
+            - records
+
+    ProductRecommendation:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "unique identifier of the product recommendation"
+        productId:
+          type: integer
+          format: int64
+          description: "Identifier of the product"
+
+    ProductRecommendationType:
+      type: string
+      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY']
+      description: |
+        - BUYING_HISTORY : Based on user buying history.
+        - BUYING_SIMILARITY : Based on similarity with other user purchases
+        - SELLING_SIMILARITY : Based on similarity with other user sales
+
+    RecommendationFeedbackCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: "Identifier of the user who sending the feedback"
+        recommendationId:
+          type: string
+          description: "Recommendation identifier"
+        score:
+          type: integer
+          minimum: -10
+          maximum: 10
+          description: |
+            Feedback score between -10 and 10 included to determine how relevant was the recommandation
+            - "-10" the recommendation is not relevante at all
+            - "0" neutral (Not good, Not bad)
+            - "10" the recommendation is perfectly relevante
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
