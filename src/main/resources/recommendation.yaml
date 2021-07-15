@@ -170,7 +170,7 @@ components:
       type: string
       enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY']
       description: |
-        - BUYING_HISTORY : Based on user buying history.
+        - BUYING_HISTORY : Based on user buying history
         - BUYING_SIMILARITY : Based on similarity with other user purchases
         - SELLING_SIMILARITY : Based on similarity with other user sales
 
