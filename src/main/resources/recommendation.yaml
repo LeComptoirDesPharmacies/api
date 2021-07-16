@@ -38,17 +38,24 @@ paths:
           - LITIGATION
       parameters:
         - in: "query"
-          name: "userId"
+          name: "userId[eq]"
           description: "Targeted user"
           schema:
             type: integer
             format: int64
             description: |
               Identifier of the targeted user.
-              - If set : will send recommendation personnalized for the user
-              - If not set : will send default recommendation
+              - If set : will send personnalized recommendation for the user
+              - If not set : will send recommendation not filtered by user id
         - in: "query"
-          name: "type"
+          name: "userId[pr]"
+          description: |
+            Set to True : return recommendation with userId not null
+            Set to False : return recommendation with userId null ( Default recommendation )
+          schema:
+            type: boolean
+        - in: "query"
+          name: "type[eq]"
           description: "Type of the recommendation"
           required: true
           schema:
@@ -161,6 +168,13 @@ components:
         id:
           type: string
           description: "unique identifier of the product recommendation"
+        userId:
+          type: integer
+          format: int64
+          description: |
+            Identifier of the user owner of the recommendation
+            If null : the recommendation is a default recommendation
+            if not null : the recommendation is personnalized for the user
         productId:
           type: integer
           format: int64
@@ -180,7 +194,7 @@ components:
         userId:
           type: integer
           format: int64
-          description: "Identifier of the user who sending the feedback"
+          description: "Identifier of the user who send the feedback"
         recommendationId:
           type: string
           description: "Recommendation identifier"
