@@ -195,9 +195,6 @@ components:
           type: integer
           format: int64
           description: "Identifier of the user who send the feedback"
-        recommendationId:
-          type: string
-          description: "Recommendation identifier"
         score:
           type: integer
           minimum: -10
