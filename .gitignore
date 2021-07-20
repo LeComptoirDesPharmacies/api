@@ -27,3 +27,7 @@ build
 *.egg
 *.egg-info
 *.whl
+
+# Ignore temp files
+python_target/*
+!python_target/__init__.py

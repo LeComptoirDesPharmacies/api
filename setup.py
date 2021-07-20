@@ -8,7 +8,7 @@ from setuptools.command.build_py import build_py
 class CustomBuild(build_py):
   def run(self):
     for file in glob.glob("src/main/resources/*.yaml"):
-      shutil.copy(file, "yaml")
+      shutil.copy(file, "python_target")
     build_py.run(self)
 
 # Branch naming is like bugfix/LDS-1234-bug-title
@@ -40,7 +40,7 @@ setup(
         # If any package contains *.txt or *.rst files, include them:
         'lcdp_api': ['*.yaml'],
     },
-    package_dir={'lcdp_api': 'yaml'},
+    package_dir={'lcdp_api': 'python_target'},
     license='Apache-2.0',
     description='Rest api specification for Le Comptoir Des Pharmacies',
     long_description='Rest api specification for Le Comptoir Des Pharmacies',
