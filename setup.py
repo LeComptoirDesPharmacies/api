@@ -5,13 +5,17 @@ import shutil
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
+TOP_LEVEL_PACKAGE_NAME = "lcdp_api"
 
 class CustomBuild(build_py):
   def run(self):
-    for file in glob.glob("src/main/resources/*.yaml"):
-      shutil.copy(file, "python_target")
+    # Run classic build that will convert ghost_package to toplevel
     build_py.run(self)
 
+    # Find toplevel and add files in it
+    toplevel_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME)
+    for file in glob.glob("src/main/resources/*.yaml"):
+      shutil.copy(file, toplevel_package)
 
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(name):
@@ -32,19 +36,19 @@ def format_branch_name(name):
 
 
 setup(
-  name='lcdp_api',
+  name=TOP_LEVEL_PACKAGE_NAME,
   version_config={
     "dirty_template": "{tag}.{branch}{ccount}",
     "dev_template": "{tag}.{branch}{ccount}",
     "branch_formatter": format_branch_name,
   },
   setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
-  packages=['lcdp_api'],
+  packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={
     # If any package contains *.txt or *.rst files, include them:
-    'lcdp_api': ['*.yaml'],
+    TOP_LEVEL_PACKAGE_NAME: ['*.yaml'],
   },
-  package_dir={'lcdp_api': 'python_target'},
+  package_dir={TOP_LEVEL_PACKAGE_NAME: 'ghost_package'},
   license='Apache-2.0',
   description='Rest api specification for Le Comptoir Des Pharmacies',
   long_description='Rest api specification for Le Comptoir Des Pharmacies',
