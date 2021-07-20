@@ -1,0 +1,681 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP factory"
+  version: "1.0.0"
+  title: "lcdp-factory-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "searchAssemblyLine"
+    description: "Search assembly line"
+  - name: "searchAssembly"
+    description: "Search assembly"
+  - name: "manageAssembly"
+    description: "Manage assembly"
+  - name: "searchAssemblyOperation"
+    description: "Search assembly operation"
+  - name: "manageAssemblyOperation"
+    description: "Manage assembly operation"
+
+paths:
+  /assembly-lines:
+    get:
+      tags:
+        - "searchAssemblyLine"
+      summary: "Get assembly lines"
+      description: ""
+      operationId: "getAssemblyLines"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssemblyLine'
+        403:
+          description: "Access denied"
+
+  /assembly-lines/{assemblyLineId}:
+    get:
+      tags:
+        - "searchAssemblyLine"
+      summary: "Get an assembly line"
+      description: ""
+      operationId: "getAssemblyLine"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/assemblyLineIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssemblyLine'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly line not found"
+
+  /assemblies:
+    get:
+      tags:
+      - "searchAssembly"
+      summary: "Search assemblies"
+      description: ""
+      operationId: "getAssemblies"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: query
+          name: "alid[eq]"
+          description: "Filter on assembly line id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "alid[neq]"
+          description: "Filter on assembly line id to exclude in the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: "o[neq]"
+          description: "Filter on owner id to exclude in the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "st[eq]"
+          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/AssemblyStatus"
+        - in: "query"
+          name: "st[neq]"
+          description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/AssemblyStatus"
+        - in: query
+          name: "cdate[gte]"
+          description: "Filter on creation date greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "cdate[lte]"
+          description: "Filter on creation date less than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: "udate[gte]"
+          description: "Filter on update date greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "udate[lte]"
+          description: "Filter on update date less than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+        - in: "query"
+          name: "orderBy"
+          description: "Order logs using specific sorting"
+          schema:
+            type: string
+            enum: ["TOTAL_STEPS:asc", "TOTAL_STEPS:desc", "CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
+            default: "UPDATED_AT:desc"
+        - in: query
+          name: p
+          description: "Page number"
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: "Number of assemblies per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAssemblies"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+    post:
+      tags:
+      - "manageAssembly"
+      summary: "Create a assembly"
+      description: ""
+      operationId: "createAssembly"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/AssemblyCreationParameters"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assembly"
+        400:
+          description: "Bad Request"
+        409:
+          description: "Assembly already exists"
+        403:
+          description: "Access denied"
+
+  /assemblies/{assemblyId}:
+    get:
+      tags:
+        - "searchAssembly"
+      description: |
+        Get a assembly
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssembly"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assembly'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+    delete:
+      tags:
+        - "manageAssembly"
+      description: "Delete assembly"
+      operationId: "deleteAssembly"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        204:
+          description: "Assembly deleted"
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+  /assemblies/{assemblyId}/output:
+    get:
+      tags:
+        - "searchAssembly"
+      description: |
+        Download a assembly output
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyOutput"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                type: string
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+  /assemblies/{assemblyId}/input:
+    get:
+      tags:
+        - "searchAssembly"
+      description: |
+        Download a assembly input
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyInput"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: "attachment; filename=myFile.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                type: string
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+  /assemblies/{assemblyId}/operations:
+    get:
+      tags:
+        - "searchAssemblyOperation"
+      description: |
+        Get assembly operations
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyOperations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssemblyOperation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+    post:
+      tags:
+        - "manageAssemblyOperation"
+      description: |
+        Create assembly operation
+      operationId: "createAssemblyOperation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+      requestBody:
+        required: true
+        description: Assembly operation
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssemblyOperationType'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssemblyOperation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+  /assemblies/{assemblyId}/operations/{assemblyOperationId}:
+    get:
+      tags:
+        - "searchAssemblyOperation"
+      description: |
+        Get assembly operation
+        Restrictions :
+         - You must be owner of the assembly (except role 'ADMINISTRATOR')
+      operationId: "getAssemblyOperation"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/AssemblyIdParameter'
+        - $ref: '#/components/parameters/AssemblyOperationIdParameter'
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssemblyOperation'
+        403:
+          description: "Access denied"
+        404:
+          description: "Assembly not found"
+
+components:
+  parameters:
+    AssemblyIdParameter:
+      in: path
+      name: assemblyId
+      required: true
+      description: "The id of the assembly"
+      schema:
+        type: integer
+        format: int64
+
+    assemblyLineIdParameter:
+      in: path
+      name: assemblyLineId
+      required: true
+      description: "UUID of the assembly line"
+      schema:
+        type: string
+
+    AssemblyOperationIdParameter:
+      in: path
+      name: assemblyOperationId
+      required: true
+      description: "The id of the assembly operation"
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+
+    AssemblyLine:
+      type: object
+      properties:
+        assemblyLineId:
+          type: string
+          description: "UUID of the assembly line"
+        description:
+          description: "Description of the assembly line"
+          type: string
+        version:
+          description: "Version of the assembly line"
+          type: string
+
+    AssemblyLineLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            assemblyLineId:
+              type: string
+              description: "UUID of the assembly line"
+
+    PaginatedAssemblies:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Assembly"
+
+    Assembly:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        assemblyLine:
+          $ref: '#/components/schemas/AssemblyLineLink'
+        owner:
+          $ref: '#/components/schemas/UserLink'
+        status:
+          $ref: '#/components/schemas/AssemblyStatus'
+        totalSteps:
+          type: integer
+          description: "Number of steps"
+        successfulSteps:
+          type: integer
+          description: "Number of done steps"
+        failedSteps:
+          type: integer
+          description: "Number of failed steps"
+        output:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        input:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        operations:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        updatedAt:
+          type: string
+          format: date-time
+          description: Update date of this assembly
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this assembly
+
+    AssemblyStatus:
+      type: string
+      description: assembly status values
+      enum:
+        - PENDING
+        - PROCESSING_INPUT
+        - PROCESSING_OUTPUT
+        - INSUFFICIENT_CREDENTIALS
+        - FAILED
+        - SUCCEEDED
+        - CANCELED
+
+    AssemblyCreationParameters:
+      type: object
+      properties:
+        input: {}
+        assemblyLineId:
+          type: string
+        ownerId:
+          type: integer
+          format: int64
+      required:
+        - input
+        - ownerId
+        - assemblyLineId
+
+    AssemblyOperation:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          $ref: '#/components/schemas/AssemblyOperationType'
+        status:
+          $ref: '#/components/schemas/AssemblyOperationStatus'
+
+    AssemblyOperationType:
+      type: string
+      description: assembly operation types
+      enum:
+        - RESTART
+        - PAUSE
+        - RESUME
+        - CANCEL
+
+    AssemblyOperationStatus:
+      type: string
+      description: assembly operation status values
+      enum:
+        - PENDING
+        - PROCESSING
+        - FAILED
+        - SUCCEEDED
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the owner"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
