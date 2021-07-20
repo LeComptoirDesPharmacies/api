@@ -1434,6 +1434,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Transport'
+        201:
+          description: "Transport created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
         400:
           description: "Bad request"
         404:
