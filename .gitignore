@@ -16,3 +16,14 @@ log/
 target/
 /lcdp_api.egg-info/
 /dist/
+build
+
+### Python template
+# Compiled class file
+*.pyc
+
+# Package Files #
+*.eggs
+*.egg
+*.egg-info
+*.whl
