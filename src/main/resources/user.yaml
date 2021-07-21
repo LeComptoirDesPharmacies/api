@@ -2521,14 +2521,15 @@ components:
     Transport:
       type: object
       properties:
-        freeCarriageThresholdEnabled:
+        freeCarriageEnabled:
           type: boolean
-          description: Is free carriage threshold enabled or not
+          nullable: true
+          description: Is free carriage enabled or not. 'null' value mean you use default one from global configuration.
         freeCarriageThreshold:
           type: number
           nullable: true
           description: Free carriage threshold. 'null' value mean you use default one from global configuration.
-        baseShippingFee:
+        shippingFeesBase:
           type: number
           nullable: true
           description: base shipping fee. 'null' value mean you use default one from global configuration.
