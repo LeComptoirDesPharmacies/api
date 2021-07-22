@@ -2521,14 +2521,18 @@ components:
     Transport:
       type: object
       properties:
+        freeCarriageEnabled:
+          type: boolean
+          nullable: true
+          description: Is free carriage enabled or not. 'null' value mean you use default one from global configuration.
         freeCarriageThreshold:
           type: number
           nullable: true
-          description: Free carriage threshold
-        baseShippingFee:
+          description: Free carriage threshold. 'null' value mean you use default one from global configuration.
+        shippingFeesBase:
           type: number
           nullable: true
-          description: base shipping fee
+          description: base shipping fee. 'null' value mean you use default one from global configuration.
         minimumPrice:
           type: number
           nullable: true
@@ -2539,8 +2543,7 @@ components:
           description: Delivery delay in days
         showMinimumPrice:
           type: boolean
-          nullable: true
-          description: Can show minimum price
+          description: Should minimum price be displayed
 
     TransportUpdateParameters:
       allOf:

@@ -23,10 +23,6 @@ tags:
   description: "Modify Vats"
 - name: "SearchVat"
   description: "Get Vats"
-- name: "ManageShippingFee"
-  description: "Modify shipping fees"
-- name: "SearchShippingFee"
-  description: "Get shipping fees"
 paths:
 
   /variables:
@@ -46,7 +42,6 @@ paths:
                   $ref: '#/components/schemas/Variable'
         403:
           description: "Access denied"
-
 
   /variables/{variableId}:
     get:
@@ -219,104 +214,6 @@ paths:
         404:
           description: "Vat not found"
 
-  /shipping-fees:
-    get:
-      tags:
-        - "SearchShippingFee"
-      summary: "Get all shippingFees"
-      operationId: "getShippingFees"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      responses:
-        200:
-          description: "Succeed"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/ShippingFee'
-        403:
-          description: "Access denied"
-
-  /shipping-fees/{shippingFeeId}:
-    get:
-      tags:
-        - "SearchShippingFee"
-      summary: "Get shippingFee by Id"
-      operationId: "getShippingFee"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: '#/components/parameters/SheepingFeeIdParameter'
-      responses:
-        200:
-          description: "Succeed"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ShippingFee'
-        403:
-          description: "Access denied"
-        404:
-          description: "ShippingFee not found"
-    patch:
-      tags:
-        - "ManageShippingFee"
-      summary: "Update existing shipping fee"
-      operationId: "updateShippingFee"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/SheepingFeeIdParameter'
-      requestBody:
-        description: "Informations to update"
-        required: true
-        content:
-          application/merge-patch+json:
-            schema:
-              $ref: "#/components/schemas/ShippingFeeUpdateParameters"
-      responses:
-        200:
-          description: "Succeed"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ShippingFee'
-        403:
-          description: "Access denied"
-        404:
-          description: "Shipping fee not found"
-        400:
-          description: "Bad request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-
-
 components:
   parameters:
     VariableIdParameter:
@@ -353,7 +250,9 @@ components:
                META_TITLE,
                EXPIRATION_NOTIFICATION_DELAY,
                NOTIFICATION_MANGOPAY_MAIL,
-               SHIPPING_FEES,
+               FREE_CARRIAGE_ENABLED,
+               FREE_CARRIAGE_THRESHOLD,
+               SHIPPING_FEES_BASE,
                SHIPPING_FEES_INCREMENT,
                LANDING_VIDEO_URL,
                NOTIFICATION_LABORATORY_MAIL,
@@ -378,15 +277,6 @@ components:
       schema:
         type: string
 
-    SheepingFeeIdParameter:
-      in: path
-      name: shippingFeeId
-      required: true
-      description: Shipping fee identifier
-      schema:
-        type: integer
-        format: int64
-
   schemas:
 
     ########################
@@ -403,20 +293,6 @@ components:
           description: variable value
           type: string
 
-    ShippingFee:
-      type: object
-      properties:
-        id:
-          description: shipping fee id
-          type: integer
-          format: int64
-        threshold:
-          description: threshold value
-          type: number
-        discount:
-          description: discount value
-          type: number
-
     Vat:
       type: object
       properties:
@@ -428,16 +304,6 @@ components:
           type: string
         value:
           description: Vat value
-          type: number
-
-    ShippingFeeUpdateParameters:
-      type: object
-      properties:
-        threshold:
-          description: threshold value
-          type: number
-        discount:
-          description: discount value
           type: number
 
   securitySchemes:
