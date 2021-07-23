@@ -2556,6 +2556,13 @@ components:
         showMinimumPrice:
           type: boolean
           description: Should minimum price be displayed
+      required:
+        - freeCarriageEnabled
+        - freeCarriageThreshold
+        - shippingFeesBase
+        - minimumPrice
+        - deliveryDelay
+        - showMinimumPrice
 
     UserMangopayTarget:
       allOf:
