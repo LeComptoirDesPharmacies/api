@@ -20,7 +20,6 @@ class CustomBuild(build_py):
 setup(
   name="lcdp-api",
   version_config={
-    "count_commits_from_version_file": True,
     "dirty_template": "{tag}.dev{ccount}",
     "dev_template": "{tag}.dev{ccount}",
   },
