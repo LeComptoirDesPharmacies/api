@@ -46,5 +46,6 @@ services:
               {url: \"/api/wish.yaml\", name: \"wish\"},
               {url: \"/api/thread.yaml\", name: \"thread\"},
               {url: \"/api/order-log.yaml\", name: \"order-log\"},
-              {url: \"/api/mangopay-hook.yaml\", name: \"mangopay-hook\"}
+              {url: \"/api/mangopay-hook.yaml\", name: \"mangopay-hook\"},
+              {url: \"/api/recommendation.yaml\", name: \"recommendation\"}
               ]"

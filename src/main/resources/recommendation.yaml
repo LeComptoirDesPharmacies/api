@@ -3,11 +3,11 @@ servers:
   - url: 'https://www.lcdp.ovh/api/v1'
   - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: "http://localhost:7075/api/v1"
 info:
   description: "This is the REST API of LCDP product recommendation"
   version: "1.0.0"
-  title: "lcdp-data-service"
+  title: "lcdp-data-intelligence"
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
     email: "contact@lecomptoirdespharmacies.fr"
@@ -93,12 +93,6 @@ paths:
                 $ref: "#/components/schemas/PaginatedProductRecommendations"
         403:
           description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /product-recommendations/{productRecommandationId}/feedbacks:
     post:
