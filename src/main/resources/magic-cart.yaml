@@ -97,29 +97,28 @@ components:
     MagicCartWithInitialCreationParameters:
       allOf:
         - $ref: "#/components/schemas/MagicProductBus"
-        - type: "object"
-      description: "Payload who contain the wish of the client from his cart"
-      properties:
-        cart:
-          description: "Shopping cart created by the client"
-          type: array
-          items:
-            $ref: "#/components/schemas/MagicProposal"
-      required:
-        - cart
+        - type: object
+          properties:
+            cart:
+              description: "Shopping cart created by the client"
+              type: array
+              items:
+                $ref: "#/components/schemas/MagicProposal"
+          required:
+            - cart
 
     MagicCartWithNeedCreationParameters:
       allOf:
         - $ref: "#/components/schemas/MagicProductBus"
-      description: "Payload who contain the wish of the client"
-      properties:
-        needs:
-          description: "Products needed by the client"
-          type: array
-          items:
-            $ref: '#/components/schemas/MagicNeed'
-      required:
-        - needs
+        - type: object
+          properties:
+            needs:
+              description: "Products needed by the client"
+              type: array
+              items:
+                $ref: '#/components/schemas/MagicNeed'
+          required:
+            - needs
 
     MagicCart:
       type: "object"
