@@ -281,6 +281,7 @@ components:
           required:
             - records
 
+    # We are using a custom ShipmentError as 'message' is not static and come from shipment service provider
     ShipmentError:
       type: object
       properties:
@@ -290,7 +291,7 @@ components:
             - PICKUP_UNAVAILABLE
         message:
           type: string
-          description: Error detail
+          description: Error detail built from shipment service provider
       required:
         - type
         - message
