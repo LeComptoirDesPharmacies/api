@@ -55,11 +55,11 @@ paths:
         403:
           description: "Access denied"
         417:
-          description: "successful operation"
+          description: "Failed due to shipment service provider rejection"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AnyShipmentError'
+                $ref: '#/components/schemas/ShipmentError'
 
   /shipments/parcels/{parcelId}:
     delete:
@@ -281,42 +281,19 @@ components:
           required:
             - records
 
-    AnyShipmentError:
-      oneOf:
-        - $ref: "#/components/schemas/PickupUnavailableError"
-      discriminator:
-        propertyName: type
-        mapping:
-          PICKUP_UNAVAILABLE: "#/components/schemas/PickupUnavailableError"
-
     ShipmentError:
       type: object
       properties:
         type:
           type: string
-          pattern: "^(PICKUP_UNAVAILABLE)$"
-        code:
-          type: number
-          description: Error code from shipment service provider
+          enum:
+            - PICKUP_UNAVAILABLE
         message:
           type: string
-          description: Error message from shipment service provider
+          description: Error detail
       required:
         - type
-        - code
         - message
-
-    PickupUnavailableError:
-      allOf:
-        - $ref: "#/components/schemas/ShipmentError"
-        - type: object
-          properties:
-            date:
-              type: string
-              format: date-time
-              description: Date for which the pickup was not available
-          required:
-            - date
 
     ShipmentCreationParameters:
       type: object
