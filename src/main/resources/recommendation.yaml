@@ -162,17 +162,17 @@ components:
         id:
           type: string
           description: "unique identifier of the product recommendation"
-        userId:
-          type: integer
-          format: int64
+        user:
           description: |
-            Identifier of the user owner of the recommendation
+            The user owner of the recommendation
             If null : the recommendation is a default recommendation
             if not null : the recommendation is personnalized for the user
-        productId:
-          type: integer
-          format: int64
-          description: "Identifier of the product"
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        product:
+          required: true
+          allOf:
+            - $ref: '#/components/schemas/ProductLink'
 
     ProductRecommendationType:
       type: string
@@ -197,6 +197,26 @@ components:
             Feedback to determine if the recommendation was relevant
             - "False" the recommendation is not relevante
             - "True" the recommendation is relevante
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the product"
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
 
   securitySchemes:
     bearerAuth:
