@@ -94,7 +94,7 @@ paths:
         403:
           description: "Access denied"
 
-  /product-recommendations/{productRecommandationId}/feedbacks:
+  /product-recommendations/{productRecommendationId}/feedbacks:
     post:
       tags:
         - "ManageProductRecommendationFeedback"
@@ -112,7 +112,7 @@ paths:
           - LITIGATION
       parameters:
         - in: path
-          name: productRecommandationId
+          name: productRecommendationId
           required: true
           description: The id of the product recommendation concerned by the request
           schema:
@@ -189,15 +189,14 @@ components:
           type: integer
           format: int64
           description: "Identifier of the user who send the feedback"
-        score:
-          type: integer
-          minimum: -10
-          maximum: 10
+          required: true
+        isRelevant:
+          type: boolean
+          required: true
           description: |
-            Feedback score between -10 and 10 included to determine how relevant was the recommandation
-            - "-10" the recommendation is not relevante at all
-            - "0" neutral (Not good, Not bad)
-            - "10" the recommendation is perfectly relevante
+            Feedback to determine if the recommendation was relevant
+            - "False" the recommendation is not relevante
+            - "True" the recommendation is relevante
 
   securitySchemes:
     bearerAuth:
