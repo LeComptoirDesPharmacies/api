@@ -52,12 +52,14 @@ paths:
                 $ref: '#/components/schemas/Shipment'
         400:
           description: "Bad Request"
+        403:
+          description: "Access denied"
+        417:
+          description: "Failed due to shipment service provider rejection"
           content:
             application/json:
               schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
-        403:
-          description: "Access denied"
+                $ref: '#/components/schemas/ShipmentError'
 
   /shipments/parcels/{parcelId}:
     delete:
@@ -278,6 +280,21 @@ components:
                 $ref: "#/components/schemas/OrderCarriage"
           required:
             - records
+
+    # We are using a custom ShipmentError as 'message' is not static and come from shipment service provider
+    ShipmentError:
+      type: object
+      properties:
+        code:
+          type: string
+          enum:
+            - PICKUP_UNAVAILABLE
+        message:
+          type: string
+          description: Error detail built from shipment service provider
+      required:
+        - type
+        - message
 
     ShipmentCreationParameters:
       type: object

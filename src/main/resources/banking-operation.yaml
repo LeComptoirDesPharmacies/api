@@ -216,7 +216,13 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
       - in: "query"
         name: "ref[eq]"

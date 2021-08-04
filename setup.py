@@ -20,10 +20,9 @@ class CustomBuild(build_py):
 setup(
   name="lcdp-api",
   version_config={
-    "dirty_template": "{tag}.dev{ccount}",
-    "dev_template": "{tag}.dev{ccount}",
+    "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
-  setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
+  setup_requires=['setuptools-git-versioning==1.4.0'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={
     # If any package contains *.txt or *.rst files, include them:
