@@ -1,1 +1,3 @@
-recursive-include lcdp_api *.yaml
+graft src
+include yaml/__init__.py
+exclude yaml/*.yaml

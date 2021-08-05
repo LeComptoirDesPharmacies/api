@@ -1,43 +1,40 @@
 import os
-from shutil import rmtree, copytree
+import re
+import glob
+import shutil
 from setuptools import setup
-from setuptools.command.sdist import sdist
+from setuptools.command.build_py import build_py
 
+TOP_LEVEL_PACKAGE_NAME = "lcdp_api"
 
-class CustomSdist(sdist):
-    """Customized sdist to rename resource package from src.main.resources to lcdp_api.resources"""
+class CustomBuild(build_py):
+  def run(self):
+    # Run classic build that will convert ghost_package to toplevel
+    build_py.run(self)
 
-    def run(self):
-        if os.path.exists("lcdp_api"):
-            rmtree("lcdp_api")
-        copytree("src/main/resources", "lcdp_api/resources")
-        with open('lcdp_api/__init__.py', 'w'): pass
-        with open('lcdp_api/resources/__init__.py', 'w'): pass
-        sdist.run(self)
-        if os.path.exists("lcdp_api"):
-            rmtree("lcdp_api")
-
-
-# Branch naming is like bugfix/LDS-1234-bug-title
-def format_branch_name(branch_name):
-    return branch_name.replace("/", "-")
-
+    # Find toplevel and add files in it
+    toplevel_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME)
+    for file in glob.glob("src/main/resources/*.yaml"):
+      shutil.copy(file, toplevel_package)
 
 setup(
-    name='lcdp_api',
-    version_config={
-        "dev_template": "{branch}.dev{ccount}",
-        "branch_formatter": format_branch_name,
-    },
-    setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
-    packages=['lcdp_api.resources'],
-    package_data={'lcdp_api.resources': ['*.yaml']},
-    license='Apache-2.0',
-    description='Rest api specification for Le Comptoir Des Pharmacies',
-    long_description='Rest api specification for Le Comptoir Des Pharmacies',
-    author='Le Comptoir Des Pharmacies',
-    author_email='g.thrasibule@lecomptoirdespharmacies.fr',
-    url='https://bitbucket.org/lecomptoirdespharmacies/lcdp-api',
-    keywords=['openapi', 'rest-api', 'rest', 'openapi3'],
-    cmdclass={'sdist': CustomSdist},
+  name="lcdp-api",
+  version_config={
+    "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
+  },
+  setup_requires=['setuptools-git-versioning==1.4.0'],
+  packages=[TOP_LEVEL_PACKAGE_NAME],
+  package_data={
+    # If any package contains *.txt or *.rst files, include them:
+    TOP_LEVEL_PACKAGE_NAME: ['*.yaml'],
+  },
+  package_dir={TOP_LEVEL_PACKAGE_NAME: 'ghost_package'},
+  license='Apache-2.0',
+  description='Rest api specification for Le Comptoir Des Pharmacies',
+  long_description='Rest api specification for Le Comptoir Des Pharmacies',
+  author='Le Comptoir Des Pharmacies',
+  author_email='g.thrasibule@lecomptoirdespharmacies.fr',
+  url='https://bitbucket.org/lecomptoirdespharmacies/lcdp-api',
+  keywords=['openapi', 'rest-api', 'rest', 'openapi3'],
+  cmdclass={'build_py': CustomBuild},
 )

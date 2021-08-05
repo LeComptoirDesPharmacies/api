@@ -356,12 +356,6 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
 
@@ -463,12 +457,6 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
 
@@ -527,12 +515,6 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: User not found
 
@@ -569,12 +551,6 @@ paths:
       responses:
         204:
           description: successful operation
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Not found
         412:
@@ -687,12 +663,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserSocialNetwork"
-        4XX:
-          description: failed operation
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
     put:
       tags:
@@ -719,12 +689,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserSocialNetwork"
-        4XX:
-          description: failed operation
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /users/{userId}/social-networks:
     get:
@@ -753,12 +717,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserSocialNetwork"
-        4XX:
-          description: failed operation
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
     put:
       tags:
@@ -792,12 +750,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserSocialNetwork"
-        4XX:
-          description: failed operation
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /users/me/bank-account:
     post:
@@ -847,8 +799,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        4XX:
-          description: Client error
 
   /users/{userId}/bank-account:
     post:
@@ -926,8 +876,6 @@ paths:
                   $ref: '#/components/schemas/UserDocument'
         404:
           description: Documents not found
-        4XX:
-          description: Rest error
 
   /users/{userId}/documents:
     get:
@@ -951,12 +899,6 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/UserDocument'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: Documents not found
 
@@ -1366,12 +1308,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Transport'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -1407,10 +1343,12 @@ paths:
           description: "User not found"
         403:
           description: "Access denied"
-    patch:
+    put:
       tags:
         - manageUserTransport
       summary: 'Update user transport'
+      description: |
+        # Preconditions : User must be a laboratory
       operationId: 'updateUserTransport'
       security:
         - bearerAuth: []
@@ -1420,12 +1358,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: "Partial information to on transport update"
+        description: "Set transport for a user"
         required: true
         content:
-          application/merge-patch+json:
+          application/json:
             schema:
-              $ref: '#/components/schemas/TransportUpdateParameters'
+              $ref: '#/components/schemas/Transport'
       responses:
         200:
           description: "successful operation"
@@ -1433,10 +1371,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Transport'
+        201:
+          description: "Transport created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transport'
+        400:
+          description: "Bad request"
         404:
           description: "User not found"
         403:
           description: "Access denied"
+        412:
+          description: "Precondition failed"
 
   /users/me/alerts:
     get:
@@ -1466,12 +1414,6 @@ paths:
                 type: "array"
                 items:
                   $ref: '#/components/schemas/UserAlert'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -1510,12 +1452,6 @@ paths:
                 type: "array"
                 items:
                   $ref: '#/components/schemas/UserAlert'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -1541,12 +1477,6 @@ paths:
                 type: "array"
                 items:
                   $ref: '#/components/schemas/UserAlert'
-        4XX:
-          description: Rest error
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -1720,12 +1650,6 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -1832,12 +1756,6 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -2545,10 +2463,13 @@ components:
         showMinimumPrice:
           type: boolean
           description: Should minimum price be displayed
-
-    TransportUpdateParameters:
-      allOf:
-        - $ref: '#/components/schemas/Transport'
+      required:
+        - freeCarriageEnabled
+        - freeCarriageThreshold
+        - shippingFeesBase
+        - minimumPrice
+        - deliveryDelay
+        - showMinimumPrice
 
     UserMangopayTarget:
       allOf:
