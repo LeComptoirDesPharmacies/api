@@ -552,6 +552,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
           - TEST
           - HOLLIDAYS
           - UNPAID
