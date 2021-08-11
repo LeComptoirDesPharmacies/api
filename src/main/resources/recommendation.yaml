@@ -162,6 +162,15 @@ components:
         id:
           type: string
           description: "unique identifier of the product recommendation"
+        score:
+          type: float
+          description: |
+            A number between 0 and 1 who determine how much relevant the recommendation is.
+            1 : Best recommendation
+            0 : Not the best recommendation
+        createdAt:
+          type: string
+          format: date-time
         user:
           nullable: true
           description: |
@@ -173,15 +182,6 @@ components:
         product:
           allOf:
             - $ref: '#/components/schemas/ProductLink'
-        score:
-          type: float
-          description: |
-            A number between 0 and 1 who determine how much relevant the recommendation is.
-            1 : Best recommendation
-            0 : Not the best recommendation
-        createdAt:
-          type: string
-          format: date-time
       required:
         - id
         - product
