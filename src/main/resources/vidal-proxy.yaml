@@ -48,12 +48,6 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /vidal-packages:
     get:
@@ -91,12 +85,6 @@ paths:
                   $ref: "#/components/schemas/VidalPackage"
         403:
           description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
 components:
   parameters:

@@ -45,18 +45,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Cart'
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Cart not found"
+        403:
+          description: "Access denied"
+
     post:
       tags:
         - "ManageCart"
@@ -79,18 +72,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Cart'
-        4XX:
-          description: "Client error"
+        409:
+          description: "Cart already exist"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Object not found"
 
   /carts/me/sub-carts:
     get:
@@ -117,18 +106,10 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/CartSubCart'
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Object not found"
 
   /carts/me/sub-carts/{subCartId}:
     get:
@@ -161,18 +142,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CartSubCart'
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Object not found"
     delete:
       tags:
         - "ManageCartSubCart"
@@ -199,18 +172,10 @@ paths:
       responses:
         204:
           description: "Sub cart deleted successfully"
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Object not found"
 
   /carts/me/sub-carts/{subCartId}/lines:
     get:
@@ -245,20 +210,13 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/CartSubCartLine'
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-        5XX:
+        404:
+          description: "Object not found"
+        500:
           description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+
     post:
       tags:
         - "ManageCartSubCartLine"
@@ -303,18 +261,14 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
+        403:
+          description: "Access denied"
+        412:
+          description: "Precondition failed"
+        404:
+          description: "Object not found"
+        500:
           description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /carts/me/sub-carts/{subCartId}/lines/{lineId}:
     get:
@@ -354,18 +308,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CartSubCartLine'
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Object not found"
+        403:
+          description: "Access denied"
+
     patch:
       tags:
         - "ManageCartSubCartLine"
