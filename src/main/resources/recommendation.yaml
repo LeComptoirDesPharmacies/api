@@ -91,8 +91,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedProductRecommendations"
+        400:
+          description: "Bad request"
         403:
           description: "Access denied"
+        500:
+          description: "Server error"
 
   /product-recommendations/{productRecommendationId}/feedbacks:
     post:
@@ -124,17 +128,19 @@ paths:
               $ref: "#/components/schemas/RecommendationFeedbackCreationParameters"
       responses:
         201:
-          description: "successful operation"
-        400:
-          description: "Bad Request"
+          description: "Product recommendation feedback created"
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: "#/components/schemas/ProductRecommendationFeedback"
+        400:
+          description: "Bad Request"
         403:
           description: "Access denied"
         404:
           description: "Recommendation not found"
+        500:
+          description: "Server error"
 
 
 components:
@@ -206,11 +212,29 @@ components:
           type: boolean
           description: |
             Feedback to determine if the recommendation was relevant
-            - "False" the recommendation is not relevante
-            - "True" the recommendation is relevante
+            - "false" the recommendation is not relevante
+            - "true" the recommendation is relevante
       required:
         - userId
         - isRelevant
+
+    ProductRecommendationFeedback:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Unique identifier of the product recommendation feedback"
+        user:
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        product:
+          allOf:
+            - $ref: '#/components/schemas/ProductLink'
+        isRelevant:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
 
     ProductLink:
       allOf:
