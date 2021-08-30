@@ -40,7 +40,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       responses:
@@ -68,7 +67,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -128,7 +126,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -169,7 +166,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -267,7 +263,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:
@@ -348,7 +343,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -389,7 +383,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:

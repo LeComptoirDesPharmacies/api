@@ -39,7 +39,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -144,7 +143,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -261,7 +259,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:

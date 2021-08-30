@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:

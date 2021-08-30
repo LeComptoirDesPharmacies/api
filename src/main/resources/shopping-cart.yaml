@@ -36,7 +36,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         200:
@@ -70,7 +69,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         200:
@@ -106,7 +104,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         200:
@@ -152,7 +149,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         200:
@@ -194,7 +190,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         204:
@@ -234,7 +229,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         200:
@@ -283,7 +277,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       requestBody:
         required: true
@@ -345,7 +338,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         200:
@@ -394,7 +386,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       requestBody:
         required: true
@@ -458,7 +449,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - HOLLIDAYS
           - UNPAID
       responses:
         204:

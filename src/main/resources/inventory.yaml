@@ -35,7 +35,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -102,7 +101,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -243,7 +241,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -334,7 +331,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -497,7 +493,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -625,7 +620,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -684,7 +678,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:

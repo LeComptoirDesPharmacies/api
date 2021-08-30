@@ -67,7 +67,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -144,6 +143,11 @@ paths:
           type: array
           items:
             type: string
+      - in: "query"
+        name: "hme[eq]"
+        description: "Holiday mode enabled equal to search on"
+        schema:
+          type: boolean
       - in: "query"
         name: "kycl[eq]"
         description: "KYC level equal to search on"
@@ -255,7 +259,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       responses:
@@ -285,7 +288,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -374,7 +376,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -407,7 +408,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -449,7 +449,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -474,7 +473,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -536,7 +534,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -653,7 +650,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       responses:
@@ -705,7 +701,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -732,7 +727,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -772,7 +766,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:
@@ -860,7 +853,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -917,7 +909,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -969,7 +960,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -1013,7 +1003,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -1090,7 +1079,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -1130,7 +1118,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       parameters:
@@ -1202,7 +1189,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -1295,7 +1281,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -1324,7 +1309,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -1399,7 +1383,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -1429,7 +1412,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -1560,7 +1542,6 @@ paths:
           - SELLER_BUYER
           - BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
@@ -1633,7 +1614,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - LABORATORY
@@ -1665,7 +1645,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - LABORATORY
@@ -1707,7 +1686,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - LABORATORY
@@ -1741,7 +1719,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - LABORATORY
@@ -1771,7 +1748,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - LABORATORY
@@ -1811,7 +1787,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - LABORATORY
@@ -2619,7 +2594,6 @@ components:
         - UNPAID
         - LITIGATION
         - ARCHIVED
-        - HOLLIDAYS
         - BLOCKED
         - ADMINISTRATOR
         - LABORATORY

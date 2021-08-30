@@ -37,7 +37,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:
@@ -147,7 +146,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
         capabilities:

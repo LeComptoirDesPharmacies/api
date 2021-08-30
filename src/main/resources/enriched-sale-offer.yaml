@@ -31,7 +31,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
