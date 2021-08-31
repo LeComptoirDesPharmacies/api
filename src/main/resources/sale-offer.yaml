@@ -32,7 +32,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -222,7 +221,6 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -275,7 +273,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -317,7 +314,6 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -368,7 +364,6 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -421,7 +416,6 @@ paths:
         - bearerAuth: []
       x-restrict:
         roles:
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR

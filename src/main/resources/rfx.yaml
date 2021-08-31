@@ -60,7 +60,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:
@@ -123,7 +122,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -162,7 +160,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -236,7 +233,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR

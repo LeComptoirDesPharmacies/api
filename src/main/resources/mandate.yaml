@@ -32,7 +32,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       responses:
@@ -66,7 +65,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:
@@ -106,7 +104,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       responses:
@@ -140,7 +137,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - HOLLIDAYS
           - UNPAID
           - LITIGATION
       requestBody:
