@@ -141,12 +141,6 @@ paths:
           schema:
             type: string
         - in: query
-          name: "vidalPackage[eq]"
-          description: "Vidal package equal this one"
-          schema:
-            type: integer
-            format: int64
-        - in: query
           name: "st[eq]"
           description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
           schema:
@@ -217,9 +211,6 @@ paths:
       - "ManageProduct"
       summary: "Create product from product form"
       description: |
-        Required parameters for creation of vidal synchronized product :
-         - vidalPackageId
-
         Required parameters for creation of product from scratch :
          - name
          - barcodes
@@ -259,43 +250,6 @@ paths:
           description: "Access denied"
         409:
           description: "Product already exist"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  /products/{productId}/vidal-package:
-    put:
-      tags:
-        - "ManageProduct"
-      summary: "Synchronize product against vidal id"
-      operationId: "setProductVidalPackage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdateVidalPackageParameters'
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-        404:
-          description: "Product not found"
         4XX:
           description: "Bad Request"
           content:
@@ -685,13 +639,9 @@ components:
         id:
           type: integer
           format: int64
-        vidalPackage:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/VidalPackageLink"
-        isAutomaticVidalSyncEnabled:
+        isExternalSyncEnabled:
           type: boolean
-          description: "Indicates if automatic synchronization to vidal is enabled"
+          description: "Indicates if automatic external synchronization is enabled"
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -836,30 +786,17 @@ components:
     ProductCreationOrUpdateParameters:
       type: object
       properties:
-        vidalPackageId:
-          type: integer
-          format: int64
-          nullable: true
-          description: |
-            Set vidal package id of product.
-            If vidalPackageId is set:
-              - Product will be created/synchronized from vidal data.
-              - More fields can be added to override data (after sync)
-            If vidalPackageId is not set:
-              - Given product is created/updated without vidal sync
-            Restrictions :
-              - You should be from role 'ADMINISTRATOR' to update it.
-        isAutomaticVidalSyncEnabled:
+        isExternalSyncEnabled:
           type: boolean
           description: |
-            Set automatic synchronization to vidal enabled or not.
+            Set automatic synchronization from external provider enabled or not.
             Automatic does not mean periodic here. It means sync can be
             done without it's clearly asked (Ex: When product is selected
             in the front end, or when product details export is requested).
-            Triggers (single) synchronization to vidal if set to true.
+            Triggers (single) synchronization from external provider if set to true.
             Restrictions :
               - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
-                you can just set it from true to true to trigger a (single) vidal synchronization.
+                you can just set it from true to true to trigger a (single) external provider synchronization.
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -936,14 +873,6 @@ components:
             format: binary
           minItems: 1
 
-    UpdateVidalPackageParameters:
-      type: object
-      properties:
-        vidalPackageId:
-          type: integer
-          format: int64
-          description: Vidal package to set
-
     ProductProscriptionCreationParameters:
       type: object
       properties:
@@ -954,15 +883,6 @@ components:
     ########################
     # Links
     ########################
-    VidalPackageLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: "Identifier of the vidal package"
 
     LaboratoryLink:
       allOf:

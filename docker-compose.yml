@@ -41,7 +41,6 @@ services:
               {url: \"/api/third-party.yaml\", name: \"third-party\"},
               {url: \"/api/ubo.yaml\", name: \"ubo\"},
               {url: \"/api/user.yaml\", name: \"user\"},
-              {url: \"/api/vidal-proxy.yaml\", name: \"vidal-proxy\"},
               {url: \"/api/sale-offer-log.yaml\", name: \"sale-offer-log\"},
               {url: \"/api/wish.yaml\", name: \"wish\"},
               {url: \"/api/thread.yaml\", name: \"thread\"},

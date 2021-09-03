@@ -55,6 +55,12 @@ paths:
           type: integer
           format: int64
       - in: "query"
+        name: "bcbId[eq]"
+        description: "Search laboratory with bcb id equal this"
+        schema:
+          type: integer
+          format: int64
+      - in: "query"
         name: "id[eq]"
         description: "Filter laboratories by ids"
         schema:
@@ -196,6 +202,10 @@ components:
           type: integer
           format: int64
           description: "Laboratory vidal id"
+        bcbId:
+          type: integer
+          format: int64
+          description: "Laboratory Bcb id"
 
     LaboratoryCreationParameters:
       type: "object"
@@ -208,6 +218,10 @@ components:
           type: integer
           format: int64
           description: "Laboratory vidal id"
+        bcbId:
+          type: integer
+          format: int64
+          description: "Laboratory Bcb id"
       required:
         - name
 
