@@ -1,0 +1,263 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7076/api/v1"
+info:
+  description: "This is the REST API of LCDP product recommendation"
+  version: "1.0.0"
+  title: "lcdp-data-intelligence"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "SearchProductRecommendation"
+    description: "Get product recommendation"
+  - name: "ManageProductRecommendationFeedback"
+    description: "Manage feedback on product recommendation"
+paths:
+  /product-recommendations:
+    get:
+      tags:
+        - "SearchProductRecommendation"
+      summary: "Get product recommendation"
+      operationId: "getProductRecommendations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId[eq]"
+          description: "Targeted user"
+          schema:
+            type: integer
+            format: int64
+            description: |
+              Identifier of the targeted user.
+              - If set : will send personnalized recommendation for the user
+              - If not set : will send recommendation not filtered by user id
+        - in: "query"
+          name: "userId[pr]"
+          description: |
+            Set to True : return recommendation with userId not null
+            Set to False : return recommendation with userId null ( Default recommendation )
+          schema:
+            type: boolean
+        - in: "query"
+          name: "type[eq]"
+          description: "Type of the recommendation"
+          required: true
+          schema:
+            $ref: '#/components/schemas/ProductRecommendationType'
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: array
+            items:
+              type: string
+              enum: ["RELEVANCE:asc", "RELEVANCE:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: ["CREATED_AT:desc", "RELEVANCE:desc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of proscriptions per page"
+          schema:
+            type: integer
+            maximum: 30
+            minimum: 1
+            default: 30
+      responses:
+        200:
+          description: "Product recommendation list found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedProductRecommendations"
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
+        500:
+          description: "Server error"
+
+  /product-recommendations/{productRecommendationId}/feedbacks:
+    post:
+      tags:
+        - "ManageProductRecommendationFeedback"
+      summary: "Create product recommendation feedback"
+      operationId: "createProductRecommendationFeedback"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: path
+          name: productRecommendationId
+          required: true
+          description: The id of the product recommendation concerned by the request
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecommendationFeedbackCreationParameters"
+      responses:
+        201:
+          description: "Product recommendation feedback created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductRecommendationFeedback"
+        400:
+          description: "Bad Request"
+        403:
+          description: "Access denied"
+        404:
+          description: "Recommendation not found"
+        500:
+          description: "Server error"
+
+
+components:
+
+  schemas:
+
+    ########################
+    # Entities
+    ########################
+    PaginatedProductRecommendations:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProductRecommendation"
+          required:
+            - records
+
+    ProductRecommendation:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "unique identifier of the product recommendation"
+        user:
+          nullable: true
+          description: |
+            The user owner of the recommendation
+            If null : the recommendation is a default recommendation
+            if not null : the recommendation is personnalized for the user
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        product:
+          allOf:
+            - $ref: '#/components/schemas/ProductLink'
+        score:
+          nullable: true
+          type: number
+          description: |
+            A number between 0 and 1 who determine how much relevant the recommendation is.
+            1 : Best recommendation
+            0 : Not the best recommendation
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - product
+
+    ProductRecommendationType:
+      type: string
+      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY']
+      description: |
+        - BUYING_HISTORY : Based on user buying history
+        - BUYING_SIMILARITY : Based on similarity with other user purchases
+        - SELLING_SIMILARITY : Based on similarity with other user sales
+
+    RecommendationFeedbackCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: "Identifier of the user who send the feedback"
+        isRelevant:
+          type: boolean
+          description: |
+            Feedback to determine if the recommendation was relevant
+            - "false" the recommendation is not relevante
+            - "true" the recommendation is relevante
+      required:
+        - userId
+        - isRelevant
+
+    ProductRecommendationFeedback:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Unique identifier of the product recommendation feedback"
+        user:
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        product:
+          allOf:
+            - $ref: '#/components/schemas/ProductLink'
+        isRelevant:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Identifier of the product"
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

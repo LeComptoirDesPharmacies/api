@@ -59,12 +59,6 @@ paths:
           description: "Access denied"
         404:
           description: "User not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
     put:
       tags:

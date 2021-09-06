@@ -206,12 +206,9 @@ paths:
                 $ref: "#/components/schemas/PaginatedProducts"
         403:
           description: "Access denied"
-        4XX:
+        400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+
     post:
       tags:
       - "ManageProduct"
@@ -254,17 +251,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
-
+        400:
+          description: "Bad request"
         403:
           description: "Access denied"
         409:
           description: "Product already exist"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Object not found"
+        417:
+          description: "Expectation failed"
+
 
   /products/{productId}/vidal-package:
     put:
@@ -294,14 +291,7 @@ paths:
           description: "successful operation"
         403:
           description: "Access denied"
-        404:
-          description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+
 
   /products/{productId}/images:
     get:
@@ -330,12 +320,7 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+
     post:
       tags:
         - "ManageProductImage"
@@ -392,12 +377,8 @@ paths:
           description: "Access denied"
         404:
           description: "Product not found"
-        4XX:
+        400:
           description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
     delete:
       tags:
@@ -420,7 +401,7 @@ paths:
           description: "No product found"
         403:
           description: "Access denied"
-        4XX:
+        400:
           description: "Bad Request"
 
   /products/types:
@@ -450,12 +431,6 @@ paths:
                   $ref: "#/components/schemas/ProductType"
         403:
           description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /products/secondary-types:
     get:
@@ -484,12 +459,6 @@ paths:
                   $ref: "#/components/schemas/ProductSecondaryType"
         403:
           description: "Access denied"
-        4XX:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /products/{productId}/proscriptions:
     get:
