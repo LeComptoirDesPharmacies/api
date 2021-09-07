@@ -710,7 +710,12 @@ components:
         cip13:
           type: string
           nullable: true
-        ean:
+        eans:
+          type: array
+          items:
+            type: string
+          nullable: true
+        principalBarcode:
           type: string
           nullable: true
 
