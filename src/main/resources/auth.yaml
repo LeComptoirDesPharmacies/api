@@ -50,18 +50,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Session"
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
+        503:
+          description: "Service unavailable"
+
     delete:
       tags:
         - "auth"
@@ -73,18 +68,6 @@ paths:
       responses:
         204:
           description: "Session deleted"
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
 
   /third-party-tokens:
     post:
@@ -117,18 +100,16 @@ paths:
                 type: string
                 description: |
                   Public URL to follow in order to get the token.
-        4XX:
-          description: "Client error"
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
           content:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Token not found"
 
   /disposable-tokens:
     post:
@@ -161,6 +142,10 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "User not found"
 
@@ -301,6 +286,10 @@ paths:
           description: "Bad request"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "User not found"
 
@@ -362,6 +351,10 @@ paths:
           description: "Api key deleted"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "Api key not found"
 

@@ -41,12 +41,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Mandate'
-        4XX:
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        404:
+          description: "Mandate not found"
         401:
           description: "Unauthorized"
         403:
@@ -81,16 +77,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Mandate'
-        4XX:
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        400:
+          description: "Bad Request"
         403:
           description: "Access denied"
         409:
           description: "Mandate already exist"
+        503:
+          description: "Service unavailable"
     delete:
       summary: 'Delete mandate for current user'
       tags:
@@ -109,12 +103,8 @@ paths:
       responses:
         204:
           description: Successful operation
-        4XX:
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+        400:
+          description: "Bad Request"
         401:
           description: "Unauthorized"
         403:
@@ -153,16 +143,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MandateChallenge'
-        4XX:
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         401:
           description: "Unauthorized"
         403:
           description: "Access denied"
+        503:
+          description: "Service unavailable"
 
 components:
   schemas:
