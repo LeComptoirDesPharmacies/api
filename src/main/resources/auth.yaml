@@ -104,6 +104,10 @@ paths:
           description: "Bad request"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "Token not found"
 
@@ -138,6 +142,10 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "User not found"
 
@@ -278,6 +286,10 @@ paths:
           description: "Bad request"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "User not found"
 
@@ -339,6 +351,10 @@ paths:
           description: "Api key deleted"
         403:
           description: "Access denied"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         404:
           description: "Api key not found"
 
