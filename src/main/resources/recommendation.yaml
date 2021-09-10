@@ -298,7 +298,7 @@ components:
             - $ref: '#/components/schemas/ProductLink'
         isRelevant:
           type: boolean
-        created_at:
+        createdAt:
           type: string
           format: date-time
 
