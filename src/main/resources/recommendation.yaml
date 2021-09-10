@@ -17,9 +17,75 @@ info:
 tags:
   - name: "SearchProductRecommendation"
     description: "Get product recommendation"
+  - name: "SearchProductPriceRecommendation"
+    description: "Get product price recommendation"
   - name: "ManageProductRecommendationFeedback"
     description: "Manage feedback on product recommendation"
 paths:
+  /product-price-recommendations:
+    get:
+      tags:
+        - "SearchProductPriceRecommendation"
+      summary: "Get product price recommendation"
+      operationId: "getProductPriceRecommendations"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "pId[eq]"
+        description: "Product id to search on (can be given multiple time which result in a OR condition)"
+        required: false
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: array
+            items:
+              type: string
+              enum: ["PRICE:asc", "PRICE:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: ["PRICE:asc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of recommendation per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+            default: 50
+      responses:
+        200:
+          description: "Product price recommendation list found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedProductPriceRecommendations"
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
+        500:
+          description: "Server error"
+
   /product-recommendations:
     get:
       tags:
@@ -78,7 +144,7 @@ paths:
             default: 0
         - in: "query"
           name: "pp"
-          description: "Number of proscriptions per page"
+          description: "Number of recommendation per page"
           schema:
             type: integer
             maximum: 30
@@ -255,6 +321,38 @@ components:
               type: integer
               format: int64
               description: "Id of the user"
+
+    PaginatedProductPriceRecommendations:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProductPriceRecommendation"
+          required:
+            - records
+
+    ProductPriceRecommendation:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "unique identifier of the product price recommendation"
+        product:
+          allOf:
+            - $ref: '#/components/schemas/ProductLink'
+        price:
+          type: number
+          description: "Recommended sale price for the product"
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - product
+        - price
 
   securitySchemes:
     bearerAuth:
