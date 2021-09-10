@@ -41,13 +41,13 @@ paths:
       parameters:
         - in: "query"
           name: "pId[eq]"
-        description: "Product id to search on (can be given multiple time which result in a OR condition)"
-        required: false
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
+          description: "Filter on product ids to search on (can be given multiple time which result in a OR condition)"
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: "query"
           name: "orderBy"
           description: "Sort by"
