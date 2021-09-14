@@ -208,6 +208,9 @@ paths:
       - "ManageProduct"
       summary: "Create product from product form"
       description: |
+        Required parameter for creation of product from external provider:
+        - barcodes.principal
+
         Required parameters for creation of product from scratch :
          - name
          - barcodes
@@ -715,9 +718,12 @@ components:
           items:
             type: string
           nullable: true
-        principalBarcode:
+        principal:
           type: string
-          nullable: true
+          description: |
+            The principal barcode is:
+              at Bcb: the referent CIP
+              at Vidal: cip13 then ean then cip
 
     ProductType:
       type: object

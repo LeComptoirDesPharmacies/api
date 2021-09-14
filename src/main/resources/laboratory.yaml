@@ -49,18 +49,6 @@ paths:
         schema:
           type: string
       - in: "query"
-        name: "vidalId[eq]"
-        description: "Search laboratory with vidal id equal this"
-        schema:
-          type: integer
-          format: int64
-      - in: "query"
-        name: "bcbId[eq]"
-        description: "Search laboratory with bcb id equal this"
-        schema:
-          type: integer
-          format: int64
-      - in: "query"
         name: "id[eq]"
         description: "Filter laboratories by ids"
         schema:
@@ -194,14 +182,6 @@ components:
         name:
           type: string
           description: "The laboratory name"
-        vidalId:
-          type: integer
-          format: int64
-          description: "Laboratory vidal id"
-        bcbId:
-          type: integer
-          format: int64
-          description: "Laboratory Bcb id"
 
     LaboratoryCreationParameters:
       type: "object"
@@ -210,14 +190,6 @@ components:
         name:
           type: string
           description: "The laboratory name"
-        vidalId:
-          type: integer
-          format: int64
-          description: "Laboratory vidal id"
-        bcbId:
-          type: integer
-          format: int64
-          description: "Laboratory Bcb id"
       required:
         - name
 
