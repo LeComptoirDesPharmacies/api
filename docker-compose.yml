@@ -16,7 +16,6 @@ services:
               {url: \"/api/challenge.yaml\", name: \"challenge\"},
               {url: \"/api/configuration.yaml\", name: \"configuration\"},
               {url: \"/api/content.yaml\", name: \"content\"},
-              {url: \"/api/enriched-sale-offer.yaml\", name: \"enriched-sale-offer\"},
               {url: \"/api/geo.yaml\", name: \"geo\"},
               {url: \"/api/inventory.yaml\", name: \"inventory\"},
               {url: \"/api/invoice.yaml\", name: \"invoice\"},

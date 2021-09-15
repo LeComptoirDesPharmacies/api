@@ -721,9 +721,7 @@ components:
         principal:
           type: string
           description: |
-            The principal barcode is:
-              at Bcb: the referent CIP
-              at Vidal: cip13 then ean then cip
+            The principal is the referent barcode (for display, invoices, ...)
 
     ProductType:
       type: object
@@ -776,10 +774,6 @@ components:
         isExternalSyncEnabled:
           type: boolean
           description: |
-            Set automatic synchronization from external provider enabled or not.
-            Automatic does not mean periodic here. It means sync can be
-            done without it's clearly asked (Ex: When product is selected
-            in the front end, or when product details export is requested).
             Triggers (single) synchronization from external provider if set to true.
             Restrictions :
               - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
