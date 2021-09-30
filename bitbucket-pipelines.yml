@@ -55,7 +55,7 @@ pipelines:
         - step: *build-and-deploy-to-s3
 
   branches:
-    '{develop,feature/*,bugfix/*}':
+    '{develop,feature/*,bugfix/*,hotfix/*}':
       - parallel:
         - step:
             caches:
