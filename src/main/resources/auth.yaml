@@ -149,13 +149,13 @@ paths:
         404:
           description: "User not found"
 
-  /algolia-tokens:
+  /algolia-api-keys:
     post:
       tags:
         - "auth"
-      summary: "Create algolia search only token"
-      description: "Create algolia search only token"
-      operationId: "createAlgoliaToken"
+      summary: "Create algolia search only api key"
+      description: "Create algolia search only  api key"
+      operationId: "createAlgoliaApiKey"
       security:
         - bearerAuth: []
       x-restrict:
@@ -168,11 +168,11 @@ paths:
           - LABORATORY
       responses:
         201:
-          description: "Algolia token generated"
+          description: "Algolia api key generated"
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/AlgoliaToken"
+                $ref: "#/components/schemas/AlgoliaApiKey"
         401:
           description: "Unauthorized"
         403:
@@ -466,7 +466,7 @@ components:
       type: string
       description: "Token that could be used only once to connect a user"
 
-    AlgoliaToken:
+    AlgoliaApiKey:
       type: string
       description: "Algolia search only token"
 
