@@ -149,6 +149,37 @@ paths:
         404:
           description: "User not found"
 
+  /algolia-tokens:
+    post:
+      tags:
+        - "auth"
+      summary: "Create algolia search only token"
+      description: "Create algolia search only token"
+      operationId: "createAlgoliaToken"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      responses:
+        201:
+          description: "Algolia token generated"
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/AlgoliaToken"
+        401:
+          description: "Unauthorized"
+        403:
+          description: "Access denied"
+        404:
+          description: "User not found"
+
   /api-keys:
     get:
       tags:
@@ -434,6 +465,10 @@ components:
     DisposableToken:
       type: string
       description: "Token that could be used only once to connect a user"
+
+    AlgoliaToken:
+      type: string
+      description: "Algolia search only token"
 
     ApiKeyCredential:
       allOf:
