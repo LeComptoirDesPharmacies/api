@@ -152,7 +152,7 @@ paths:
   /algolia-api-keys:
     post:
       tags:
-        - "auth"
+        - "ManageApiKey"
       summary: "Create algolia search only api key"
       description: "Create algolia search only  api key"
       operationId: "createAlgoliaApiKey"
