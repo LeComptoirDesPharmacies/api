@@ -138,13 +138,13 @@ components:
         quantity:
           type: integer
           description: "Quantity found"
-        enrichedSaleOfferReference:
+        saleOfferReference:
           type: string
           description: "Unique identifier of the proposal ad"
       required:
         - productId
         - quantity
-        - enrichedSaleOfferReference
+        - saleOfferReference
 
     MagicNeed:
       type: "object"
