@@ -468,7 +468,7 @@ components:
 
     AlgoliaApiKey:
       type: string
-      description: "Algolia search only token"
+      description: "Algolia search only API Key"
 
     ApiKeyCredential:
       allOf:
