@@ -260,6 +260,64 @@ paths:
           description: "Unauthorized"
         403:
           description: "Access denied"
+    delete:
+      tags:
+        - "manageSaleOffer"
+      summary: "Delete sale offers filtered by user, sale offer status and product id"
+      operationId: "deleteSaleOffers"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: "query"
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "st[eq]"
+          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/SaleOfferStatus"
+        - in: "query"
+          name: "p[eq]"
+          description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Sale Offer not found"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
 
   /sale-offers/{saleOfferReference}:
     get:
