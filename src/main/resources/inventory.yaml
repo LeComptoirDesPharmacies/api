@@ -889,8 +889,6 @@ components:
               $ref: '#/components/schemas/SynchroneitySource'
             overstock:
              $ref: '#/components/schemas/SynchroneitySource'
-            unsold:
-              $ref: '#/components/schemas/SynchroneitySource'
 
     SynchroneitySource:
       type: object
