@@ -2351,8 +2351,6 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
-        journal:
-          $ref: '#/components/schemas/Journal'
         updatedAt:
           type: string
           format: date-time
@@ -2361,14 +2359,6 @@ components:
           type: string
           format: date-time
           description: Created date
-
-    Journal:
-      type: object
-      properties:
-        limitedKycMailSent:
-          type: string
-          format: date-time
-          description: Date of the email limited by KYC was sent
 
     Transport:
       type: object
