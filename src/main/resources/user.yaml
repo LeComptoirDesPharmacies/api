@@ -153,26 +153,6 @@ paths:
         description: "KYC level equal to search on"
         schema:
           $ref: '#/components/schemas/KycLevel'
-      - in: query
-        name: "sSaleCount[gte]"
-        description: "Sale count greater than or equal (the sale is an order whose status isn't INVALIDATED)"
-        schema:
-          type: integer
-          format: int32
-      - in: query
-        name: "sActiveSaleOfferCount[gte]"
-        description: "Actives Sale offer count greater than or equal"
-        schema:
-          type: integer
-          format: int32
-      - in: query
-        name: "sLaboratories[eq]"
-        description: "Filter on laboratories statistics"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
       - in: "query"
         name: "orderBy"
         description: Sort by
@@ -2371,8 +2351,6 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
-        statistics:
-          $ref: '#/components/schemas/Statistics'
         journal:
           $ref: '#/components/schemas/Journal'
         updatedAt:
@@ -2383,26 +2361,6 @@ components:
           type: string
           format: date-time
           description: Created date
-
-    Statistics:
-      type: object
-      properties:
-        saleCount:
-          type: integer
-          format: int32
-          nullable: true
-          description: Number of sales for orders with a status other than INVALIDATED
-        activeSaleOfferCount:
-          type: integer
-          format: int32
-          nullable: true
-          description: Number of ACTIVE sale offer
-        laboratories:
-          type: array
-          description: Laboratories with at less 1 active sale offer
-          items:
-            type: integer
-            format: int64
 
     Journal:
       type: object
