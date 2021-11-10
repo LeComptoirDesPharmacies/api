@@ -211,7 +211,7 @@ paths:
           - Can not create sale offers without stock
           - Can create sale offer only for legal allowed products
           - Batch should be auhtorized by ANSM/DGCCRF
-          - Lapsing date of stock must be after 2 months
+          - Lapsing date of stock must be after REQUIRED_LAPSING_MONTHS months
         # Laboratory :
           - Can not create a sale offer on a product that already have an existing non-disabled sale offer
           - Can create sale offer without lapsing
