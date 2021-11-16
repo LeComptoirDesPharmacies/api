@@ -148,6 +148,7 @@ paths:
             items:
               type: integer
               format: int64
+        - in: query
           name: "st[eq]"
           description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
           schema:
