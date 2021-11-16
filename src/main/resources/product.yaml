@@ -141,6 +141,14 @@ paths:
           schema:
             type: string
         - in: query
+          name: "id[eq]"
+          description: Filter product by ids
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
           name: "vidalPackage[eq]"
           description: "Vidal package equal this one"
           schema:
