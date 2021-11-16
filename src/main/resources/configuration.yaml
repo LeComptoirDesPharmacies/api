@@ -265,7 +265,8 @@ components:
                FACEBOOK_URL,
                TWITTER_URL,
                LINKEDIN_URL,
-               ELASTIC_QUEUE_SIZE]
+               ELASTIC_QUEUE_SIZE,
+               REQUIRED_LAPSING_MONTHS]
 
     VatIdParameter:
       in: path
