@@ -328,9 +328,6 @@ components:
             unitPrice:
               type: number
               description: "Public price of the product"
-            manufacturerPrice:
-              type: number
-              description: "Manufacturer price of the product"
 
 
   securitySchemes:

@@ -680,10 +680,6 @@ components:
           type: number
           nullable: true
           description: "Public price of the product"
-        manufacturerPrice:
-          type: number
-          nullable: true
-          description: "Manufacturer price of the product"
         type:
           nullable: true
           allOf:
@@ -848,10 +844,6 @@ components:
           type: number
           nullable: true
           description: "Public price of the product"
-        manufacturerPrice:
-          type: number
-          nullable: true
-          description: "Manufacturer price of the product"
         typeId:
           type: string
           nullable: true
