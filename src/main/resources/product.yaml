@@ -809,9 +809,6 @@ components:
           type: string
           nullable: true
           description: "Product Secondary Type Identifier"
-        refundRate:
-          type: string
-          nullable: true
         laboratoryId:
           type: integer
           format: int64
