@@ -141,11 +141,13 @@ paths:
           schema:
             type: string
         - in: query
-          name: "vidalPackage[eq]"
-          description: "Vidal package equal this one"
+          name: "id[eq]"
+          description: Filter product by ids
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: "st[eq]"
           description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
@@ -182,7 +184,7 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "BARCODES:asc", "BARCODES:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+            enum: ["NAME:asc", "NAME:desc", "BARCODES_PRINCIPAL:asc", "BARCODES_PRINCIPAL:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
             default: "CREATED_AT:desc"
         - in: query
           name: "p"
@@ -214,8 +216,8 @@ paths:
       - "ManageProduct"
       summary: "Create product from product form"
       description: |
-        Required parameters for creation of vidal synchronized product :
-         - vidalPackageId
+        Required parameter for creation of product from external provider:
+        - barcodes.principal
 
         Required parameters for creation of product from scratch :
          - name
@@ -261,36 +263,6 @@ paths:
           description: "Object not found"
         417:
           description: "Expectation failed"
-
-
-  /products/{productId}/vidal-package:
-    put:
-      tags:
-        - "ManageProduct"
-      summary: "Synchronize product against vidal id"
-      operationId: "setProductVidalPackage"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdateVidalPackageParameters'
-      responses:
-        204:
-          description: "successful operation"
-        403:
-          description: "Access denied"
 
 
   /products/{productId}/images:
@@ -654,13 +626,9 @@ components:
         id:
           type: integer
           format: int64
-        vidalPackage:
-          nullable: true
-          allOf:
-            - $ref: "#/components/schemas/VidalPackageLink"
-        isAutomaticVidalSyncEnabled:
+        isExternalSyncEnabled:
           type: boolean
-          description: "Indicates if automatic synchronization to vidal is enabled"
+          description: "Indicates if automatic external synchronization is enabled"
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -680,10 +648,6 @@ components:
           type: number
           nullable: true
           description: "Public price of the product"
-        manufacturerPrice:
-          type: number
-          nullable: true
-          description: "Manufacturer price of the product"
         type:
           nullable: true
           allOf:
@@ -753,9 +717,15 @@ components:
         cip13:
           type: string
           nullable: true
-        ean:
-          type: string
+        eans:
+          type: array
+          items:
+            type: string
           nullable: true
+        principal:
+          type: string
+          description: |
+            The principal is the referent barcode (for display, invoices, ...)
 
     ProductType:
       type: object
@@ -805,30 +775,13 @@ components:
     ProductCreationOrUpdateParameters:
       type: object
       properties:
-        vidalPackageId:
-          type: integer
-          format: int64
-          nullable: true
-          description: |
-            Set vidal package id of product.
-            If vidalPackageId is set:
-              - Product will be created/synchronized from vidal data.
-              - More fields can be added to override data (after sync)
-            If vidalPackageId is not set:
-              - Given product is created/updated without vidal sync
-            Restrictions :
-              - You should be from role 'ADMINISTRATOR' to update it.
-        isAutomaticVidalSyncEnabled:
+        isExternalSyncEnabled:
           type: boolean
           description: |
-            Set automatic synchronization to vidal enabled or not.
-            Automatic does not mean periodic here. It means sync can be
-            done without it's clearly asked (Ex: When product is selected
-            in the front end, or when product details export is requested).
-            Triggers (single) synchronization to vidal if set to true.
+            Triggers (single) synchronization from external provider if set to true.
             Restrictions :
               - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
-                you can just set it from true to true to trigger a (single) vidal synchronization.
+                you can just set it from true to true to trigger a (single) external provider synchronization.
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -848,10 +801,6 @@ components:
           type: number
           nullable: true
           description: "Public price of the product"
-        manufacturerPrice:
-          type: number
-          nullable: true
-          description: "Manufacturer price of the product"
         typeId:
           type: string
           nullable: true
@@ -860,9 +809,6 @@ components:
           type: string
           nullable: true
           description: "Product Secondary Type Identifier"
-        refundRate:
-          type: string
-          nullable: true
         laboratoryId:
           type: integer
           format: int64
@@ -905,14 +851,6 @@ components:
             format: binary
           minItems: 1
 
-    UpdateVidalPackageParameters:
-      type: object
-      properties:
-        vidalPackageId:
-          type: integer
-          format: int64
-          description: Vidal package to set
-
     ProductProscriptionCreationParameters:
       type: object
       properties:
@@ -923,15 +861,6 @@ components:
     ########################
     # Links
     ########################
-    VidalPackageLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: "Identifier of the vidal package"
 
     LaboratoryLink:
       allOf:

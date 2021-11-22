@@ -150,7 +150,7 @@ paths:
           type: array
           items:
             type: string
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc",
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES_PRINCIPAL:asc", "PRODUCT_BARCODES_PRINCIPAL:desc",
                    "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "STOCK_LAPSING_DATE:asc", "STOCK_LAPSING_DATE:desc",
                    "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_BATCH:asc", "STOCK_BATCH:desc",
                    "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
@@ -211,7 +211,7 @@ paths:
           - Can not create sale offers without stock
           - Can create sale offer only for legal allowed products
           - Batch should be auhtorized by ANSM/DGCCRF
-          - Lapsing date of stock must be after today
+          - Lapsing date of stock must be after REQUIRED_LAPSING_MONTHS months
         # Laboratory :
           - Can not create a sale offer on a product that already have an existing non-disabled sale offer
           - Can create sale offer without lapsing
