@@ -55,7 +55,7 @@ paths:
             type: array
             items:
               type: string
-              enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRINCIPAL_BARCODE:asc", "PRINCIPAL_BARCODE:desc", "RECENT_DATE:asc", "RECENT_DATE:desc", "MAX_REBATE:asc", "MAX_REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
+              enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_PRINCIPAL_BARCODE:asc", "PRODUCT_PRINCIPAL_BARCODE:desc", "RECENT_DATE:asc", "RECENT_DATE:desc", "MAX_REBATE:asc", "MAX_REBATE:desc", "TOTAL_QUANTITY:asc", "TOTAL_QUANTITY:desc"]
               default: "PRODUCT_NAME:asc"
         - in: "query"
           name: "p"
@@ -142,7 +142,7 @@ paths:
             type: array
             items:
               type: string
-              enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRINCIPAL_BARCODE:asc", "PRINCIPAL_BARCODE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "REBATE:asc", "REBATE:desc", "QUANTITY:asc", "QUANTITY:desc"]
+              enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_PRINCIPAL_BARCODE:asc", "PRODUCT_PRINCIPAL_BARCODE:desc", "CREATED_AT:asc", "CREATED_AT:desc", "REBATE:asc", "REBATE:desc", "QUANTITY:asc", "QUANTITY:desc"]
               default: "CREATED_AT:desc"
         - in: "query"
           name: "p"
