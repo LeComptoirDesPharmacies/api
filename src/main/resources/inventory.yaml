@@ -64,7 +64,7 @@ paths:
           schema:
             type: string
             default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRINCIPAL_BARCODE:asc", "PRINCIPAL_BARCODE:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
         - in: query
           name: p
           description: "Page number"

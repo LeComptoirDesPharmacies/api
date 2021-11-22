@@ -150,7 +150,7 @@ paths:
           type: array
           items:
             type: string
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES:asc", "PRODUCT_BARCODES:desc",
+            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRINCIPAL_BARCODE:asc", "PRINCIPAL_BARCODE:desc",
                    "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "STOCK_LAPSING_DATE:asc", "STOCK_LAPSING_DATE:desc",
                    "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_BATCH:asc", "STOCK_BATCH:desc",
                    "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
