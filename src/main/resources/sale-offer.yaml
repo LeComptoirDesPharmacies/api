@@ -578,9 +578,12 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
-        scannerUsed:
-          type: boolean
-          description: "Is this ad was created using the scanner"
+        tags:
+          type: array
+          items:
+            type: string
+          description: "Labels of the sale offer"
+
 
     DistributionRange:
       type: object
@@ -807,9 +810,6 @@ components:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
-        scannerUsed:
-          type: boolean
-          description: "Is this ad was created using the scanner"
         description:
           type: string
           nullable: true
@@ -820,6 +820,11 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+        tags:
+          type: array
+          items:
+            type: string
+          description: "Labels of the sale offer"
 
     SaleOfferCreationImagesParameters:
       type: object
@@ -850,16 +855,21 @@ components:
           nullable: true
           allOf:
             - $ref: "#/components/schemas/AnyDistributionMode"
-        rank:
-          type: integer
-          nullable: true
-          description: "Rank of this ad. Only useful for laboratories ad yet"
         images:
           $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
         description:
           type: string
           nullable: true
           description: "Free text to describe this ad"
+        rank:
+          type: integer
+          nullable: true
+          description: "Rank of this ad. Only useful for laboratories ad yet"
+        tags:
+          type: array
+          items:
+            type: string
+          description: "Labels of the sale offer"
 
   securitySchemes:
     bearerAuth:
