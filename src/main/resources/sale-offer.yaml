@@ -865,11 +865,6 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
-        tags:
-          type: array
-          items:
-            type: string
-          description: "Labels of the sale offer"
 
   securitySchemes:
     bearerAuth:
