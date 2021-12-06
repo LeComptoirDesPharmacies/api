@@ -37,7 +37,6 @@ services:
               {url: \"/api/shipment.yaml\", name: \"shipment\"},
               {url: \"/api/shopping-cart.yaml\", name: \"shopping-cart\"},
               {url: \"/api/subscription.yaml\", name: \"subscription\"},
-              {url: \"/api/third-party.yaml\", name: \"third-party\"},
               {url: \"/api/ubo.yaml\", name: \"ubo\"},
               {url: \"/api/user.yaml\", name: \"user\"},
               {url: \"/api/sale-offer-log.yaml\", name: \"sale-offer-log\"},

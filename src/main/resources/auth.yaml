@@ -69,48 +69,6 @@ paths:
         204:
           description: "Session deleted"
 
-  /third-party-tokens:
-    post:
-      tags:
-        - "auth"
-      summary: "Response with the way to get a token in the future that could be used to authenticate a user"
-      description: ""
-      operationId: "resolveThirdPartyToken"
-      requestBody:
-        description: "Parameters to use in order to resolve the token future location"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ThirdPartyTokenResolvingParameters"
-      responses:
-        303:
-          description: |
-            Resolution of location to get the token.
-            ### Examples :
-              * Example 1 : Disposable Token <br/>
-                https://www.lecomptoirdespharmacies.fr/connexion?disposableToken=1234
-              * Example 2 : Login Token <br/>
-                https://www.lecomptoirdespharmacies.fr/connexion?thirdPartyId=1&email=webmaster@lecomptoirdespharmacies.fr
-              * Example 3 : Login Token through subscription <br/>
-                https://www.lecomptoirdespharmacies.fr/inscription?thirdPartyId=1&email=webmaster@lecomptoirdespharmacies.fr&cipPharma=1234
-          headers:
-            location:
-              schema:
-                type: string
-                description: |
-                  Public URL to follow in order to get the token.
-        400:
-          description: "Bad request"
-        403:
-          description: "Access denied"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        404:
-          description: "Token not found"
-
   /disposable-tokens:
     post:
       tags:
@@ -501,31 +459,6 @@ components:
         - accessToken
         - refreshToken
         - expiredIn
-
-    ThirdPartyTokenResolvingParameters:
-      type: object
-      properties:
-        requestDate:
-          type: string
-          format: date-time
-          description: "Date of the request. This allow to have a 'unique' checksum per request. Note : This date should be the current UTC date."
-        thirdPartyId:
-          type: string
-          description: "Id of the third party to use to create the token"
-        user:
-          $ref: "#/components/schemas/AnyUser"
-        checksum:
-          type: string
-          description: |
-            Encrypted value of the request using known secret
-            * Method for anonymouse user :
-              hmac(secret, concat(requestDate.toEpochMilli, thirdPartyId, email, cipPharma))
-            * Method for identified user :
-              hmac(secret, concat(requestDate.toEpochMilli, thirdPartyId, externalId))
-      required:
-        - thirdPartyId
-        - user
-        - checksum
 
     AnyUser:
       oneOf:

@@ -214,8 +214,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
-        404:
-          description: A key reference a non existent object (ex. Third Party)
         409:
           description: User already exists
           content:
@@ -1478,65 +1476,6 @@ paths:
         404:
           description: "Not found"
 
-  /users/{userId}/third-party:
-    put:
-      tags:
-      - manageUser
-      summary: "Set third party for a user"
-      description: |
-        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "setUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
-      responses:
-        200:
-          description: Third party linked
-        403:
-          description: Access denied
-        404:
-          description: Third party not found
-
-  /users/me/third-party:
-    put:
-      tags:
-      - manageUser
-      summary: "Set third party for current user"
-      description: |
-        Note : Associate a third party to an existing user will not modify the current product/feature restrictions of the user.
-      operationId: "setCurrentUserThirdParty"
-      security:
-        - bearerAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - BUYER
-          - TEST
-          - UNPAID
-          - LITIGATION
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/UserThirdPartyUpdateParameters"
-      responses:
-        200:
-          description: Third party linked
-        404:
-          description: Third party not found
-
   /users/password:
     post:
       tags:
@@ -2102,8 +2041,6 @@ components:
           pattern: ^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$
         password:
           type: string
-        thirdParty:
-          $ref: '#/components/schemas/UserCreationThirdPartyParameters'
         company:
           $ref: '#/components/schemas/UserCompany'
       required:
@@ -2182,19 +2119,6 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
-
-    UserCreationThirdPartyParameters:
-      type: object
-      properties:
-        id:
-          type: string
-          description: Unique identifier of the third party of this user
-        inheritRestrictions:
-          type: boolean
-          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
-          default: true
-      required:
-        - id
 
     PasswordResetCreationParameters:
       type: object
@@ -2296,10 +2220,6 @@ components:
           $ref: '#/components/schemas/KycLevel'
         comment:
           type: string
-        thirdParty:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/UserThirdPartyLink'
         company:
           $ref: '#/components/schemas/UserCompany'
         socialNetworks:
@@ -2591,18 +2511,6 @@ components:
           description: 'Notification is enabled by the client'
           type: boolean
 
-    UserThirdPartyUpdateParameters:
-      type: object
-      properties:
-        id:
-          type: string
-          description: Id of the third party to link to a user
-          nullable: true
-        inheritRestrictions:
-          type: boolean
-          description: If 'thirdParty' is given, this flag allow to indicate wether third party restrictions should be inherited to the user.
-          default: true
-
     UserDocument:
      description: "Document of a given user"
      type: object
@@ -2667,15 +2575,6 @@ components:
             id:
               type: string
               description: "Id of the wallet"
-
-    UserThirdPartyLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-              description: "Identifier of the third party of this user"
 
     MyPasswordUpdateParameters:
       description: 'Field to update user password'
