@@ -497,7 +497,6 @@ components:
         - AD_ARCHIVED_BY_ADMIN
         - AD_DAILY_MAIL
         - AD_EXPIRED
-        - AD_MANIFESTATION_INTERET
         - AD_PRICE_UPDATE_ACCEPTED
         - AD_PRICE_UPDATE_REFUSED
         - AD_SOLD_OUT
