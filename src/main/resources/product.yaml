@@ -629,8 +629,10 @@ components:
         isExternalSyncEnabled:
           type: boolean
           description: "Indicates if automatic external synchronization is enabled"
-        externalSync:
-          $ref: '#/components/schemas/ProductExternalSync'
+        externalsSync:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductExternalSync'
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -763,7 +765,7 @@ components:
 
     ProductExternalSync:
       type: string
-      enum: ['VIDAL', 'BCB', 'ALL', 'NONE']
+      enum: ['VIDAL', 'BCB']
 
     Image:
       type: object
