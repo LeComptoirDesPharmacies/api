@@ -629,10 +629,10 @@ components:
         isExternalSyncEnabled:
           type: boolean
           description: "Indicates if automatic external synchronization is enabled"
-        externalsSync:
+        providers:
           type: array
           items:
-            $ref: '#/components/schemas/ProductExternalSync'
+            $ref: '#/components/schemas/ProductProvider'
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -763,7 +763,7 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductExternalSync:
+    ProductProvider:
       type: string
       enum: ['VIDAL', 'BCB']
 
