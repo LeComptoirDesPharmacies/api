@@ -101,16 +101,14 @@ pipelines:
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
-            # Upgade version to next patch for develop
+            # Upgrade version to next patch for develop
             - git checkout ${BITBUCKET_BRANCH}
+            # Merge master to develop and patch version
+            - git checkout develop
+            - git merge master
             - npm version patch
-            # Commit change of version
             - git add .
             - git diff --quiet && git diff --staged --quiet || git commit -m "Patch version ${NEW_VERSION}"
-            - git push
-            # Merge release branch to develop
-            - git checkout develop
-            - git merge ${BITBUCKET_BRANCH}
             - git push
             # Delete release branch
             - git push origin --delete ${BITBUCKET_BRANCH}
