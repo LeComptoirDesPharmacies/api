@@ -434,7 +434,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    ApiKeyAuth:
+    apiKeyAuth:
       type: apiKey
       in: header
       name: x-api-key
