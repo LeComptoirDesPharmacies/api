@@ -27,6 +27,7 @@ paths:
       operationId: "getSaleOfferLogs"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

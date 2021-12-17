@@ -29,6 +29,7 @@ paths:
       operationId: "getSaleOffers"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -219,6 +220,7 @@ paths:
       operationId: "createSaleOffer"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - UNPAID
@@ -267,6 +269,7 @@ paths:
       operationId: "deleteSaleOffers"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - UNPAID
@@ -316,6 +319,7 @@ paths:
       operationId: "getSaleOffer"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -358,6 +362,7 @@ paths:
       operationId: "deleteSaleOffer"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - UNPAID
@@ -408,6 +413,7 @@ paths:
       operationId: "updateSaleOfferStatus"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - UNPAID
@@ -460,6 +466,7 @@ paths:
       operationId: "createSaleOfferVersion"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - UNPAID

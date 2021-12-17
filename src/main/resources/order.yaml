@@ -36,6 +36,7 @@ paths:
       operationId: "createMetaOrder"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - UNPAID
@@ -93,6 +94,8 @@ paths:
       operationId: "setMetaOrderValidated"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - UNPAID
@@ -147,6 +150,8 @@ paths:
       operationId: "updateOrderAnomalies"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -193,6 +198,8 @@ paths:
       operationId: "setOrderAccepted"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - UNPAID
@@ -245,6 +252,8 @@ paths:
       operationId: "setOrderDeliveryConfirmed"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - UNPAID
@@ -294,6 +303,8 @@ paths:
       operationId: "setOrderInLitigation"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -342,6 +353,8 @@ paths:
       operationId: "setOrderPaused"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -380,6 +393,8 @@ paths:
       operationId: "getOrderReservations"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -418,6 +433,8 @@ paths:
       operationId: "updateOrderReservation"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -476,6 +493,8 @@ paths:
       operationId: "getOrder"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - TEST
@@ -516,6 +535,8 @@ paths:
       operationId: "updateOrder"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -551,6 +572,8 @@ paths:
       operationId: "getOrders"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - TEST
@@ -729,6 +752,8 @@ paths:
       operationId: "createOrder"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -765,6 +790,8 @@ paths:
       operationId: "getOrderDeliveryVoucher"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - LABORATORY
@@ -801,6 +828,8 @@ paths:
       operationId: "getOrderItems"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - TEST
@@ -849,6 +878,8 @@ paths:
       operationId: "createOrUpdateOrderItem"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -895,6 +926,8 @@ paths:
       operationId: "updateOrderItem"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -936,6 +969,8 @@ paths:
       operationId: "deleteOrderItem"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -964,6 +999,8 @@ paths:
       operationId: "updateOrderStatus"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1008,6 +1045,8 @@ paths:
       operationId: "getOrderAddedItems"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1043,6 +1082,7 @@ paths:
       operationId: "getOrderRemovedItems"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1083,6 +1123,7 @@ paths:
       operationId: "updateOrderRemovedItem"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1121,6 +1162,7 @@ paths:
       description: "Allow to delete a removed item"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1144,6 +1186,7 @@ paths:
       operationId: "getOrderRefundedItems"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1182,6 +1225,7 @@ paths:
       operationId: "getAvailableOrderItemsOperations"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

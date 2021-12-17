@@ -32,6 +32,7 @@ paths:
       operationId: "getUboDeclaration"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -74,6 +75,7 @@ paths:
       operationId: "createOrUpdateUboDeclaration"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

@@ -29,6 +29,7 @@ paths:
       operationId: "getLaboratories"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -94,6 +95,7 @@ paths:
       operationId: "createLaboratory"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -129,6 +131,7 @@ paths:
       operationId: "getLaboratory"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

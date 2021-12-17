@@ -27,6 +27,7 @@ paths:
       operationId: "getLaboratoryStoreLogs"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

@@ -33,6 +33,7 @@ paths:
       operationId: "getNotification"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -70,6 +71,7 @@ paths:
       operationId: "updateNotification"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -117,6 +119,7 @@ paths:
       operationId: "getNotifications"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -196,6 +199,7 @@ paths:
       operationId: "updateNotifications"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -245,6 +249,7 @@ paths:
       operationId: "getNotificationTypes"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -303,6 +308,7 @@ paths:
       operationId: "updateNotificationType"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -339,6 +345,7 @@ paths:
       operationId: "createNotificationTypeAttachment"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -371,6 +378,7 @@ paths:
       operationId: "getNotificationTypeAttachment"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -411,6 +419,7 @@ paths:
       operationId: "deleteNotificationTypeAttachment"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

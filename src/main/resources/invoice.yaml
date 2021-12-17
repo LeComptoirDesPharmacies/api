@@ -37,6 +37,7 @@ paths:
       operationId: "getOrderTallies"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -132,6 +133,7 @@ paths:
       operationId: "getOrderTallyInvoices"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -187,6 +189,7 @@ paths:
       operationId: "getInvoices"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -266,6 +269,7 @@ paths:
       operationId: "createInvoice"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -303,6 +307,7 @@ paths:
       operationId: "getInvoice"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -351,6 +356,7 @@ paths:
       operationId: "updateInvoice"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -389,6 +395,7 @@ paths:
       operationId: "createInvoicesSummary"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -422,6 +429,7 @@ paths:
       operationId: "createPlannedInvoiceLine"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -452,6 +460,7 @@ paths:
       operationId: "getPlannedInvoiceLines"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -522,6 +531,7 @@ paths:
       operationId: "deletePlannedInvoiceLine"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

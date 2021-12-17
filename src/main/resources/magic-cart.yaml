@@ -27,6 +27,7 @@ paths:
       operationId: createMagicCart
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

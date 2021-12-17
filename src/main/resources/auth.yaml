@@ -116,6 +116,7 @@ paths:
       operationId: "createAlgoliaApiKey"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -149,6 +150,7 @@ paths:
       operationId: "getApiKeys"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -250,6 +252,7 @@ paths:
       operationId: "createApiKey"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -293,6 +296,7 @@ paths:
       operationId: "getApiKey"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -325,6 +329,7 @@ paths:
       operationId: "deleteApiKey"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

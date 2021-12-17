@@ -50,6 +50,7 @@ paths:
       operationId: "createOrUpdateContent"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

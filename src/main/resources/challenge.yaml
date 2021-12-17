@@ -26,6 +26,7 @@ paths:
       operationId: createChallenge
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR

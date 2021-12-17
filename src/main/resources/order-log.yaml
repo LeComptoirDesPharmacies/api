@@ -27,6 +27,7 @@ paths:
       operationId: "getOrderLogs"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
