@@ -25,6 +25,7 @@ components:
             * `CODE014` - Invalid Meta-Order
             * `CODE015` - Can not release quantity greater than claimed
             * `CODE016` - Can not release a negative quantity of items
+            * `CODE017` - Batch is forbidden for sale
           enum:
             - CODE000
             - CODE001
@@ -43,6 +44,7 @@ components:
             - CODE014
             - CODE015
             - CODE016
+            - CODE017
         message:
           type: string
           description: >
@@ -64,6 +66,7 @@ components:
             * `MESSAGE014` - Invalid Meta-Order
             * `MESSAGE015` - Can not release quantity greater than claimed
             * `MESSAGE016` - Can not release a negative quantity of items
+            * `MESSAGE017` - Batch is forbidden for sale
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -82,6 +85,7 @@ components:
             - 'Invalid Meta-Order'
             - 'Can not release quantity greater than claimed'
             - 'Can not release a negative quantity of items'
+            - 'Batch is forbidden for sale'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -100,6 +104,7 @@ components:
             - MESSAGE014
             - MESSAGE015
             - MESSAGE016
+            - MESSAGE017
       required:
         - code
         - message
