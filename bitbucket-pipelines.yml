@@ -1,5 +1,5 @@
 image:
-  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node-awscli:latest
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node-awscli:LDS-2112-create-derived-base-build-image
   aws:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
@@ -42,7 +42,7 @@ pipelines:
             name: Build & Deploy the LCDP API to NPM
             script:
               # build and deploy npm
-              - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+              - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm publish
         - step:
@@ -67,7 +67,7 @@ pipelines:
             name: Build & Deploy the LCDP API to NPM
             script:
               # build and deploy npm
-              - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+              - create-npmrc
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:
