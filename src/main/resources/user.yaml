@@ -2763,11 +2763,10 @@ components:
     UserRestrictedNotificationTypeCreationParameter:
       type: object
       properties:
-        productTypeId:
-          type: string
-          description: Product type id
+        notificationTypeId:
+          $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
       required:
-        - productTypeId
+        - notificationTypeId
 
     KycLevel:
       type: string
