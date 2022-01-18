@@ -1390,8 +1390,6 @@ paths:
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: ""
         required: true
@@ -1426,7 +1424,6 @@ paths:
           - WAITING
           - LABORATORY
       parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
         - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         204:
