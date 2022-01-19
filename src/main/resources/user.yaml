@@ -1402,6 +1402,8 @@ paths:
           description: "Notification type added to user restricted notification types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
         409:
           description: "This notification type already exist in user notification types"
 
@@ -1430,6 +1432,8 @@ paths:
           description: "Notification type deleted from user restricted notification types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
 
   /users/{userId}/restricted-notification-types:
     get:
@@ -1455,6 +1459,8 @@ paths:
                   $ref: '#/components/schemas/NotificationTypeLink'
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
     post:
       tags:
         - "manageUserRestriction"
@@ -1479,6 +1485,8 @@ paths:
           description: "Notification type added to user restricted notification types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
         409:
           description: "This notification type already exist in user notification types"
 
@@ -1501,6 +1509,8 @@ paths:
           description: "Notification type deleted from user restricted notification types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
 
   /users/password:
     post:
@@ -1892,6 +1902,8 @@ paths:
           description: "Product type deleted from user restricted product types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
 
   /users/{userId}/rules:
     get:
