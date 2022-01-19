@@ -35,10 +35,6 @@ tags:
   description: Manage users role
 - name: managePassword
   description: Manage user password
-- name: searchUserAlert
-  description: Retrieve users alerts
-- name: manageUserAlert
-  description: Manage users alerts
 - name: searchUserTransport
   description: Retrieve users transport information
 - name: searchUserFavoriteLaboratoryStore
@@ -1348,12 +1344,12 @@ paths:
         412:
           description: "Precondition failed"
 
-  /users/me/alerts:
+  /users/me/restricted-notification-types:
     get:
       tags:
-        - searchUserAlert
-      summary: 'Get active and inactive alerts for client'
-      operationId: 'getCurrentUserAlerts'
+        - searchUserRestriction
+      summary: 'Get notifications that will not be pushed outside the system (eg. mail)'
+      operationId: 'getCurrentUserRestrictedNotificationTypes'
       security:
         - bearerAuth: []
       x-restrict:
@@ -1374,15 +1370,14 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/UserAlert'
+                  $ref: '#/components/schemas/NotificationTypeLink'
         403:
           description: "Access denied"
-
-    put:
+    post:
       tags:
-        - manageUserAlert
-      summary: 'Update alert for client'
-      operationId: 'updateCurrentUserAlerts'
+        - "manageUserRestriction"
+      summary: "Add this notification type in restricted user notification types"
+      operationId: "createCurrentUserRestrictedNotificationType"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1396,31 +1391,56 @@ paths:
           - WAITING
           - LABORATORY
       requestBody:
-        description: 'List of alert to update'
+        description: ""
+        required: true
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/UserAlert'
+              $ref: "#/components/schemas/UserRestrictedNotificationTypeCreationParameter"
       responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/UserAlert'
+        204:
+          description: "Notification type added to user restricted notification types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
+        409:
+          description: "This notification type already exist in user notification types"
 
-  /users/{userId}/alerts:
+  /users/me/restricted-notification-types/{notificationTypeId}:
+    delete:
+      tags:
+        - "manageUserRestriction"
+      summary: "Delete this notification type from restricted user notification types"
+      operationId: "deleteCurrentUserRestrictedNotificationType"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+          - LABORATORY
+      parameters:
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
+      responses:
+        204:
+          description: "Notification type deleted from user restricted notification types"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
+
+  /users/{userId}/restricted-notification-types:
     get:
       tags:
-        - searchUserAlert
-      summary: 'Get active and inactive alert for client'
-      operationId: 'getUserAlerts'
+        - searchUserRestriction
+      summary: 'Get that will not be pushed outside the system (eg. mail)'
+      operationId: 'getUserRestrictedNotificationTypes'
       security:
         - bearerAuth: []
       x-restrict:
@@ -1436,15 +1456,16 @@ paths:
               schema:
                 type: "array"
                 items:
-                  $ref: '#/components/schemas/UserAlert'
+                  $ref: '#/components/schemas/NotificationTypeLink'
         403:
           description: "Access denied"
-
-    put:
+        404:
+          description: "Not found"
+    post:
       tags:
-        - manageUserAlert
-      summary: 'Update alert for client'
-      operationId: 'updateUserAlerts'
+        - "manageUserRestriction"
+      summary: "Add this notification type in restricted user notification types"
+      operationId: "createUserRestrictedNotificationType"
       security:
         - bearerAuth: []
       x-restrict:
@@ -1453,24 +1474,39 @@ paths:
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: 'List of alert to update'
+        description: ""
+        required: true
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/UserAlert'
+              $ref: "#/components/schemas/UserRestrictedNotificationTypeCreationParameter"
       responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                type: "array"
-                items:
-                  $ref: '#/components/schemas/UserAlert'
-        400:
-          description: "Bad request"
+        204:
+          description: "Notification type added to user restricted notification types"
+        403:
+          description: "Access denied"
+        404:
+          description: "Not found"
+        409:
+          description: "This notification type already exist in user notification types"
+
+  /users/{userId}/restricted-notification-types/{notificationTypeId}:
+    delete:
+      tags:
+        - "manageUserRestriction"
+      summary: "Delete this notification type from restricted user notification types"
+      operationId: "deleteUserRestrictedNotificationType"
+      security:
+        - bearerAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
+      responses:
+        204:
+          description: "Notification type deleted from user restricted notification types"
         403:
           description: "Access denied"
         404:
@@ -1817,7 +1853,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'product.yaml#/components/schemas/ProductType'
+                  $ref: '#/components/schemas/ProductTypeLink'
         403:
           description: "Access denied"
     post:
@@ -1866,6 +1902,8 @@ paths:
           description: "Product type deleted from user restricted product types"
         403:
           description: "Access denied"
+        404:
+          description: "Not found"
 
   /users/{userId}/rules:
     get:
@@ -2228,8 +2266,6 @@ components:
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/Email'
-        alerts:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
         additionalEmails:
           type: array
           items:
@@ -2261,6 +2297,8 @@ components:
         restrictedFeatures:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        restrictedNotificationTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         customCommissions:
           $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -2500,17 +2538,6 @@ components:
             type: string
             format: binary
 
-    UserAlert:
-      description: |
-        Object representation of notification
-      type: object
-      properties:
-        type:
-          $ref: '#/components/schemas/UserAlertType'
-        enabled:
-          description: 'Notification is enabled by the client'
-          type: boolean
-
     UserDocument:
      description: "Document of a given user"
      type: object
@@ -2615,20 +2642,6 @@ components:
               format: int64
               description: "Identifier of the laboratory store"
 
-    UserAlertType:
-      description: 'Enum of alert type user can manage'
-      type: string
-      enum:
-        - ORDER_CREATED_BUYER
-        - AD_DAILY_MAIL
-        - ORDER_DAILY_MAIL
-        - AD_WISHLIST_LINE
-        - CLIENT_HAS_A_REQUEST
-        - DAILY_MAIL
-        - ORDER_VALIDATED_SELLER
-        - ORDER_VALIDATED_BUYER
-        - ORDER_CANCELED_BUYER
-
     UserCustomCommissions:
       type: object
       properties:
@@ -2732,6 +2745,16 @@ components:
       required:
         - featureId
 
+    ProductTypeLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+
     UserRestrictedProductTypeCreationParameter:
       type: object
       properties:
@@ -2740,6 +2763,22 @@ components:
           description: Product type id
       required:
         - productTypeId
+
+    NotificationTypeLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
+
+    UserRestrictedNotificationTypeCreationParameter:
+      type: object
+      properties:
+        notificationTypeId:
+          $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
+      required:
+        - notificationTypeId
 
     KycLevel:
       type: string
