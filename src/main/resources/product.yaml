@@ -179,6 +179,13 @@ paths:
           schema:
             type: integer
             format: int32
+        - in: "query"
+          name: "tag[co]"
+          description: "Filter on tags contains this values"
+          schema:
+            type: array
+            items:
+              type: string
         - in: query
           name: "orderBy"
           description: Sort by
@@ -704,6 +711,11 @@ components:
           description: "If True, can only be sold by LABORATORY. If False, it can be sold by anyone."
         proscriptions:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        tags:
+          type: array
+          description: "Associated tags for this product"
+          items:
+            type: string
 
     Statistics:
       type: object
@@ -847,6 +859,11 @@ components:
         isDrugInSport:
           type: boolean
           nullable: true
+        tags:
+          description: Associated tags of the product
+          type: array
+          items:
+            type: string
 
     ImageCreationParameters:
       type: object
