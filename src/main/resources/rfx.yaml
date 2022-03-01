@@ -93,7 +93,7 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-        - captchaApiKey: []
+        - apiKeyCaptcha: []
       requestBody:
         required: true
         description: "Form data"
@@ -445,7 +445,7 @@ components:
       type: apiKey
       in: header
       name: x-api-key
-    captchaApiKey:
+    apiKeyCaptcha:
       type: apiKey
       in: header
       name: x-recaptcha-token

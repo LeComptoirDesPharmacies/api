@@ -196,7 +196,7 @@ paths:
       description: ""
       operationId: "createUser"
       security:
-        - captchaApiKey: []
+        - apiKeyCaptcha: []
       requestBody:
         description: "Informations about new user to create"
         required: true
@@ -2850,7 +2850,7 @@ components:
       type: apiKey
       in: header
       name: x-api-key
-    captchaApiKey:
+    apiKeyCaptcha:
       type: apiKey
       in: header
       name: x-recaptcha-token
