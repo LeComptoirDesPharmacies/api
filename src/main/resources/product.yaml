@@ -40,6 +40,7 @@ paths:
       operationId: "getProduct"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -81,6 +82,7 @@ paths:
       operationId: "updateProduct"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -126,6 +128,7 @@ paths:
       operationId: "getProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -238,6 +241,7 @@ paths:
       operationId: "createProduct"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -280,6 +284,7 @@ paths:
       operationId: "getProductImages"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -307,6 +312,7 @@ paths:
       operationId: "createProductImage"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -338,6 +344,7 @@ paths:
       operationId: "getProductImage"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -366,6 +373,7 @@ paths:
       operationId: "deleteProductImage"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -391,6 +399,7 @@ paths:
       operationId: "getProductTypes"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -419,6 +428,7 @@ paths:
       operationId: "getProductSecondaryTypes"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -447,6 +457,7 @@ paths:
       operationId: "getProductProscriptions"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -498,6 +509,7 @@ paths:
       operationId: "createProductProscription"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -536,6 +548,7 @@ paths:
       operationId: "deleteProductProscription"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -905,3 +918,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

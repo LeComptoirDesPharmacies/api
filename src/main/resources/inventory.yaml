@@ -30,6 +30,7 @@ paths:
       operationId: "getCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -96,6 +97,7 @@ paths:
       operationId: "updateCurrentInventoryActiveProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -137,6 +139,7 @@ paths:
       operationId: "getInventoryActiveProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -200,6 +203,7 @@ paths:
       operationId: "updateInventoryActiveProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -236,6 +240,7 @@ paths:
       operationId: "getCurrentInventoryOverstockProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -326,6 +331,7 @@ paths:
       operationId: "updateCurrentInventoryOverstockProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -367,6 +373,7 @@ paths:
       operationId: "getInventoryOverstockProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -452,6 +459,7 @@ paths:
       operationId: "updateInventoryOverstockProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -488,6 +496,7 @@ paths:
       operationId: "getCurrentInventoryMisalignedProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -554,6 +563,7 @@ paths:
       operationId: "getInventoryMisalignedProducts"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -615,6 +625,7 @@ paths:
       operationId: "getCurrentInventoryStatistics"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -642,6 +653,7 @@ paths:
       operationId: "getInventoryStatistics"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -673,6 +685,7 @@ paths:
       operationId: "getCurrentInventorySynchroneity"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -706,6 +719,7 @@ paths:
       operationId: "getInventorySynchroneity"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -922,3 +936,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

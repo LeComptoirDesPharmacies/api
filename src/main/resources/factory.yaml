@@ -36,6 +36,7 @@ paths:
       operationId: "getAssemblyLines"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -65,6 +66,7 @@ paths:
       operationId: "getAssemblyLine"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -96,6 +98,7 @@ paths:
       operationId: "getAssemblies"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -214,6 +217,7 @@ paths:
       operationId: "createAssembly"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -253,6 +257,7 @@ paths:
       operationId: "getAssembly"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -281,6 +286,7 @@ paths:
       operationId: "deleteAssembly"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -305,6 +311,7 @@ paths:
       operationId: "getAssemblyOutput"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -355,6 +362,7 @@ paths:
       operationId: "getAssemblyInput"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -405,6 +413,7 @@ paths:
       operationId: "getAssemblyOperations"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -436,6 +445,7 @@ paths:
       operationId: "createAssemblyOperation"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -478,6 +488,7 @@ paths:
       operationId: "getAssemblyOperation"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -669,3 +680,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

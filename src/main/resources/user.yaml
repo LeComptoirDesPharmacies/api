@@ -57,6 +57,7 @@ paths:
       operationId: "getUsers"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -195,7 +196,7 @@ paths:
       description: ""
       operationId: "createUser"
       security:
-        - apiKeyAuth: []
+        - apiKeyCaptcha: []
       requestBody:
         description: "Informations about new user to create"
         required: true
@@ -227,6 +228,7 @@ paths:
       operationId: "getUserFeatures"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -256,6 +258,7 @@ paths:
       operationId: "getUser"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -288,6 +291,7 @@ paths:
       operationId: updateUser
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -324,6 +328,7 @@ paths:
       operationId: deleteUser
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -344,6 +349,7 @@ paths:
       operationId: "getCurrentUser"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -376,6 +382,7 @@ paths:
       operationId: "updateCurrentUser"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -417,6 +424,7 @@ paths:
       operationId: deleteCurrentUser
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -441,6 +449,7 @@ paths:
         - managePassword
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -473,6 +482,7 @@ paths:
         - managePassword
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -502,6 +512,7 @@ paths:
       operationId: setCurrentUserHolidayModeEnabled
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -538,6 +549,7 @@ paths:
       operationId: setUserHolidayModeEnabled
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -569,6 +581,7 @@ paths:
       operationId: "getUserCustomCommissions"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -591,6 +604,7 @@ paths:
       operationId: "setUserCustomCommissions"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -618,6 +632,7 @@ paths:
       operationId: "getCurrentUserSocialNetworks"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -642,6 +657,7 @@ paths:
       operationId: "updateCurrentUserSocialNetworks"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -669,6 +685,7 @@ paths:
       operationId: "getUserSocialNetworks"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -695,6 +712,7 @@ paths:
       operationId: "updateUserSocialNetworks"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -734,6 +752,7 @@ paths:
       operationId: "createOrUpdateCurrentUserBankAccount"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -779,6 +798,7 @@ paths:
       operationId: "createOrUpdateUserBankAccount"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -821,6 +841,7 @@ paths:
       operationId: 'getCurrentUserDocuments'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -851,6 +872,7 @@ paths:
       operationId: 'getUserDocuments'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -877,6 +899,7 @@ paths:
       operationId: "createOrUpdateCurrentUserDocument"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -928,6 +951,7 @@ paths:
       operationId: "getCurrentUserDocument"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -971,6 +995,7 @@ paths:
       operationId: "getCurrentUserDocumentMetadata"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1002,6 +1027,7 @@ paths:
       operationId: "createOrUpdateUserDocument"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1047,6 +1073,7 @@ paths:
       operationId: "getUserDocument"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1086,6 +1113,7 @@ paths:
       operationId: "getUserDocumentMetadata"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1122,6 +1150,7 @@ paths:
       operationId: "updateUserDocumentStatus"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1158,6 +1187,7 @@ paths:
       operationId: "getCurrentUserForbiddenSellers"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1190,6 +1220,7 @@ paths:
         - $ref: '#/components/parameters/UserIdParameter'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1218,6 +1249,7 @@ paths:
         - $ref: '#/components/parameters/UserIdParameter'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1250,6 +1282,7 @@ paths:
       operationId: 'getCurrentUserTransport'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1278,6 +1311,7 @@ paths:
       operationId: 'getUserTransport'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1310,6 +1344,7 @@ paths:
       operationId: 'updateUserTransport'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1352,6 +1387,7 @@ paths:
       operationId: 'getCurrentUserRestrictedNotificationTypes'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1380,6 +1416,7 @@ paths:
       operationId: "createCurrentUserRestrictedNotificationType"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1443,6 +1480,7 @@ paths:
       operationId: 'getUserRestrictedNotificationTypes'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1468,6 +1506,7 @@ paths:
       operationId: "createUserRestrictedNotificationType"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1564,6 +1603,7 @@ paths:
       operationId: "getUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1595,6 +1635,7 @@ paths:
       operationId: "createUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1636,6 +1677,7 @@ paths:
       operationId: "deleteUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1669,6 +1711,7 @@ paths:
       operationId: "getCurrentUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1698,6 +1741,7 @@ paths:
       operationId: "createCurrentUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1737,6 +1781,7 @@ paths:
       operationId: "deleteCurrentUserFavoriteLaboratoryStores"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1769,6 +1814,7 @@ paths:
       operationId: "getUserRestrictedFeatures"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1792,6 +1838,7 @@ paths:
       operationId: "createUserRestrictedFeature"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1820,6 +1867,7 @@ paths:
       operationId: "deleteUserRestrictedFeature"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1840,6 +1888,7 @@ paths:
       operationId: "getUserRestrictedProductTypes"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1863,6 +1912,7 @@ paths:
       operationId: "createUserRestrictedProductType"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1891,6 +1941,7 @@ paths:
       operationId: "deleteUserRestrictedProductType"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1913,6 +1964,7 @@ paths:
       operationId: "getUserRules"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1959,6 +2011,7 @@ paths:
               value: 31200
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1985,6 +2038,7 @@ paths:
         - $ref: '#/components/parameters/RuleIdParameter'
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -2793,6 +2847,10 @@ components:
       scheme: bearer
       bearerFormat: JWT
     apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+    apiKeyCaptcha:
       type: apiKey
       in: header
       name: x-recaptcha-token

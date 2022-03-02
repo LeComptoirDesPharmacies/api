@@ -31,6 +31,7 @@ paths:
       operationId: "getPubs"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -142,6 +143,8 @@ paths:
       operationId: "createPub"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -185,6 +188,8 @@ paths:
       operationId: "getPub"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -221,6 +226,8 @@ paths:
       operationId: "updatePub"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -265,6 +272,8 @@ paths:
       operationId: "deletePub"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -300,6 +309,8 @@ paths:
       operationId: "uploadPubImage"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -348,6 +359,8 @@ paths:
       operationId: "getPubStatistics"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -409,6 +422,8 @@ paths:
       operationId: "createPubClick"
       security:
         - bearerAuth: []
+        - apiKeyAuth: []
+
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -683,3 +698,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
