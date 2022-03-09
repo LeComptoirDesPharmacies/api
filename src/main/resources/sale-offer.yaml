@@ -304,6 +304,20 @@ paths:
             items:
               type: integer
               format: int64
+        - in: "query"
+          name: "ref[eq]"
+          description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: string
+        - in: "query"
+          name: "ref[neq]"
+          description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         200:
           description: "successful operation"
