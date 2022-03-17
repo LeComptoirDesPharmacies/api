@@ -246,7 +246,6 @@ components:
                LCDP_SERVICE_BILL_NAME,
                LCDP_VAT_NUMBER,
                LCDP_SIRET_NUMBER,
-               NOTIFICATION_BCC,
                NOTIFICATION_FROM,
                META_TAG_KEYWORDS,
                META_TAG_DESCRIPTION,
@@ -271,7 +270,8 @@ components:
                TWITTER_URL,
                LINKEDIN_URL,
                ELASTIC_QUEUE_SIZE,
-               REQUIRED_LAPSING_MONTHS]
+               REQUIRED_LAPSING_MONTHS,
+               OUTGOING_EMAIL_MONITORING]
 
     VatIdParameter:
       in: path
