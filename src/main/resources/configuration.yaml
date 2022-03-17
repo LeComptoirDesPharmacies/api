@@ -271,7 +271,7 @@ components:
                LINKEDIN_URL,
                ELASTIC_QUEUE_SIZE,
                REQUIRED_LAPSING_MONTHS,
-               OUTGOING_EMAIL_MONITORING]
+               OUTGOING_MONITORING_EMAIL]
 
     VatIdParameter:
       in: path
