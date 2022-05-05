@@ -112,7 +112,7 @@ components:
         reference:
           type: string
           description: "Reference of this statistic. Should be the same than sale offer reference."
-        user:
+        owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'
 
