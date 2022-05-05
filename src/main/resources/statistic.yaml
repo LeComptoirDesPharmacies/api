@@ -1,0 +1,127 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "lcdp-pharmaide-service"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "searchSaleOfferStatistics"
+    description: "Search in inventory with different criteria"
+paths:
+  /statistics/sale-offers:
+    get:
+      tags:
+        - "searchSaleOfferStatistics"
+      summary: "Search sale offers statistics"
+      description: |
+        User can only get statistics about sale offer they own
+      operationId: "getSaleOffersStatistics"
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: "query"
+          name: "ref[eq]"
+          description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: string
+        - in: "query"
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "orderBy"
+          description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: string
+            enum: [ "CREATED_AT:ASC", "CREATED_AT:DESC" ]
+            default: "CREATED_AT:desc"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of sale offer statistics per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 1
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedSaleOfferStatistics"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
+components:
+  schemas:
+    PaginatedSaleOfferStatistics:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/SaleOfferStatistic"
+          required:
+            - records
+
+    SaleOfferStatistic:
+      type: object
+      properties:
+        reference:
+          type: string
+          description: "Reference of this statistic. Should be the same than sale offer reference."
+        user:
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: "Id of the user"
