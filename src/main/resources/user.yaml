@@ -2211,6 +2211,8 @@ components:
         isMangopaySynced:
           description: False if user is not Synced with MangoPay, True if synced
           type: boolean
+        journal:
+          $ref: '#/components/schemas/UserJournal'
 
     PasswordResetCreationParameters:
       type: object
@@ -2371,6 +2373,8 @@ components:
           type: string
           format: date-time
           description: Created date
+        journal:
+          $ref: '#/components/schemas/UserJournal'
 
     Transport:
       type: object
@@ -2833,6 +2837,14 @@ components:
           $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
       required:
         - notificationTypeId
+
+    UserJournal:
+      description: 'User journal'
+      properties:
+        adPageViewAt:
+          type: string
+          format: date-time
+          description: "Date of the updated status (RFC 3339, section 5.6)"
 
     KycLevel:
       type: string

@@ -156,7 +156,8 @@ paths:
                    "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_BATCH:asc", "STOCK_BATCH:desc",
                    "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
                    "STATUS:asc", "STATUS:desc","DISTRIBUTION_MODE_TYPE:asc", "DISTRIBUTION_MODE_TYPE:desc",
-                   "OWNER_COMPANY_LEGAL_NAME:asc","OWNER_COMPANY_LEGAL_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
+                   "OWNER_COMPANY_LEGAL_NAME:asc","OWNER_COMPANY_LEGAL_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc", "JOURNAL_STATUS_UPDATED_AT:asc",
+                   "JOURNAL_STATUS_UPDATED_AT:desc"]
             default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "distinctBy"
@@ -321,6 +322,65 @@ paths:
       responses:
         200:
           description: "successful operation"
+        403:
+          description: "Access denied"
+
+  /sale-offers/metadata:
+    get:
+      tags:
+        - "searchSaleOffer"
+      summary: "Get metadata sale offer"
+      description: ""
+      operationId: "getMetadataSaleOffer"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: "query"
+          name: "o[eq]"
+          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "st[eq]"
+          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/SaleOfferStatus"
+        - in: "query"
+          name: "cdate[gte]"
+          description: "Filter on journal -> statusUpdatedAt greater than (equals) to this date"
+          schema:
+            type: string
+            format: date-time
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetadataSaleOffer"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -510,7 +570,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SaleOfferUpdateParameters"
+              $ref: "#/components/schemas/SaleOfferNewVersionParameters"
       responses:
         201:
           description: "successful operation"
@@ -610,7 +670,8 @@ components:
           items:
             type: string
           description: "Labels of the sale offer"
-
+        journal:
+          $ref: "#/components/schemas/SaleOfferJournal"
 
     DistributionRange:
       type: object
@@ -873,7 +934,7 @@ components:
           nullable: true
           description: "Image id to display as sale offer third photo"
 
-    SaleOfferUpdateParameters:
+    SaleOfferNewVersionParameters:
       type: object
       properties:
         stock:
@@ -892,6 +953,24 @@ components:
           type: integer
           nullable: true
           description: "Rank of this ad. Only useful for laboratories ad yet"
+
+    SaleOfferJournal:
+      type: object
+      description: "Journal of the sale offer"
+      properties:
+        statusUpdatedAt:
+          type: string
+          format: date-time
+          description: "Date of the updated status (RFC 3339, section 5.6)"
+
+    MetadataSaleOffer:
+      type: object
+      description: "Metadata for a sale offer"
+      properties:
+        numberOfSaleOffers:
+          type: integer
+          format: int64
+          description: "Number of updated sale offers"
 
   securitySchemes:
     bearerAuth:
