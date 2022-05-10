@@ -573,7 +573,6 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - TEST
@@ -732,6 +731,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedOrders"
+            application/directlog:
+              schema:
+                type: string
+                format: binary
         400:
           description: "Bad Request"
           content:
