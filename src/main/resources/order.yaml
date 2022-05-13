@@ -512,6 +512,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Order"
+            application/directlog:
+              schema:
+                type: string
+                format: binary
         400:
           description: "Bad Request"
           content:
@@ -526,7 +530,8 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-
+        406:
+          description: "Mime type not acceptable"
     patch:
       tags:
         - "manageOrder"
@@ -743,6 +748,8 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        406:
+          description: "Mime type not acceptable"
     post:
       tags:
       - "manageOrder"
