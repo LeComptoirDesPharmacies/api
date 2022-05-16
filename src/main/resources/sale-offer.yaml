@@ -139,6 +139,12 @@ paths:
           type: string
           format: date-time
       - in: "query"
+        name: "stdate[gte]"
+        description: "Filter on journal -> statusUpdatedAt greater than (equals) to this date"
+        schema:
+          type: string
+          format: date-time
+      - in: "query"
         name: "onlySoldOutProduct"
         description: "Filter on product who doesnt have an active sale offer (non active = archived, refused or disabled)"
         schema:
@@ -173,11 +179,11 @@ paths:
           minimum: 0
       - in: "query"
         name: "pp"
-        description: "Number of sale offers per page"
+        description: "Number of sale offers per page, 0 return the record number matching with the request"
         schema:
           type: integer
           maximum: 50
-          minimum: 1
+          minimum: 0
       responses:
         200:
           description: "successful operation"
@@ -322,65 +328,6 @@ paths:
       responses:
         200:
           description: "successful operation"
-        403:
-          description: "Access denied"
-
-  /sale-offers/metadata:
-    get:
-      tags:
-        - "searchSaleOffer"
-      summary: "Get metadata sale offer"
-      description: ""
-      operationId: "getMetadataSaleOffer"
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - TEST
-          - UNPAID
-          - LITIGATION
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-        capabilities:
-          - PHARMDESTOCK_READ
-          - LABORATORY_READ
-      parameters:
-        - in: "query"
-          name: "o[eq]"
-          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
-          schema:
-            type: array
-            items:
-              type: integer
-              format: int64
-        - in: "query"
-          name: "st[eq]"
-          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
-          schema:
-            type: array
-            items:
-              $ref: "#/components/schemas/SaleOfferStatus"
-        - in: "query"
-          name: "cdate[gte]"
-          description: "Filter on journal -> statusUpdatedAt greater than (equals) to this date"
-          schema:
-            type: string
-            format: date-time
-      responses:
-        200:
-          description: "successful operation"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/MetadataSaleOffer"
-        400:
-          description: "Bad Request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
 
@@ -962,15 +909,6 @@ components:
           type: string
           format: date-time
           description: "Date of the updated status (RFC 3339, section 5.6)"
-
-    MetadataSaleOffer:
-      type: object
-      description: "Metadata for a sale offer"
-      properties:
-        numberOfSaleOffers:
-          type: integer
-          format: int64
-          description: "Number of updated sale offers"
 
   securitySchemes:
     bearerAuth:

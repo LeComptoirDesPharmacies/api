@@ -2841,7 +2841,7 @@ components:
     UserJournal:
       description: 'User journal'
       properties:
-        adPageViewAt:
+        archivedSaleOfferPageViewAt:
           type: string
           format: date-time
           description: "Date of the updated status (RFC 3339, section 5.6)"
