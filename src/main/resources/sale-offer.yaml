@@ -102,6 +102,14 @@ paths:
             type: integer
             format: int64
       - in: "query"
+        name: "p[depleted]"
+        description: "Filter on products for which user id given have depleted their sale offer (can be given multiple time which result in a OR condition)"
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int64
+      - in: "query"
         name: "ref[eq]"
         description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
         schema:
@@ -138,12 +146,6 @@ paths:
         schema:
           type: string
           format: date-time
-      - in: "query"
-        name: "onlySoldOutProduct"
-        description: "Filter on product who doesnt have an active sale offer (non active = archived, refused or disabled)"
-        schema:
-          type: boolean
-          default: false
       - in: "query"
         name: "orderBy"
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
