@@ -179,7 +179,7 @@ paths:
           minimum: 0
       - in: "query"
         name: "pp"
-        description: "Number of sale offers per page, 0 return the record number matching with the request"
+        description: "Number of sale offers per page. Tip : Set 0 to get only metadata."
         schema:
           type: integer
           maximum: 50

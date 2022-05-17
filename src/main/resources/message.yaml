@@ -89,6 +89,8 @@ paths:
           description: "Items per page"
           schema:
             type: integer
+            maximum: 50
+            minimum: 0
       responses:
         200:
           description: "successful operation"
