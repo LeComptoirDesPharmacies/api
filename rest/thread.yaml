@@ -82,7 +82,7 @@ paths:
           name: "pp"
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
             maximum: 50
       responses:
         200:

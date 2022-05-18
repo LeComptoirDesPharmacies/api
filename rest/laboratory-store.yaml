@@ -89,7 +89,9 @@ paths:
           name: "pp"
           description: "Items per page"
           schema:
-            type: "integer"
+            type: integer
+            maximum: 50
+            minimum: 0
       responses:
         200:
           description: "List of laboratory stores"

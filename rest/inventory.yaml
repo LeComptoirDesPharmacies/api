@@ -78,7 +78,7 @@ paths:
           schema:
             type: integer
             maximum: 50
-            minimum: 1
+            minimum: 0
       responses:
         200:
           description: "successful operation"
@@ -184,7 +184,7 @@ paths:
           schema:
             type: integer
             maximum: 50
-            minimum: 1
+            minimum: 0
       responses:
         200:
           description: "successful operation"
@@ -303,7 +303,7 @@ paths:
           name: "pp"
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
             maximum: 50
       responses:
         200:
@@ -433,7 +433,7 @@ paths:
           name: "pp"
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
             maximum: 50
       responses:
         200:
@@ -539,7 +539,7 @@ paths:
           name: "pp"
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
             maximum: 50
       responses:
         200:
@@ -603,7 +603,7 @@ paths:
           name: "pp"
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
             maximum: 50
       responses:
         200:

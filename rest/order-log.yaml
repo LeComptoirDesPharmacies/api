@@ -81,7 +81,7 @@ paths:
           description: "Number of logs per page"
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
             maximum: 50
             default: 10
       responses:
