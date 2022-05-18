@@ -70,7 +70,7 @@ paths:
           schema:
             type: integer
             maximum: 50
-            minimum: 1
+            minimum: 0
       responses:
         200:
           description: "Product enthusiasm list"
@@ -158,7 +158,7 @@ paths:
           schema:
             type: integer
             maximum: 50
-            minimum: 1
+            minimum: 0
       responses:
         200:
           description: "Wishes list"
