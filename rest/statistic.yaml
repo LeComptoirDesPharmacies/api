@@ -18,14 +18,12 @@ tags:
   - name: "searchSaleOfferStatistics"
     description: "Search in inventory with different criteria"
 paths:
-  /statistics/sale-offers:
+  /sale-offer-statistics:
     get:
       tags:
         - "searchSaleOfferStatistics"
       summary: "Search sale offers statistics"
-      description: |
-        User can only get statistics about sale offer they own
-      operationId: "getSaleOffersStatistics"
+      operationId: "getSaleOfferStatistics"
       security:
         - bearerAuth: [ ]
         - apiKeyAuth: [ ]
@@ -61,8 +59,8 @@ paths:
           description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: string
-            enum: [ "CREATED_AT:ASC", "CREATED_AT:DESC" ]
-            default: "CREATED_AT:desc"
+            enum: [ "REFERENCE:ASC", "REFERENCE:DESC" ]
+            default: "REFERENCE:desc"
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
@@ -75,7 +73,7 @@ paths:
           schema:
             type: integer
             maximum: 50
-            minimum: 1
+            minimum: 0
       responses:
         200:
           description: "successful operation"
