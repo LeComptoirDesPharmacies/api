@@ -10,12 +10,12 @@
     {
       "name": "owner", 
       "type": {
-        "name": "UserLink"
+        "name": "UserLink",
         "type": "record",
         "fields": [
           {
             "name": "id",
-            "type": "int",
+            "type": "int"
           }
         ]
       }
