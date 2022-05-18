@@ -7,9 +7,9 @@ from setuptools.command.build_py import build_py
 
 TOP_LEVEL_PACKAGE_NAME = "lcdp_api"
 REST_PACKAGE_NAME = "rest"
-REST_PACKAGE = ".".join(TOP_LEVEL_PACKAGE_NAME, REST_PACKAGE_NAME)
+REST_PACKAGE = ".".join([TOP_LEVEL_PACKAGE_NAME, REST_PACKAGE_NAME])
 EVENT_PACKAGE_NAME = "event"
-EVENT_PACKAGE = ".".join(TOP_LEVEL_PACKAGE_NAME, EVENT_PACKAGE_NAME)
+EVENT_PACKAGE = ".".join([TOP_LEVEL_PACKAGE_NAME, EVENT_PACKAGE_NAME])
 
 class CustomBuild(build_py):
   def run(self):
