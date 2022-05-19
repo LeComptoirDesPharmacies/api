@@ -56,10 +56,10 @@ paths:
               format: int64
         - in: "query"
           name: "orderBy"
-          description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: string
-            enum: [ "REFERENCE:ASC", "REFERENCE:DESC" ]
+            enum: ["REFERENCE:asc", "REFERENCE:desc"]
             default: "REFERENCE:desc"
         - in: "query"
           name: "p"
