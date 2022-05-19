@@ -110,6 +110,14 @@ components:
         reference:
           type: string
           description: "Reference of this statistic. Should be the same than sale offer reference."
+        lastSaleDate:
+          type: string
+          format: date-time
+          description: "Date of the last sale which occurred for this sale offer"
+        numberOfSales:
+          type: integer
+          format: int64
+          description: "Number of sale during lifespan of this sale offer"
         owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'
