@@ -58,9 +58,11 @@ paths:
           name: "orderBy"
           description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
-            type: string
-            enum: ["REFERENCE:asc", "REFERENCE:desc"]
-            default: "REFERENCE:desc"
+            type: array
+            items:
+              type: string
+              enum: ["REFERENCE:asc", "REFERENCE:desc"]
+            default: ["REFERENCE:desc"]
         - in: "query"
           name: "p"
           description: "Page number to search for (start at 0)"
