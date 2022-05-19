@@ -131,3 +131,13 @@ components:
               type: integer
               format: int64
               description: "Id of the user"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
