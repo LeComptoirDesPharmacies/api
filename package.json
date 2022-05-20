@@ -23,7 +23,8 @@
   },
   "license": "Apache-2.0",
   "files": [
-    "src/main/resources",
+    "rest",
+    "event",
     "README.md"
   ],
   "devDependencies": {},

@@ -7,6 +7,17 @@
     <name>api</name>
     <version>0</version>
     <build>
+        <resources>
+            <resource>
+                <targetPath>rest</targetPath>
+                <directory>rest</directory>
+            </resource>
+            <resource>
+                <targetPath>event</targetPath>
+                <directory>event</directory>
+            </resource>
+        </resources>
+
         <extensions>
             <extension>
                 <groupId>ar.com.synergian</groupId>

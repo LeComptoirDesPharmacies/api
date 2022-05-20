@@ -1,0 +1,24 @@
+{
+  "namespace": "statistic",
+  "type": "record",
+  "name": "SaleOfferStatistic",
+  "fields": [
+    {
+      "name": "reference", 
+      "type": "string"
+    },
+    {
+      "name": "owner", 
+      "type": {
+        "name": "UserLink",
+        "type": "record",
+        "fields": [
+          {
+            "name": "id",
+            "type": "int"
+          }
+        ]
+      }
+    }
+  ]
+}
