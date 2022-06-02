@@ -1,3 +1,2 @@
-graft src
-include yaml/__init__.py
-exclude yaml/*.yaml
+graft event
+graft rest
