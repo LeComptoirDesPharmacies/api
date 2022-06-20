@@ -12,4 +12,5 @@ docker compose version
 mkdir dist
 docker compose up -d swagger_ui
 docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
+ls -l ./dist/
 docker compose down
