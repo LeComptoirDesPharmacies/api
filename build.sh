@@ -1,6 +1,9 @@
 #!/bin/bash
 
-# Install docker-compose
+# Install docker-compose via pip
+apt-get update
+pip install --upgrade requests==2.20.1
+apt-get install -y docker-compose
 docker-compose -v
 
 # Create dist
