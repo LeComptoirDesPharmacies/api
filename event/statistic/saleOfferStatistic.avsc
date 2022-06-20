@@ -1,0 +1,19 @@
+{
+  "namespace": "statistic",
+  "type": "record",
+  "name": "SaleOfferStatistic",
+  "fields": [
+    {
+      "name": "reference",
+      "type": "string"
+    },
+    {
+      "name": "lastSaleDate",
+      "type": "string"
+    },
+    {
+      "name": "numberOfSales",
+      "type": "int"
+    }
+  ]
+}

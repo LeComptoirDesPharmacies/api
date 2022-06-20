@@ -153,7 +153,7 @@ paths:
           type: string
           format: date-time
       - in: "query"
-        name: "numberOfSales[gte]"
+        name: "snumberOfSales[gte]"
         description: "Filter on statistic -> numberOfSales greater than (equals) to this number"
         schema:
           type: integer
@@ -921,17 +921,8 @@ components:
           description: "Date of the updated status (RFC 3339, section 5.6)"
 
     SaleOfferStatistic:
-      type: object
-      description: "Statistics of the sale offer"
-      properties:
-        lastSaleDate:
-          type: string
-          format: date-time
-          description: "Date of the last sale  (RFC 3339, section 5.6)"
-        numberOfSales:
-          type: integer
-          format: int32
-          description: "Total sales number"
+      allOf:
+        - $ref: "statistic.yaml#/components/schemas/SaleOfferStatistic"
 
   securitySchemes:
     bearerAuth:
