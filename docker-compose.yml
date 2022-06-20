@@ -2,47 +2,54 @@ version: "3.5"
 services:
 
   swagger_ui:
-    image: swaggerapi/swagger-ui:v3.45.0
+    image: swaggerapi/swagger-ui:v4.12.0
     container_name: "swagger_ui"
     volumes:
-      - "./src/main/resources:/usr/share/nginx/html/api"
+      - "./rest:/usr/share/nginx/html/rest"
     ports:
       - 8081:8080
     environment:
       DISPLAY_OPERATION_ID: "true"
       PERSIST_AUTHORIZATION: "true"
-      URLS: "[{url: \"/api/auth.yaml\", name: \"auth\"},
-              {url: \"/api/banking-operation.yaml\", name: \"banking-operation\"},
-              {url: \"/api/challenge.yaml\", name: \"challenge\"},
-              {url: \"/api/configuration.yaml\", name: \"configuration\"},
-              {url: \"/api/content.yaml\", name: \"content\"},
-              {url: \"/api/geo.yaml\", name: \"geo\"},
-              {url: \"/api/inventory.yaml\", name: \"inventory\"},
-              {url: \"/api/invoice.yaml\", name: \"invoice\"},
-              {url: \"/api/laboratory.yaml\", name: \"laboratory\"},
-              {url: \"/api/laboratory-store.yaml\", name: \"laboratory-store\"},
-              {url: \"/api/lexicon.yaml\", name: \"lexicon\"},
-              {url: \"/api/litigation.yaml\", name: \"litigation\"},
-              {url: \"/api/magic-cart.yaml\", name: \"magic-cart\"},
-              {url: \"/api/mandate.yaml\", name: \"mandate\"},
-              {url: \"/api/message.yaml\", name: \"message\"},
-              {url: \"/api/notification.yaml\", name: \"notification\"},
-              {url: \"/api/order.yaml\", name: \"order\"},
-              {url: \"/api/outrage-message.yaml\", name: \"outrage-message\"},
-              {url: \"/api/product.yaml\", name: \"product\"},
-              {url: \"/api/pub.yaml\", name: \"pub\"},
-              {url: \"/api/rfx.yaml\", name: \"rfx\"},
-              {url: \"/api/sale-offer.yaml\", name: \"sale-offer\"},
-              {url: \"/api/servant.yaml\", name: \"servant\"},
-              {url: \"/api/shipment.yaml\", name: \"shipment\"},
-              {url: \"/api/shopping-cart.yaml\", name: \"shopping-cart\"},
-              {url: \"/api/subscription.yaml\", name: \"subscription\"},
-              {url: \"/api/ubo.yaml\", name: \"ubo\"},
-              {url: \"/api/user.yaml\", name: \"user\"},
-              {url: \"/api/sale-offer-log.yaml\", name: \"sale-offer-log\"},
-              {url: \"/api/wish.yaml\", name: \"wish\"},
-              {url: \"/api/thread.yaml\", name: \"thread\"},
-              {url: \"/api/order-log.yaml\", name: \"order-log\"},
-              {url: \"/api/mangopay-hook.yaml\", name: \"mangopay-hook\"},
-              {url: \"/api/recommendation.yaml\", name: \"recommendation\"}
+      URLS_PRIMARY_NAME: "auth"
+      URLS: "[{url: \"/rest/auth.yaml\", name: \"auth\"},
+              {url: \"/rest/banking-operation.yaml\", name: \"banking-operation\"},
+              {url: \"/rest/challenge.yaml\", name: \"challenge\"},
+              {url: \"/rest/configuration.yaml\", name: \"configuration\"},
+              {url: \"/rest/content.yaml\", name: \"content\"},
+              {url: \"/rest/geo.yaml\", name: \"geo\"},
+              {url: \"/rest/inventory.yaml\", name: \"inventory\"},
+              {url: \"/rest/invoice.yaml\", name: \"invoice\"},
+              {url: \"/rest/laboratory.yaml\", name: \"laboratory\"},
+              {url: \"/rest/laboratory-store.yaml\", name: \"laboratory-store\"},
+              {url: \"/rest/lexicon.yaml\", name: \"lexicon\"},
+              {url: \"/rest/litigation.yaml\", name: \"litigation\"},
+              {url: \"/rest/magic-cart.yaml\", name: \"magic-cart\"},
+              {url: \"/rest/mandate.yaml\", name: \"mandate\"},
+              {url: \"/rest/message.yaml\", name: \"message\"},
+              {url: \"/rest/notification.yaml\", name: \"notification\"},
+              {url: \"/rest/order.yaml\", name: \"order\"},
+              {url: \"/rest/outrage-message.yaml\", name: \"outrage-message\"},
+              {url: \"/rest/product.yaml\", name: \"product\"},
+              {url: \"/rest/pub.yaml\", name: \"pub\"},
+              {url: \"/rest/rfx.yaml\", name: \"rfx\"},
+              {url: \"/rest/sale-offer.yaml\", name: \"sale-offer\"},
+              {url: \"/rest/servant.yaml\", name: \"servant\"},
+              {url: \"/rest/shipment.yaml\", name: \"shipment\"},
+              {url: \"/rest/shopping-cart.yaml\", name: \"shopping-cart\"},
+              {url: \"/rest/subscription.yaml\", name: \"subscription\"},
+              {url: \"/rest/ubo.yaml\", name: \"ubo\"},
+              {url: \"/rest/user.yaml\", name: \"user\"},
+              {url: \"/rest/sale-offer-log.yaml\", name: \"sale-offer-log\"},
+              {url: \"/rest/wish.yaml\", name: \"wish\"},
+              {url: \"/rest/thread.yaml\", name: \"thread\"},
+              {url: \"/rest/order-log.yaml\", name: \"order-log\"},
+              {url: \"/rest/mangopay-hook.yaml\", name: \"mangopay-hook\"},
+              {url: \"/rest/recommendation.yaml\", name: \"recommendation\"}
               ]"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s

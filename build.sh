@@ -1,12 +1,16 @@
 #!/bin/bash
 
 # Install docker-compose via pip
-apt-get update
-apt-get install -y docker-compose
-docker-compose -v
+
+DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
+mkdir -p $DOCKER_CONFIG/cli-plugins
+curl -SL https://github.com/docker/compose/releases/download/v2.6.0/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
+chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+
+docker compose version
 
 # Create dist
 mkdir dist
-docker-compose up -d swagger_ui
+docker compose up -d swagger_ui --wait
 docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
-docker-compose down
+docker compose down
