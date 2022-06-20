@@ -2,6 +2,7 @@ import os
 import re
 import glob
 import shutil
+from distutils.dir_util import copy_tree
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
@@ -19,11 +20,8 @@ class CustomBuild(build_py):
     # Find toplevel and add files in it
     rest_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, REST_PACKAGE_NAME)
     event_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, EVENT_PACKAGE_NAME)
-    for file in glob.glob("rest/*.yaml"):
-      shutil.copy(file, rest_package)
-
-    for file in glob.glob("event/*.avsc"):
-      shutil.copy(file, event_package)
+    copy_tree("rest", rest_package)
+    copy_tree("event", event_package)
 
 setup(
   name="lcdp-api",
@@ -38,7 +36,7 @@ setup(
   package_data={
     # If any package contains files, include them:
     REST_PACKAGE: ['*.yaml'],
-    EVENT_PACKAGE: ['*.avsc'],
+    EVENT_PACKAGE: ['*/*.avsc'],
   },
   package_dir={TOP_LEVEL_PACKAGE_NAME: 'ghost_package'},
   license='Apache-2.0',

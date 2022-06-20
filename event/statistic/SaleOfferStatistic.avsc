@@ -1,0 +1,51 @@
+{
+  "namespace": "statistic",
+  "type": "record",
+  "name": "SaleOfferStatistic",
+  "fields": [
+    {
+      "name": "reference",
+      "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+    },
+    {
+      "name": "lastSaleDate",
+      "type": [
+          "null",
+          {
+            "type": "long",
+            "logicalType": "timestamp-millis"
+          }
+        ],
+        "default": null
+    },
+    {
+      "name": "numberOfSales",
+      "type": [
+          "null",
+          "long"
+        ],
+        "default": null
+    },
+    {
+      "name": "owner", 
+      "type": {
+        "name": "UserLink",
+        "type": "record",
+        "fields": [
+          {
+            "name": "id",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+          }
+        ]
+      }
+    }
+  ]
+}
