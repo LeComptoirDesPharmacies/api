@@ -12,7 +12,5 @@ docker compose version
 # Create dist
 mkdir dist
 docker compose up -d swagger_ui --wait
-docker exec swagger_ui env
-docker exec swagger_ui cat /usr/share/nginx/html/swagger-initializer.js
 docker cp swagger_ui:/usr/share/nginx/html/. ./dist/
 docker compose down
