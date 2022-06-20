@@ -11,8 +11,6 @@ services:
     environment:
       DISPLAY_OPERATION_ID: "true"
       PERSIST_AUTHORIZATION: "true"
-      SHOW_EXTENSIONS: "true"
-      SHOW_COMMON_EXTENSIONS: "true"
       URLS_PRIMARY_NAME: "auth"
       URLS: "[{url: \"/rest/auth.yaml\", name: \"auth\"},
               {url: \"/rest/banking-operation.yaml\", name: \"banking-operation\"},
