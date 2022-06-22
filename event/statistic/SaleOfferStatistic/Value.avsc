@@ -34,8 +34,8 @@
       "name": "owner", 
       "type": [
         "null", {
-          "type" : "record",
           "name": "UserLink",
+          "type" : "record",
           "fields": [
             {
               "name": "id",
@@ -45,7 +45,7 @@
               ],
               "default": null
             }
-          ],
+          ]
         }
         ],
       "default": null
