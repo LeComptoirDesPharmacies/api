@@ -1,7 +1,7 @@
 {
   "namespace": "statistic",
   "type": "record",
-  "name": "SaleOfferStatistic",
+  "name": "SaleOfferStatisticValue",
   "fields": [
     {
       "name": "reference",
