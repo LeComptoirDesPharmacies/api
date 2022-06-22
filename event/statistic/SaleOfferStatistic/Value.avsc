@@ -32,24 +32,23 @@
     },
     {
       "name": "owner", 
-      "type": {
-        "name": "UserLink",
-        "type": [
-          "record",
-          "null"
-        ],
-        "fields": [
-          {
-            "name": "id",
-            "type": [
+      "type": [
+        "null", {
+          "type" : "record",
+          "name": "UserLink",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
                 "null",
                 "long"
-            ],
-            "default": null
-          }
+              ],
+              "default": null
+            }
+          ],
+        }
         ],
-        "default": null
-      }
+      "default": null
     }
   ]
 }
