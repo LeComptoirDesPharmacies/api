@@ -4,7 +4,7 @@
   "name": "SaleOfferStatisticKey",
   "fields": [
     {
-      "name": "id",
+      "name": "reference",
       "type": [
         "null",
         "string"
