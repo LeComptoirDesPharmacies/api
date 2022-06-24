@@ -1,7 +1,7 @@
 {
   "namespace": "statistic",
   "type": "record",
-  "name": "SaleOfferStatistic",
+  "name": "SaleOfferStatisticValue",
   "fields": [
     {
       "name": "reference",
@@ -32,20 +32,23 @@
     },
     {
       "name": "owner", 
-      "type": {
-        "name": "UserLink",
-        "type": "record",
-        "fields": [
-          {
-            "name": "id",
-            "type": [
+      "type": [
+        "null", {
+          "name": "UserLink",
+          "type" : "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
                 "null",
                 "long"
-            ],
-            "default": null
-          }
-        ]
-      }
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
     }
   ]
 }
