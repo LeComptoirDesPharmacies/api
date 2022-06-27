@@ -1,0 +1,243 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
+  - url: "http://www.lcdp.local/api/v1"
+  - url: "http://localhost:7072/api/v1"
+info:
+  description: "This is the REST API of LCDP preference"
+  version: "1.0.0"
+  title: "lcdp-preference"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "favourite"
+  description: "Manage favourite"
+
+paths:
+  /favourite:
+    get:
+      tags:
+        - "favourite"
+      summary: "Get an favourite list"
+      operationId: "getFavourites"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - in: "query"
+          name: "orderBy"
+          description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: string
+            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "PRODUCT_ID:ASC", "PRODUCT_ID:DESC"]
+            default: "CREATED_AT:DESC"
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of orders per page"
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
+      responses:
+        204:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedFavourites"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+    post:
+      tags:
+        - "favourite"
+      summary: Create a new favourite
+      description: |
+        Create a new favourite.
+      operationId: "createFavourite"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FavouriteCreationParameters'
+      responses:
+        201:
+          description: "Successful operation."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Favourite"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        401:
+          description: "Unauthorized"
+
+  /favourite/{favouriteId}:
+    get:
+      tags:
+        - "favourite"
+      summary: "Get one favourite"
+      operationId: "getFavourite"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - $ref: '#/components/parameters/FavouriteIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Favourite"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Favourite Id not found"
+
+    delete:
+      tags:
+        - "favourite"
+      summary: "Delete the favourite"
+      operationId: "deleteFavourite"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - $ref: '#/components/parameters/FavouriteIdParameter'
+      responses:
+        204:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Favourite Id not found"
+
+components:
+  parameters:
+    FavouriteIdParameter:
+      in: path
+      name: "favouriteId"
+      description: |
+        Id of the favourite
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+    FavouriteCreationParameters:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: "product id of the favourite"
+        ownerId:
+          type: integer
+          format: int64
+          description: "Owner of the favourite"
+      required:
+        - productId
+
+    Favourite:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Favourite id'
+        createdAt:
+          type: string
+          format: date-time
+          description: "Creation date of the favourite"
+        updatedAt:
+          type: 'string'
+          format: 'date-time'
+          description: "Updated date of the favourite"
+        productId:
+          type: integer
+          format: int64
+          description: "product id of the favourite"
+        ownerId:
+          type: integer
+          format: int64
+          description: "Owner of the favourite"
+        lastModifierId:
+          type: integer
+          format: int64
+          description: "last modifier id of the favourite"
+
+    PaginatedFavourites:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/Favourite"
+          required:
+            - records
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
