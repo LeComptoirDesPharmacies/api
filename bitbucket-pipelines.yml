@@ -53,7 +53,11 @@ pipelines:
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
         - step:
             name: Generate & Publish LCDP API JSON to NPM
-            image: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:latest
+            image:
+              name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:latest
+              aws:
+                access-key: $AWS_STAGING_ACCESS_KEY_ID
+                secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
             script:
               - cd json
               - npm install
@@ -87,7 +91,11 @@ pipelines:
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
         - step:
             name: Generate & Publish LCDP API JSON to NPM
-            image: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:latest
+            image:
+              name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:latest
+              aws:
+                access-key: $AWS_STAGING_ACCESS_KEY_ID
+                secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
             script:
               - cd json
               - npm install
