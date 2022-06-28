@@ -15,14 +15,14 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "favourite"
+- name: "manageFavourite"
   description: "Manage favourite"
 
 paths:
-  /favourite:
+  /favourites:
     get:
       tags:
-        - "favourite"
+        - "manageFavourite"
       summary: "Get an favourite list"
       operationId: "getFavourites"
       security:
@@ -32,6 +32,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - TEST
       parameters:
         - in: "query"
           name: "orderBy"
@@ -54,7 +55,7 @@ paths:
             maximum: 50
             minimum: 0
       responses:
-        204:
+        200:
           description: "successful operation"
           content:
             application/json:
@@ -70,11 +71,11 @@ paths:
           description: "Access denied"
     post:
       tags:
-        - "favourite"
+        - "manageFavourite"
       summary: Create a new favourite
       description: |
         Create a new favourite.
-      operationId: "createFavourite"
+      operationId: "addFavourite"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -82,6 +83,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - TEST
       requestBody:
         required: true
         content:
@@ -89,7 +91,7 @@ paths:
             schema:
               $ref: '#/components/schemas/FavouriteCreationParameters'
       responses:
-        201:
+        200:
           description: "Successful operation."
           content:
             application/json:
@@ -101,13 +103,13 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        401:
-          description: "Unauthorized"
+        403:
+          description: "Access denied"
 
-  /favourite/{favouriteId}:
+  /favourites/{favouriteId}:
     get:
       tags:
-        - "favourite"
+        - "manageFavourite"
       summary: "Get one favourite"
       operationId: "getFavourite"
       security:
@@ -117,10 +119,11 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - TEST
       parameters:
         - $ref: '#/components/parameters/FavouriteIdParameter'
       responses:
-        204:
+        200:
           description: "successful operation"
           content:
             application/json:
@@ -139,7 +142,7 @@ paths:
 
     delete:
       tags:
-        - "favourite"
+        - "manageFavourite"
       summary: "Delete the favourite"
       operationId: "deleteFavourite"
       security:
@@ -149,10 +152,11 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - TEST
       parameters:
         - $ref: '#/components/parameters/FavouriteIdParameter'
       responses:
-        204:
+        200:
           description: "successful operation"
         400:
           description: "Bad Request"
@@ -207,10 +211,8 @@ components:
           type: 'string'
           format: 'date-time'
           description: "Updated date of the favourite"
-        productId:
-          type: integer
-          format: int64
-          description: "product id of the favourite"
+        product:
+          $ref: "#/components/schemas/Product"
         ownerId:
           type: integer
           format: int64
@@ -219,6 +221,17 @@ components:
           type: integer
           format: int64
           description: "last modifier id of the favourite"
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Product id'
+        name:
+          type: string
+          description: "Product name"
 
     PaginatedFavourites:
       allOf:
