@@ -51,6 +51,14 @@ pipelines:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+        - step:
+            name: Generate & Publish LCDP API JSON to NPM
+            image: node:16.15
+            script:
+              - cd json
+              - npm install
+              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - npm publish
         - step: *build-and-deploy-to-s3
 
   branches:
@@ -76,6 +84,14 @@ pipelines:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+        - step:
+            name: Generate & Publish LCDP API JSON to NPM
+            image: node:16.15
+            script:
+              - cd json
+              - npm install
+              - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - npm publish
   custom:
     perform-release:
       - step:
