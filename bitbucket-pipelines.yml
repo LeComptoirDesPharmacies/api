@@ -54,7 +54,7 @@ pipelines:
         - step:
             name: Generate & Publish LCDP API JSON to NPM
             image:
-              name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:latest
+              name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:json-codegen
               aws:
                 access-key: $AWS_STAGING_ACCESS_KEY_ID
                 secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
@@ -92,7 +92,7 @@ pipelines:
         - step:
             name: Generate & Publish LCDP API JSON to NPM
             image:
-              name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:latest
+              name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node16-awscli:json-codegen
               aws:
                 access-key: $AWS_STAGING_ACCESS_KEY_ID
                 secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
