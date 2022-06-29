@@ -44,7 +44,7 @@ paths:
       parameters:
       - in: "query"
         name: "q"
-        description: "Keyword to search in sale offer, product or laboratory"
+        description: "Keyword to search on"
         schema:
           type: string
       - in: "query"
