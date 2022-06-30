@@ -1,0 +1,15 @@
+{
+  "namespace": "Product",
+  "type": "record",
+  "name": "ProductKey",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}
