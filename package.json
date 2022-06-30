@@ -21,12 +21,20 @@
     "type": "git",
     "url": ""
   },
+  "scripts": {
+    "build": "zx generate.mjs"
+  },
   "license": "Apache-2.0",
   "files": [
     "rest",
+    "json",
     "event",
     "README.md"
   ],
-  "devDependencies": {},
+  "devDependencies": {
+    "@lcdp/json-codegen": "1.0.0-jsoncodegen.603",
+    "@lcdp/node-openapi-generator-cli": "1.1.1",
+    "zx": "7.0.3"
+  },
   "dependencies": {}
 }
