@@ -30,16 +30,18 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: "query"
           name: "orderBy"
           description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: string
-            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "PRODUCT_ID:ASC", "PRODUCT_ID:DESC"]
+            enum: ["CREATED_AT:ASC", "CREATED_AT:DESC", "PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC"]
             default: "CREATED_AT:DESC"
         - in: "query"
           name: "p"
@@ -49,7 +51,7 @@ paths:
             minimum: 0
         - in: "query"
           name: "pp"
-          description: "Number of orders per page"
+          description: "Number of favourites per page"
           schema:
             type: integer
             maximum: 50
@@ -75,15 +77,17 @@ paths:
       summary: Create a new favourite
       description: |
         Create a new favourite.
-      operationId: "addFavourite"
+      operationId: "createFavourite"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       requestBody:
         required: true
         content:
@@ -105,6 +109,10 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
+        404:
+          description: "Product not found"
+        409:
+          description: "Favourite already exists"
 
   /favourites/{favouriteId}:
     get:
@@ -117,9 +125,11 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/FavouriteIdParameter'
       responses:
@@ -150,9 +160,11 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/FavouriteIdParameter'
       responses:
@@ -195,6 +207,7 @@ components:
           description: "Owner of the favourite"
       required:
         - productId
+        - ownerId
 
     Favourite:
       type: object
@@ -207,31 +220,25 @@ components:
           type: string
           format: date-time
           description: "Creation date of the favourite"
-        updatedAt:
-          type: 'string'
-          format: 'date-time'
-          description: "Updated date of the favourite"
         product:
-          $ref: "#/components/schemas/Product"
+          $ref: "#/components/schemas/ProductLink"
         ownerId:
           type: integer
           format: int64
           description: "Owner of the favourite"
-        lastModifierId:
-          type: integer
-          format: int64
-          description: "last modifier id of the favourite"
 
-    Product:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Product id'
-        name:
-          type: string
-          description: "Product name"
+    ProductLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: 'Product id'
+            name:
+              type: string
+              description: "Product name"
 
     PaginatedFavourites:
       allOf:
