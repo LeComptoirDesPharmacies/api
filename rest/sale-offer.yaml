@@ -153,6 +153,12 @@ paths:
           type: string
           format: date-time
       - in: "query"
+        name: "snumberOfSales[gte]"
+        description: "Filter on statistic -> numberOfSales greater than (equals) to this number"
+        schema:
+          type: integer
+          format: int32
+      - in: "query"
         name: "orderBy"
         description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
         schema:
@@ -165,7 +171,7 @@ paths:
                    "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
                    "STATUS:asc", "STATUS:desc","DISTRIBUTION_MODE_TYPE:asc", "DISTRIBUTION_MODE_TYPE:desc",
                    "OWNER_COMPANY_LEGAL_NAME:asc","OWNER_COMPANY_LEGAL_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc", "JOURNAL_STATUS_UPDATED_AT:asc",
-                   "JOURNAL_STATUS_UPDATED_AT:desc"]
+                   "JOURNAL_STATUS_UPDATED_AT:desc", "STATISTIC_LAST_SALE_DATE:asc", "STATISTIC_LAST_SALE_DATE:desc"]
             default: "PRODUCT_NAME:asc"
       - in: "query"
         name: "distinctBy"
@@ -621,6 +627,8 @@ components:
           description: "Labels of the sale offer"
         journal:
           $ref: "#/components/schemas/SaleOfferJournal"
+        statistic:
+          $ref: "#/components/schemas/SaleOfferStatistic"
 
     DistributionRange:
       type: object
@@ -911,6 +919,10 @@ components:
           type: string
           format: date-time
           description: "Date of the updated status (RFC 3339, section 5.6)"
+
+    SaleOfferStatistic:
+      allOf:
+        - $ref: "statistic.yaml#/components/schemas/SaleOfferStatistic"
 
   securitySchemes:
     bearerAuth:
