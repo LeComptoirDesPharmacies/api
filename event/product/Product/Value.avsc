@@ -1,0 +1,50 @@
+{
+  "namespace": "product",
+  "type": "record",
+  "name": "ProductValue",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "name",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "cip",
+      "type": ["null", "string"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "cip13",
+      "type": ["null", "string"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "eans",
+      "type": ["null", {
+        "type": "array",
+        "items": "string"
+      }],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "principal",
+      "type": ["null", "string"],
+      "doc": "The principal is the referent barcode (for display, invoices, ...) ",
+      "default": null
+    }
+  ]
+}

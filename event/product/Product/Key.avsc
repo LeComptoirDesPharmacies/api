@@ -1,5 +1,5 @@
 {
-  "namespace": "Product",
+  "namespace": "product",
   "type": "record",
   "name": "ProductKey",
   "fields": [
@@ -7,7 +7,7 @@
       "name": "id",
       "type": [
         "null",
-        "string"
+        "long"
       ],
       "default": null
     }
