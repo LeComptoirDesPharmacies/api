@@ -1,0 +1,3 @@
+{
+    "getSaleOfferStatistics": { "method": "GET", "pathname": "/sale-offer-statistics" }
+}

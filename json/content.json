@@ -1,0 +1,4 @@
+{
+    "createOrUpdateContent": { "method": "PUT", "pathname": "/contents/{contentSlug}" },
+    "getContent": { "method": "GET", "pathname": "/contents/{contentSlug}" }
+}

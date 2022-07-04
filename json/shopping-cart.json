@@ -1,0 +1,12 @@
+{
+    "createCurrentCart": { "method": "POST", "pathname": "/carts/me" },
+    "getCurrentCart": { "method": "GET", "pathname": "/carts/me" },
+    "deleteCurrentCartSubCart": { "method": "DELETE", "pathname": "/carts/me/sub-carts/{subCartId}" },
+    "getCurrentCartSubCart": { "method": "GET", "pathname": "/carts/me/sub-carts/{subCartId}" },
+    "getCurrentCartSubCarts": { "method": "GET", "pathname": "/carts/me/sub-carts" },
+    "createOrUpdateCurrentCartSubCartLines": { "method": "POST", "pathname": "/carts/me/sub-carts/{subCartId}/lines" },
+    "deleteCurrentCartSubCartLine": { "method": "DELETE", "pathname": "/carts/me/sub-carts/{subCartId}/lines/{lineId}" },
+    "getCurrentCartSubCartLine": { "method": "GET", "pathname": "/carts/me/sub-carts/{subCartId}/lines/{lineId}" },
+    "getCurrentCartSubCartLines": { "method": "GET", "pathname": "/carts/me/sub-carts/{subCartId}/lines" },
+    "updateCurrentCartSubCartLine": { "method": "PATCH", "pathname": "/carts/me/sub-carts/{subCartId}/lines/{lineId}" }
+}

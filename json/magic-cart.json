@@ -1,0 +1,3 @@
+{
+    "createMagicCart": { "method": "POST", "pathname": "/magic-carts" }
+}

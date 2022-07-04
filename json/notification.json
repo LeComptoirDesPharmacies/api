@@ -1,0 +1,11 @@
+{
+    "updateNotification": { "method": "PATCH", "pathname": "/notifications/{notificationId}" },
+    "updateNotifications": { "method": "PATCH", "pathname": "/notifications" },
+    "createNotificationTypeAttachment": { "method": "POST", "pathname": "/notifications/types/{notificationTypeId}/attachments" },
+    "deleteNotificationTypeAttachment": { "method": "DELETE", "pathname": "/notifications/types/{notificationTypeId}/attachments/{attachmentId}" },
+    "updateNotificationType": { "method": "PATCH", "pathname": "/notifications/types/{notificationTypeId}" },
+    "getNotification": { "method": "GET", "pathname": "/notifications/{notificationId}" },
+    "getNotifications": { "method": "GET", "pathname": "/notifications" },
+    "getNotificationTypeAttachment": { "method": "GET", "pathname": "/notifications/types/{notificationTypeId}/attachments/{attachmentId}" },
+    "getNotificationTypes": { "method": "GET", "pathname": "/notifications/types" }
+}

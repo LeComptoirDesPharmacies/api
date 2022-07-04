@@ -1,0 +1,8 @@
+{
+    "createTag": { "method": "POST", "pathname": "/tags" },
+    "deleteTag": { "method": "DELETE", "pathname": "/tags/{tagId}" },
+    "getPharmacyGroups": { "method": "GET", "pathname": "/pharmacy-groups" },
+    "getPharmacyLocations": { "method": "GET", "pathname": "/pharmacy-locations" },
+    "getPharmacySoftware": { "method": "GET", "pathname": "/pharmacy-software" },
+    "getTags": { "method": "GET", "pathname": "/tags" }
+}

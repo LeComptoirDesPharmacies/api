@@ -1,0 +1,9 @@
+{
+    "createLevy": { "method": "POST", "pathname": "/levies" },
+    "updateLevy": { "method": "PATCH", "pathname": "/levies/{levyId}" },
+    "createOrUpdateOrderPaymentDeposit": { "method": "PUT", "pathname": "/order-payments/{orderPaymentReference}/deposit" },
+    "createOrUpdateOrderPaymentWithdraw": { "method": "PUT", "pathname": "/order-payments/{orderPaymentReference}/withdraw" },
+    "getLevies": { "method": "GET", "pathname": "/levies" },
+    "getLevy": { "method": "GET", "pathname": "/levies/{levyId}" },
+    "getOrderPayments": { "method": "GET", "pathname": "/order-payments" }
+}

@@ -1,0 +1,6 @@
+{
+    "createThreadComment": { "method": "POST", "pathname": "/threads/{threadId}/comments" },
+    "updateThreadComment": { "method": "PATCH", "pathname": "/threads/{threadId}/comments/{commentId}" },
+    "getThread": { "method": "GET", "pathname": "/threads/{threadId}" },
+    "getThreadComments": { "method": "GET", "pathname": "/threads/{threadId}/comments" }
+}

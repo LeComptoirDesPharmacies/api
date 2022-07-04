@@ -1,0 +1,16 @@
+{
+    "updateCurrentInventoryActiveProducts": { "method": "PATCH", "pathname": "/inventories/me/active-products" },
+    "updateCurrentInventoryOverstockProducts": { "method": "PATCH", "pathname": "/inventories/me/overstock-products" },
+    "updateInventoryActiveProducts": { "method": "PATCH", "pathname": "/inventories/{inventoryId}/active-products" },
+    "updateInventoryOverstockProducts": { "method": "PATCH", "pathname": "/inventories/{inventoryId}/overstock-products" },
+    "getCurrentInventoryActiveProducts": { "method": "GET", "pathname": "/inventories/me/active-products" },
+    "getCurrentInventoryMisalignedProducts": { "method": "GET", "pathname": "/inventories/me/misaligned-products" },
+    "getCurrentInventoryOverstockProducts": { "method": "GET", "pathname": "/inventories/me/overstock-products" },
+    "getCurrentInventoryStatistics": { "method": "GET", "pathname": "/inventories/me/statistics" },
+    "getCurrentInventorySynchroneity": { "method": "GET", "pathname": "/inventories/me/synchroneity" },
+    "getInventoryActiveProducts": { "method": "GET", "pathname": "/inventories/{inventoryId}/active-products" },
+    "getInventoryMisalignedProducts": { "method": "GET", "pathname": "/inventories/{inventoryId}/misaligned-products" },
+    "getInventoryOverstockProducts": { "method": "GET", "pathname": "/inventories/{inventoryId}/overstock-products" },
+    "getInventoryStatistics": { "method": "GET", "pathname": "/inventories/{inventoryId}/statistics" },
+    "getInventorySynchroneity": { "method": "GET", "pathname": "/inventories/{inventoryId}/synchroneity" }
+}

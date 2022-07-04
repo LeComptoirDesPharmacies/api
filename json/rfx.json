@@ -1,0 +1,8 @@
+{
+    "createRfi": { "method": "POST", "pathname": "/rfis" },
+    "createRfil": { "method": "POST", "pathname": "/rfils" },
+    "createRfo": { "method": "POST", "pathname": "/rfos" },
+    "createRfoi": { "method": "POST", "pathname": "/rfois" },
+    "updateRfoi": { "method": "PATCH", "pathname": "/rfois/{rfoiId}" },
+    "getRfois": { "method": "GET", "pathname": "/rfois" }
+}

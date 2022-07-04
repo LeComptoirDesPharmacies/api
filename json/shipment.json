@@ -1,0 +1,7 @@
+{
+    "createOrderCarriageShipment": { "method": "POST", "pathname": "/order-carriages/{orderCarriageReference}" },
+    "cancelShipmentParcel": { "method": "DELETE", "pathname": "/shipments/parcels/{parcelId}" },
+    "createShipment": { "method": "POST", "pathname": "/shipments" },
+    "getOrderCarriage": { "method": "GET", "pathname": "/order-carriages/{orderCarriageReference}" },
+    "getOrderCarriages": { "method": "GET", "pathname": "/order-carriages" }
+}

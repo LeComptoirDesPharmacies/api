@@ -1,0 +1,3 @@
+{
+    "getOrderLogs": { "method": "GET", "pathname": "/order-logs" }
+}

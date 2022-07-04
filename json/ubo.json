@@ -1,0 +1,4 @@
+{
+    "createOrUpdateUboDeclaration": { "method": "PUT", "pathname": "/ubo-declarations/{uboDeclarationId}" },
+    "getUboDeclaration": { "method": "GET", "pathname": "/ubo-declarations/{uboDeclarationId}" }
+}
