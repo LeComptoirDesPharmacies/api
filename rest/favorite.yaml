@@ -15,16 +15,16 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "manageFavourite"
-  description: "Manage favourite"
+- name: "manageFavorite"
+  description: "Manage favorite"
 
 paths:
-  /favourites:
+  /favorite-products:
     get:
       tags:
-        - "manageFavourite"
-      summary: "Get an favourite list"
-      operationId: "getFavourites"
+        - "manageFavorite"
+      summary: "Get an favorite list"
+      operationId: "getFavorites"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -36,6 +36,22 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
+        - in: "query"
+          name: "productEq"
+          description: "Filter on product id"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "ownerEq"
+          description: "Filter on owner id"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: "query"
           name: "orderBy"
           description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -51,7 +67,7 @@ paths:
             minimum: 0
         - in: "query"
           name: "pp"
-          description: "Number of favourites per page"
+          description: "Number of favorites per page"
           schema:
             type: integer
             maximum: 50
@@ -62,7 +78,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedFavourites"
+                $ref: "#/components/schemas/PaginatedFavorites"
         400:
           description: "Bad Request"
           content:
@@ -73,11 +89,11 @@ paths:
           description: "Access denied"
     post:
       tags:
-        - "manageFavourite"
-      summary: Create a new favourite
+        - "manageFavorite"
+      summary: Create a new favorite
       description: |
-        Create a new favourite.
-      operationId: "createFavourite"
+        Create a new favorite.
+      operationId: "createFavorite"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -93,14 +109,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FavouriteCreationParameters'
+              $ref: '#/components/schemas/FavoriteCreationParameters'
       responses:
         200:
           description: "Successful operation."
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Favourite"
+                $ref: "#/components/schemas/Favorite"
         400:
           description: "Bad Request"
           content:
@@ -112,14 +128,14 @@ paths:
         404:
           description: "Product not found"
         409:
-          description: "Favourite already exists"
+          description: "Favorite already exists"
 
-  /favourites/{favouriteId}:
+  /favorite-products/{favoriteId}:
     get:
       tags:
-        - "manageFavourite"
-      summary: "Get one favourite"
-      operationId: "getFavourite"
+        - "manageFavorite"
+      summary: "Get one favorite"
+      operationId: "getFavorite"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -131,14 +147,14 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/FavouriteIdParameter'
+        - $ref: '#/components/parameters/FavoriteIdParameter'
       responses:
         200:
           description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Favourite"
+                $ref: "#/components/schemas/Favorite"
         400:
           description: "Bad Request"
           content:
@@ -148,13 +164,13 @@ paths:
         403:
           description: "Access denied"
         404:
-          description: "Favourite Id not found"
+          description: "Favorite Id not found"
 
     delete:
       tags:
-        - "manageFavourite"
-      summary: "Delete the favourite"
-      operationId: "deleteFavourite"
+        - "manageFavorite"
+      summary: "Delete the favorite"
+      operationId: "deleteFavorite"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -166,7 +182,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/FavouriteIdParameter'
+        - $ref: '#/components/parameters/FavoriteIdParameter'
       responses:
         200:
           description: "successful operation"
@@ -179,53 +195,62 @@ paths:
         403:
           description: "Access denied"
         404:
-          description: "Favourite Id not found"
+          description: "Favorite Id not found"
 
 components:
   parameters:
-    FavouriteIdParameter:
+    FavoriteIdParameter:
       in: path
-      name: "favouriteId"
+      name: "favoriteId"
       description: |
-        Id of the favourite
+        Id of the favorite
       required: true
       schema:
         type: integer
         format: int64
 
   schemas:
-    FavouriteCreationParameters:
+    FavoriteCreationParameters:
       type: object
       properties:
         productId:
           type: integer
           format: int64
-          description: "product id of the favourite"
+          description: "product id of the favorite"
         ownerId:
           type: integer
           format: int64
-          description: "Owner of the favourite"
+          description: "Owner of the favorite"
       required:
         - productId
         - ownerId
 
-    Favourite:
+    Favorite:
       type: object
       properties:
         id:
           type: integer
           format: int64
-          description: 'Favourite id'
+          description: 'Favorite id'
         createdAt:
           type: string
           format: date-time
-          description: "Creation date of the favourite"
+          description: "Creation date of the favorite"
         product:
           $ref: "#/components/schemas/ProductLink"
         ownerId:
-          type: integer
-          format: int64
-          description: "Owner of the favourite"
+          $ref: "#/components/schemas/UserLink"
+
+
+    UserLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: 'User id'
 
     ProductLink:
       allOf:
@@ -240,7 +265,7 @@ components:
               type: string
               description: "Product name"
 
-    PaginatedFavourites:
+    PaginatedFavorites:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
@@ -248,7 +273,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Favourite"
+                $ref: "#/components/schemas/Favorite"
           required:
             - records
 
