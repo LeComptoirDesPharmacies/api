@@ -17,7 +17,7 @@ services:
               {url: \"/rest/challenge.yaml\", name: \"challenge\"},
               {url: \"/rest/configuration.yaml\", name: \"configuration\"},
               {url: \"/rest/content.yaml\", name: \"content\"},
-              {url: \"/rest/favourite.yaml\", name: \"favourite\"},
+              {url: \"/rest/favorite.yaml\", name: \"favorite\"},
               {url: \"/rest/geo.yaml\", name: \"geo\"},
               {url: \"/rest/inventory.yaml\", name: \"inventory\"},
               {url: \"/rest/invoice.yaml\", name: \"invoice\"},
