@@ -40,13 +40,13 @@ paths:
           - LITIGATION
       parameters:
       - in: "query"
-        name: "name[eq]"
-        description: "Name of the laboratory equal to this"
+        name: "q"
+        description: "Keyword to search on"
         schema:
           type: string
       - in: "query"
-        name: "name[ili]"
-        description: "Name of the laboratory ilike this"
+        name: "name[eq]"
+        description: "Name of the laboratory equal to this"
         schema:
           type: string
       - in: "query"
