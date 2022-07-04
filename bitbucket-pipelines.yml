@@ -52,6 +52,7 @@ pipelines:
               - npm run build
               - git add json
               - git commit --allow-empty -m "Update generated JSON files" -- json
+              - git push
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm publish
         - step:
@@ -86,6 +87,7 @@ pipelines:
               - npm run build
               - git add json
               - git commit --allow-empty -m "Update generated JSON files" -- json
+              - git push
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:
