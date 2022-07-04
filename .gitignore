@@ -29,5 +29,4 @@ build
 *.whl
 
 node_modules/
-json/
 json_build/
