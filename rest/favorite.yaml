@@ -264,6 +264,8 @@ components:
             name:
               type: string
               description: "Product name"
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
 
     PaginatedFavorites:
       allOf:
