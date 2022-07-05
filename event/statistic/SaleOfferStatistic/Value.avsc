@@ -4,6 +4,14 @@
   "name": "SaleOfferStatisticValue",
   "fields": [
     {
+      "name": "id",
+      "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+    },
+    {
       "name": "reference",
       "type": [
           "null",
