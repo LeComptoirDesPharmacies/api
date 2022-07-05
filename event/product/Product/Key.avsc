@@ -5,11 +5,7 @@
   "fields": [
     {
       "name": "id",
-      "type": [
-        "null",
-        "long"
-      ],
-      "default": null
+      "type": "long"
     }
   ]
 }
