@@ -78,7 +78,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedFavorites"
+                $ref: "#/components/schemas/PaginatedFavoriteProducts"
         400:
           description: "Bad Request"
           content:
@@ -147,7 +147,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/FavoriteIdParameter'
+        - $ref: '#/components/parameters/FavoriteProductId'
       responses:
         200:
           description: "successful operation"
@@ -182,7 +182,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/FavoriteIdParameter'
+        - $ref: '#/components/parameters/FavoriteProductId'
       responses:
         200:
           description: "successful operation"
@@ -199,7 +199,7 @@ paths:
 
 components:
   parameters:
-    FavoriteIdParameter:
+    FavoriteProductId:
       in: path
       name: "favoriteId"
       description: |
@@ -212,6 +212,9 @@ components:
   schemas:
     FavoriteCreationParameters:
       type: object
+      required:
+        - productId
+        - ownerId
       properties:
         productId:
           type: integer
@@ -221,12 +224,14 @@ components:
           type: integer
           format: int64
           description: "Owner of the favorite"
-      required:
-        - productId
-        - ownerId
 
     FavoriteProduct:
       type: object
+      required:
+        - id
+        - createdAt
+        - product
+        - owner
       properties:
         id:
           type: integer
@@ -238,14 +243,15 @@ components:
           description: "Creation date of the favorite"
         product:
           $ref: "#/components/schemas/ProductLink"
-        ownerId:
+        owner:
           $ref: "#/components/schemas/UserLink"
-
 
     UserLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
+          required:
+            - id
           properties:
             id:
               type: integer
@@ -256,6 +262,9 @@ components:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
+          required:
+            - id
+            - name
           properties:
             id:
               type: integer
@@ -267,7 +276,7 @@ components:
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
 
-    PaginatedFavorites:
+    PaginatedFavoriteProducts:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
