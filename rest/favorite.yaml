@@ -147,7 +147,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/FavoriteIdParameter'
+        - $ref: '#/components/parameters/FavoriteProductId'
       responses:
         200:
           description: "successful operation"
@@ -182,7 +182,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/FavoriteIdParameter'
+        - $ref: '#/components/parameters/FavoriteProductId'
       responses:
         200:
           description: "successful operation"
@@ -199,7 +199,7 @@ paths:
 
 components:
   parameters:
-    FavoriteIdParameter:
+    FavoriteProductId:
       in: path
       name: "favoriteId"
       description: |
