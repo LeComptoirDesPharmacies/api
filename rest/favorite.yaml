@@ -78,7 +78,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedFavorites"
+                $ref: "#/components/schemas/PaginatedFavoriteProducts"
         400:
           description: "Bad Request"
           content:
