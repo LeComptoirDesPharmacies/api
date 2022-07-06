@@ -5,38 +5,70 @@
   "fields": [
     {
       "name": "id",
-      "type": "long"
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
     },
     {
       "name": "name",
-      "type": "string"
-    },
-    {
-      "name": "cip",
-      "type": ["null", "string"],
-      "doc": "",
+      "type": [
+        "null",
+        "string"
+      ],
       "default": null
     },
     {
-      "name": "cip13",
-      "type": ["null", "string"],
-      "doc": "",
-      "default": null
-    },
-    {
-      "name": "eans",
-      "type": ["null", {
-        "type": "array",
-        "items": "string"
-      }],
-      "doc": "",
-      "default": null
-    },
-    {
-      "name": "principal",
-      "type": ["null", "string"],
-      "doc": "The principal is the referent barcode (for display, invoices, ...) ",
-      "default": null
+      "name": "Barcodes",
+      "type": [
+        "null",
+        {
+          "name": "UserLink",
+          "type": "record",
+          "fields": [
+            {
+              "name": "cip",
+              "type": [
+                "null",
+                "string"
+              ],
+              "doc": "",
+              "default": null
+            },
+            {
+              "name": "cip13",
+              "type": [
+                "null",
+                "string"
+              ],
+              "doc": "",
+              "default": null
+            },
+            {
+              "name": "eans",
+              "type": [
+                "null",
+                {
+                  "type": "array",
+                  "items": "string"
+                }
+              ],
+              "doc": "",
+              "default": null
+            },
+            {
+              "name": "principal",
+              "type": [
+                "null",
+                "string"
+              ],
+              "doc": "The principal is the referent barcode (for display, invoices, ...) ",
+              "default": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
