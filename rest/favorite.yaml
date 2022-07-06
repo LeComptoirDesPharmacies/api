@@ -116,7 +116,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Favorite"
+                $ref: "#/components/schemas/FavoriteProduct"
         400:
           description: "Bad Request"
           content:
@@ -154,7 +154,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Favorite"
+                $ref: "#/components/schemas/FavoriteProduct"
         400:
           description: "Bad Request"
           content:
@@ -225,7 +225,7 @@ components:
         - productId
         - ownerId
 
-    Favorite:
+    FavoriteProduct:
       type: object
       properties:
         id:
@@ -273,7 +273,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Favorite"
+                $ref: "#/components/schemas/FavoriteProduct"
           required:
             - records
 
