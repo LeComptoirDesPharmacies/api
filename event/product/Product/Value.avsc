@@ -24,7 +24,7 @@
       "type": [
         "null",
         {
-          "name": "UserLink",
+          "name": "Barcodes",
           "type": "record",
           "fields": [
             {
