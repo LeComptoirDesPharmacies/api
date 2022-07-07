@@ -1,5 +1,0 @@
-{
-    "receiveSalary": { "method": "POST", "pathname": "/servants/salaries" },
-    "createTaskOccurrence": { "method": "POST", "pathname": "/tasks/{taskId}/occurrences" },
-    "getServants": { "method": "GET", "pathname": "/servants" }
-}

@@ -1,3 +1,0 @@
-{
-    "getSaleOfferLogs": { "method": "GET", "pathname": "/sale-offer-logs" }
-}

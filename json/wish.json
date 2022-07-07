@@ -1,8 +1,0 @@
-{
-    "createWish": { "method": "POST", "pathname": "/wishes" },
-    "deleteWish": { "method": "DELETE", "pathname": "/wishes/{wishId}" },
-    "updateWish": { "method": "PATCH", "pathname": "/wishes/{wishId}" },
-    "getProductEnthusiasms": { "method": "GET", "pathname": "/product-enthusiams" },
-    "getWish": { "method": "GET", "pathname": "/wishes/{wishId}" },
-    "getWishes": { "method": "GET", "pathname": "/wishes" }
-}

@@ -1,3 +1,0 @@
-{
-    "getLaboratoryStoreLogs": { "method": "GET", "pathname": "/laboratory-store-logs" }
-}

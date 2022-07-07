@@ -1,3 +1,0 @@
-{
-    "hook": { "method": "GET", "pathname": "/mangopay-hooks" }
-}

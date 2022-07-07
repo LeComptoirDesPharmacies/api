@@ -1,3 +1,0 @@
-{
-    "getCountries": { "method": "GET", "pathname": "/countries" }
-}

@@ -1,3 +1,0 @@
-{
-    "createLitigation": { "method": "POST", "pathname": "/litigations" }
-}

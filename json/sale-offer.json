@@ -1,9 +1,0 @@
-{
-    "createSaleOffer": { "method": "POST", "pathname": "/sale-offers" },
-    "createSaleOfferVersion": { "method": "POST", "pathname": "/sale-offers/{saleOfferReference}/versions" },
-    "deleteSaleOffer": { "method": "DELETE", "pathname": "/sale-offers/{saleOfferReference}" },
-    "deleteSaleOffers": { "method": "DELETE", "pathname": "/sale-offers" },
-    "updateSaleOfferStatus": { "method": "PUT", "pathname": "/sale-offers/{saleOfferReference}/status" },
-    "getSaleOffer": { "method": "GET", "pathname": "/sale-offers/{saleOfferReference}" },
-    "getSaleOffers": { "method": "GET", "pathname": "/sale-offers" }
-}

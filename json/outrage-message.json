@@ -1,7 +1,0 @@
-{
-    "createOutrageMessage": { "method": "POST", "pathname": "/outrage-messages" },
-    "deleteOutrageMessage": { "method": "DELETE", "pathname": "/outrage-messages/{outrageMessageId}" },
-    "updateOutrageMessage": { "method": "PATCH", "pathname": "/outrage-messages/{outrageMessageId}" },
-    "getOutrageMessage": { "method": "GET", "pathname": "/outrage-messages/{outrageMessageId}" },
-    "getOutrageMessages": { "method": "GET", "pathname": "/outrage-messages" }
-}

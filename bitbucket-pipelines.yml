@@ -15,9 +15,6 @@ definitions:
           - create-npmrc
           - npm install
           - npm run build
-          - git add json
-          - git commit --allow-empty -m "Update generated JSON files" -- json
-          - git push
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:

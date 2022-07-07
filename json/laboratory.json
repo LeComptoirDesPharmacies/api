@@ -1,5 +1,0 @@
-{
-    "createLaboratory": { "method": "POST", "pathname": "/laboratories" },
-    "getLaboratories": { "method": "GET", "pathname": "/laboratories" },
-    "getLaboratory": { "method": "GET", "pathname": "/laboratories/{laboratoryId}" }
-}

@@ -1,3 +1,0 @@
-{
-    "createChallenge": { "method": "POST", "pathname": "/challenges" }
-}

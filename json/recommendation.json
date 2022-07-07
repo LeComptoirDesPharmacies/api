@@ -1,5 +1,0 @@
-{
-    "createProductRecommendationFeedback": { "method": "POST", "pathname": "/product-recommendations/{productRecommendationId}/feedbacks" },
-    "getProductPriceRecommendations": { "method": "GET", "pathname": "/product-price-recommendations" },
-    "getProductRecommendations": { "method": "GET", "pathname": "/product-recommendations" }
-}

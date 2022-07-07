@@ -1,6 +1,0 @@
-{
-    "createCurrentUserMandate": { "method": "POST", "pathname": "/mandates/me" },
-    "createMandateChallenge": { "method": "POST", "pathname": "/mandate-challenges" },
-    "deleteCurrentUserMandate": { "method": "DELETE", "pathname": "/mandates/me" },
-    "getCurrentUserMandate": { "method": "GET", "pathname": "/mandates/me" }
-}

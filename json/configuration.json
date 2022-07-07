@@ -1,9 +1,0 @@
-{
-    "setVariableValue": { "method": "PUT", "pathname": "/variables/{variableId}/value" },
-    "deleteVat": { "method": "DELETE", "pathname": "/vats/{vatId}" },
-    "setVatValue": { "method": "PUT", "pathname": "/vats/{vatId}/value" },
-    "getVariable": { "method": "GET", "pathname": "/variables/{variableId}" },
-    "getVariables": { "method": "GET", "pathname": "/variables" },
-    "getVat": { "method": "GET", "pathname": "/vats/{vatId}" },
-    "getVats": { "method": "GET", "pathname": "/vats" }
-}
