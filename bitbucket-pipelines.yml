@@ -9,6 +9,14 @@ definitions:
     docker:
       memory: 1024
   steps:
+    - step: &generate-json
+        name: Generate json from yaml
+        script:
+          - npm install
+          - npm run build
+          - git add json
+          - git commit --allow-empty -m "Update generated JSON files" -- json
+          - git push
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
@@ -30,7 +38,7 @@ definitions:
 pipelines:
   tags:
     '*':
-      - step: &generate-json
+      - step: *generate-json
       - parallel:
         - step:
             caches:
@@ -56,7 +64,7 @@ pipelines:
 
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
-      - step: &generate-json
+      - step: *generate-json
       - parallel:
         - step:
             caches:
@@ -79,15 +87,6 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
   custom:
-    generate-json:
-      - step:
-          name: Generate json from yaml
-          script:
-            - npm install
-            - npm run build
-            - git add json
-            - git commit --allow-empty -m "Update generated JSON files" -- json
-            - git push
     perform-release:
       - step:
           name: Update NPM versions
