@@ -11,6 +11,8 @@ REST_PACKAGE_NAME = "rest"
 REST_PACKAGE = ".".join([TOP_LEVEL_PACKAGE_NAME, REST_PACKAGE_NAME])
 EVENT_PACKAGE_NAME = "event"
 EVENT_PACKAGE = ".".join([TOP_LEVEL_PACKAGE_NAME, EVENT_PACKAGE_NAME])
+JSON_PACKAGE_NAME = "json"
+JSON_PACKAGE = ".".join([TOP_LEVEL_PACKAGE_NAME, JSON_PACKAGE_NAME])
 
 class CustomBuild(build_py):
   def run(self):
@@ -20,8 +22,10 @@ class CustomBuild(build_py):
     # Find toplevel and add files in it
     rest_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, REST_PACKAGE_NAME)
     event_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, EVENT_PACKAGE_NAME)
+    json_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, JSON_PACKAGE)
     copy_tree("rest", rest_package)
     copy_tree("event", event_package)
+    copy_tree("json", json_package)
 
 setup(
   name="lcdp-api",
@@ -32,11 +36,13 @@ setup(
   packages=[TOP_LEVEL_PACKAGE_NAME,
             REST_PACKAGE,
             EVENT_PACKAGE,
+            JSON_PACKAGE,
             ],
   package_data={
     # If any package contains files, include them:
     REST_PACKAGE: ['*.yaml'],
     EVENT_PACKAGE: ['*/*.avsc'],
+    JSON_PACKAGE: ['*.json'],
   },
   package_dir={TOP_LEVEL_PACKAGE_NAME: 'ghost_package'},
   license='Apache-2.0',
