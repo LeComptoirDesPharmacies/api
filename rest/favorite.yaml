@@ -37,6 +37,11 @@ paths:
           - SELLER_BUYER
       parameters:
         - in: "query"
+          name: "q"
+          description: "Search in product name"
+          schema:
+            type: string
+        - in: "query"
           name: "productEq"
           description: "Filter on product id"
           schema:
