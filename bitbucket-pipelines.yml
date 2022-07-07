@@ -12,6 +12,7 @@ definitions:
     - step: &generate-json
         name: Generate json from yaml
         script:
+          - create-npmrc
           - npm install
           - npm run build
           - git add json
