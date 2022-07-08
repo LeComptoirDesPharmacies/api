@@ -20,11 +20,11 @@
       "default": null
     },
     {
-      "name": "Barcodes",
+      "name": "barcodes",
       "type": [
         "null",
         {
-          "name": "Barcodes",
+          "name": "barcodes",
           "type": "record",
           "fields": [
             {
