@@ -22,7 +22,7 @@ class CustomBuild(build_py):
     # Find toplevel and add files in it
     rest_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, REST_PACKAGE_NAME)
     event_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, EVENT_PACKAGE_NAME)
-    json_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, JSON_PACKAGE)
+    json_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME, JSON_PACKAGE_NAME)
     copy_tree("rest", rest_package)
     copy_tree("event", event_package)
     copy_tree("json", json_package)
