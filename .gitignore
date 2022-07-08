@@ -30,3 +30,4 @@ build
 
 node_modules/
 json_build/
+json/
