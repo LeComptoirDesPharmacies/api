@@ -628,7 +628,7 @@ components:
         journal:
           $ref: "#/components/schemas/SaleOfferJournal"
         statistic:
-          $ref: "#/components/schemas/SaleOfferStatistic"
+          $ref: "#/components/schemas/SaleOfferStatisticLink"
 
     DistributionRange:
       type: object
@@ -920,7 +920,7 @@ components:
           format: date-time
           description: "Date of the updated status (RFC 3339, section 5.6)"
 
-    SaleOfferStatistic:
+    SaleOfferStatisticLink:
       allOf:
         - $ref: "statistic.yaml#/components/schemas/SaleOfferStatistic"
 
