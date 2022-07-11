@@ -27,3 +27,7 @@ build
 *.egg
 *.egg-info
 *.whl
+
+node_modules/
+json_build/
+json/

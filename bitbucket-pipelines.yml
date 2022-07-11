@@ -9,6 +9,14 @@ definitions:
     docker:
       memory: 1024
   steps:
+    - step: &generate-json
+        name: Generate json from yaml
+        script:
+          - create-npmrc
+          - npm install
+          - npm run build
+        artifacts:
+          - json/**
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
@@ -30,6 +38,7 @@ definitions:
 pipelines:
   tags:
     '*':
+      - step: *generate-json
       - parallel:
         - step:
             caches:
@@ -55,6 +64,7 @@ pipelines:
 
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
+      - step: *generate-json
       - parallel:
         - step:
             caches:
@@ -68,7 +78,7 @@ pipelines:
             script:
               # build and deploy npm
               - create-npmrc
-              - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
