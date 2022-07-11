@@ -32,7 +32,7 @@
     "README.md"
   ],
   "devDependencies": {
-    "@lcdp/json-codegen": "1.0.0-jsoncodegen.603",
+    "@lcdp/json-codegen": "1.1.1-develop.606",
     "@lcdp/node-openapi-generator-cli": "1.1.1",
     "zx": "7.0.3"
   },
