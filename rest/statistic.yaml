@@ -109,9 +109,12 @@ components:
     SaleOfferStatistic:
       type: object
       properties:
+        id:
+          type: string
+          description: "Unique id representing this statistic"
         reference:
           type: string
-          description: "Reference of this statistic. Should be the same than sale offer reference."
+          description: "Reference of the sale offer"
         lastSaleDate:
           type: string
           format: date-time

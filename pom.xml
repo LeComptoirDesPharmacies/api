@@ -16,6 +16,10 @@
                 <targetPath>event</targetPath>
                 <directory>event</directory>
             </resource>
+            <resource>
+                <targetPath>json</targetPath>
+                <directory>json</directory>
+            </resource>
         </resources>
 
         <extensions>
