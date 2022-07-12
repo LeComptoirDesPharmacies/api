@@ -275,6 +275,12 @@ paths:
       tags:
         - "manageSaleOffer"
       summary: "Delete sale offers filtered by user, sale offer status and product id"
+      description: |
+        # As Administrator :
+            - Can only use this endpoint if at least one of this parameters is set :
+                - o[eq]
+                - p[eq]
+                - ref[eq]
       operationId: "deleteSaleOffers"
       security:
         - bearerAuth: []
@@ -489,7 +495,7 @@ paths:
       - "manageSaleOffer"
       summary: "Create new version of a sale offer"
       description: |
-        Version can not be created on 'ARCHIVED' sale offer;
+        Version can not be created on 'DISABLED' sale offer;
         In addition, sale offer version creation have the same restrictions as sale offer from scratch.
         Please consult documentation of 'createSaleOffer' operation id
       operationId: "createSaleOfferVersion"
