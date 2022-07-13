@@ -24,7 +24,7 @@ paths:
       tags:
         - "manageFavoriteProduct"
       summary: "Get an favorite list"
-      operationId: "getFavoritesProduct"
+      operationId: "getFavoriteProducts"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -114,7 +114,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FavoriteCreationParameters'
+              $ref: '#/components/schemas/FavoriteProductCreationParameters'
       responses:
         200:
           description: "Successful operation."
