@@ -153,7 +153,7 @@ paths:
           type: string
           format: date-time
       - in: "query"
-        name: "snumberOfSales[gte]"
+        name: "sNumberOfSales[gte]"
         description: "Filter on statistic -> numberOfSales greater than (equals) to this number"
         schema:
           type: integer
