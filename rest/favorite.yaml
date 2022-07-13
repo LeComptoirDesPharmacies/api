@@ -22,9 +22,9 @@ paths:
   /favorite-products:
     get:
       tags:
-        - "manageFavorite"
+        - "manageFavoriteProduct"
       summary: "Get an favorite list"
-      operationId: "getFavorites"
+      operationId: "getFavoritesProduct"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -94,11 +94,11 @@ paths:
           description: "Access denied"
     post:
       tags:
-        - "manageFavorite"
+        - "manageFavoriteProduct"
       summary: Create a new favorite
       description: |
         Create a new favorite.
-      operationId: "createFavorite"
+      operationId: "createFavoriteProduct"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -138,9 +138,9 @@ paths:
   /favorite-products/{favoriteId}:
     get:
       tags:
-        - "manageFavorite"
-      summary: "Get one favorite"
-      operationId: "getFavorite"
+        - "manageFavoriteProduct"
+      summary: "Get one favorite Product"
+      operationId: "getFavoriteProduct"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -173,9 +173,9 @@ paths:
 
     delete:
       tags:
-        - "manageFavorite"
+        - "manageFavoriteProduct"
       summary: "Delete the favorite"
-      operationId: "deleteFavorite"
+      operationId: "deleteFavoriteProduct"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -206,7 +206,7 @@ components:
   parameters:
     FavoriteProductId:
       in: path
-      name: "favoriteId"
+      name: "favoriteProductId"
       description: |
         Id of the favorite
       required: true
@@ -215,7 +215,7 @@ components:
         format: int64
 
   schemas:
-    FavoriteCreationParameters:
+    FavoriteProductCreationParameters:
       type: object
       required:
         - productId
