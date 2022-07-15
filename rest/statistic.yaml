@@ -121,7 +121,7 @@ components:
           description: "Date of the last sale which occurred for this sale offer"
         numberOfSales:
           type: integer
-          format: int64
+          format: int32
           description: "Number of sale during lifespan of this sale offer"
         owner:
           allOf:
