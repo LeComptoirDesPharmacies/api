@@ -928,7 +928,17 @@ components:
 
     SaleOfferStatisticLink:
       allOf:
-        - $ref: "statistic.yaml#/components/schemas/SaleOfferStatistic"
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            lastSaleDate:
+              type: string
+              format: date-time
+              description: "Date of the last sale which occurred for this sale offer"
+            numberOfSales:
+              type: integer
+              format: int32
+              description: "Number of sale during lifespan of this sale offer"
 
   securitySchemes:
     bearerAuth:
