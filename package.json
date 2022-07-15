@@ -23,7 +23,6 @@
   },
   "scripts": {
     "build": "zx generate.mjs",
-    "precommit": "lint-staged",
     "prepare": "husky install"
   },
   "license": "Apache-2.0",
