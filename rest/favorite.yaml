@@ -135,7 +135,7 @@ paths:
         409:
           description: "Favorite already exists"
 
-  /favorite-products/{favoriteId}:
+  /favorite-products/{favoriteProductId}:
     get:
       tags:
         - "manageFavoriteProduct"
