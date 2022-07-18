@@ -23,7 +23,11 @@
       "name": "status",
       "type": [
         "null",
-        "string"
+        {
+          "type": "enum",
+          "name": "status",
+          "symbols" : ["VALIDATED", "WAITING_FOR_VALIDATION", "ARCHIVED", "UNIT_PRICE_UPDATED"]
+        }
       ],
       "default": null
     },
