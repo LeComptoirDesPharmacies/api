@@ -20,6 +20,14 @@
       "default": null
     },
     {
+      "name": "status",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
       "name": "Barcodes",
       "type": [
         "null",

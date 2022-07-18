@@ -278,6 +278,8 @@ components:
             name:
               type: string
               description: "Product name"
+            status:
+              $ref: 'product.yaml#/components/schemas/ProductStatus'
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
 
