@@ -270,6 +270,8 @@ components:
           required:
             - id
             - name
+            - status
+            - barcodes
           properties:
             id:
               type: integer
