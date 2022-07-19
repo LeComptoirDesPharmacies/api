@@ -53,6 +53,7 @@ pipelines:
               # build and deploy npm
               - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - npm install --only=dev
               - npm publish
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
@@ -79,6 +80,7 @@ pipelines:
               # build and deploy npm
               - create-npmrc
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - npm install --only=dev
               - npm publish
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
