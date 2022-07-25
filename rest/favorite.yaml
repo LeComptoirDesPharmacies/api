@@ -267,8 +267,6 @@ components:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
-          required:
-            - id
           properties:
             id:
               type: integer
@@ -281,6 +279,8 @@ components:
               $ref: 'product.yaml#/components/schemas/ProductStatus'
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
+          required:
+            - id
 
     PaginatedFavoriteProducts:
       allOf:
