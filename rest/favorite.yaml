@@ -3,7 +3,7 @@ servers:
   - url: 'https://www.lcdp.ovh/api/v1'
   - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: "http://localhost:7077/api/v1"
 info:
   description: "This is the REST API of LCDP preference"
   version: "1.0.0"
@@ -267,9 +267,6 @@ components:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
-          required:
-            - id
-            - name
           properties:
             id:
               type: integer
@@ -278,6 +275,12 @@ components:
             name:
               type: string
               description: "Product name"
+            status:
+              $ref: 'product.yaml#/components/schemas/ProductStatus'
+            barcodes:
+              $ref: 'product.yaml#/components/schemas/Barcodes'
+          required:
+            - id
 
     PaginatedFavoriteProducts:
       allOf:
