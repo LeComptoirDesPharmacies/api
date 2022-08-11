@@ -42,7 +42,7 @@
     "zx": "7.0.7"
   },
   "lint-staged": {
-    "rest/!(*common).yaml": [
+    "rest/*.yaml": [
       "redocly lint",
       "prettier --write"
     ]
