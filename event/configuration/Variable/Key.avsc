@@ -1,0 +1,15 @@
+{
+  "namespace": "variable",
+  "type": "record",
+  "name": "VariableKey",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    }
+  ]
+}
