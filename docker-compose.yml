@@ -46,7 +46,8 @@ services:
               {url: \"/rest/thread.yaml\", name: \"thread\"},
               {url: \"/rest/order-log.yaml\", name: \"order-log\"},
               {url: \"/rest/mangopay-hook.yaml\", name: \"mangopay-hook\"},
-              {url: \"/rest/recommendation.yaml\", name: \"recommendation\"}
+              {url: \"/rest/recommendation.yaml\", name: \"recommendation\"},
+              {url: \"/rest/favorite.yaml\", name: \"favorite\"}
               ]"
     healthcheck:
       test: [ "CMD", "curl", "-f", "http://localhost:8080" ]
