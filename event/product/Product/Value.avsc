@@ -77,6 +77,14 @@
           ]
         }
       ]
+    },
+    {
+      "name": "laboratory_id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
     }
   ]
 }
