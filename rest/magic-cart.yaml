@@ -1,28 +1,28 @@
-openapi: "3.0.0"
+openapi: 3.0.0
 servers:
-  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lcdp.ovh/api/v1"
   - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7073/api/v1"
 info:
-  description: "This is the REST API of Magic cart"
-  version: "1.0.0"
-  title: "lcdp-magic-cart"
+  description: This is the REST API of Magic cart
+  version: 1.0.0
+  title: lcdp-magic-cart
   termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: contact@lecomptoirdespharmacies.fr
   license:
-    name: "Apache 2.0"
+    name: Apache 2.0
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "manageMagicCart"
-    description: "Create a cart from a list of product or an existing shopping cart"
+  - name: manageExpressOrder
+  - name: manageMagicCart
 paths:
   /magic-carts:
     post:
       tags:
-        - "manageMagicCart"
-      summary: "Create magic ad cart"
+        - manageMagicCart
+      summary: Create magic ad cart
       description: ""
       operationId: createMagicCart
       security:
@@ -38,35 +38,62 @@ paths:
         capabilities:
           - MAGIC_CART_READ
       requestBody:
-        description: "Needs of the clients"
+        description: Needs of the clients
         required: true
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/AnyMagicCartCreationParameters"
             example:
-              complexity: "hard"
-              wishFrom: "need"
+              complexity: hard
+              wishFrom: need
               needs:
                 - productId: 1
-                  quantity : 23
+                  quantity: 23
                   monthsBeforeLapsing: 3
                 - productId: 3
-                  quantity : 2
+                  quantity: 2
                   monthsBeforeLapsing: 3
                 - productId: 5
-                  quantity : 1
+                  quantity: 1
                   monthsBeforeLapsing: 3
       responses:
-        200:
-          description: "Magic cart compute by the algorithm"
+        "200":
+          description: Magic cart compute by the algorithm
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/MagicCart"
-        403:
-          description: "Access denied"
-
+        "403":
+          description: Access denied
+  /express-order:
+    post:
+      summary: Request Express Order proposition
+      operationId: requestExpressOrder
+      responses:
+        "200":
+          $ref: "#/components/responses/ExpressOrderProposal"
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+      tags:
+        - manageExpressOrder
+      description: Request Express Order algorithm to make optimized buying propositions
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - MAGIC_CART_READ
+      requestBody:
+        $ref: "#/components/requestBodies/RequestExpressOrder"
 components:
   schemas:
     AnyMagicCartCreationParameters:
@@ -78,93 +105,139 @@ components:
         mapping:
           cart: "#/components/schemas/MagicCartWithInitialCreationParameters"
           need: "#/components/schemas/MagicCartWithNeedCreationParameters"
-
     MagicProductBus:
-      type: "object"
-      description: "Payload who contain the wish of the client"
+      type: object
+      description: Payload who contain the wish of the client
       properties:
         complexity:
-          description: "Complexity of the request"
+          description: Complexity of the request
           type: string
         wishFrom:
           type: string
-          description: "The way client ask for magic cart"
-          pattern: "^(cart|need)$"
+          description: The way client ask for magic cart
+          pattern: ^(cart|need)$
       required:
         - complexity
         - wishFrom
-
     MagicCartWithInitialCreationParameters:
       allOf:
         - $ref: "#/components/schemas/MagicProductBus"
         - type: object
           properties:
             cart:
-              description: "Shopping cart created by the client"
+              description: Shopping cart created by the client
               type: array
               items:
                 $ref: "#/components/schemas/MagicProposal"
           required:
             - cart
-
     MagicCartWithNeedCreationParameters:
       allOf:
         - $ref: "#/components/schemas/MagicProductBus"
         - type: object
           properties:
             needs:
-              description: "Products needed by the client"
+              description: Products needed by the client
               type: array
               items:
-                $ref: '#/components/schemas/MagicNeed'
+                $ref: "#/components/schemas/MagicNeed"
           required:
             - needs
-
     MagicCart:
-      type: "object"
-      description: "The cart proposal send to the client"
+      type: object
+      description: The cart proposal send to the client
       properties:
         magicProposal:
           type: array
           items:
             $ref: "#/components/schemas/MagicProposal"
-
     MagicProposal:
-      type: "object"
-      description: "Ad found by the algorithm"
+      type: object
+      description: Ad found by the algorithm
       properties:
         productId:
           type: integer
-          description: "Unique identifier of the product"
+          description: Unique identifier of the product
         quantity:
           type: integer
-          description: "Quantity found"
+          description: Quantity found
         saleOfferReference:
           type: string
-          description: "Unique identifier of the proposal ad"
+          description: Unique identifier of the proposal ad
       required:
         - productId
         - quantity
         - saleOfferReference
-
     MagicNeed:
-      type: "object"
-      description: "Product wished by the client"
+      type: object
+      description: Product wished by the client
       properties:
         productId:
           type: integer
-          description: "Unique identifier of the product"
+          description: Unique identifier of the product
         quantity:
           type: integer
-          description: "Wished quantity"
+          description: Wished quantity
         monthsBeforeLapsing:
           type: integer
-          description: "Acceptable month before lapsing"
+          description: Acceptable month before lapsing
       required:
         - productId
         - quantity
         - monthsBeforeLapsing
-
+    ProductLink:
+      allOf:
+        - $ref: ./common.yaml#/components/schemas/HttpLink
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            name:
+              type: string
+            barcode:
+              type: string
+            unitPrice:
+              type: number
+              minimum: 0
+          required:
+            - id
+            - name
+            - barcode
+            - unitPrice
+    SaleOfferProposal:
+      title: ""
+      description: ""
+      type: object
+      properties:
+        saleOfferReference:
+          type: string
+        proposedDistributionMode:
+          $ref: "#/components/schemas/AnyIdentifiedDistributionModeWithKnownPriceProposal"
+      required:
+        - saleOfferReference
+        - proposedDistributionMode
+    AnyIdentifiedDistributionModeWithKnownPriceProposal:
+      title: ""
+      oneOf:
+        - allOf:
+            - $ref: ./sale-offer.yaml#/components/schemas/IdentifiedRangeDistributionMode
+            - type: object
+              properties:
+                proposedRangeId:
+                  type: integer
+                  format: int64
+              required:
+                - proposedRangeId
+        - allOf:
+            - $ref: ./sale-offer.yaml#/components/schemas/UnitaryDistributionMode
+            - type: object
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 1
+              required:
+                - quantity
   securitySchemes:
     bearerAuth:
       type: http
@@ -174,3 +247,57 @@ components:
       type: apiKey
       in: header
       name: x-api-key
+  requestBodies:
+    RequestExpressOrder:
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              properties:
+                productId:
+                  type: integer
+                  format: int64
+                quantity:
+                  type: integer
+                  minimum: 1
+              required:
+                - productId
+                - quantity
+  responses:
+    ExpressOrderProposal:
+      description: Example response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              properties:
+                records:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product:
+                        $ref: "#/components/schemas/ProductLink"
+                      proposedSaleOffer:
+                        $ref: "#/components/schemas/SaleOfferProposal"
+                    required:
+                      - product
+                      - proposedSaleOffer
+                metadata:
+                  type: object
+                  required:
+                    - seller
+                    - freeCarriageThreshold
+                  properties:
+                    seller:
+                      $ref: ./user.yaml#/components/schemas/UserWithNicknameLink
+                    freeCarriageThreshold:
+                      type: number
+                      minimum: 0
+              required:
+                - records
+                - metadata
