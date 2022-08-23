@@ -90,7 +90,7 @@
       "name": "unit_weight",
       "type": [
         "null",
-        "long"
+        "double"
       ],
       "default": null
     }
