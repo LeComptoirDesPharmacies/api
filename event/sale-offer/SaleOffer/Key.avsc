@@ -4,10 +4,10 @@
   "name": "SaleOfferKey",
   "fields": [
     {
-      "name": "reference",
+      "name": "id",
       "type": [
         "null",
-        "string"
+        "long"
       ],
       "default": null
     }
