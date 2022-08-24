@@ -28,12 +28,24 @@
       "default": null
     },
     {
-      "name": "pharmacy_name",
+      "name": "Company",
       "type": [
         "null",
-        "string"
-      ],
-      "default": null
+        {
+          "name": "Company",
+          "type": "record",
+          "fields": [
+            {
+              "name": "commercialName",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "role",
