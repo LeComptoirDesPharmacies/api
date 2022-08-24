@@ -1,5 +1,5 @@
 {
-  "namespace": "variable",
+  "namespace": "configuration",
   "type": "record",
   "name": "VariableKey",
   "fields": [
@@ -7,7 +7,7 @@
       "name": "id",
       "type": [
         "null",
-        "long"
+        "string"
       ],
       "default": null
     }

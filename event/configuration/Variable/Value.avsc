@@ -1,18 +1,10 @@
 {
-  "namespace": "variable",
+  "namespace": "configuration",
   "type": "record",
   "name": "VariableValue",
   "fields": [
     {
       "name": "id",
-      "type": [
-        "null",
-        "long"
-      ],
-      "default": null
-    },
-    {
-      "name": "name",
       "type": [
         "null",
         "string"
