@@ -1,5 +1,5 @@
 {
-  "namespace": "product",
+  "namespace": "user",
   "type": "record",
   "name": "UserValue",
   "fields": [
