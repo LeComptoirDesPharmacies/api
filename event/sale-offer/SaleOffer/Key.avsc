@@ -1,0 +1,15 @@
+{
+  "namespace": "saleOffer",
+  "type": "record",
+  "name": "SaleOfferKey",
+  "fields": [
+    {
+      "name": "reference",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}

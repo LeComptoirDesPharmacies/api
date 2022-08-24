@@ -1,0 +1,114 @@
+{
+  "namespace": "saleOffer",
+  "type": "record",
+  "name": "SaleOfferValue",
+  "fields": [
+    {
+      "name": "reference",
+      "type": ["null", "string"],
+      "doc": "Unique identifier for this sale offer",
+      "default": null
+    },
+    {
+      "name": "status",
+      "type": ["null", "string"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "product_id",
+      "type": ["null", "long"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "owner_id",
+      "type": ["null", "long"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "stock",
+      "type": ["null", "int"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "distributionMode",
+      "type": ["null", {
+        "name": "AnyIdentifiedDistributionMode",
+        "type": "record",
+        "fields": [
+          {
+            "name": "type",
+            "type": "string",
+            "doc": "Type of distribution for this ad"
+          },
+          {
+            "name": "ranges",
+            "doc": "Available range to buy product.",
+            "type": {
+              "type": "array",
+              "items": {
+                "type": "record",
+                "doc": "",
+                "name": "IdentifiedDistributionRange",
+                "fields": [
+                  {
+                    "name": "quantity",
+                    "type": "int",
+                    "doc": "Number of item per batch"
+                  },
+                  {
+                    "name": "unitPrice",
+                    "type": "double",
+                    "doc": "The unit price as a decimal."
+                  },
+                  {
+                    "name": "freeUnits",
+                    "type": "int",
+                    "doc": "Number of free units per batch"
+                  },
+                  {
+                    "name": "id",
+                    "type": "long",
+                    "doc": "Range id."
+                  },
+                  {
+                    "name": "rebate",
+                    "type": "int",
+                    "doc": "Rebate for this distribution range"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "unitPrice",
+            "type": "double",
+            "doc": "The unit price as a decimal."
+          },
+          {
+            "name": "minimalQuantity",
+            "type": "int",
+            "doc": "Minimal quantity."
+          }
+        ]
+        }],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "minimalUnitPrice",
+      "type": ["null", "float"],
+      "doc": "The minimal unit price for this sale offer.",
+      "default": null
+    },
+    {
+      "name": "bestRebate",
+      "type": ["null", "int"],
+      "doc": "Best Rebate for this sale offer",
+      "default": null
+    }
+  ]
+}
