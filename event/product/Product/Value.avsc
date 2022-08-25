@@ -28,11 +28,11 @@
       "default": null
     },
     {
-      "name": "Barcodes",
+      "name": "barcodes",
       "type": [
         "null",
         {
-          "name": "Barcodes",
+          "name": "barcodes",
           "type": "record",
           "fields": [
             {
@@ -79,15 +79,28 @@
       ]
     },
     {
-      "name": "laboratory_id",
+      "name": "laboratory",
       "type": [
         "null",
-        "long"
+        {
+          "name": "laboratory",
+          "type": "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "doc": "",
+              "default": null
+            },
+          ]
+        }
       ],
-      "default": null
     },
     {
-      "name": "unit_weight",
+      "name": "unitWeight",
       "type": [
         "null",
         "double"
