@@ -94,10 +94,10 @@
               ],
               "doc": "",
               "default": null
-            },
+            }
           ]
         }
-      ],
+      ]
     },
     {
       "name": "unitWeight",
