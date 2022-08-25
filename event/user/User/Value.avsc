@@ -28,11 +28,11 @@
       "default": null
     },
     {
-      "name": "Company",
+      "name": "company",
       "type": [
         "null",
         {
-          "name": "Company",
+          "name": "userCompany",
           "type": "record",
           "fields": [
             {
@@ -45,7 +45,8 @@
             }
           ]
         }
-      ]
+      ],
+      "default": null
     },
     {
       "name": "role",
