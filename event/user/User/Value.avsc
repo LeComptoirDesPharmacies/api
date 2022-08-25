@@ -32,7 +32,7 @@
       "type": [
         "null",
         {
-          "name": "userCompany",
+          "name": "UserCompany",
           "type": "record",
           "fields": [
             {
