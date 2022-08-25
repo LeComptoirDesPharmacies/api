@@ -85,6 +85,14 @@
         "long"
       ],
       "default": null
+    },
+    {
+      "name": "unit_weight",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
     }
   ]
 }
