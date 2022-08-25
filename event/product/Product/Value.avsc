@@ -32,7 +32,7 @@
       "type": [
         "null",
         {
-          "name": "barcodes",
+          "name": "Barcodes",
           "type": "record",
           "fields": [
             {
@@ -83,7 +83,7 @@
       "type": [
         "null",
         {
-          "name": "laboratory",
+          "name": "LaboratoryLink",
           "type": "record",
           "fields": [
             {
@@ -92,7 +92,6 @@
                 "null",
                 "long"
               ],
-              "doc": "",
               "default": null
             }
           ]
