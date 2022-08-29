@@ -222,8 +222,6 @@ components:
         quantity:
           type: integer
           minimum: 1
-          description: Set when sale offer's distribution mode is UNITARY
-          nullable: true
       required:
         - product
         - saleOffer
