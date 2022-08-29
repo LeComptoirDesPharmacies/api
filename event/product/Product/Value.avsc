@@ -28,7 +28,7 @@
       "default": null
     },
     {
-      "name": "Barcodes",
+      "name": "barcodes",
       "type": [
         "null",
         {
@@ -76,13 +76,35 @@
             }
           ]
         }
-      ]
+      ],
+      "default": null
     },
     {
-      "name": "laboratory_id",
+      "name": "laboratory",
       "type": [
         "null",
-        "long"
+        {
+          "name": "LaboratoryLink",
+          "type": "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "unitWeight",
+      "type": [
+        "null",
+        "double"
       ],
       "default": null
     }
