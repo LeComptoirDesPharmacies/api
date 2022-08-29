@@ -1,19 +1,19 @@
 openapi: 3.0.0
 servers:
-  - url: "https://www.lcdp.ovh/api/v1"
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7073/api/v1"
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7073/api/v1'
 info:
   description: This is the REST API of Magic cart
   version: 1.0.0
   title: lcdp-magic-cart
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
     email: contact@lecomptoirdespharmacies.fr
   license:
     name: Apache 2.0
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
   - name: manageExpressOrder
   - name: manageMagicCart
@@ -23,7 +23,7 @@ paths:
       tags:
         - manageMagicCart
       summary: Create magic ad cart
-      description: ""
+      description: ''
       operationId: createMagicCart
       security:
         - bearerAuth: []
@@ -43,7 +43,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnyMagicCartCreationParameters"
+              $ref: '#/components/schemas/AnyMagicCartCreationParameters'
             example:
               complexity: hard
               wishFrom: need
@@ -58,24 +58,24 @@ paths:
                   quantity: 1
                   monthsBeforeLapsing: 3
       responses:
-        "200":
+        '200':
           description: Magic cart compute by the algorithm
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/MagicCart"
-        "403":
+                $ref: '#/components/schemas/MagicCart'
+        '403':
           description: Access denied
   /express-order:
     post:
       summary: Request Express Order proposition
       operationId: requestExpressOrder
       responses:
-        "200":
-          $ref: "#/components/responses/ExpressOrderProposal"
-        "400":
+        '200':
+          $ref: '#/components/responses/ExpressOrderProposal'
+        '400':
           description: Bad Request
-        "401":
+        '401':
           description: Unauthorized
       tags:
         - manageExpressOrder
@@ -93,18 +93,18 @@ paths:
         capabilities:
           - MAGIC_CART_READ
       requestBody:
-        $ref: "#/components/requestBodies/RequestExpressOrder"
+        $ref: '#/components/requestBodies/RequestExpressOrder'
 components:
   schemas:
     AnyMagicCartCreationParameters:
       oneOf:
-        - $ref: "#/components/schemas/MagicCartWithInitialCreationParameters"
-        - $ref: "#/components/schemas/MagicCartWithNeedCreationParameters"
+        - $ref: '#/components/schemas/MagicCartWithInitialCreationParameters'
+        - $ref: '#/components/schemas/MagicCartWithNeedCreationParameters'
       discriminator:
         propertyName: wishFrom
         mapping:
-          cart: "#/components/schemas/MagicCartWithInitialCreationParameters"
-          need: "#/components/schemas/MagicCartWithNeedCreationParameters"
+          cart: '#/components/schemas/MagicCartWithInitialCreationParameters'
+          need: '#/components/schemas/MagicCartWithNeedCreationParameters'
     MagicProductBus:
       type: object
       description: Payload who contain the wish of the client
@@ -121,26 +121,26 @@ components:
         - wishFrom
     MagicCartWithInitialCreationParameters:
       allOf:
-        - $ref: "#/components/schemas/MagicProductBus"
+        - $ref: '#/components/schemas/MagicProductBus'
         - type: object
           properties:
             cart:
               description: Shopping cart created by the client
               type: array
               items:
-                $ref: "#/components/schemas/MagicProposal"
+                $ref: '#/components/schemas/MagicProposal'
           required:
             - cart
     MagicCartWithNeedCreationParameters:
       allOf:
-        - $ref: "#/components/schemas/MagicProductBus"
+        - $ref: '#/components/schemas/MagicProductBus'
         - type: object
           properties:
             needs:
               description: Products needed by the client
               type: array
               items:
-                $ref: "#/components/schemas/MagicNeed"
+                $ref: '#/components/schemas/MagicNeed'
           required:
             - needs
     MagicCart:
@@ -150,7 +150,7 @@ components:
         magicProposal:
           type: array
           items:
-            $ref: "#/components/schemas/MagicProposal"
+            $ref: '#/components/schemas/MagicProposal'
     MagicProposal:
       type: object
       description: Ad found by the algorithm
@@ -195,49 +195,96 @@ components:
               format: int64
             name:
               type: string
-            barcode:
-              type: string
+            barcodes:
+              $ref: ./product.yaml#/components/schemas/Barcodes
             unitPrice:
               type: number
               minimum: 0
           required:
             - id
             - name
-            - barcode
+            - barcodes
             - unitPrice
     SaleOfferProposal:
-      title: ""
-      description: ""
+      title: ''
+      description: ''
       type: object
       properties:
-        saleOfferReference:
-          type: string
-        proposedDistributionMode:
-          $ref: "#/components/schemas/AnyIdentifiedDistributionModeWithKnownPriceProposal"
+        product:
+          $ref: '#/components/schemas/ProductLink'
+        saleOffer:
+          $ref: '#/components/schemas/SaleOfferLink'
+        distributedRangeId:
+          type: integer
+          format: int64
+          description: Set when sale offer's distribution mode is RANGE
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+          description: Set when sale offer's distribution mode is UNITARY
+          nullable: true
       required:
-        - saleOfferReference
-        - proposedDistributionMode
-    AnyIdentifiedDistributionModeWithKnownPriceProposal:
-      title: ""
-      oneOf:
-        - allOf:
-            - $ref: ./sale-offer.yaml#/components/schemas/IdentifiedRangeDistributionMode
-            - type: object
-              properties:
-                proposedRangeId:
-                  type: integer
-                  format: int64
-              required:
-                - proposedRangeId
-        - allOf:
-            - $ref: ./sale-offer.yaml#/components/schemas/UnitaryDistributionMode
-            - type: object
-              properties:
-                quantity:
-                  type: integer
-                  minimum: 1
-              required:
-                - quantity
+        - product
+        - saleOffer
+        - distributedRangeId
+        - quantity
+    SellerProposal:
+      x-examples: {}
+      type: object
+      description: A list of proposed sale offers to buy from seller
+      properties:
+        saleOfferProposals:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleOfferProposal'
+        seller:
+          $ref: '#/components/schemas/UserLink'
+        freeCarriageThreshold:
+          type: number
+          minimum: 0
+      required:
+        - saleOfferProposals
+        - seller
+        - freeCarriageThreshold
+    SaleOfferLink:
+      title: ''
+      x-stoplight:
+        id: kh427kxciug34
+      allOf:
+        - $ref: ./common.yaml#/components/schemas/HttpLink
+        - type: object
+          properties:
+            reference:
+              type: string
+            distributionMode:
+              $ref: ./sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode
+            stock:
+              $ref: ./sale-offer.yaml#/components/schemas/Stock
+            minimalQuantity:
+              type: integer
+              minimum: 1
+          required:
+            - reference
+            - distributionMode
+            - stock
+            - minimalQuantity
+    UserLink:
+      title: ''
+      x-stoplight:
+        id: mpsh4vfwhgsy6
+      allOf:
+        - $ref: ./common.yaml#/components/schemas/HttpLink
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            nickname:
+              type: string
+          required:
+            - id
+            - nickname
   securitySchemes:
     bearerAuth:
       type: http
@@ -267,37 +314,11 @@ components:
                 - quantity
   responses:
     ExpressOrderProposal:
-      description: Example response
+      description: Return a suggestion of sale offers by seller to buy
       content:
         application/json:
           schema:
             type: array
             items:
-              type: object
-              properties:
-                records:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      product:
-                        $ref: "#/components/schemas/ProductLink"
-                      proposedSaleOffer:
-                        $ref: "#/components/schemas/SaleOfferProposal"
-                    required:
-                      - product
-                      - proposedSaleOffer
-                metadata:
-                  type: object
-                  required:
-                    - seller
-                    - freeCarriageThreshold
-                  properties:
-                    seller:
-                      $ref: ./user.yaml#/components/schemas/UserWithNicknameLink
-                    freeCarriageThreshold:
-                      type: number
-                      minimum: 0
-              required:
-                - records
-                - metadata
+              $ref: '#/components/schemas/SellerProposal'
+          examples: {}

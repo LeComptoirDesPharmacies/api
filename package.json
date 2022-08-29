@@ -47,5 +47,15 @@
       "prettier --write"
     ]
   },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "*.yaml",
+        "options": {
+          "singleQuote": true
+        }
+      }
+    ]
+  },
   "dependencies": {}
 }
