@@ -45,6 +45,31 @@
             "doc": "Type of distribution for this ad"
           },
           {
+            "name": "quotation",
+            "type": "null"
+          },
+          {
+            "name": "unitary",
+            "type": ["null",
+              {
+                "name": "IdentifiedDistributionUnitary",
+                "type": "record",
+                "fields": [
+                  {
+                    "name": "unitPrice",
+                    "type": "float",
+                    "doc": "The unit price as a decimal."
+                  },
+                  {
+                    "name": "minimalQuantity",
+                    "type": "int",
+                    "doc": "Minimal quantity."
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "name": "ranges",
             "doc": "Available range to buy product.",
             "type": {
@@ -61,7 +86,7 @@
                   },
                   {
                     "name": "unitPrice",
-                    "type": "double",
+                    "type": "float",
                     "doc": "The unit price as a decimal."
                   },
                   {
@@ -82,16 +107,6 @@
                 ]
               }
             }
-          },
-          {
-            "name": "unitPrice",
-            "type": "double",
-            "doc": "The unit price as a decimal."
-          },
-          {
-            "name": "minimalQuantity",
-            "type": "int",
-            "doc": "Minimal quantity."
           }
         ]
         }],
