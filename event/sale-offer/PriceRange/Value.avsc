@@ -1,0 +1,36 @@
+{
+  "namespace": "priceRange",
+  "type": "record",
+  "name": "PriceRangeValue",
+  "fields": [
+    {
+      "name": "id",
+      "type": ["null", "long"],
+      "default": null
+    },
+    {
+      "name": "ad_id",
+      "type": ["null", "long"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "quantity",
+      "type": ["null", "int"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "free_quantity",
+      "type": ["null", "int"],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "price",
+      "type": ["null", "float"],
+      "doc": "",
+      "default": null
+    }
+  ]
+}
