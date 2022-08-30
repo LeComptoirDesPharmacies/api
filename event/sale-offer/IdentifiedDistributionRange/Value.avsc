@@ -1,5 +1,5 @@
 {
-  "namespace": "sale-offer",
+  "namespace": "sale_offer",
   "type": "record",
   "doc": "",
   "name": "IdentifiedDistributionRange",

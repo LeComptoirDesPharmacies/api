@@ -1,5 +1,5 @@
 {
-  "namespace": "sale-offer",
+  "namespace": "sale_offer",
   "type": "record",
   "name": "SaleOfferValue",
   "fields": [
@@ -35,7 +35,7 @@
     },
     {
       "name": "distributionMode",
-      "type": ["null", "sale-offer.AnyIdentifiedDistributionMode"],
+      "type": ["null", "AnyIdentifiedDistributionMode"],
       "doc": "",
       "default": null
     },

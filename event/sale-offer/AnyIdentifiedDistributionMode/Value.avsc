@@ -1,5 +1,5 @@
 {
-  "namespace": "sale-offer",
+  "namespace": "sale_offer",
   "type": "record",
   "doc": "",
   "name": "AnyIdentifiedDistributionMode",
@@ -13,7 +13,7 @@
       "name": "ranges",
       "type": {
         "type": "array",
-        "items": "sale-offer.IdentifiedDistributionRange"
+        "items": "IdentifiedDistributionRange"
       },
       "doc": "Available range to buy product."
     },
