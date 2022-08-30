@@ -1,0 +1,34 @@
+{
+  "namespace": "sale-offer",
+  "type": "record",
+  "doc": "",
+  "name": "IdentifiedDistributionRange",
+  "fields": [
+    {
+      "name": "id",
+      "type": "long",
+      "doc": "Range id."
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "doc": "Number of item per batch"
+    },
+    {
+      "name": "unitPrice",
+      "type": "double",
+      "doc": "The unit price as a decimal."
+    },
+    {
+      "name": "freeUnits",
+      "type": "int",
+      "doc": "Number of free units per batch"
+    },
+    {
+      "name": "rebate",
+      "type": "int",
+      "doc": "Rebate for this distribution range"
+    }
+  ]
+
+}

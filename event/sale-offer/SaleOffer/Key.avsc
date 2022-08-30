@@ -1,5 +1,5 @@
 {
-  "namespace": "saleOffer",
+  "namespace": "sale-offer",
   "type": "record",
   "name": "SaleOfferKey",
   "fields": [
