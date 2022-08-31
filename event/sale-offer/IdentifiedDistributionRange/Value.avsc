@@ -6,28 +6,33 @@
   "fields": [
     {
       "name": "id",
-      "type": "long",
-      "doc": "Range id."
+      "type": ["null", "long"],
+      "doc": "Range id.",
+      "default": null
     },
     {
       "name": "quantity",
-      "type": "int",
-      "doc": "Number of item per batch"
+      "type": ["null", "int"],
+      "doc": "Number of item per batch",
+      "default": null
     },
     {
       "name": "unitPrice",
-      "type": "double",
-      "doc": "The unit price as a decimal."
+      "type": ["null", "double"],
+      "doc": "The unit price as a decimal.",
+      "default": null
     },
     {
       "name": "freeUnits",
-      "type": "int",
-      "doc": "Number of free units per batch"
+      "type": ["null", "int"],
+      "doc": "Number of free units per batch",
+      "default": null
     },
     {
       "name": "rebate",
-      "type": "int",
-      "doc": "Rebate for this distribution range"
+      "type": ["null", "int"],
+      "doc": "Rebate for this distribution range",
+      "default": null
     }
   ]
 

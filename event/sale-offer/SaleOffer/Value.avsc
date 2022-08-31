@@ -66,17 +66,20 @@
           {
             "name": "remainingQuantity",
             "type": ["null", "int"],
-            "doc": "Number of element in the quantity"
+            "doc": "Number of element in the quantity",
+            "default": null
           },
           {
             "name": "lapsingDate",
             "type": ["null", "string"],
-            "doc": "Lapsing date of items in this stock (RFC 3339, section 5.6)"
+            "doc": "Lapsing date of items in this stock (RFC 3339, section 5.6)",
+            "default": null
           },
           {
             "name": "batch",
             "type": ["null", "string"],
-            "doc": "Name of this stock batch"
+            "doc": "Name of this stock batch",
+            "default": null
           }
         ]
       }]
