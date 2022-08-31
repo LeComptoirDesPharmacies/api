@@ -1,0 +1,31 @@
+{
+  "namespace": "sale_offer",
+  "type": "record",
+  "doc": "",
+  "name": "AnyIdentifiedDistributionMode",
+  "fields": [
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type of distribution for this ad"
+    },
+    {
+      "name": "ranges",
+      "type": {
+        "type": "array",
+        "items": "IdentifiedDistributionRange"
+      },
+      "doc": "Available range to buy product."
+    },
+    {
+      "name": "unitPrice",
+      "type": "double",
+      "doc": "The unit price as a decimal."
+    },
+    {
+      "name": "minimalQuantity",
+      "type": "int",
+      "doc": "Minimal quantity."
+    }
+  ]
+}

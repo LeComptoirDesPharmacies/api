@@ -1,10 +1,10 @@
 {
-  "namespace": "saleOffer",
+  "namespace": "sale_offer",
   "type": "record",
   "name": "SaleOfferKey",
   "fields": [
     {
-      "name": "id",
+      "name": "reference",
       "type": [
         "null",
         "string"
