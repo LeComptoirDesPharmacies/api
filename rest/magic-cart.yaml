@@ -62,30 +62,6 @@ components:
       required:
         - complexity
         - wishFrom
-    MagicCartWithInitialCreationParameters:
-      allOf:
-        - $ref: "#/components/schemas/MagicProductBus"
-        - type: object
-          properties:
-            cart:
-              description: Shopping cart created by the client
-              type: array
-              items:
-                $ref: "#/components/schemas/MagicProposal"
-          required:
-            - cart
-    MagicCartWithNeedCreationParameters:
-      allOf:
-        - $ref: "#/components/schemas/MagicProductBus"
-        - type: object
-          properties:
-            needs:
-              description: Products needed by the client
-              type: array
-              items:
-                $ref: "#/components/schemas/MagicNeed"
-          required:
-            - needs
     MagicProposal:
       type: object
       description: Ad found by the algorithm
