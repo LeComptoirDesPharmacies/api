@@ -86,6 +86,23 @@ components:
                 $ref: "#/components/schemas/MagicNeed"
           required:
             - needs
+    MagicProposal:
+      type: object
+      description: Ad found by the algorithm
+      properties:
+        productId:
+          type: integer
+          description: Unique identifier of the product
+        quantity:
+          type: integer
+          description: Quantity found
+        saleOfferReference:
+          type: string
+          description: Unique identifier of the proposal ad
+      required:
+        - productId
+        - quantity
+        - saleOfferReference
     MagicNeed:
       type: object
       description: Product wished by the client
