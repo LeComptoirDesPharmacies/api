@@ -1,6 +1,6 @@
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lcdp.ovh/api/v1"
   - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7072/api/v1"
@@ -15,16 +15,15 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-- name: "ManageVariable"
-  description: "Modify variables"
-- name: "SearchVariable"
-  description: "Get variables"
-- name: "ManageVat"
-  description: "Modify Vats"
-- name: "SearchVat"
-  description: "Get Vats"
+  - name: "ManageVariable"
+    description: "Modify variables"
+  - name: "SearchVariable"
+    description: "Get variables"
+  - name: "ManageVat"
+    description: "Modify Vats"
+  - name: "SearchVat"
+    description: "Get Vats"
 paths:
-
   /variables:
     get:
       tags:
@@ -39,7 +38,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Variable'
+                  $ref: "#/components/schemas/Variable"
         403:
           description: "Access denied"
 
@@ -50,14 +49,14 @@ paths:
       summary: "Get variable value"
       operationId: "getVariable"
       parameters:
-        - $ref: '#/components/parameters/VariableIdParameter'
+        - $ref: "#/components/parameters/VariableIdParameter"
       responses:
         200:
           description: "Succeed"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Variable'
+                $ref: "#/components/schemas/Variable"
         403:
           description: "Access denied"
         404:
@@ -76,7 +75,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/VariableIdParameter'
+        - $ref: "#/components/parameters/VariableIdParameter"
       requestBody:
         description: "New variable value"
         required: true
@@ -123,7 +122,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Vat'
+                  $ref: "#/components/schemas/Vat"
         403:
           description: "Access denied"
 
@@ -145,14 +144,14 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: '#/components/parameters/VatIdParameter'
+        - $ref: "#/components/parameters/VatIdParameter"
       responses:
         200:
           description: "Succeed"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Vat'
+                $ref: "#/components/schemas/Vat"
         403:
           description: "Access denied"
         404:
@@ -169,7 +168,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/VatIdParameter'
+        - $ref: "#/components/parameters/VatIdParameter"
       responses:
         204:
           description: "Succeed"
@@ -191,7 +190,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/VatIdParameter'
+        - $ref: "#/components/parameters/VatIdParameter"
       requestBody:
         description: "New Vat value"
         required: true
@@ -205,7 +204,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Vat'
+                $ref: "#/components/schemas/Vat"
         400:
           description: "Bad request"
           content:
@@ -226,52 +225,6 @@ components:
       description: Variable identifier
       schema:
         type: string
-        enum: [CHRONOPOST_CLOSING_DATE_TIME,
-               CHRONOPOST_RETRIEVAL_DATE_TIME,
-               CHRONOPOST_DELIVERY_DELAY,
-               LCDP_VAT,
-               SELLER_COMMISSION,
-               BUYER_COMMISSION,
-               ORDER_WORKFLOW_ACCEPTANCE_DELAY,
-               ORDER_WORKFLOW_SENDING_DELAY,
-               ORDER_WORKFLOW_VALIDATION_DELAY,
-               ORDER_WORKFLOW_ADMIN_VALIDATION_DELAY,
-               ORDER_WORKFLOW_DELIVERY_LATE_DELAY,
-               SUBSCRIPTION_AMOUNT,
-               LCDP_ADDRESS_STREET,
-               LCDP_ADDRESS_CITY,
-               LCDP_ADDRESS_ZIP_CODE,
-               LCDP_CONTACT_PHONE_NUMBER,
-               LCDP_CONTACT_EMAIL,
-               LCDP_SERVICE_BILL_NAME,
-               LCDP_VAT_NUMBER,
-               LCDP_SIRET_NUMBER,
-               NOTIFICATION_FROM,
-               META_TAG_KEYWORDS,
-               META_TAG_DESCRIPTION,
-               META_TITLE,
-               EXPIRATION_NOTIFICATION_DELAY,
-               NOTIFICATION_MANGOPAY_MAIL,
-               FREE_CARRIAGE_ENABLED,
-               FREE_CARRIAGE_THRESHOLD,
-               SHIPPING_FEES_BASE,
-               SHIPPING_FEES_INCREMENT,
-               LANDING_VIDEO_URL,
-               NOTIFICATION_LABORATORY_MAIL,
-               ADMIN_MAIL,
-               OFFISANTE_EMAIL,
-               OFFISANTE_CGU,
-               INVOICE_ASKING_DELAY,
-               NUMBER_ASKED_INVOICE,
-               PROBABILITY_ASK_INVOICE,
-               REGULATORY_MAIL,
-               PHARMAIDE_VIDEO_URL,
-               FACEBOOK_URL,
-               TWITTER_URL,
-               LINKEDIN_URL,
-               ELASTIC_QUEUE_SIZE,
-               REQUIRED_LAPSING_MONTHS,
-               OUTGOING_MONITORING_EMAIL]
 
     VatIdParameter:
       in: path
@@ -282,7 +235,6 @@ components:
         type: string
 
   schemas:
-
     ########################
     # Entities
     ########################
