@@ -561,13 +561,6 @@ paths:
           description: "Service unavailable"
 
 components:
-  examples:
-    distributionMode:
-      value:
-        type: UNITARY
-        unitPrice: 3.52
-        minimalQuantity: 12
-      summary: Example for unitary distribution mode
 
   schemas:
     PaginatedSaleOffers:
@@ -682,8 +675,6 @@ components:
           RANGE: "#/components/schemas/RangeDistributionMode"
           QUOTATION: "#/components/schemas/QuotationDistributionMode"
           UNITARY: "#/components/schemas/UnitaryDistributionMode"
-      example:
-        $ref: '#/components/examples/distributionMode/value'
 
     AnyIdentifiedDistributionMode:
       oneOf:
@@ -696,8 +687,6 @@ components:
           RANGE: "#/components/schemas/IdentifiedRangeDistributionMode"
           QUOTATION: "#/components/schemas/QuotationDistributionMode"
           UNITARY: "#/components/schemas/UnitaryDistributionMode"
-      example:
-        $ref: '#/components/examples/distributionMode/value'
 
     DistributionMode:
       type: object
