@@ -82,7 +82,6 @@ components:
             - barcodes
             - unitPrice
     SaleOfferProposal:
-      description: ''
       type: object
       properties:
         product:
