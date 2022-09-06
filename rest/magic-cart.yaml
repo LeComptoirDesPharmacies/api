@@ -68,8 +68,6 @@ components:
             - barcodes
             - unitPrice
     SaleOfferProposal:
-      title: ''
-      description: ''
       type: object
       properties:
         product:
@@ -90,7 +88,6 @@ components:
         - distributedRangeId
         - quantity
     SellerProposal:
-      x-examples: {}
       type: object
       description: A list of proposed sale offers to buy from seller
       properties:
@@ -108,9 +105,6 @@ components:
         - seller
         - freeCarriageThreshold
     SaleOfferLink:
-      title: ''
-      x-stoplight:
-        id: kh427kxciug34
       allOf:
         - $ref: ./common.yaml#/components/schemas/HttpLink
         - type: object
@@ -130,9 +124,6 @@ components:
             - stock
             - minimalQuantity
     UserLink:
-      title: ''
-      x-stoplight:
-        id: mpsh4vfwhgsy6
       allOf:
         - $ref: ./common.yaml#/components/schemas/HttpLink
         - type: object
@@ -181,4 +172,3 @@ components:
             type: array
             items:
               $ref: '#/components/schemas/SellerProposal'
-          examples: {}
