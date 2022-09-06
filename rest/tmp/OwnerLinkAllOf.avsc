@@ -1,0 +1,27 @@
+{
+  "namespace": "model",
+  "type": "record",
+  "doc": "",
+  "name": "OwnerLinkAllOf",
+  "fields": [
+    {
+      "name": "id",
+      "type": ["null", "long"],
+      "doc": "Id of the owner",
+      "default": null
+    },
+    {
+      "name": "nickname",
+      "type": ["null", "string"],
+      "doc": "User nickname",
+      "default": null
+    },
+    {
+      "name": "company",
+      "type": ["null", "model.OwnerLinkAllOfCompany"],
+      "doc": "",
+      "default": null
+    }
+  ]
+
+}

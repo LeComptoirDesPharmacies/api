@@ -1,9 +1,13 @@
 openapi: 3.0.0
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
+    description: Staging
   - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+    description: Prod
   - url: 'http://www.lcdp.local/api/v1'
+    description: Compose
   - url: 'http://localhost:7073/api/v1'
+    description: Dev
 info:
   description: This is the REST API of Magic cart
   version: 1.0.0
@@ -16,22 +20,25 @@ info:
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
   - name: manageExpressOrder
-  - name: manageMagicCart
 paths:
-  /express-order:
+  /express-orders:
     post:
       summary: Request Express Order proposition
-      operationId: requestExpressOrder
+      operationId: createExpressOrder
       responses:
-        '200':
-          $ref: '#/components/responses/ExpressOrderProposal'
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpressOrder'
         '400':
           description: Bad Request
         '401':
           description: Unauthorized
       tags:
         - manageExpressOrder
-      description: Request Express Order algorithm to make optimized buying propositions
+      description: Create Express Order using algorithm to make optimized buying propositions
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -45,79 +52,36 @@ paths:
         capabilities:
           - MAGIC_CART_READ
       requestBody:
-        $ref: '#/components/requestBodies/RequestExpressOrder'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpressOrderCreationParameters'
+    parameters: []
 components:
   schemas:
-    MagicProductBus:
-      type: object
-      description: Payload who contain the wish of the client
-      properties:
-        complexity:
-          description: Complexity of the request
-          type: string
-        wishFrom:
-          type: string
-          description: The way client ask for magic cart
-          pattern: ^(cart|need)$
-      required:
-        - complexity
-        - wishFrom
-    MagicProposal:
-      type: object
-      description: Ad found by the algorithm
-      properties:
-        productId:
-          type: integer
-          description: Unique identifier of the product
-        quantity:
-          type: integer
-          description: Quantity found
-        saleOfferReference:
-          type: string
-          description: Unique identifier of the proposal ad
-      required:
-        - productId
-        - quantity
-        - saleOfferReference
-    MagicNeed:
-      type: object
-      description: Product wished by the client
-      properties:
-        productId:
-          type: integer
-          description: Unique identifier of the product
-        quantity:
-          type: integer
-          description: Wished quantity
-        monthsBeforeLapsing:
-          type: integer
-          description: Acceptable month before lapsing
-      required:
-        - productId
-        - quantity
-        - monthsBeforeLapsing
     ProductLink:
       allOf:
-        - $ref: ./common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
               type: integer
               format: int64
+              description: Identifier of the product
             name:
               type: string
+              description: Name of the product
             barcodes:
-              $ref: ./product.yaml#/components/schemas/Barcodes
+              $ref: 'product.yaml#/components/schemas/Barcodes'
             unitPrice:
               type: number
-              minimum: 0
+              description: 'description: "Public price of the product"'
           required:
             - id
             - name
             - barcodes
             - unitPrice
     SaleOfferProposal:
-      title: ''
       description: ''
       type: object
       properties:
@@ -138,8 +102,8 @@ components:
         - saleOffer
         - distributedRangeId
         - quantity
+
     SellerProposal:
-      x-examples: {}
       type: object
       description: A list of proposed sale offers to buy from seller
       properties:
@@ -156,34 +120,29 @@ components:
         - saleOfferProposals
         - seller
         - freeCarriageThreshold
+
     SaleOfferLink:
-      title: ''
-      x-stoplight:
-        id: kh427kxciug34
       allOf:
-        - $ref: ./common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             reference:
               type: string
             distributionMode:
-              $ref: ./sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode
+              $ref: 'sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode'
             stock:
-              $ref: ./sale-offer.yaml#/components/schemas/Stock
+              $ref: 'sale-offer.yaml#/components/schemas/Stock'
             minimalQuantity:
               type: integer
-              minimum: 1
           required:
             - reference
             - distributionMode
             - stock
             - minimalQuantity
+
     UserLink:
-      title: ''
-      x-stoplight:
-        id: mpsh4vfwhgsy6
       allOf:
-        - $ref: ./common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -194,6 +153,30 @@ components:
           required:
             - id
             - nickname
+
+    ExpressOrder:
+      title: ExpressOrder
+      type: array
+      description: Express Order as a list of sale offer proposal grouped by sellers
+      items:
+        $ref: '#/components/schemas/SellerProposal'
+
+    ExpressOrderCreationParameters:
+      title: ExpressOrderCreationParameters
+      type: array
+      items:
+        type: object
+        properties:
+          productId:
+            type: integer
+            format: int64
+          quantity:
+            type: integer
+            minimum: 1
+        required:
+          - productId
+          - quantity
+
   securitySchemes:
     bearerAuth:
       type: http
@@ -203,31 +186,3 @@ components:
       type: apiKey
       in: header
       name: x-api-key
-  requestBodies:
-    RequestExpressOrder:
-      content:
-        application/json:
-          schema:
-            type: array
-            items:
-              type: object
-              properties:
-                productId:
-                  type: integer
-                  format: int64
-                quantity:
-                  type: integer
-                  minimum: 1
-              required:
-                - productId
-                - quantity
-  responses:
-    ExpressOrderProposal:
-      description: Return a suggestion of sale offers by seller to buy
-      content:
-        application/json:
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/SellerProposal'
-          examples: {}

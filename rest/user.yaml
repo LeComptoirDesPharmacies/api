@@ -1,19 +1,19 @@
 openapi: 3.0.0
 servers:
-  - url: "https://www.lcdp.ovh/api/v1"
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
   description: This is the REST API of LCDP products
   version: 1.0.0
   title: lcdp-monolith-service
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
     email: contact@lecomptoirdespharmacies.fr
   license:
     name: Apache 2.0
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
   - name: searchUserFeature
     description: Search in user features
@@ -76,25 +76,25 @@ paths:
           schema:
             type: string
         - in: query
-          name: "un[eq]"
+          name: 'un[eq]'
           description: User nickname equal
           required: false
           schema:
             type: string
         - in: query
-          name: "un[ili]"
+          name: 'un[ili]'
           description: User nickname ilike this value
           required: false
           schema:
             type: string
         - in: query
-          name: "um[eq]"
+          name: 'um[eq]'
           description: User email equal (only for Administrator role)
           required: false
           schema:
             type: string
         - in: query
-          name: "id[eq]"
+          name: 'id[eq]'
           description: User id to include from search
           required: false
           schema:
@@ -103,7 +103,7 @@ paths:
               type: integer
               format: int64
         - in: query
-          name: "id[neq]"
+          name: 'id[neq]'
           description: User id to exclude from search
           required: false
           schema:
@@ -112,69 +112,69 @@ paths:
               type: integer
               format: int64
         - in: query
-          name: "role[eq]"
+          name: 'role[eq]'
           description: Get user who have the role in list
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/UserRole"
+              $ref: '#/components/schemas/UserRole'
         - in: query
-          name: "role[neq]"
+          name: 'role[neq]'
           description: Get user who haven't the role in list
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/UserRole"
+              $ref: '#/components/schemas/UserRole'
         - in: query
-          name: "g[co]"
+          name: 'g[co]'
           description: Group where user is member
           schema:
             type: integer
             format: int64
         - in: query
-          name: "tag[co]"
+          name: 'tag[co]'
           description: Filter on tags contains this values
           schema:
             type: array
             items:
               type: string
         - in: query
-          name: "hme[eq]"
+          name: 'hme[eq]'
           description: Holiday mode enabled equal to search on
           schema:
             type: boolean
         - in: query
-          name: "kycl[eq]"
+          name: 'kycl[eq]'
           description: KYC level equal to search on
           schema:
-            $ref: "#/components/schemas/KycLevel"
+            $ref: '#/components/schemas/KycLevel'
         - in: query
           name: orderBy
           description: Sort by
           schema:
             type: string
             enum:
-              - "NICKNAME:asc"
-              - "NICKNAME:desc"
-              - "TOTAL_ACTIVE:asc"
-              - "TOTAL_ACTIVE:desc"
-              - "LASTNAME_FIRSTNAME:asc"
-              - "LASTNAME_FIRSTNAME:desc"
-              - "COMPANY_LEGAL_NAME:asc"
-              - "COMPANY_LEGAL_NAME:desc"
-              - "COMPANY_COMMERCIAL_NAME:asc"
-              - "COMPANY_COMMERCIAL_NAME:desc"
-              - "COMPANY_ADDRESS_CITY:asc"
-              - "COMPANY_ADDRESS_CITY:desc"
-              - "CREATED_AT:asc"
-              - "CREATED_AT:desc"
-              - "ROLE:asc"
-              - "ROLE:desc"
-              - "ID:asc"
-              - "ID:desc"
-              - "UPDATED_AT:asc"
-              - "UPDATED_AT:desc"
-            default: "NICKNAME:asc"
+              - 'NICKNAME:asc'
+              - 'NICKNAME:desc'
+              - 'TOTAL_ACTIVE:asc'
+              - 'TOTAL_ACTIVE:desc'
+              - 'LASTNAME_FIRSTNAME:asc'
+              - 'LASTNAME_FIRSTNAME:desc'
+              - 'COMPANY_LEGAL_NAME:asc'
+              - 'COMPANY_LEGAL_NAME:desc'
+              - 'COMPANY_COMMERCIAL_NAME:asc'
+              - 'COMPANY_COMMERCIAL_NAME:desc'
+              - 'COMPANY_ADDRESS_CITY:asc'
+              - 'COMPANY_ADDRESS_CITY:desc'
+              - 'CREATED_AT:asc'
+              - 'CREATED_AT:desc'
+              - 'ROLE:asc'
+              - 'ROLE:desc'
+              - 'ID:asc'
+              - 'ID:desc'
+              - 'UPDATED_AT:asc'
+              - 'UPDATED_AT:desc'
+            default: 'NICKNAME:asc'
         - in: query
           name: p
           description: Page number to search for (start at 0)
@@ -189,25 +189,25 @@ paths:
             maximum: 50
             minimum: 0
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedUsers"
-        "400":
+                $ref: '#/components/schemas/PaginatedUsers'
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
     post:
       tags:
         - manageUser
       summary: Create a new user
-      description: ""
+      description: ''
       operationId: createUser
       security:
         - apiKeyCaptcha: []
@@ -217,21 +217,21 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserCreationParameters"
+              $ref: '#/components/schemas/UserCreationParameters'
       responses:
-        "201":
+        '201':
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "409":
+                $ref: '#/components/schemas/User'
+        '409':
           description: User already exists
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "503":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '503':
           description: User creation is temporary out of service
   /users/features:
     get:
@@ -251,22 +251,22 @@ paths:
           - UNPAID
           - LITIGATION
       responses:
-        "200":
+        '200':
           description: Features found
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserFeature"
-        "403":
+                  $ref: '#/components/schemas/UserFeature'
+        '403':
           description: Access denied
-  "/users/{userId}":
+  '/users/{userId}':
     get:
       tags:
         - searchUser
       summary: Retrieve one user
-      description: ""
+      description: ''
       operationId: getUser
       security:
         - bearerAuth: []
@@ -280,21 +280,21 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "400":
+                $ref: '#/components/schemas/User'
+        '400':
           description: Invalid ID supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: User not found
     patch:
       tags:
@@ -308,30 +308,30 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: Partial information to update
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/UserUpdateParameters"
+              $ref: '#/components/schemas/UserUpdateParameters'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "400":
+                $ref: '#/components/schemas/User'
+        '400':
           description: Invalid ID supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: User not found
     delete:
       tags:
@@ -345,18 +345,18 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: User not found
   /users/me:
     get:
       tags:
         - searchUser
       summary: Retrieve current user account
-      description: ""
+      description: ''
       operationId: getCurrentUser
       security:
         - bearerAuth: []
@@ -372,19 +372,19 @@ paths:
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "400":
+                $ref: '#/components/schemas/User'
+        '400':
           description: Invalid ID supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: User not found
     patch:
       tags:
@@ -410,23 +410,23 @@ paths:
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/UserUpdateParameters"
+              $ref: '#/components/schemas/UserUpdateParameters'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "400":
+                $ref: '#/components/schemas/User'
+        '400':
           description: Invalid ID supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: User not found
     delete:
       tags:
@@ -447,9 +447,9 @@ paths:
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: User not found
   /users/me/password:
     put:
@@ -475,15 +475,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MyPasswordUpdateParameters"
+              $ref: '#/components/schemas/MyPasswordUpdateParameters'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "403":
+        '403':
           description: Old password is not matching current one
-        "404":
+        '404':
           description: User not found
-  "/users/{userId}/password":
+  '/users/{userId}/password':
     put:
       summary: Change user password (only new password is needed)
       operationId: setUserPassword
@@ -496,17 +496,17 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: Body to update user password
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SomeonePasswordUpdateParameters"
+              $ref: '#/components/schemas/SomeonePasswordUpdateParameters'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: User not found
   /users/me/holiday-mode-enabled:
     put:
@@ -539,13 +539,13 @@ paths:
               type: boolean
               description: New value for holiday mode
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: Not found
-        "412":
+        '412':
           description: Precondition failed
-  "/users/{userId}/holiday-mode-enabled":
+  '/users/{userId}/holiday-mode-enabled':
     put:
       tags:
         - manageUser
@@ -561,7 +561,7 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         required: true
         content:
@@ -570,20 +570,20 @@ paths:
               type: boolean
               description: New value for holidays mode
       responses:
-        "204":
+        '204':
           description: successful operation
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
-        "412":
+        '412':
           description: Precondition failed
-  "/users/{userId}/custom-commissions":
+  '/users/{userId}/custom-commissions':
     get:
       tags:
         - searchUser
       summary: Retrieve user custom commissions
-      description: ""
+      description: ''
       operationId: getUserCustomCommissions
       security:
         - bearerAuth: []
@@ -592,21 +592,21 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserCustomCommissions"
-        "404":
+                $ref: '#/components/schemas/UserCustomCommissions'
+        '404':
           description: User not found
     patch:
       tags:
         - manageUser
       summary: Update user custom commissions
-      description: ""
+      description: ''
       operationId: setUserCustomCommissions
       security:
         - bearerAuth: []
@@ -615,24 +615,24 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: Object to use in order to update the custom user commissions
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/UserCustomCommissionsUpdateParameters"
+              $ref: '#/components/schemas/UserCustomCommissionsUpdateParameters'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: User not found
   /users/me/social-networks:
     get:
       tags:
         - searchUserSocialNetworks
       summary: Retrieve current user social networks
-      description: ""
+      description: ''
       operationId: getCurrentUserSocialNetworks
       security:
         - bearerAuth: []
@@ -646,17 +646,19 @@ paths:
           - UNPAID
           - LITIGATION
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserSocialNetwork"
+                $ref: '#/components/schemas/UserSocialNetwork'
+        '404':
+          description: User not found
     put:
       tags:
         - manageUserSocialNetworks
       summary: Update current user social networks
-      description: ""
+      description: ''
       operationId: updateCurrentUserSocialNetworks
       security:
         - bearerAuth: []
@@ -670,20 +672,22 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserSocialNetwork"
+              $ref: '#/components/schemas/UserSocialNetwork'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserSocialNetwork"
-  "/users/{userId}/social-networks":
+                $ref: '#/components/schemas/UserSocialNetwork'
+        '404':
+          description: User not found
+  '/users/{userId}/social-networks':
     get:
       tags:
         - searchUserSocialNetworks
       summary: Retrieve given user social networks
-      description: ""
+      description: ''
       operationId: getUserSocialNetworks
       security:
         - bearerAuth: []
@@ -697,19 +701,21 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserSocialNetwork"
+                $ref: '#/components/schemas/UserSocialNetwork'
+        '404':
+          description: User not found
     put:
       tags:
         - manageUserSocialNetworks
       summary: Update given user social networks
-      description: ""
+      description: ''
       operationId: updateUserSocialNetworks
       security:
         - bearerAuth: []
@@ -723,20 +729,22 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserSocialNetwork"
+              $ref: '#/components/schemas/UserSocialNetwork'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserSocialNetwork"
+                $ref: '#/components/schemas/UserSocialNetwork'
+        '404':
+          description: User not found
   /users/me/bank-account:
     post:
       tags:
@@ -766,17 +774,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserBankAccountCreationParameters"
+              $ref: '#/components/schemas/UserBankAccountCreationParameters'
       responses:
-        "201":
+        '201':
           description: Return created bank account
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserBankAccountLink"
-        "400":
+                $ref: '#/components/schemas/UserBankAccountLink'
+        '400':
           description: Wrong request parameters
-        "412":
+        '412':
           description: |
             Precondition failed with values :
              - CODE011
@@ -784,8 +792,8 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-  "/users/{userId}/bank-account":
+                $ref: 'common.yaml#/components/schemas/RestError'
+  '/users/{userId}/bank-account':
     post:
       tags:
         - manageUserBankAccount
@@ -802,27 +810,27 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserBankAccountCreationParameters"
+              $ref: '#/components/schemas/UserBankAccountCreationParameters'
       responses:
-        "201":
+        '201':
           description: Return created bank account
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserBankAccountLink"
-        "400":
+                $ref: '#/components/schemas/UserBankAccountLink'
+        '400':
           description: Wrong request parameters
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
-        "412":
+        '412':
           description: |
             Precondition failed with values :
              - CODE_011
@@ -830,7 +838,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
   /users/me/documents:
     get:
       tags:
@@ -851,17 +859,17 @@ paths:
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserDocument"
-        "404":
+                  $ref: '#/components/schemas/UserDocument'
+        '404':
           description: Documents not found
-  "/users/{userId}/documents":
+  '/users/{userId}/documents':
     get:
       tags:
         - searchUserDocument
@@ -874,24 +882,24 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserDocument"
-        "404":
+                  $ref: '#/components/schemas/UserDocument'
+        '404':
           description: Documents not found
-  "/users/me/documents/{documentType}":
+  '/users/me/documents/{documentType}':
     put:
       tags:
         - manageUserDocument
       summary: Upload document associated to current user
-      description: ""
+      description: ''
       operationId: createOrUpdateCurrentUserDocument
       security:
         - bearerAuth: []
@@ -907,42 +915,42 @@ paths:
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       requestBody:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/UserDocumentCreationParameters"
+              $ref: '#/components/schemas/UserDocumentCreationParameters'
       responses:
-        "200":
+        '200':
           description: Existing document was updated
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserDocument"
-        "201":
+                $ref: '#/components/schemas/UserDocument'
+        '201':
           description: New document was created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserDocument"
-        "400":
+                $ref: '#/components/schemas/UserDocument'
+        '400':
           description: Invalid document type supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: User not found
-        "413":
+        '413':
           description: Document too large maximum allowed is 7 MB
-        "415":
+        '415':
           description: Wrong media type
     get:
       tags:
         - searchUserDocument
       summary: Get document associated to current user
-      description: ""
+      description: ''
       operationId: getCurrentUserDocument
       security:
         - bearerAuth: []
@@ -956,9 +964,9 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           headers:
             Content-Disposition:
@@ -974,19 +982,19 @@ paths:
               schema:
                 type: string
                 format: binary
-        "400":
+        '400':
           description: Invalid document type supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: Document not found
     head:
       tags:
         - searchUserDocument
       summary: Get metadata of document associated to current user
-      description: ""
+      description: ''
       operationId: getCurrentUserDocumentMetadata
       security:
         - bearerAuth: []
@@ -1000,24 +1008,24 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "400":
+        '400':
           description: Invalid ID or document type supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: Document not found
-  "/users/{userId}/documents/{documentType}":
+  '/users/{userId}/documents/{documentType}':
     put:
       tags:
         - manageUserDocument
       summary: Upload document associated to given user
-      description: ""
+      description: ''
       operationId: createOrUpdateUserDocument
       security:
         - bearerAuth: []
@@ -1026,43 +1034,43 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       requestBody:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/UserDocumentCreationParameters"
+              $ref: '#/components/schemas/UserDocumentCreationParameters'
       responses:
-        "200":
+        '200':
           description: Existing document was updated
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserDocument"
-        "201":
+                $ref: '#/components/schemas/UserDocument'
+        '201':
           description: New document was created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserDocument"
-        "400":
+                $ref: '#/components/schemas/UserDocument'
+        '400':
           description: Invalid ID or document type supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: User not found
-        "413":
+        '413':
           description: Document too large maximum allowed is 7 MB
-        "415":
+        '415':
           description: Wrong media type
     get:
       tags:
         - searchUserDocument
       summary: Get document associated to given user
-      description: ""
+      description: ''
       operationId: getUserDocument
       security:
         - bearerAuth: []
@@ -1076,10 +1084,10 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/pdf:
@@ -1090,19 +1098,19 @@ paths:
               schema:
                 type: string
                 format: binary
-        "400":
+        '400':
           description: Invalid ID or document type supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: User or Document not found
     head:
       tags:
         - searchUserDocument
       summary: Get metadata of document associated to given user
-      description: ""
+      description: ''
       operationId: getUserDocumentMetadata
       security:
         - bearerAuth: []
@@ -1116,20 +1124,20 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "400":
+        '400':
           description: Invalid ID or document type supplied
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "404":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
           description: User or Document not found
-  "/users/{userId}/documents/{documentType}/status":
+  '/users/{userId}/documents/{documentType}/status':
     put:
       tags:
         - manageUserDocument
@@ -1147,27 +1155,27 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/DocumentTypeParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
       requestBody:
         description: New document status
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserDocumentStatus"
+              $ref: '#/components/schemas/UserDocumentStatus'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/UserDocumentStatus"
-        "400":
+                $ref: '#/components/schemas/UserDocumentStatus'
+        '400':
           description: Bad Request
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Document not found
   /users/me/forbidden-sellers:
     get:
@@ -1189,17 +1197,17 @@ paths:
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserForbiddenSellerLink"
-        "403":
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        '403':
           description: Access denied
-  "/users/{userId}/forbidden-sellers":
+  '/users/{userId}/forbidden-sellers':
     get:
       tags:
         - searchUser
@@ -1207,7 +1215,7 @@ paths:
       description: Get forbidden sellers of a user
       operationId: getUserForbiddenSellers
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1215,17 +1223,17 @@ paths:
         roles:
           - ADMINISTRATOR
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserForbiddenSellerLink"
-        "403":
+                  $ref: '#/components/schemas/UserForbiddenSellerLink'
+        '403':
           description: Access denied
-  "/users/{userId}/role":
+  '/users/{userId}/role':
     put:
       tags:
         - manageUserRole
@@ -1235,7 +1243,7 @@ paths:
          - User with userId should be from role 'ADMINISTRATOR'
       operationId: updateUserRole
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1248,19 +1256,19 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserRole"
+              $ref: '#/components/schemas/UserRole'
       responses:
-        "200":
+        '200':
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserRole"
-        "403":
+                $ref: '#/components/schemas/UserRole'
+        '403':
           description: Fields modification forbidden
-        "404":
+        '404':
           description: Not found
-        "412":
+        '412':
           description: Precondition failed
   /users/me/transport:
     get:
@@ -1282,15 +1290,15 @@ paths:
           - WAITING
           - LABORATORY
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Transport"
-        "403":
+                $ref: '#/components/schemas/Transport'
+        '403':
           description: Access denied
-  "/users/{userId}/transport":
+  '/users/{userId}/transport':
     get:
       tags:
         - searchUserTransport
@@ -1310,17 +1318,17 @@ paths:
           - WAITING
           - LABORATORY
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Transport"
-        "403":
+                $ref: '#/components/schemas/Transport'
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: User not found
     put:
       tags:
@@ -1336,34 +1344,34 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: Set transport for a user
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Transport"
+              $ref: '#/components/schemas/Transport'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Transport"
-        "201":
+                $ref: '#/components/schemas/Transport'
+        '201':
           description: Transport created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Transport"
-        "400":
+                $ref: '#/components/schemas/Transport'
+        '400':
           description: Bad request
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: User not found
-        "412":
+        '412':
           description: Precondition failed
   /users/me/restricted-notification-types:
     get:
@@ -1385,15 +1393,15 @@ paths:
           - WAITING
           - LABORATORY
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/NotificationTypeLink"
-        "403":
+                  $ref: '#/components/schemas/NotificationTypeLink'
+        '403':
           description: Access denied
     post:
       tags:
@@ -1414,22 +1422,22 @@ paths:
           - WAITING
           - LABORATORY
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserRestrictedNotificationTypeCreationParameter"
+              $ref: '#/components/schemas/UserRestrictedNotificationTypeCreationParameter'
       responses:
-        "204":
+        '204':
           description: Notification type added to user restricted notification types
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
-        "409":
+        '409':
           description: This notification type already exist in user notification types
-  "/users/me/restricted-notification-types/{notificationTypeId}":
+  '/users/me/restricted-notification-types/{notificationTypeId}':
     delete:
       tags:
         - manageUserRestriction
@@ -1450,13 +1458,13 @@ paths:
       parameters:
         - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
       responses:
-        "204":
+        '204':
           description: Notification type deleted from user restricted notification types
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
-  "/users/{userId}/restricted-notification-types":
+  '/users/{userId}/restricted-notification-types':
     get:
       tags:
         - searchUserRestriction
@@ -1469,19 +1477,19 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/NotificationTypeLink"
-        "403":
+                  $ref: '#/components/schemas/NotificationTypeLink'
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
     post:
       tags:
@@ -1495,24 +1503,24 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserRestrictedNotificationTypeCreationParameter"
+              $ref: '#/components/schemas/UserRestrictedNotificationTypeCreationParameter'
       responses:
-        "204":
+        '204':
           description: Notification type added to user restricted notification types
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
-        "409":
+        '409':
           description: This notification type already exist in user notification types
-  "/users/{userId}/restricted-notification-types/{notificationTypeId}":
+  '/users/{userId}/restricted-notification-types/{notificationTypeId}':
     delete:
       tags:
         - manageUserRestriction
@@ -1524,39 +1532,39 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
         - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
       responses:
-        "204":
+        '204':
           description: Notification type deleted from user restricted notification types
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
   /users/password:
     post:
       tags:
         - manageUser
       summary: Create a request for password reset
-      description: ""
+      description: ''
       operationId: createPasswordReset
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PasswordResetCreationParameters"
+              $ref: '#/components/schemas/PasswordResetCreationParameters'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: User not found
     patch:
       tags:
         - manageUser
       summary: Complete a request for password reset
-      description: ""
+      description: ''
       operationId: completePasswordReset
       parameters:
         - in: query
@@ -1570,13 +1578,13 @@ paths:
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/PasswordResetCompletionParameters"
+              $ref: '#/components/schemas/PasswordResetCompletionParameters'
       responses:
-        "204":
+        '204':
           description: successful operation
-        "404":
+        '404':
           description: Password Reset not found
-  "/users/{userId}/favorite-laboratory-stores":
+  '/users/{userId}/favorite-laboratory-stores':
     get:
       tags:
         - searchUserFavoriteLaboratoryStore
@@ -1596,17 +1604,17 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserFavoriteLaboratoryStoreLink"
-        "403":
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
+        '403':
           description: Access denied
     post:
       tags:
@@ -1627,28 +1635,28 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter"
+              $ref: '#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter'
       responses:
-        "204":
+        '204':
           description: Laboratory store added to user favorites
-        "400":
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
-        "409":
+        '409':
           description: This laboratory store already exist in user favorites
-  "/users/{userId}/favorite-laboratory-stores/{laboratoryStoreId}":
+  '/users/{userId}/favorite-laboratory-stores/{laboratoryStoreId}':
     delete:
       tags:
         - manageUserFavoriteLaboratoryStore
@@ -1668,18 +1676,18 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/LaboratoryStoreIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       responses:
-        "204":
+        '204':
           description: Laboratory store removed from user favorites
-        "400":
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
   /users/me/favorite-laboratory-stores:
     get:
@@ -1701,15 +1709,15 @@ paths:
         capabilities:
           - LABORATORY_READ
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserFavoriteLaboratoryStoreLink"
-        "403":
+                  $ref: '#/components/schemas/UserFavoriteLaboratoryStoreLink'
+        '403':
           description: Access denied
     post:
       tags:
@@ -1730,26 +1738,26 @@ paths:
         capabilities:
           - LABORATORY_READ
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter"
+              $ref: '#/components/schemas/UserFavoriteLaboratoryStoreCreationParameter'
       responses:
-        "204":
+        '204':
           description: Laboratory store added to user favorites
-        "400":
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
-        "409":
+        '409':
           description: This laboratory store already exist in user favorites
-  "/users/me/favorite-laboratory-stores/{laboratoryStoreId}":
+  '/users/me/favorite-laboratory-stores/{laboratoryStoreId}':
     delete:
       tags:
         - manageUserFavoriteLaboratoryStore
@@ -1769,19 +1777,19 @@ paths:
         capabilities:
           - LABORATORY_READ
       parameters:
-        - $ref: "#/components/parameters/LaboratoryStoreIdParameter"
+        - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
       responses:
-        "204":
+        '204':
           description: Laboratory store removed from user favorites
-        "400":
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
-  "/users/{userId}/restricted-features":
+  '/users/{userId}/restricted-features':
     get:
       tags:
         - searchUserRestriction
@@ -1794,17 +1802,17 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserFeature"
-        "403":
+                  $ref: '#/components/schemas/UserFeature'
+        '403':
           description: Access denied
     post:
       tags:
@@ -1818,22 +1826,22 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserRestrictedFeatureCreationParameter"
+              $ref: '#/components/schemas/UserRestrictedFeatureCreationParameter'
       responses:
-        "204":
+        '204':
           description: Feature added to user restricted features
-        "403":
+        '403':
           description: Access denied
-        "409":
+        '409':
           description: This feature already exist in user restricted features
-  "/users/{userId}/restricted-features/{featureId}":
+  '/users/{userId}/restricted-features/{featureId}':
     delete:
       tags:
         - manageUserRestriction
@@ -1846,14 +1854,14 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/FeatureIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/FeatureIdParameter'
       responses:
-        "204":
+        '204':
           description: Feature deleted from user restricted features
-        "403":
+        '403':
           description: Access denied
-  "/users/{userId}/restricted-product-types":
+  '/users/{userId}/restricted-product-types':
     get:
       tags:
         - searchUserRestriction
@@ -1866,17 +1874,17 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/ProductTypeLink"
-        "403":
+                  $ref: '#/components/schemas/ProductTypeLink'
+        '403':
           description: Access denied
     post:
       tags:
@@ -1890,22 +1898,22 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
-        description: ""
+        description: ''
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserRestrictedProductTypeCreationParameter"
+              $ref: '#/components/schemas/UserRestrictedProductTypeCreationParameter'
       responses:
-        "204":
+        '204':
           description: Product type added to user restricted product types
-        "403":
+        '403':
           description: Access denied
-        "409":
+        '409':
           description: This product type already exist in user product types
-  "/users/{userId}/restricted-product-types/{productTypeId}":
+  '/users/{userId}/restricted-product-types/{productTypeId}':
     delete:
       tags:
         - manageUserRestriction
@@ -1918,16 +1926,16 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/ProductTypeIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/ProductTypeIdParameter'
       responses:
-        "204":
+        '204':
           description: Product type deleted from user restricted product types
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Not found
-  "/users/{userId}/rules":
+  '/users/{userId}/rules':
     get:
       tags:
         - searchUserRule
@@ -1940,23 +1948,23 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/UserRule"
-        "400":
+                  $ref: '#/components/schemas/UserRule'
+        '400':
           description: Rest error
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-        "403":
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
           description: Access denied
     post:
       tags:
@@ -1967,19 +1975,19 @@ paths:
          - Can not use "USER" attribute with "START_WITH" comparator
       operationId: createUserRule
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
         description: Object to use in order to create the rule
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserRuleCreationParameters"
+              $ref: '#/components/schemas/UserRuleCreationParameters'
             example:
               actionId: BLOCKED
               attributeId: ZIP_CODE
               comparatorId: EQUAL
-              value: "31200"
+              value: '31200'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1987,25 +1995,25 @@ paths:
         roles:
           - ADMINISTRATOR
       responses:
-        "200":
+        '200':
           description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UserRule"
-        "400":
+                $ref: '#/components/schemas/UserRule'
+        '400':
           description: Bad Request
-        "403":
+        '403':
           description: Access denied
-  "/users/{userId}/rules/{ruleId}":
+  '/users/{userId}/rules/{ruleId}':
     delete:
       tags:
         - manageUserRule
       summary: Delete existing user rule
       operationId: deleteUserRule
       parameters:
-        - $ref: "#/components/parameters/UserIdParameter"
-        - $ref: "#/components/parameters/RuleIdParameter"
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/RuleIdParameter'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -2013,11 +2021,11 @@ paths:
         roles:
           - ADMINISTRATOR
       responses:
-        "204":
+        '204':
           description: successful operation
-        "403":
+        '403':
           description: Access denied
-        "404":
+        '404':
           description: Rule not found
 components:
   parameters:
@@ -2093,14 +2101,14 @@ components:
           type: string
           description: User lastname
         email:
-          $ref: common.yaml#/components/schemas/Email
+          $ref: 'common.yaml#/components/schemas/Email'
         phone:
           type: string
           pattern: '^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$'
         password:
           type: string
         company:
-          $ref: "#/components/schemas/UserCompany"
+          $ref: '#/components/schemas/UserCompany'
       required:
         - firstname
         - lastname
@@ -2115,7 +2123,7 @@ components:
         gender:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/Gender"
+            - $ref: '#/components/schemas/Gender'
         firstname:
           type: string
           description: User firstname
@@ -2128,7 +2136,7 @@ components:
           nullable: true
           description: Date of birth
         email:
-          $ref: common.yaml#/components/schemas/Email
+          $ref: 'common.yaml#/components/schemas/Email'
         nickname:
           type: string
           maxLength: 64
@@ -2145,44 +2153,44 @@ components:
         shippingAddress:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/Address"
+            - $ref: '#/components/schemas/Address'
         accountantEmail:
           nullable: true
           allOf:
-            - $ref: common.yaml#/components/schemas/Email
+            - $ref: 'common.yaml#/components/schemas/Email'
         additionalEmails:
           type: array
           items:
-            $ref: common.yaml#/components/schemas/Email
+            $ref: 'common.yaml#/components/schemas/Email'
         paymentDelay:
           type: integer
           nullable: true
           description: Payment delay in days
         company:
-          $ref: "#/components/schemas/UserCompany"
+          $ref: '#/components/schemas/UserCompany'
         freeShippingFees:
           type: boolean
-          description: "True if user have free shipping fees, False if not"
+          description: 'True if user have free shipping fees, False if not'
         pickupEnabled:
           type: boolean
-          description: "True if user have pickup enabled, false if not"
+          description: 'True if user have pickup enabled, false if not'
         delegatedServices:
-          $ref: "#/components/schemas/UserDelegatedServices"
+          $ref: '#/components/schemas/UserDelegatedServices'
         tags:
           description: Labels of the client
           type: array
           items:
             type: string
         isMangopaySynced:
-          description: "False if user is not Synced with MangoPay, True if synced"
+          description: 'False if user is not Synced with MangoPay, True if synced'
           type: boolean
         journal:
-          $ref: "#/components/schemas/UserJournal"
+          $ref: '#/components/schemas/UserJournal'
     PasswordResetCreationParameters:
       type: object
       properties:
         email:
-          $ref: common.yaml#/components/schemas/Email
+          $ref: 'common.yaml#/components/schemas/Email'
       required:
         - email
     PasswordResetCompletionParameters:
@@ -2220,12 +2228,12 @@ components:
           format: int64
           description: Id of the user
         mangopayTarget:
-          $ref: "#/components/schemas/UserMangopayTarget"
+          $ref: '#/components/schemas/UserMangopayTarget'
         role:
-          $ref: "#/components/schemas/UserRole"
+          $ref: '#/components/schemas/UserRole'
         holidayModeEnabled:
           type: boolean
-          description: "True if user have holiday mode enabled, False if not"
+          description: 'True if user have holiday mode enabled, False if not'
         nickname:
           type: string
           maxLength: 64
@@ -2235,7 +2243,7 @@ components:
         gender:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/Gender"
+            - $ref: '#/components/schemas/Gender'
         firstname:
           type: string
           description: User firstname
@@ -2248,7 +2256,7 @@ components:
           nullable: true
           description: Date of birth
         email:
-          $ref: common.yaml#/components/schemas/Email
+          $ref: 'common.yaml#/components/schemas/Email'
         phone:
           type: string
         fax:
@@ -2260,11 +2268,11 @@ components:
         shippingAddress:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/Address"
+            - $ref: '#/components/schemas/Address'
         bankAccount:
-          $ref: "#/components/schemas/UserBankAccountLink"
+          $ref: '#/components/schemas/UserBankAccountLink'
         wallets:
-          $ref: "#/components/schemas/UserWallets"
+          $ref: '#/components/schemas/UserWallets'
         lastLogin:
           type: string
           format: date-time
@@ -2272,59 +2280,59 @@ components:
         cgvAccepted:
           type: boolean
         kycLevel:
-          $ref: "#/components/schemas/KycLevel"
+          $ref: '#/components/schemas/KycLevel'
         comment:
           type: string
         company:
-          $ref: "#/components/schemas/UserCompany"
+          $ref: '#/components/schemas/UserCompany'
         socialNetworks:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
           nullable: true
           allOf:
-            - $ref: common.yaml#/components/schemas/Email
+            - $ref: 'common.yaml#/components/schemas/Email'
         additionalEmails:
           type: array
           items:
-            $ref: common.yaml#/components/schemas/Email
+            $ref: 'common.yaml#/components/schemas/Email'
         documents:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         delegatedServices:
-          $ref: "#/components/schemas/UserDelegatedServices"
+          $ref: '#/components/schemas/UserDelegatedServices'
         forbiddenSellers:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         transport:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentDelay:
           type: integer
           nullable: true
           description: Payment delay in days
         favoriteLaboratoryStores:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         freeShippingFees:
           type: boolean
-          description: "True if user have free shipping fees, False if not"
+          description: 'True if user have free shipping fees, False if not'
         pickupEnabled:
           type: boolean
-          description: "True if user have pickup enabled, false if not"
+          description: 'True if user have pickup enabled, false if not'
         threads:
-          $ref: "#/components/schemas/UserThreads"
+          $ref: '#/components/schemas/UserThreads'
         rules:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedFeatures:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedNotificationTypes:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         customCommissions:
-          $ref: common.yaml#/components/schemas/HttpLink
+          $ref: 'common.yaml#/components/schemas/HttpLink'
         tags:
           type: array
           items:
             type: string
         isMangopaySynced:
-          description: "False if user is not Synced with MangoPay, True if synced"
+          description: 'False if user is not Synced with MangoPay, True if synced'
           type: boolean
         updatedAt:
           type: string
@@ -2335,7 +2343,7 @@ components:
           format: date-time
           description: Created date
         journal:
-          $ref: "#/components/schemas/UserJournal"
+          $ref: '#/components/schemas/UserJournal'
     Transport:
       type: object
       properties:
@@ -2371,7 +2379,7 @@ components:
         - showMinimumPrice
     UserMangopayTarget:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -2427,7 +2435,7 @@ components:
         address:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/Address"
+            - $ref: '#/components/schemas/Address'
         numberEmployees:
           type: string
           nullable: true
@@ -2461,13 +2469,19 @@ components:
           nullable: true
           description: "Anything that can categorize a company. ie. pharmacies are splitted in categories by letter 'A', 'B', ..."
         offisanteStatus:
-          $ref: "#/components/schemas/OffisanteStatus"
+          $ref: '#/components/schemas/OffisanteStatus'
     UserDelegatedServices:
       type: object
       description: |
-        Service delegated by the client to lcdp. TRUE : Client use LCDP service FALSE : Client use its own service
+        Service delegated by the client to lcdp.
+        TRUE : Client use LCDP service
+        FALSE : Client use its own service
+
         Only this combinations are accepted:
-        Payment + Billing   => payment = true, billing = true, transport = false Transport + Billing => payment = true, billing = true, transport = true Payment             => payment = true, billing = false, transport = false Nothing             => payment = false, billing = false, transport = false
+        - Payment + Billing   => payment = true, billing = true, transport = false
+        - Transport + Billing => payment = true, billing = true, transport = true
+        - Payment             => payment = true, billing = false, transport = false
+        - Nothing             => payment = false, billing = false, transport = false
       properties:
         transport:
           description: Parcel shipping
@@ -2484,16 +2498,16 @@ components:
         admin:
           nullable: true
           allOf:
-            - $ref: thread.yaml#/components/schemas/ThreadLink
+            - $ref: 'thread.yaml#/components/schemas/ThreadLink'
     PaginatedUsers:
       allOf:
-        - $ref: common.yaml#/components/schemas/PaginatedObject
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/User"
+                $ref: '#/components/schemas/User'
     UserRole:
       type: string
       description: Role associated to the user
@@ -2545,9 +2559,9 @@ components:
       properties:
         type:
           type: string
-          description: "Type of the document. See #DocumentTypeParameter for possible values"
+          description: 'Type of the document. See #DocumentTypeParameter for possible values'
         status:
-          $ref: "#/components/schemas/UserDocumentStatus"
+          $ref: '#/components/schemas/UserDocumentStatus'
         statusReason:
           type: string
           enum:
@@ -2561,7 +2575,7 @@ components:
             - DOCUMENT_FALSIFIED
             - UNDERAGE_PERSON
             - SPECIFIC_CASE
-          description: "If documentStatus is REFUSED, this field give the cause"
+          description: 'If documentStatus is REFUSED, this field give the cause'
         lapsingDate:
           type: string
           format: date
@@ -2577,7 +2591,7 @@ components:
       description: Status of the document
     UserBankAccountLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -2590,22 +2604,22 @@ components:
         main:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/UserWalletLink"
+            - $ref: '#/components/schemas/UserWalletLink'
         levy:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/UserWalletLink"
+            - $ref: '#/components/schemas/UserWalletLink'
         subscription:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/UserWalletLink"
+            - $ref: '#/components/schemas/UserWalletLink'
         service:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/UserWalletLink"
+            - $ref: '#/components/schemas/UserWalletLink'
     UserWalletLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -2630,7 +2644,7 @@ components:
           type: string
     UserForbiddenSellerLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -2639,7 +2653,7 @@ components:
               description: Forbidden seller id
     UserFavoriteLaboratoryStoreLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -2685,11 +2699,11 @@ components:
           type: integer
           format: int64
         actionId:
-          $ref: "#/components/schemas/UserRuleActionEnum"
+          $ref: '#/components/schemas/UserRuleActionEnum'
         attributeId:
-          $ref: "#/components/schemas/UserRuleAttributeEnum"
+          $ref: '#/components/schemas/UserRuleAttributeEnum'
         comparatorId:
-          $ref: "#/components/schemas/UserRuleComparatorEnum"
+          $ref: '#/components/schemas/UserRuleComparatorEnum'
         value:
           description: Rule value
           type: string
@@ -2698,11 +2712,11 @@ components:
       description: Fields to create user rule
       properties:
         actionId:
-          $ref: "#/components/schemas/UserRuleActionEnum"
+          $ref: '#/components/schemas/UserRuleActionEnum'
         attributeId:
-          $ref: "#/components/schemas/UserRuleAttributeEnum"
+          $ref: '#/components/schemas/UserRuleAttributeEnum'
         comparatorId:
-          $ref: "#/components/schemas/UserRuleComparatorEnum"
+          $ref: '#/components/schemas/UserRuleComparatorEnum'
         value:
           description: Value associated
           type: string
@@ -2747,7 +2761,7 @@ components:
         - featureId
     ProductTypeLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -2764,16 +2778,16 @@ components:
         - productTypeId
     NotificationTypeLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
-              $ref: notification.yaml#/components/schemas/NotificationTypeId
+              $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
     UserRestrictedNotificationTypeCreationParameter:
       type: object
       properties:
         notificationTypeId:
-          $ref: notification.yaml#/components/schemas/NotificationTypeId
+          $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
       required:
         - notificationTypeId
     UserJournal:
@@ -2782,40 +2796,13 @@ components:
         archivedSaleOfferPageViewAt:
           type: string
           format: date-time
-          description: "Date of the updated status (RFC 3339, section 5.6)"
+          description: 'Date of the updated status (RFC 3339, section 5.6)'
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.
       enum:
         - LIGHT
         - REGULAR
-    UserLink:
-      title: ""
-      x-stoplight:
-        id: xtk2ufxd1ccz3
-      allOf:
-        - $ref: ./common.yaml#/components/schemas/HttpLink
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-          required:
-            - id
-      x-examples: {}
-    UserWithNicknameLink:
-      title: UserWithNicknameLink
-      x-stoplight:
-        id: xtk2ufxd1ccz3
-      allOf:
-        - $ref: "#/components/schemas/UserLink"
-        - type: object
-          properties:
-            nickname:
-              type: string
-          required:
-            - nickname
-      x-examples: {}
   securitySchemes:
     bearerAuth:
       type: http
