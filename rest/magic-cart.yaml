@@ -16,7 +16,6 @@ info:
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
   - name: manageExpressOrder
-  - name: manageMagicCart
 paths:
   /express-order:
     post:
@@ -48,54 +47,6 @@ paths:
         $ref: '#/components/requestBodies/RequestExpressOrder'
 components:
   schemas:
-    MagicProductBus:
-      type: object
-      description: Payload who contain the wish of the client
-      properties:
-        complexity:
-          description: Complexity of the request
-          type: string
-        wishFrom:
-          type: string
-          description: The way client ask for magic cart
-          pattern: ^(cart|need)$
-      required:
-        - complexity
-        - wishFrom
-    MagicProposal:
-      type: object
-      description: Ad found by the algorithm
-      properties:
-        productId:
-          type: integer
-          description: Unique identifier of the product
-        quantity:
-          type: integer
-          description: Quantity found
-        saleOfferReference:
-          type: string
-          description: Unique identifier of the proposal ad
-      required:
-        - productId
-        - quantity
-        - saleOfferReference
-    MagicNeed:
-      type: object
-      description: Product wished by the client
-      properties:
-        productId:
-          type: integer
-          description: Unique identifier of the product
-        quantity:
-          type: integer
-          description: Wished quantity
-        monthsBeforeLapsing:
-          type: integer
-          description: Acceptable month before lapsing
-      required:
-        - productId
-        - quantity
-        - monthsBeforeLapsing
     ProductLink:
       allOf:
         - $ref: ./common.yaml#/components/schemas/HttpLink
