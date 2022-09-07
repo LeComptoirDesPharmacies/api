@@ -93,11 +93,6 @@ components:
         quantity:
           type: integer
           minimum: 1
-        bestRebate:
-          type: integer
-          minimum: 0
-          maximum: 100
-          description: Best Rebate for this sale offer
       required:
         - product
         - saleOffer
@@ -135,6 +130,11 @@ components:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             minimalQuantity:
               type: integer
+            bestRebate:
+              type: integer
+              minimum: 0
+              maximum: 100
+              description: Best Rebate for this sale offer
           required:
             - reference
             - distributionMode
