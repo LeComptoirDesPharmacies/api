@@ -73,9 +73,6 @@ components:
               description: Name of the product
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
-            unitPrice:
-              type: number
-              description: 'description: "Public price of the product"'
           required:
             - id
             - name
@@ -96,6 +93,11 @@ components:
         quantity:
           type: integer
           minimum: 1
+        bestRebate:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Best Rebate for this sale offer
       required:
         - product
         - saleOffer
