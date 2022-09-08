@@ -484,9 +484,6 @@ components:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
-        buyable:
-          type: boolean
-          description: "Indicate if the line can be buy"
         goodQuantity:
           type: boolean
           description: "Indicate if the line has a good quantity"
