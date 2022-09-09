@@ -28,6 +28,14 @@
       "default": null
     },
     {
+      "name": "nickname",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
       "name": "company",
       "type": [
         "null",
