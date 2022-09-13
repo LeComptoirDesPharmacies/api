@@ -3,7 +3,7 @@
 
 openapi: "3.0.0"
 servers:
-  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: "https://www.lcdp.ovh/api/v1"
   - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
   - url: "http://www.lcdp.local/api/v1"
   - url: "http://localhost:7072/api/v1"
@@ -23,41 +23,6 @@ tags:
 paths:
   /mangopay-hooks:
     get:
-      tags:
-        - "mangopayHook"
-      summary: "Call mangopay hook"
-      description: ""
-      operationId: "oldHook"
-      parameters:
-        - in: "query"
-          name: "EventType"
-          description: "Mangopay event type"
-          required: true
-          schema:
-            type: string
-        - in: "query"
-          name: "RessourceId"
-          description: "Mangopay ressource identifier"
-          required: true
-          schema:
-            type: string
-        - in: "query"
-          name: "Date"
-          description: "Current timestamp"
-          required: false
-          example: 1615909631
-          schema:
-            type: string
-      responses:
-        200:
-          description: "Mangopay hook"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-    post:
       tags:
         - "mangopayHook"
       summary: "Call mangopay hook"
