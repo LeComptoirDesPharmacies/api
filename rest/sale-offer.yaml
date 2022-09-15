@@ -1,32 +1,32 @@
-openapi: "3.0.0"
+openapi: 3.0.0
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: This is the REST API of LCDP products
+  version: 1.0.0
+  title: lcdp-monolith-service
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: contact@lecomptoirdespharmacies.fr
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: Apache 2.0
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-- name: "searchSaleOffer"
-  description: "Search Sale Offers"
-- name: "manageSaleOffer"
-  description: "Manage Sale Offers"
+  - name: searchSaleOffer
+    description: Search Sale Offers
+  - name: manageSaleOffer
+    description: Manage Sale Offers
 paths:
   /sale-offers:
     get:
       tags:
-      - "searchSaleOffer"
-      summary: "Search sale offers"
-      description: ""
-      operationId: "getSaleOffers"
+        - searchSaleOffer
+      summary: Search sale offers
+      description: ''
+      operationId: getSaleOffers
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -42,178 +42,201 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-      - in: "query"
-        name: "q"
-        description: "Keyword to search in sale offer, product or laboratory"
-        schema:
-          type: string
-      - in: "query"
-        name: "lab[eq]"
-        description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
-      - in: "query"
-        name: "o[eq]"
-        description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
-      - in: "query"
-        name: "o[neq]"
-        description: "Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
-      - in: "query"
-        name: "st[eq]"
-        description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
-            $ref: "#/components/schemas/SaleOfferStatus"
-      - in: "query"
-        name: "st[neq]"
-        description: "Filter on status to exclude from the search (can be given multiple time which result in a AND condition)"
-        schema:
-          type: array
-          items:
-            $ref: "#/components/schemas/SaleOfferStatus"
-      - in: "query"
-        name: "p[eq]"
-        description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
-      - in: "query"
-        name: "p[neq]"
-        description: "Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
-      - in: "query"
-        name: "p[depleted]"
-        description: "Filter on products for which user id given have depleted their sale offer (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
-            type: integer
-            format: int64
-      - in: "query"
-        name: "ref[eq]"
-        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
+        - in: query
+          name: q
+          description: 'Keyword to search in sale offer, product or laboratory'
+          schema:
             type: string
-      - in: "query"
-        name: "ref[neq]"
-        description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
-        schema:
-          type: array
-          items:
+        - in: query
+          name: 'lab[eq]'
+          description: Laboratory to search on (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'o[eq]'
+          description: Filter on owner id to include in the search (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'o[neq]'
+          description: Filter on owner id to exclude from the search (can be given multiple time which result in a AND condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'st[eq]'
+          description: Filter on status to include in the search (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SaleOfferStatus'
+        - in: query
+          name: 'st[neq]'
+          description: Filter on status to exclude from the search (can be given multiple time which result in a AND condition)
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SaleOfferStatus'
+        - in: query
+          name: 'p[eq]'
+          description: Filter on product ids to include in the search (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'p[neq]'
+          description: Filter on product ids to exclude from the search (can be given multiple time which result in a AND condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'p[depleted]'
+          description: Filter on products for which user id given have depleted their sale offer (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'ref[eq]'
+          description: Filter on reference to include in the search (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: 'ref[neq]'
+          description: Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: 'pt[eq]'
+          description: Product type to search on
+          schema:
             type: string
-      - in: "query"
-        name: "pt[eq]"
-        description: "Product type to search on"
-        schema:
-          type: string
-      - in: "query"
-        name: "spt[eq]"
-        description: "Secondary product type to include"
-        required: false
-        schema:
-          type: string
-      - in: "query"
-        name: "cdate[gte]"
-        description: "Filter on creation date greater than (equals) to this date"
-        schema:
-          type: string
-          format: date-time
-      - in: "query"
-        name: "cdate[lte]"
-        description: "Filter on creation date less than (equals) to this date"
-        schema:
-          type: string
-          format: date-time
-      - in: "query"
-        name: "stdate[gte]"
-        description: "Filter on journal -> statusUpdatedAt greater than (equals) to this date"
-        schema:
-          type: string
-          format: date-time
-      - in: "query"
-        name: "sNumberOfSales[gte]"
-        description: "Filter on statistic -> numberOfSales greater than (equals) to this number"
-        schema:
-          type: integer
-          format: int32
-      - in: "query"
-        name: "orderBy"
-        description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-        schema:
-          type: array
-          items:
+        - in: query
+          name: 'spt[eq]'
+          description: Secondary product type to include
+          required: false
+          schema:
             type: string
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES_PRINCIPAL:asc", "PRODUCT_BARCODES_PRINCIPAL:desc",
-                   "DISCOUNTED_PRICE:asc", "DISCOUNTED_PRICE:desc", "STOCK_LAPSING_DATE:asc", "STOCK_LAPSING_DATE:desc",
-                   "BEST_REBATE:asc", "BEST_REBATE:desc", "STOCK_BATCH:asc", "STOCK_BATCH:desc",
-                   "STOCK_REMAINING_QUANTITY:asc", "STOCK_REMAINING_QUANTITY:desc", "MINIMAL_QUANTITY:asc", "MINIMAL_QUANTITY:desc",
-                   "STATUS:asc", "STATUS:desc","DISTRIBUTION_MODE_TYPE:asc", "DISTRIBUTION_MODE_TYPE:desc",
-                   "OWNER_COMPANY_LEGAL_NAME:asc","OWNER_COMPANY_LEGAL_NAME:desc", "CREATED_AT:desc", "CREATED_AT:asc", "JOURNAL_STATUS_UPDATED_AT:asc",
-                   "JOURNAL_STATUS_UPDATED_AT:desc", "STATISTIC_LAST_SALE_DATE:asc", "STATISTIC_LAST_SALE_DATE:desc"]
-            default: "PRODUCT_NAME:asc"
-      - in: "query"
-        name: "distinctBy"
-        description: "Allow to group request result with this value"
-        schema:
-          type: string
-          enum: ["PRODUCT:LATEST_CREATED"]
-      - in: "query"
-        name: "p"
-        description: "Page number to search for (start at 0)"
-        schema:
-          type: integer
-          minimum: 0
-      - in: "query"
-        name: "pp"
-        description: "Number of sale offers per page. Tip : Set 0 to get only metadata."
-        schema:
-          type: integer
-          maximum: 50
-          minimum: 0
+        - in: query
+          name: 'cdate[gte]'
+          description: Filter on creation date greater than (equals) to this date
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: 'cdate[lte]'
+          description: Filter on creation date less than (equals) to this date
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: 'stdate[gte]'
+          description: Filter on journal -> statusUpdatedAt greater than (equals) to this date
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: 'sNumberOfSales[gte]'
+          description: Filter on statistic -> numberOfSales greater than (equals) to this number
+          schema:
+            type: integer
+            format: int32
+        - in: query
+          name: orderBy
+          description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - 'PRODUCT_NAME:asc'
+                - 'PRODUCT_NAME:desc'
+                - 'PRODUCT_BARCODES_PRINCIPAL:asc'
+                - 'PRODUCT_BARCODES_PRINCIPAL:desc'
+                - 'DISCOUNTED_PRICE:asc'
+                - 'DISCOUNTED_PRICE:desc'
+                - 'STOCK_LAPSING_DATE:asc'
+                - 'STOCK_LAPSING_DATE:desc'
+                - 'BEST_REBATE:asc'
+                - 'BEST_REBATE:desc'
+                - 'STOCK_BATCH:asc'
+                - 'STOCK_BATCH:desc'
+                - 'STOCK_REMAINING_QUANTITY:asc'
+                - 'STOCK_REMAINING_QUANTITY:desc'
+                - 'MINIMAL_QUANTITY:asc'
+                - 'MINIMAL_QUANTITY:desc'
+                - 'STATUS:asc'
+                - 'STATUS:desc'
+                - 'DISTRIBUTION_MODE_TYPE:asc'
+                - 'DISTRIBUTION_MODE_TYPE:desc'
+                - 'OWNER_COMPANY_LEGAL_NAME:asc'
+                - 'OWNER_COMPANY_LEGAL_NAME:desc'
+                - 'CREATED_AT:desc'
+                - 'CREATED_AT:asc'
+                - 'JOURNAL_STATUS_UPDATED_AT:asc'
+                - 'JOURNAL_STATUS_UPDATED_AT:desc'
+                - 'STATISTIC_LAST_SALE_DATE:asc'
+                - 'STATISTIC_LAST_SALE_DATE:desc'
+              default: 'PRODUCT_NAME:asc'
+        - in: query
+          name: distinctBy
+          description: Allow to group request result with this value
+          schema:
+            type: string
+            enum:
+              - 'PRODUCT:LATEST_CREATED'
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: 'Number of sale offers per page. Tip : Set 0 to get only metadata.'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
       responses:
-        200:
-          description: "successful operation"
+        '200':
+          description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedSaleOffers"
+                $ref: '#/components/schemas/PaginatedSaleOffers'
             application/zip:
               schema:
                 type: string
                 format: binary
-        400:
-          description: "Bad Request"
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
     post:
       tags:
-      - "manageSaleOffer"
+        - manageSaleOffer
       summary: Create a new sale offer
       description: |
         Create a new sale offer. WARNING : There is some special restrictions according the user that create sale offer
@@ -232,7 +255,7 @@ paths:
           - Can not create a sale offer on a product that already have an existing non-disabled sale offer
           - Can create sale offer without lapsing
           - Can create sale offer without remaining quantity
-      operationId: "createSaleOffer"
+      operationId: createSaleOffer
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -247,47 +270,47 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-      - in: "query"
-        name: "from"
-        description: "Reference of the sale offer to clone from"
-        required: false
-        schema:
-          type: string
+        - in: query
+          name: from
+          description: Reference of the sale offer to clone from
+          required: false
+          schema:
+            type: string
       requestBody:
-        description: "Fields to use for sale offer creation"
+        description: Fields to use for sale offer creation
         required: false
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SaleOfferCreationParameters"
+              $ref: '#/components/schemas/SaleOfferCreationParameters'
       responses:
-        201:
-          description: "successful operation"
+        '201':
+          description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SaleOffer"
-        400:
-          description: "Bad Request"
+                $ref: '#/components/schemas/SaleOffer'
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        401:
-          description: "Unauthorized"
-        403:
-          description: "Access denied"
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Access denied
     delete:
       tags:
-        - "manageSaleOffer"
-      summary: "Delete sale offers filtered by user, sale offer status and product id"
+        - manageSaleOffer
+      summary: 'Delete sale offers filtered by user, sale offer status and product id'
       description: |
         # As Administrator :
             - Can only use this endpoint if at least one of this parameters is set :
                 - o[eq]
                 - p[eq]
                 - ref[eq]
-      operationId: "deleteSaleOffers"
+      operationId: deleteSaleOffers
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -302,56 +325,55 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-        - in: "query"
-          name: "o[eq]"
-          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+        - in: query
+          name: 'o[eq]'
+          description: Filter on owner id to include in the search (can be given multiple time which result in a OR condition)
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "st[eq]"
-          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+        - in: query
+          name: 'st[eq]'
+          description: Filter on status to include in the search (can be given multiple time which result in a OR condition)
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/SaleOfferStatus"
-        - in: "query"
-          name: "p[eq]"
-          description: "Filter on product ids to include in the search (can be given multiple time which result in a OR condition)"
+              $ref: '#/components/schemas/SaleOfferStatus'
+        - in: query
+          name: 'p[eq]'
+          description: Filter on product ids to include in the search (can be given multiple time which result in a OR condition)
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "ref[eq]"
-          description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        - in: query
+          name: 'ref[eq]'
+          description: Filter on reference to include in the search (can be given multiple time which result in a OR condition)
           schema:
             type: array
             items:
               type: string
-        - in: "query"
-          name: "ref[neq]"
-          description: "Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)"
+        - in: query
+          name: 'ref[neq]'
+          description: Filter on reference to exclude from the search (can be given multiple time which result in a AND condition)
           schema:
             type: array
             items:
               type: string
       responses:
-        200:
-          description: "successful operation"
-        403:
-          description: "Access denied"
-
-  /sale-offers/{saleOfferReference}:
+        '200':
+          description: successful operation
+        '403':
+          description: Access denied
+  '/sale-offers/{saleOfferReference}':
     get:
       tags:
-      - "searchSaleOffer"
-      summary: "Get one sale offer"
-      description: ""
-      operationId: "getSaleOffer"
+        - searchSaleOffer
+      summary: Get one sale offer
+      description: ''
+      operationId: getSaleOffer
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -367,34 +389,34 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-      - in: path
-        name: saleOfferReference
-        required: true
-        description: The ref of the sale offer to get.
-        schema:
-          type: string
+        - in: path
+          name: saleOfferReference
+          required: true
+          description: The ref of the sale offer to get.
+          schema:
+            type: string
       responses:
-        200:
-          description: "successful operation"
+        '200':
+          description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SaleOffer"
-        400:
-          description: "Bad Request"
+                $ref: '#/components/schemas/SaleOffer'
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-        404:
-          description: "Sale Offer not found"
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
+        '404':
+          description: Sale Offer not found
     delete:
       tags:
-      - "manageSaleOffer"
-      summary: "Delete a sale offer"
-      operationId: "deleteSaleOffer"
+        - manageSaleOffer
+      summary: Delete a sale offer
+      operationId: deleteSaleOffer
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -409,35 +431,34 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-      - in: path
-        name: saleOfferReference
-        required: true
-        description: The reference of the sale offer to delete.
-        schema:
-          type: string
+        - in: path
+          name: saleOfferReference
+          required: true
+          description: The reference of the sale offer to delete.
+          schema:
+            type: string
       responses:
-        200:
-          description: "successful operation"
-        400:
-          description: "Bad Request"
+        '200':
+          description: successful operation
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-        404:
-          description: "Sale Offer not found"
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
+        '404':
+          description: Sale Offer not found
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  /sale-offers/{saleOfferReference}/status:
+                $ref: 'common.yaml#/components/schemas/RestError'
+  '/sale-offers/{saleOfferReference}/status':
     put:
       tags:
-        - "manageSaleOfferStatus"
-      summary: "Update a sale offer status"
+        - manageSaleOfferStatus
+      summary: Update a sale offer status
       description: |
         Set the status for sale offer, with following preconditions according destination :
         # ARCHIVED :
@@ -445,7 +466,7 @@ paths:
           - Sale offer in status (WAITING_FOR_PRODUCT, ENABLED, HOLIDAY, ASKING_FOR_INVOICE)
         # OTHERS :
           - You are ADMINISTRATOR
-      operationId: "updateSaleOfferStatus"
+      operationId: updateSaleOfferStatus
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -467,44 +488,43 @@ paths:
           schema:
             type: string
       requestBody:
-        description: "New sale offer status"
+        description: New sale offer status
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SaleOfferStatus"
+              $ref: '#/components/schemas/SaleOfferStatus'
       responses:
-        200:
-          description: "successful operation"
+        '200':
+          description: successful operation
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/SaleOfferStatus"
-        400:
-          description: "Bad Request"
-        403:
-          description: "Access denied"
-        404:
-          description: "Sale Offer not found"
-        412:
+                $ref: '#/components/schemas/SaleOfferStatus'
+        '400':
+          description: Bad Request
+        '403':
+          description: Access denied
+        '404':
+          description: Sale Offer not found
+        '412':
           description: |
             Precondition failed with values :
              - CODE_009
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-
-  /sale-offers/{saleOfferReference}/versions:
+                $ref: 'common.yaml#/components/schemas/RestError'
+  '/sale-offers/{saleOfferReference}/versions':
     post:
       tags:
-      - "manageSaleOffer"
-      summary: "Create new version of a sale offer"
+        - manageSaleOffer
+      summary: Create new version of a sale offer
       description: |
         Version can not be created on 'DISABLED' sale offer;
         In addition, sale offer version creation have the same restrictions as sale offer from scratch.
         Please consult documentation of 'createSaleOffer' operation id
-      operationId: "createSaleOfferVersion"
+      operationId: createSaleOfferVersion
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -519,186 +539,175 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-      - in: path
-        name: saleOfferReference
-        required: true
-        description: The id of the sale offer to view similar one.
-        schema:
-          type: string
+        - in: path
+          name: saleOfferReference
+          required: true
+          description: The id of the sale offer to view similar one.
+          schema:
+            type: string
       requestBody:
-        description: "Fields modifications for the new version"
+        description: Fields modifications for the new version
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SaleOfferNewVersionParameters"
+              $ref: '#/components/schemas/SaleOfferNewVersionParameters'
       responses:
-        201:
-          description: "successful operation"
+        '201':
+          description: successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SaleOffer"
-        400:
-          description: "Bad Request"
-        401:
-          description: "Unauthorized"
-        403:
-          description: "Access denied"
-        404:
-          description: "Sale Offer not found"
-        412:
+                $ref: '#/components/schemas/SaleOffer'
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Access denied
+        '404':
+          description: Sale Offer not found
+        '412':
           description: |
             Precondition failed with values :
              - CODE009
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        417:
-          description: "No modification from the current version"
-        503:
-          description: "Service unavailable"
-
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '417':
+          description: No modification from the current version
+        '503':
+          description: Service unavailable
 components:
-  examples:
-    distributionMode:
-      value:
-        type: UNITARY
-        unitPrice: 3.52
-        minimalQuantity: 12
-      summary: Example for unitary distribution mode
-
   schemas:
     PaginatedSaleOffers:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/SaleOffer"
+                $ref: '#/components/schemas/SaleOffer'
           required:
             - records
-
     SaleOffer:
       type: object
       properties:
         reference:
           type: string
-          description: "Unique identifier for this sale offer"
+          description: Unique identifier for this sale offer
         status:
-          $ref: "#/components/schemas/SaleOfferStatus"
+          $ref: '#/components/schemas/SaleOfferStatus'
         product:
-          $ref: "#/components/schemas/ProductLink"
+          $ref: '#/components/schemas/ProductLink'
         stock:
-          $ref: "#/components/schemas/Stock"
+          $ref: '#/components/schemas/Stock'
         description:
           type: string
           nullable: true
-          description: "Description of the sale offer"
+          description: Description of the sale offer
         distributionMode:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/AnyIdentifiedDistributionMode"
+            - $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
         minimalUnitPrice:
           type: number
-          description: "The minimal unit price for this sale offer."
+          description: The minimal unit price for this sale offer.
         bestRebate:
           type: integer
           minimum: 0
           maximum: 100
-          description: "Best Rebate for this sale offer"
+          description: Best Rebate for this sale offer
         owner:
-          $ref: "#/components/schemas/OwnerLink"
+          $ref: '#/components/schemas/OwnerLink'
         updateDate:
           type: string
           format: date-time
-          description: "Last update date time (RFC 3339, section 5.6)"
+          description: 'Last update date time (RFC 3339, section 5.6)'
         createdAt:
           type: string
           format: date-time
           description: Creation date of this Content
         images:
-          $ref: "#/components/schemas/Images"
+          $ref: '#/components/schemas/Images'
         rank:
           type: integer
           nullable: true
-          description: "Rank of this ad. Only useful for laboratories ad yet"
+          description: Rank of this ad. Only useful for laboratories ad yet
         tags:
           type: array
           items:
             type: string
-          description: "Labels of the sale offer"
+          description: Labels of the sale offer
         journal:
-          $ref: "#/components/schemas/SaleOfferJournal"
+          $ref: '#/components/schemas/SaleOfferJournal'
         statistic:
-          $ref: "#/components/schemas/SaleOfferStatisticLink"
-
+          $ref: '#/components/schemas/SaleOfferStatisticLink'
     DistributionRange:
       type: object
       properties:
         quantity:
           type: integer
-          description: "Number of item per batch"
+          description: Number of item per batch
         unitPrice:
           type: number
-          description: "The unit price as a decimal."
+          description: The unit price as a decimal.
         freeUnits:
           type: integer
-          description: "Number of free units per batch"
+          description: Number of free units per batch
       required:
         - quantity
         - unitPrice
         - freeUnits
-
     IdentifiedDistributionRange:
       allOf:
-        - $ref: "#/components/schemas/DistributionRange"
-        - type: "object"
+        - $ref: '#/components/schemas/DistributionRange'
+        - type: object
           properties:
             id:
               type: integer
               format: int64
-              description: "Range id."
+              description: Range id.
             rebate:
               type: integer
               minimum: 0
               maximum: 100
-              description: "Rebate for this distribution range"
+              description: Rebate for this distribution range
           required:
             - id
             - rebate
-
     AnyDistributionMode:
       oneOf:
-        - $ref: "#/components/schemas/RangeDistributionMode"
-        - $ref: "#/components/schemas/QuotationDistributionMode"
-        - $ref: "#/components/schemas/UnitaryDistributionMode"
+        - $ref: '#/components/schemas/RangeDistributionMode'
+        - $ref: '#/components/schemas/QuotationDistributionMode'
+        - $ref: '#/components/schemas/UnitaryDistributionMode'
       discriminator:
         propertyName: type
         mapping:
-          RANGE: "#/components/schemas/RangeDistributionMode"
-          QUOTATION: "#/components/schemas/QuotationDistributionMode"
-          UNITARY: "#/components/schemas/UnitaryDistributionMode"
+          RANGE: '#/components/schemas/RangeDistributionMode'
+          QUOTATION: '#/components/schemas/QuotationDistributionMode'
+          UNITARY: '#/components/schemas/UnitaryDistributionMode'
       example:
-        $ref: '#/components/examples/distributionMode/value'
-
+        type: UNITARY
+        unitPrice: 3.52
+        minimalQuantity: 12
     AnyIdentifiedDistributionMode:
       oneOf:
-        - $ref: "#/components/schemas/IdentifiedRangeDistributionMode"
-        - $ref: "#/components/schemas/QuotationDistributionMode"
-        - $ref: "#/components/schemas/UnitaryDistributionMode"
+        - $ref: '#/components/schemas/IdentifiedRangeDistributionMode'
+        - $ref: '#/components/schemas/QuotationDistributionMode'
+        - $ref: '#/components/schemas/UnitaryDistributionMode'
       discriminator:
         propertyName: type
         mapping:
-          RANGE: "#/components/schemas/IdentifiedRangeDistributionMode"
-          QUOTATION: "#/components/schemas/QuotationDistributionMode"
-          UNITARY: "#/components/schemas/UnitaryDistributionMode"
+          RANGE: '#/components/schemas/IdentifiedRangeDistributionMode'
+          QUOTATION: '#/components/schemas/QuotationDistributionMode'
+          UNITARY: '#/components/schemas/UnitaryDistributionMode'
       example:
-        $ref: '#/components/examples/distributionMode/value'
-
+        type: UNITARY
+        unitPrice: 3.52
+        minimalQuantity: 12
     DistributionMode:
       type: object
       required:
@@ -706,76 +715,69 @@ components:
       properties:
         type:
           type: string
-          description: "Type of distribution for this ad"
-          pattern: "^(RANGE|QUOTATION|UNITARY)$"
-
+          description: Type of distribution for this ad
+          pattern: ^(RANGE|QUOTATION|UNITARY)$
     RangeDistributionMode:
       allOf:
-        - $ref: "#/components/schemas/DistributionMode"
-        - type: "object"
+        - $ref: '#/components/schemas/DistributionMode'
+        - type: object
           properties:
             ranges:
               type: array
-              description: "Available range to buy product."
+              description: Available range to buy product.
               items:
-                $ref: "#/components/schemas/DistributionRange"
+                $ref: '#/components/schemas/DistributionRange'
           required:
             - ranges
-
-
     IdentifiedRangeDistributionMode:
       allOf:
-        - $ref: "#/components/schemas/DistributionMode"
-        - type: "object"
+        - $ref: '#/components/schemas/DistributionMode'
+        - type: object
           properties:
             ranges:
               type: array
-              description: "Available range to buy product."
+              description: Available range to buy product.
               items:
-                $ref: "#/components/schemas/IdentifiedDistributionRange"
+                $ref: '#/components/schemas/IdentifiedDistributionRange'
           required:
             - ranges
-
     QuotationDistributionMode:
       allOf:
-        - $ref: "#/components/schemas/DistributionMode"
-        - type: "object"
-
+        - $ref: '#/components/schemas/DistributionMode'
+        - type: object
     UnitaryDistributionMode:
       allOf:
-        - $ref: "#/components/schemas/DistributionMode"
-        - type: "object"
+        - $ref: '#/components/schemas/DistributionMode'
+        - type: object
           properties:
             unitPrice:
               type: number
-              description: "The unit price as a decimal."
+              description: The unit price as a decimal.
             minimalQuantity:
               type: integer
-              description: "Minimal quantity."
+              description: Minimal quantity.
           required:
             - unitPrice
             - minimalQuantity
-
     Stock:
       type: object
       properties:
         remainingQuantity:
           type: integer
           nullable: true
-          description: "Number of element in the quantity"
+          description: Number of element in the quantity
         lapsingDate:
           type: string
           format: date
           nullable: true
-          description: "Lapsing date of items in this stock (RFC 3339, section 5.6)"
+          description: 'Lapsing date of items in this stock (RFC 3339, section 5.6)'
         batch:
           type: string
           nullable: true
-          description: "Name of this stock batch"
-
+          description: Name of this stock batch
     Images:
       type: object
-      description: "Tagged images for a sale offer"
+      description: Tagged images for a sale offer
       properties:
         first:
           nullable: true
@@ -789,7 +791,6 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ProductImageLink'
-
     ProductImageLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -798,10 +799,9 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the image"
+              description: Id of the image
             versions:
               $ref: 'common.yaml#/components/schemas/ImageVersions'
-
     ProductLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -810,13 +810,12 @@ components:
             id:
               type: integer
               format: int64
-              description: "Identifier of the product"
+              description: Identifier of the product
             name:
               type: string
-              description: "Name of the product"
+              description: Name of the product
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
-
     OwnerLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -825,11 +824,11 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the owner"
+              description: Id of the owner
             nickname:
               type: string
               maxLength: 64
-              description: "User nickname"
+              description: User nickname
             company:
               type: object
               description: Infos about the user company
@@ -837,95 +836,96 @@ components:
                 legalName:
                   type: string
                   nullable: true
-
     SaleOfferStatus:
       type: string
-      enum: ["WAITING_FOR_PRODUCT", "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
-      description: "Sale offer status"
-
+      enum:
+        - WAITING_FOR_PRODUCT
+        - ENABLED
+        - DISABLED
+        - REFUSED
+        - ARCHIVED
+        - HOLIDAY
+        - ASKING_FOR_INVOICE
+      description: Sale offer status
     SaleOfferCreationParameters:
       type: object
-      description: "All these fields are required for ad creation from scratch but optional when copying from an existing ad"
+      description: All these fields are required for ad creation from scratch but optional when copying from an existing ad
       properties:
         ownerId:
           type: integer
           format: int64
-          description: "Owner of the sale offer"
+          description: Owner of the sale offer
         productId:
           type: integer
           format: int64
-          description: "Id of the product to create ad on."
+          description: Id of the product to create ad on.
         stock:
-          $ref: "#/components/schemas/Stock"
+          $ref: '#/components/schemas/Stock'
         distributionMode:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/AnyDistributionMode"
+            - $ref: '#/components/schemas/AnyDistributionMode'
         description:
           type: string
           nullable: true
-          description: "Free text to describe this ad"
+          description: Free text to describe this ad
         images:
-           $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
+          $ref: '#/components/schemas/SaleOfferCreationImagesParameters'
         rank:
           type: integer
           nullable: true
-          description: "Rank of this ad. Only useful for laboratories ad yet"
+          description: Rank of this ad. Only useful for laboratories ad yet
         tags:
           type: array
           items:
             type: string
-          description: "Labels of the sale offer"
-
+          description: Labels of the sale offer
     SaleOfferCreationImagesParameters:
       type: object
-      description: "Tagged images for a sale offer"
+      description: Tagged images for a sale offer
       properties:
         first:
           type: integer
           format: int64
           nullable: true
-          description: "Image id to display as sale offer first photo"
+          description: Image id to display as sale offer first photo
         second:
           type: integer
           format: int64
           nullable: true
-          description: "Image id to display as sale offer secondary photo"
+          description: Image id to display as sale offer secondary photo
         third:
           type: integer
           format: int64
           nullable: true
-          description: "Image id to display as sale offer third photo"
-
+          description: Image id to display as sale offer third photo
     SaleOfferNewVersionParameters:
       type: object
       properties:
         stock:
-          $ref: "#/components/schemas/Stock"
+          $ref: '#/components/schemas/Stock'
         distributionMode:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/AnyDistributionMode"
+            - $ref: '#/components/schemas/AnyDistributionMode'
         images:
-          $ref: "#/components/schemas/SaleOfferCreationImagesParameters"
+          $ref: '#/components/schemas/SaleOfferCreationImagesParameters'
         description:
           type: string
           nullable: true
-          description: "Free text to describe this ad"
+          description: Free text to describe this ad
         rank:
           type: integer
           nullable: true
-          description: "Rank of this ad. Only useful for laboratories ad yet"
-
+          description: Rank of this ad. Only useful for laboratories ad yet
     SaleOfferJournal:
       type: object
-      description: "Journal of the sale offer"
+      description: Journal of the sale offer
       properties:
         statusUpdatedAt:
           type: string
           format: date-time
-          description: "Date of the updated status (RFC 3339, section 5.6)"
-
+          description: 'Date of the updated status (RFC 3339, section 5.6)'
     SaleOfferStatisticLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -934,12 +934,11 @@ components:
             lastSaleDate:
               type: string
               format: date-time
-              description: "Date of the last sale which occurred for this sale offer"
+              description: Date of the last sale which occurred for this sale offer
             numberOfSales:
               type: integer
               format: int32
-              description: "Number of sale during lifespan of this sale offer"
-
+              description: Number of sale during lifespan of this sale offer
   securitySchemes:
     bearerAuth:
       type: http

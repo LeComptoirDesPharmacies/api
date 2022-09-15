@@ -144,6 +144,11 @@ paths:
           schema:
             type: string
         - in: query
+          name: "barcodes[anyeq]"
+          description: "Any barcode that equal to value"
+          schema:
+            type: string
+        - in: query
           name: "id[eq]"
           description: Filter product by ids
           schema:
