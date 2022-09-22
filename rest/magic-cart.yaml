@@ -157,26 +157,36 @@ components:
 
     ExpressOrder:
       title: ExpressOrder
-      type: array
+      type: object
       description: Express Order as a list of sale offer proposal grouped by sellers
-      items:
-        $ref: '#/components/schemas/SellerProposal'
+      properties:
+        sellerProposals:
+          type: array
+          items:
+            $ref: '#/components/schemas/SellerProposal'
 
     ExpressOrderCreationParameters:
       title: ExpressOrderCreationParameters
-      type: array
-      items:
-        type: object
-        properties:
-          productId:
-            type: integer
-            format: int64
-          quantity:
-            type: integer
-            minimum: 1
-        required:
-          - productId
-          - quantity
+      type: object
+      properties:
+        needs:
+          description: 'Products needed by the client'
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpressOrderNeed'
+
+    ExpressOrderNeed:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+        quantity:
+          type: integer
+          minimum: 1
+      required:
+        - productId
+        - quantity
 
   securitySchemes:
     bearerAuth:
