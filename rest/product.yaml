@@ -1,43 +1,42 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-- name: "SearchProductMetadata"
-  description: "Get product's types"
-- name: "SearchProduct"
-  description: "The product reader"
-- name: "ManageProduct"
-  description: "The product update"
-- name: "SearchProductImage"
-  description: "Search products images"
-- name: "ManageProductImage"
-  description: "Modify products images"
-- name: "ManageProductProscription"
-  description: "Modify product proscription"
-- name: "SearchProductProscription"
-  description: "Search products proscription"
+  - name: 'SearchProductMetadata'
+    description: "Get product's types"
+  - name: 'SearchProduct'
+    description: 'The product reader'
+  - name: 'ManageProduct'
+    description: 'The product update'
+  - name: 'SearchProductImage'
+    description: 'Search products images'
+  - name: 'ManageProductImage'
+    description: 'Modify products images'
+  - name: 'ManageProductProscription'
+    description: 'Modify product proscription'
+  - name: 'SearchProductProscription'
+    description: 'Search products proscription'
 paths:
-
   # Product
   /products/{productId}:
     get:
       tags:
-        - "SearchProduct"
-      summary: "Retrieve a product with ID"
-      operationId: "getProduct"
+        - 'SearchProduct'
+      summary: 'Retrieve a product with ID'
+      operationId: 'getProduct'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -53,25 +52,25 @@ paths:
         - $ref: '#/components/parameters/ProductIdParameter'
       responses:
         200:
-          description: "Product found"
+          description: 'Product found'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Product"
+                $ref: '#/components/schemas/Product'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product not found"
+          description: 'Product not found'
     patch:
       tags:
-      - "ManageProduct"
-      summary: "Update product from product form"
+        - 'ManageProduct'
+      summary: 'Update product from product form'
       description: |
         Administrator can update every fields (override allowed)
         Other users can only update the following fields if empty :
@@ -79,7 +78,7 @@ paths:
           - vat
           - unitPrice
           - type
-      operationId: "updateProduct"
+      operationId: 'updateProduct'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -94,38 +93,38 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
       requestBody:
-        description: "Modifications to apply"
+        description: 'Modifications to apply'
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
+              $ref: '#/components/schemas/ProductCreationOrUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product not found"
+          description: 'Product not found'
         409:
-          description: "Product already exist"
+          description: 'Product already exist'
 
   /products:
     get:
       tags:
-        - "SearchProduct"
-      summary: "Search for products with his name or status"
-      operationId: "getProducts"
+        - 'SearchProduct'
+      summary: 'Search for products with his name or status'
+      operationId: 'getProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -139,17 +138,19 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "q"
+          name: 'q'
           description: "Any field in the product contains 'q'"
           schema:
             type: string
         - in: query
-          name: "barcodes[anyeq]"
-          description: "Any barcode that equal to value"
+          name: 'barcodes[anyeq]'
+          description: 'Any barcode that equal to values'
           schema:
-            type: string
+            type: array
+            items:
+              type: string
         - in: query
-          name: "id[eq]"
+          name: 'id[eq]'
           description: Filter product by ids
           schema:
             type: array
@@ -157,59 +158,79 @@ paths:
               type: integer
               format: int64
         - in: query
-          name: "st[eq]"
-          description: "Filter on status to include in the search (can be given multiple time which result in a OR condition)"
+          name: 'st[eq]'
+          description: 'Filter on status to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/ProductStatus"
+              $ref: '#/components/schemas/ProductStatus'
         - in: query
-          name: "pt[eq]"
-          description: "Product type to search on"
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
-          name: "spt[eq]"
-          description: "Secondary product type to search on"
+          name: 'spt[eq]'
+          description: 'Secondary product type to search on'
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
         - in: query
-          name: "sWaitingSaleOfferCount[gte]"
-          description: "Waiting sale offers count greater than or equal"
+          name: 'sWaitingSaleOfferCount[gte]'
+          description: 'Waiting sale offers count greater than or equal'
           schema:
             type: integer
             format: int32
-        - in: "query"
-          name: "tag[co]"
-          description: "Filter on tags contains this values"
+        - in: 'query'
+          name: 'tag[co]'
+          description: 'Filter on tags contains this values'
           schema:
             type: array
             items:
               type: string
         - in: query
-          name: "orderBy"
+          name: 'orderBy'
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "BARCODES_PRINCIPAL:asc", "BARCODES_PRINCIPAL:desc", "UNIT_PRICE:asc", "UNIT_PRICE:desc", "TYPE:asc", "TYPE:desc", "VAT_VALUE:asc", "VAT_VALUE:desc", "LABORATORY_NAME:asc", "LABORATORY_NAME:desc", "UNIT_WEIGHT:asc", "UNIT_WEIGHT:desc", "STATUS:asc", "STATUS:desc", "CREATED_AT:desc", "CREATED_AT:asc"]
-            default: "CREATED_AT:desc"
+            enum:
+              [
+                'NAME:asc',
+                'NAME:desc',
+                'BARCODES_PRINCIPAL:asc',
+                'BARCODES_PRINCIPAL:desc',
+                'UNIT_PRICE:asc',
+                'UNIT_PRICE:desc',
+                'TYPE:asc',
+                'TYPE:desc',
+                'VAT_VALUE:asc',
+                'VAT_VALUE:desc',
+                'LABORATORY_NAME:asc',
+                'LABORATORY_NAME:desc',
+                'UNIT_WEIGHT:asc',
+                'UNIT_WEIGHT:desc',
+                'STATUS:asc',
+                'STATUS:desc',
+                'CREATED_AT:desc',
+                'CREATED_AT:asc',
+              ]
+            default: 'CREATED_AT:desc'
         - in: query
-          name: "p"
-          description: "Page number to search for (start at 0)"
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
           schema:
             type: integer
             minimum: 0
         - in: query
-          name: "pp"
-          description: "Number of user per page"
+          name: 'pp'
+          description: 'Number of user per page'
           schema:
             type: integer
             maximum: 50
@@ -220,16 +241,16 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedProducts"
+                $ref: '#/components/schemas/PaginatedProducts'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
 
     post:
       tags:
-      - "ManageProduct"
-      summary: "Create product from product form"
+        - 'ManageProduct'
+      summary: 'Create product from product form'
       description: |
         Required parameter for creation of product from external provider:
         - barcodes.principal
@@ -243,7 +264,7 @@ paths:
          - vatId
          - unitPrice
          - typeId
-      operationId: "createProduct"
+      operationId: 'createProduct'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -256,37 +277,36 @@ paths:
           - UNPAID
           - LITIGATION
       requestBody:
-        description: "Product to add"
+        description: 'Product to add'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ProductCreationOrUpdateParameters"
+              $ref: '#/components/schemas/ProductCreationOrUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
         400:
-          description: "Bad request"
+          description: 'Bad request'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         409:
-          description: "Product already exist"
+          description: 'Product already exist'
         404:
-          description: "Object not found"
+          description: 'Object not found'
         417:
-          description: "Expectation failed"
-
+          description: 'Expectation failed'
 
   /products/{productId}/images:
     get:
       tags:
-        - "SearchProductImage"
+        - 'SearchProductImage'
       summary: "Return product's images"
-      operationId: "getProductImages"
+      operationId: 'getProductImages'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -298,23 +318,23 @@ paths:
         - $ref: '#/components/parameters/ProductIdParameter'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                type: "array"
+                type: 'array'
                 items:
-                  $ref: "#/components/schemas/Image"
+                  $ref: '#/components/schemas/Image'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product not found"
+          description: 'Product not found'
 
     post:
       tags:
-        - "ManageProductImage"
-      summary: "Upload one or more images"
-      operationId: "createProductImage"
+        - 'ManageProductImage'
+      summary: 'Upload one or more images'
+      operationId: 'createProductImage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -328,25 +348,25 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/ImageCreationParameters"
+              $ref: '#/components/schemas/ImageCreationParameters'
       responses:
         204:
-          description: "successful operation"
+          description: 'successful operation'
         404:
-          description: "No product found"
+          description: 'No product found'
         403:
-          description: "Bad request"
+          description: 'Bad request'
         413:
-          description: "Image too large maximum allowed is 10 MB"
+          description: 'Image too large maximum allowed is 10 MB'
         415:
-          description: "Wrong media type"
+          description: 'Wrong media type'
 
   /products/{productId}/images/{imageId}:
     get:
       tags:
-        - "SearchProductImage"
+        - 'SearchProductImage'
       summary: "Return product's images"
-      operationId: "getProductImage"
+      operationId: 'getProductImage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -359,23 +379,23 @@ paths:
         - $ref: '#/components/parameters/ImageIdParameter'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Image"
+                $ref: '#/components/schemas/Image'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product not found"
+          description: 'Product not found'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
 
     delete:
       tags:
-        - "ManageProductImage"
+        - 'ManageProductImage'
       summary: "Remove product's image"
-      operationId: "deleteProductImage"
+      operationId: 'deleteProductImage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -388,20 +408,20 @@ paths:
         - $ref: '#/components/parameters/ImageIdParameter'
       responses:
         204:
-          description: "successful operation"
+          description: 'successful operation'
         404:
-          description: "No product found"
+          description: 'No product found'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
 
   /products/types:
     get:
       tags:
-        - "SearchProductMetadata"
-      summary: "Get product types"
-      operationId: "getProductTypes"
+        - 'SearchProductMetadata'
+      summary: 'Get product types'
+      operationId: 'getProductTypes'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -419,18 +439,18 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
+                type: 'array'
                 items:
-                  $ref: "#/components/schemas/ProductType"
+                  $ref: '#/components/schemas/ProductType'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /products/secondary-types:
     get:
       tags:
-        - "SearchProductMetadata"
-      summary: "Get product secondary types"
-      operationId: "getProductSecondaryTypes"
+        - 'SearchProductMetadata'
+      summary: 'Get product secondary types'
+      operationId: 'getProductSecondaryTypes'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -448,18 +468,18 @@ paths:
           content:
             application/json:
               schema:
-                type: "array"
+                type: 'array'
                 items:
-                  $ref: "#/components/schemas/ProductSecondaryType"
+                  $ref: '#/components/schemas/ProductSecondaryType'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /products/{productId}/proscriptions:
     get:
       tags:
-        - "SearchProductProscription"
-      summary: "Get product proscriptions"
-      operationId: "getProductProscriptions"
+        - 'SearchProductProscription'
+      summary: 'Get product proscriptions'
+      operationId: 'getProductProscriptions'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -468,50 +488,51 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
-        - in: "query"
-          name: "orderBy"
-          description: "Sort by"
+        - in: 'query'
+          name: 'orderBy'
+          description: 'Sort by'
           schema:
-            type: "string"
-            enum: ["BATCH:asc", "BATCH:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
-            default: "BATCH:asc"
-        - in: "query"
-          name: "p"
-          description: "Page number to search for (start at 0)"
+            type: 'string'
+            enum:
+              ['BATCH:asc', 'BATCH:desc', 'CREATED_AT:asc', 'CREATED_AT:desc']
+            default: 'BATCH:asc'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
           schema:
             type: integer
             minimum: 0
-        - in: "query"
-          name: "pp"
-          description: "Number of proscriptions per page"
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of proscriptions per page'
           schema:
             type: integer
             maximum: 50
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedProductProscriptions"
+                $ref: '#/components/schemas/PaginatedProductProscriptions'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product not found"
+          description: 'Product not found'
     post:
       tags:
-        - "ManageProductProscription"
-      summary: "Create a product proscription"
+        - 'ManageProductProscription'
+      summary: 'Create a product proscription'
       description: |
         **! WARNING !** this method can change the status of one or more sales-offers
-      operationId: "createProductProscription"
+      operationId: 'createProductProscription'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -524,33 +545,33 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ProductProscriptionCreationParameters"
+              $ref: '#/components/schemas/ProductProscriptionCreationParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProductProscription"
+                $ref: '#/components/schemas/ProductProscription'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product or Batch not found"
+          description: 'Product or Batch not found'
         409:
-          description: "Proscription already exist"
+          description: 'Proscription already exist'
 
   /products/{productId}/proscriptions/{proscriptionId}:
     delete:
       tags:
-        - "ManageProductProscription"
-      summary: "Delete this product proscription"
-      operationId: "deleteProductProscription"
+        - 'ManageProductProscription'
+      summary: 'Delete this product proscription'
+      operationId: 'deleteProductProscription'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -562,17 +583,17 @@ paths:
         - $ref: '#/components/parameters/ProductProscriptionIdParameter'
       responses:
         204:
-          description: "successful operation"
+          description: 'successful operation'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Product or Proscription Id not found"
+          description: 'Product or Proscription Id not found'
 
 components:
   parameters:
@@ -595,8 +616,8 @@ components:
         format: int64
 
     ProductProscriptionIdParameter:
-      in: "path"
-      name: "proscriptionId"
+      in: 'path'
+      name: 'proscriptionId'
       required: true
       description: The id of the product proscription
       schema:
@@ -604,32 +625,31 @@ components:
         format: int64
 
   schemas:
-
     ########################
     # Entities
     ########################
 
     PaginatedProductProscriptions:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/ProductProscription"
+                $ref: '#/components/schemas/ProductProscription'
           required:
             - records
 
     PaginatedProducts:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Product"
+                $ref: '#/components/schemas/Product'
           required:
             - records
 
@@ -653,7 +673,7 @@ components:
           format: int64
         isExternalSyncEnabled:
           type: boolean
-          description: "Indicates if automatic external synchronization is enabled"
+          description: 'Indicates if automatic external synchronization is enabled'
         providers:
           type: array
           items:
@@ -672,27 +692,27 @@ components:
           type: number
           minimum: 1
           nullable: true
-          description: "Weight of a single unit in grams"
+          description: 'Weight of a single unit in grams'
         unitPrice:
           type: number
           nullable: true
-          description: "Public price of the product"
+          description: 'Public price of the product'
         type:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/ProductType"
+            - $ref: '#/components/schemas/ProductType'
         secondaryType:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/ProductSecondaryType"
+            - $ref: '#/components/schemas/ProductSecondaryType'
         laboratory:
           nullable: true
           allOf:
-            - $ref: "#/components/schemas/LaboratoryLink"
+            - $ref: '#/components/schemas/LaboratoryLink'
         vat:
           nullable: true
           allOf:
-            - $ref: "configuration.yaml#/components/schemas/Vat"
+            - $ref: 'configuration.yaml#/components/schemas/Vat'
         narcoticPrescription:
           type: boolean
           nullable: true
@@ -702,7 +722,7 @@ components:
         status:
           nullable: true
           allOf:
-             - $ref: '#/components/schemas/ProductStatus'
+            - $ref: '#/components/schemas/ProductStatus'
         marketStatus:
           nullable: true
           allOf:
@@ -710,7 +730,7 @@ components:
         dispensationPlace:
           nullable: true
           allOf:
-             - $ref: '#/components/schemas/ProductDispensationPlace'
+            - $ref: '#/components/schemas/ProductDispensationPlace'
         isOtc:
           type: boolean
         isDrugInSport:
@@ -721,17 +741,17 @@ components:
         createdAt:
           type: string
           format: date-time
-          description: "Creation date of this product"
+          description: 'Creation date of this product'
         statistics:
           $ref: '#/components/schemas/Statistics'
         restricted:
           type: boolean
-          description: "If True, can only be sold by LABORATORY. If False, it can be sold by anyone."
+          description: 'If True, can only be sold by LABORATORY. If False, it can be sold by anyone.'
         proscriptions:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         tags:
           type: array
-          description: "Associated tags for this product"
+          description: 'Associated tags for this product'
           items:
             type: string
 
@@ -766,28 +786,42 @@ components:
       properties:
         id:
           type: string
-          description: "Id of the product type (machine name)"
+          description: 'Id of the product type (machine name)'
         name:
           type: string
-          description: "Readable name for display"
+          description: 'Readable name for display'
 
     ProductSecondaryType:
       type: object
       properties:
         id:
           type: string
-          description: "Id of the product secondary type"
+          description: 'Id of the product secondary type'
         name:
           type: string
-          description: "Readable name for display"
+          description: 'Readable name for display'
 
     ProductStatus:
       type: string
-      enum: ['VALIDATED', 'WAITING_FOR_VALIDATION', 'ARCHIVED', 'UNIT_PRICE_UPDATED']
+      enum:
+        [
+          'VALIDATED',
+          'WAITING_FOR_VALIDATION',
+          'ARCHIVED',
+          'UNIT_PRICE_UPDATED',
+        ]
 
     ProductMarketStatus:
       type: string
-      enum: ['AVAILABLE', 'DELETED', 'PHARMACO', 'NEW', 'DELETED_ONEYEAR', 'PHARMACO_ONEYEAR']
+      enum:
+        [
+          'AVAILABLE',
+          'DELETED',
+          'PHARMACO',
+          'NEW',
+          'DELETED_ONEYEAR',
+          'PHARMACO_ONEYEAR',
+        ]
 
     ProductDispensationPlace:
       type: string
@@ -806,7 +840,7 @@ components:
           description: 'Image identifier'
         active:
           type: boolean
-          description: "Image is active"
+          description: 'Image is active'
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
 
@@ -834,28 +868,28 @@ components:
           type: number
           minimum: 1
           nullable: true
-          description: "Weight of a single unit in grams"
+          description: 'Weight of a single unit in grams'
         unitPrice:
           type: number
           nullable: true
-          description: "Public price of the product"
+          description: 'Public price of the product'
         typeId:
           type: string
           nullable: true
-          description: "Product Type Identifier"
+          description: 'Product Type Identifier'
         secondaryTypeId:
           type: string
           nullable: true
-          description: "Product Secondary Type Identifier"
+          description: 'Product Secondary Type Identifier'
         laboratoryId:
           type: integer
           format: int64
           nullable: true
-          description: "Laboratory ID"
+          description: 'Laboratory ID'
         vatId:
           type: string
           nullable: true
-          description: "VAT identifier"
+          description: 'VAT identifier'
         narcoticPrescription:
           type: boolean
           nullable: true
@@ -913,10 +947,10 @@ components:
             id:
               type: integer
               format: int64
-              description: "Identifier of the laboratory"
+              description: 'Identifier of the laboratory'
             name:
               type: string
-              description: "Name of the laboratory"
+              description: 'Name of the laboratory'
 
   securitySchemes:
     bearerAuth:
