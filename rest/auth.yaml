@@ -107,7 +107,7 @@ paths:
         404:
           description: 'User not found'
         409:
-          description: 'Another disposable token is already in creation for this user'
+          description: 'Another disposable token is already in creation for this user id'
 
   /algolia-api-keys:
     post:
