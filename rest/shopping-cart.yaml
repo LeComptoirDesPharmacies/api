@@ -256,7 +256,8 @@ paths:
           headers:
             X-Quantity-Exceeded:
               schema:
-                type: string
+                type: integer
+                format: int32
                 description: 'Value of desired quantity exceeded for this sale offer'
         400:
           description: |
@@ -365,7 +366,8 @@ paths:
           headers:
             X-Quantity-Exceeded:
               schema:
-                type: string
+                type: integer
+                format: int32
                 description: 'Value of desired quantity exceeded for this sale offer'
         400:
           description: |
