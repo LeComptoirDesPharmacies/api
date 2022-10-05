@@ -36,6 +36,14 @@
       "default": null
     },
     {
+      "name": "role",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
       "name": "company",
       "type": [
         "null",
@@ -57,11 +65,9 @@
       "default": null
     },
     {
-      "name": "role",
-      "type": [
-        "null",
-        "string"
-      ],
+      "name": "transport",
+      "type": ["null", "Transport"],
+      "doc": "",
       "default": null
     },
     {
