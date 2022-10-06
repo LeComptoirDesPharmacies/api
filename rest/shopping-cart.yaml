@@ -1,33 +1,33 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "ManageCart"
-    description: "Manage cart"
-  - name: "ManageCartSubCart"
-    description: "Mange cart SubCarts"
-  - name: "ManageCartSubCartLine"
-    description: "Manage user Cart SubCart lines"
+  - name: 'ManageCart'
+    description: 'Manage cart'
+  - name: 'ManageCartSubCart'
+    description: 'Mange cart SubCarts'
+  - name: 'ManageCartSubCartLine'
+    description: 'Manage user Cart SubCart lines'
 paths:
   /carts/me:
     get:
       tags:
-        - "ManageCart"
-      summary: "Get current cart"
-      operationId: "getCurrentCart"
+        - 'ManageCart'
+      summary: 'Get current cart'
+      operationId: 'getCurrentCart'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -40,21 +40,21 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Cart retrieved successfully"
+          description: 'Cart retrieved successfully'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Cart'
         404:
-          description: "Cart not found"
+          description: 'Cart not found'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
     post:
       tags:
-        - "ManageCart"
-      summary: "Create current cart if get cart return object not found"
-      operationId: "createCurrentCart"
+        - 'ManageCart'
+      summary: 'Create current cart if get cart return object not found'
+      operationId: 'createCurrentCart'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -67,26 +67,26 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Cart created successfully"
+          description: 'Cart created successfully'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Cart'
         409:
-          description: "Cart already exist"
+          description: 'Cart already exist'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Object not found"
+          description: 'Object not found'
 
   /carts/me/sub-carts:
     get:
       tags:
-        - "ManageCartSubCart"
-      summary: "Get user cart split by SubCart"
-      operationId: "getCurrentCartSubCarts"
+        - 'ManageCartSubCart'
+      summary: 'Get user cart split by SubCart'
+      operationId: 'getCurrentCartSubCarts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -99,7 +99,7 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Sub carts retrieved successfully"
+          description: 'Sub carts retrieved successfully'
           content:
             application/json:
               schema:
@@ -107,16 +107,16 @@ paths:
                 items:
                   $ref: '#/components/schemas/CartSubCart'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Object not found"
+          description: 'Object not found'
 
   /carts/me/sub-carts/{subCartId}:
     get:
       tags:
-        - "ManageCartSubCart"
-      summary: "Get user sub cart for a specific SubCart"
-      operationId: "getCurrentCartSubCart"
+        - 'ManageCartSubCart'
+      summary: 'Get user sub cart for a specific SubCart'
+      operationId: 'getCurrentCartSubCart'
       parameters:
         - name: subCartId
           in: path
@@ -137,20 +137,20 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Sub cart retrieved successfully"
+          description: 'Sub cart retrieved successfully'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CartSubCart'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Object not found"
+          description: 'Object not found'
     delete:
       tags:
-        - "ManageCartSubCart"
-      summary: "Delete a SubCart for user cart"
-      operationId: "deleteCurrentCartSubCart"
+        - 'ManageCartSubCart'
+      summary: 'Delete a SubCart for user cart'
+      operationId: 'deleteCurrentCartSubCart'
       parameters:
         - name: subCartId
           in: path
@@ -171,18 +171,18 @@ paths:
           - UNPAID
       responses:
         204:
-          description: "Sub cart deleted successfully"
+          description: 'Sub cart deleted successfully'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Object not found"
+          description: 'Object not found'
 
   /carts/me/sub-carts/{subCartId}/lines:
     get:
       tags:
-        - "ManageCartSubCartLine"
-      summary: "Get all cart lines for a SubCart"
-      operationId: "getCurrentCartSubCartLines"
+        - 'ManageCartSubCartLine'
+      summary: 'Get all cart lines for a SubCart'
+      operationId: 'getCurrentCartSubCartLines'
       parameters:
         - name: subCartId
           in: path
@@ -203,7 +203,7 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Sub cart lines retrived successfully"
+          description: 'Sub cart lines retrived successfully'
           content:
             application/json:
               schema:
@@ -211,20 +211,20 @@ paths:
                 items:
                   $ref: '#/components/schemas/CartSubCartLine'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Object not found"
+          description: 'Object not found'
         500:
-          description: "Server error"
+          description: 'Server error'
 
     post:
       tags:
-        - "ManageCartSubCartLine"
-      summary: "Create or update a cart line if its already exist"
+        - 'ManageCartSubCartLine'
+      summary: 'Create or update a cart line if its already exist'
       description: |
         If Sale Offer from 'offerReference' is a distribution type 'RANGE', then distributedRangeId should not be null.
         In any case, 'quantity' field should be >= 0
-      operationId: "createOrUpdateCurrentCartSubCartLines"
+      operationId: 'createOrUpdateCurrentCartSubCartLines'
       parameters:
         - name: subCartId
           in: path
@@ -245,14 +245,20 @@ paths:
           - UNPAID
       requestBody:
         required: true
-        description: "Sale offer shopped by the client"
+        description: 'Sale offer shopped by the client'
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ShoppedOffer"
+              $ref: '#/components/schemas/ShoppedOffer'
       responses:
         200:
-          description: "Cart lines created successfully"
+          description: 'Cart lines created successfully'
+          headers:
+            X-Quantity-Exceeded:
+              schema:
+                type: integer
+                format: int32
+                description: 'Value of desired quantity exceeded for this sale offer'
         400:
           description: |
             Bad request failed with potential values :
@@ -260,22 +266,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         412:
-          description: "Precondition failed"
+          description: 'Precondition failed'
         404:
-          description: "Object not found"
+          description: 'Object not found'
         500:
-          description: "Server error"
+          description: 'Server error'
 
   /carts/me/sub-carts/{subCartId}/lines/{lineId}:
     get:
       tags:
-        - "ManageCartSubCartLine"
-      summary: "Get user cart line"
-      operationId: "getCurrentCartSubCartLine"
+        - 'ManageCartSubCartLine'
+      summary: 'Get user cart line'
+      operationId: 'getCurrentCartSubCartLine'
       parameters:
         - name: subCartId
           in: path
@@ -303,21 +309,21 @@ paths:
           - UNPAID
       responses:
         200:
-          description: "Cart line updated successfully"
+          description: 'Cart line updated successfully'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CartSubCartLine'
         404:
-          description: "Object not found"
+          description: 'Object not found'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
     patch:
       tags:
-        - "ManageCartSubCartLine"
-      summary: "Update user cart line"
-      operationId: "updateCurrentCartSubCartLine"
+        - 'ManageCartSubCartLine'
+      summary: 'Update user cart line'
+      operationId: 'updateCurrentCartSubCartLine'
       parameters:
         - name: subCartId
           in: path
@@ -345,18 +351,24 @@ paths:
           - UNPAID
       requestBody:
         required: true
-        description: "Line to update by the client"
+        description: 'Line to update by the client'
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/CartSubCartLineUpdateParameters"
+              $ref: '#/components/schemas/CartSubCartLineUpdateParameters'
       responses:
         200:
-          description: "Cart line updated successfully"
+          description: 'Cart line updated successfully'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CartSubCartLine'
+          headers:
+            X-Quantity-Exceeded:
+              schema:
+                type: integer
+                format: int32
+                description: 'Value of desired quantity exceeded for this sale offer'
         400:
           description: |
             Bad request failed with potential values :
@@ -364,24 +376,24 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Not found"
+          description: 'Not found'
         5XX:
-          description: "Server error"
+          description: 'Server error'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
     delete:
       tags:
-        - "ManageCartSubCartLine"
-      summary: "Delete user cart line"
+        - 'ManageCartSubCartLine'
+      summary: 'Delete user cart line'
       description: |
         Permit to delete a shopping cart line who is in current user shopping cart
-      operationId: "deleteCurrentCartSubCartLine"
+      operationId: 'deleteCurrentCartSubCartLine'
       parameters:
         - name: subCartId
           in: path
@@ -409,17 +421,17 @@ paths:
           - UNPAID
       responses:
         204:
-          description: "Cart lines deleted successfully"
+          description: 'Cart lines deleted successfully'
         404:
-          description: "Shopping cart line not found"
+          description: 'Shopping cart line not found'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         5XX:
-          description: "Server error"
+          description: 'Server error'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
 
 components:
   schemas:
@@ -435,7 +447,7 @@ components:
         subCarts:
           type: array
           items:
-            $ref: "common.yaml#/components/schemas/HttpLink"
+            $ref: 'common.yaml#/components/schemas/HttpLink'
 
     CartSubCart:
       type: object
@@ -452,11 +464,11 @@ components:
               description: Minimum price to buy
             totalShippingFeesExcludingTaxes:
               type: number
-              description: "Total shipping fees price of the sub cart excluding taxes"
+              description: 'Total shipping fees price of the sub cart excluding taxes'
             freeCarriageThreshold:
               type: number
               nullable: true
-              description: "Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees. If no fee carriage threshold, value is null."
+              description: 'Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees. If no fee carriage threshold, value is null.'
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
@@ -466,10 +478,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalBuyerCommissionExcludingTaxes:
           type: number
-          description: "Total buyer commission for this sub cart"
+          description: 'Total buyer commission for this sub cart'
         totalExcludingTaxes:
           type: number
-          description: "Total price of the cart excluding taxes"
+          description: 'Total price of the cart excluding taxes'
 
     CartSubCartLine:
       type: object
@@ -479,20 +491,20 @@ components:
           format: int64
         quantity:
           type: integer
-          description: "Quantity desired by the buyer"
+          description: 'Quantity desired by the buyer'
         product:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
         goodQuantity:
           type: boolean
-          description: "Indicate if the line has a good quantity"
+          description: 'Indicate if the line has a good quantity'
         distributionRangeId:
           type: integer
           format: int64
         totalExcludingTaxes:
           type: number
-          description: "Total price of the line excluding taxes"
+          description: 'Total price of the line excluding taxes'
 
     SaleOfferLink:
       allOf:
@@ -501,18 +513,18 @@ components:
           properties:
             reference:
               type: string
-              description: "Sale offer reference"
+              description: 'Sale offer reference'
             status:
-              $ref: "sale-offer.yaml#/components/schemas/SaleOfferStatus"
+              $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             bestRebate:
               type: integer
               minimum: 0
               maximum: 100
-              description: "Best Rebate for this sale offer"
+              description: 'Best Rebate for this sale offer'
             distributionMode:
-              $ref: "sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode"
+              $ref: 'sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode'
           required:
             - reference
 
@@ -524,11 +536,11 @@ components:
             id:
               type: integer
               format: int64
-              description: "Unique identifier of the seller"
+              description: 'Unique identifier of the seller'
             nickname:
               type: string
               maxLength: 64
-              description: "User nickname"
+              description: 'User nickname'
             role:
               $ref: 'user.yaml#/components/schemas/UserRole'
 
@@ -540,15 +552,15 @@ components:
             id:
               type: integer
               format: int64
-              description: "Database Identifier of the product"
+              description: 'Database Identifier of the product'
             barcodes:
               $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
-              description: "Name of the product"
+              description: 'Name of the product'
             shortName:
               type: string
-              description: "Shorted name of the product"
+              description: 'Shorted name of the product'
 
     CartSubCartLineUpdateParameters:
       type: object
@@ -556,11 +568,11 @@ components:
         distributedRangeId:
           type: integer
           format: int64
-          description: "Identifier of the distributed range to change in cart line"
+          description: 'Identifier of the distributed range to change in cart line'
           default: null
         quantity:
           type: integer
-          description: "Quantity to change in cart line"
+          description: 'Quantity to change in cart line'
       required:
         - quantity
 
@@ -569,15 +581,15 @@ components:
       properties:
         offerReference:
           type: string
-          description: "Reference of the sale offer"
+          description: 'Reference of the sale offer'
         distributedRangeId:
           type: integer
           format: int64
-          description: "Identifier of picked distributed range"
+          description: 'Identifier of picked distributed range'
           default: null
         quantity:
           type: integer
-          description: "Quantity to add in the cart"
+          description: 'Quantity to add in the cart'
       required:
         - offerReference
         - quantity
