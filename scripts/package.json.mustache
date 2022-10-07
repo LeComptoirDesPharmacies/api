@@ -5,8 +5,9 @@
   "exports": {
   {{#records}}
     "./{{schema}}": {
-      "import": "./{{schema}}/dist/index.js",
-      "types": "./{{schema}}/dist/index.d.ts"
+      "types": "./{{schema}}/dist/esm/index.d.ts",
+      "import": "./{{schema}}/dist/esm/index.js",
+      "require": "./{{schema}}/dist/index.js"
     }{{^last}},{{/last}}
   {{/records}}
   },
