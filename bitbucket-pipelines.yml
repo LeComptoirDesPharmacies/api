@@ -9,7 +9,7 @@ definitions:
     docker:
       memory: 1024
   steps:
-    - step: &generate-json
+    - step: &generate-client-api
         name: Generate json from yaml
         script:
           - create-npmrc
@@ -38,7 +38,7 @@ definitions:
 pipelines:
   tags:
     '*':
-      - step: *generate-json
+      - step: *generate-client-api
       - parallel:
         - step:
             caches:
@@ -55,6 +55,9 @@ pipelines:
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm install --only=dev
               - npm publish
+              - cd react_build
+              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - npm publish
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
@@ -65,7 +68,7 @@ pipelines:
 
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
-      - step: *generate-json
+      - step: *generate-client-api
       - parallel:
         - step:
             caches:

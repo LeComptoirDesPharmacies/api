@@ -22,7 +22,9 @@
     "url": ""
   },
   "scripts": {
-    "build": "zx generate.mjs",
+    "build": "npm run build:json && npm run build:react",
+    "build:json": "zx generate.mjs",
+    "build:react": "zx scripts/generate-react.mjs",
     "prepare": "husky install"
   },
   "license": "Apache-2.0",
@@ -35,10 +37,13 @@
   "devDependencies": {
     "@lcdp/json-codegen": "1.1.5",
     "@lcdp/node-openapi-generator-cli": "1.1.5",
+    "@lcdp/react-rest-client-codegen": "1.1.4",
     "@redocly/cli": "1.0.0-beta.104",
     "husky": "8.0.1",
     "lint-staged": "13.0.3",
+    "mustache": "4.2.0",
     "prettier": "2.7.1",
+    "typescript": "3.9.4",
     "zx": "7.0.7"
   },
   "lint-staged": {
@@ -56,6 +61,5 @@
         }
       }
     ]
-  },
-  "dependencies": {}
+  }
 }

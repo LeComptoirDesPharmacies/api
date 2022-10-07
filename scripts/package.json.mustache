@@ -1,0 +1,13 @@
+{
+  "name": "@lcdp/api-react-rest-client",
+  "version": "{{version}}",
+  "type": "module",
+  "exports": {
+  {{#records}}
+    "./{{schema}}": {
+      "import": "./{{schema}}/dist/index.js",
+      "types": "./{{schema}}/dist/index.d.ts"
+    }{{^last}},{{/last}}
+  {{/records}}
+  }
+}
