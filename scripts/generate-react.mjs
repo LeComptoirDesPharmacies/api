@@ -22,7 +22,7 @@ if (!await fs.pathExists(generatorFile)) {
 }
 
 const schemaDir = path.join(projectDir, 'rest')
-const schemaFiles = await glob([ path.posix.join(schemaDir, '*.yaml') ])
+const schemaFiles = await glob([ path.posix.join(schemaDir, '*.yaml'), `!${path.posix.join(schemaDir, 'common.yaml')}` ])
 
 const outputDir = path.join(projectDir, 'react_build')
 await fs.emptyDir(outputDir)
