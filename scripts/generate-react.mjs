@@ -27,28 +27,27 @@ const schemaFiles = await glob([ path.posix.join(schemaDir, '*.yaml') ])
 const outputDir = path.join(projectDir, 'react_build')
 await fs.emptyDir(outputDir)
 
-const promises = await Promise.allSettled(
-    schemaFiles.map(async schemaFile => {
-        const schema = path.basename(schemaFile, '.yaml')
-        const outputFile = path.join(outputDir, schema)
-        console.log(chalk.blue(`Generating ${schema}...`))
-        try {
-            await quiet($`node-openapi-generator ${codegenFile} generate --generator-name react-rest-client --input-spec ${schemaFile} --output ${outputFile} --additional-properties=npmName=${schema},typescriptThreePlus=true,supportsES6=false,modelPropertyNaming=original,snapshot=false,npmVersion=1.0.0`)
-            await within(async () => {
-                $.verbose = false;
-                const generatedDir = path.join(outputDir, schema)
-                cd(generatedDir)
-                await quiet($`npm run build`)
-            })
-        } catch (e) {
-            console.log(chalk.red(`Could not generate ${schema}, skipping it.`))
-            throw e
-        }
-        return schema
-    })
-)
+const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
+    const result = await acc;
+    const schema = path.basename(schemaFile, '.yaml')
+    const outputFile = path.join(outputDir, schema)
+    console.log(chalk.blue(`Generating ${schema}...`))
+    try {
+        await quiet($`node-openapi-generator ${codegenFile} generate --generator-name react-rest-client --input-spec ${schemaFile} --output ${outputFile} --additional-properties=npmName=${schema},typescriptThreePlus=true,supportsES6=false,modelPropertyNaming=original,snapshot=false,npmVersion=1.0.0`)
+        await within(async () => {
+            $.verbose = false;
+            const generatedDir = path.join(outputDir, schema)
+            cd(generatedDir)
+            await quiet($`npm run build`)
+        })
+    } catch (e) {
+        console.log(chalk.red(e.toString()))
+        console.log(chalk.red(`Could not generate ${schema}, skipping it.`))
+        return Promise.resolve(result)
+    }
+    return Promise.resolve([ ...result, schema ])
+}, Promise.resolve([]))
 
-const schemas = promises.filter(promise => promise.status === 'fulfilled').map(promise => promise.value)
 console.log(chalk.yellow('Generation done ✨'))
 
 const templateFile = path.join(projectDir, 'scripts', 'package.json.mustache')

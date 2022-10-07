@@ -10,7 +10,7 @@ definitions:
       memory: 1024
   steps:
     - step: &generate-client-api
-        name: Generate json from yaml
+        name: Generate clients from yaml
         script:
           - create-npmrc
           - npm install
@@ -84,6 +84,9 @@ pipelines:
               - create-npmrc
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - npm install --only=dev
+              - npm publish
+              - cd react_build
+              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm publish
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
