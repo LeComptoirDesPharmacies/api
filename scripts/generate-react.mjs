@@ -33,7 +33,7 @@ const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
     const outputFile = path.join(outputDir, schema)
     console.log(chalk.blue(`Generating ${schema}...`))
     try {
-        await quiet($`node-openapi-generator ${codegenFile} generate --generator-name react-rest-client --input-spec ${schemaFile} --output ${outputFile} --additional-properties=npmName=${schema},typescriptThreePlus=true,supportsES6=false,modelPropertyNaming=original,snapshot=false,npmVersion=1.0.0`)
+        await quiet($`node-openapi-generator ${codegenFile} generate --generator-name react-rest-client --input-spec ${schemaFile} --output ${outputFile} --additional-properties=npmName=${schema},typescriptThreePlus=true,supportsES6=true,modelPropertyNaming=original,snapshot=false,npmVersion=1.0.0`)
         await within(async () => {
             $.verbose = false;
             const generatedDir = path.join(outputDir, schema)
