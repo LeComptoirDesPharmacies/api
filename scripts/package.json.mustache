@@ -9,5 +9,10 @@
       "types": "./{{schema}}/dist/index.d.ts"
     }{{^last}},{{/last}}
   {{/records}}
-  }
+  },
+  "files": [
+  {{#records}}
+    "./{{schema}}/dist"{{^last}},{{/last}}
+  {{/records}}
+  ]
 }
