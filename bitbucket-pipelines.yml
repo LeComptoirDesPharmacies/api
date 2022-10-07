@@ -17,6 +17,7 @@ definitions:
           - npm run build
         artifacts:
           - json/**
+          - react_build/**
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
