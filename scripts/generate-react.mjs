@@ -56,6 +56,7 @@ console.log(chalk.yellow('Building started ⏳'))
 
 const templateDir = path.join(projectDir, 'scripts')
 await fs.copyFile(path.join(templateDir, 'tsconfig.json'), path.join(outputDir, 'tsconfig.json'))
+
 const templateFile = path.join(templateDir, 'package.json.mustache')
 const template = await fs.readFile(templateFile, 'utf8')
 const packageJsonFile = path.join(projectDir, 'package.json')
@@ -76,9 +77,8 @@ await within(async () => {
     $.verbose = false;
     cd(outputDir)
     $.verbose = true;
-    await quiet($`npm install`)
     await quiet($`npm run build`)
-    await fs.copyFile(path.join(templateDir, 'package.json.publish'), path.join(outputDir, 'dist', 'package.json'))
+    await fs.copyFile(path.join(outputDir, 'package.json'), path.join(outputDir, 'dist', 'package.json'))
 })
 
 console.log(chalk.yellow('Building done ✨'))
