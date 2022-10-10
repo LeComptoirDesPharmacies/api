@@ -17,7 +17,7 @@ definitions:
           - npm run build
         artifacts:
           - json/**
-          - react_build/**
+          - react_build/dist/**
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
@@ -56,7 +56,7 @@ pipelines:
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm install --only=dev
               - npm publish
-              - cd react_build
+              - cd react_build/dist/
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm publish
         - step:
@@ -86,7 +86,7 @@ pipelines:
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - npm install --only=dev
               - npm publish
-              - cd react_build
+              - cd react_build/dist/
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:

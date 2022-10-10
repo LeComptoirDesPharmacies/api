@@ -77,7 +77,8 @@ await within(async () => {
     cd(outputDir)
     $.verbose = true;
     await quiet($`npm install`)
-    await $`npm run build`
+    await quiet($`npm run build`)
+    await fs.copyFile(path.join(templateDir, 'package.json.publish'), path.join(outputDir, 'dist', 'package.json'))
 })
 
 console.log(chalk.yellow('Building done ✨'))
