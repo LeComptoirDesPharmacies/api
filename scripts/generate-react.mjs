@@ -27,18 +27,20 @@ const schemaFiles = await glob([ path.posix.join(schemaDir, '*.yaml'), `!${path.
 const outputDir = path.join(projectDir, 'react_build')
 await fs.emptyDir(outputDir)
 
+console.log(chalk.yellow('Generation started ⏳'))
+
 const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
     const result = await acc;
     const schema = path.basename(schemaFile, '.yaml')
     const outputFile = path.join(outputDir, schema)
     console.log(chalk.blue(`Generating ${schema}...`))
     try {
-        await quiet($`openapi-generator-cli generate --generator-name typescript-fetch --input-spec ${schemaFile} --output ${outputFile} --additional-properties=npmName=${schema},typescriptThreePlus=true,supportsES6=true,modelPropertyNaming=original,snapshot=false,npmVersion=1.0.0`)
+        await quiet($`node-openapi-generator ${codegenFile} generate --generator-name react-rest-client --input-spec ${schemaFile} --output ${outputFile} --additional-properties=npmName=${schema},typescriptThreePlus=true,supportsES6=true,modelPropertyNaming=original,snapshot=false,npmVersion=1.0.0`)
         await within(async () => {
             $.verbose = false;
             const generatedDir = path.join(outputDir, schema)
             cd(generatedDir)
-            await quiet($`npm run build`)
+            await quiet($`echo "export * from './src';" > index.ts`)
         })
     } catch (e) {
         console.log(chalk.red(e.toString()))
@@ -50,7 +52,11 @@ const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
 
 console.log(chalk.yellow('Generation done ✨'))
 
-const templateFile = path.join(projectDir, 'scripts', 'package.json.mustache')
+console.log(chalk.yellow('Building started ⏳'))
+
+const templateDir = path.join(projectDir, 'scripts')
+await fs.copyFile(path.join(templateDir, 'tsconfig.json'), path.join(outputDir, 'tsconfig.json'))
+const templateFile = path.join(templateDir, 'package.json.mustache')
 const template = await fs.readFile(templateFile, 'utf8')
 const packageJsonFile = path.join(projectDir, 'package.json')
 const packageJson = await fs.readJSON(packageJsonFile)
@@ -65,4 +71,13 @@ const rendered = Mustache.render(template, {
 })
 
 await fs.writeFile(outputFile, rendered)
-console.log(chalk.yellow('Templating done ✨'))
+
+await within(async () => {
+    $.verbose = false;
+    cd(outputDir)
+    $.verbose = true;
+    await quiet($`npm install`)
+    await $`npm run build`
+})
+
+console.log(chalk.yellow('Building done ✨'))

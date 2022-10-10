@@ -1,19 +1,13 @@
 {
   "name": "@lcdp/api-react-rest-client",
   "version": "{{version}}",
-  "type": "module",
-  "exports": {
-  {{#records}}
-    "./{{schema}}": {
-      "types": "./{{schema}}/dist/esm/index.d.ts",
-      "import": "./{{schema}}/dist/esm/index.js",
-      "require": "./{{schema}}/dist/index.js"
-    }{{^last}},{{/last}}
-  {{/records}}
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "4.8.4"
   },
   "files": [
-  {{#records}}
-    "./{{schema}}/dist"{{^last}},{{/last}}
-  {{/records}}
+    "dist"
   ]
 }
