@@ -178,6 +178,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ExpressOrderNeed'
+      required:
+        - buyerId
 
     ExpressOrderNeed:
       type: object
