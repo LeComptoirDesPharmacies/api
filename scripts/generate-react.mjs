@@ -27,7 +27,7 @@ const schemaFiles = await glob([ path.posix.join(schemaDir, '*.yaml'), `!${path.
 const outputDir = path.join(projectDir, 'react_build')
 await fs.emptyDir(outputDir)
 
-console.log(chalk.yellow('Generation started ⏳'))
+console.log(chalk.yellow(`Generation started ⏳ (${schemaFiles.length} schemas)`))
 
 const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
     const result = await acc;
@@ -40,6 +40,7 @@ const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
             $.verbose = false;
             const generatedDir = path.join(outputDir, schema)
             cd(generatedDir)
+            // Needed for having right TypeScript folder in dist
             await quiet($`echo "export * from './src';" > index.ts`)
         })
     } catch (e) {
@@ -50,13 +51,14 @@ const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
     return Promise.resolve([ ...result, schema ])
 }, Promise.resolve([]))
 
-console.log(chalk.yellow('Generation done ✨'))
+console.log(chalk.yellow(`Generation done ✨ (${schemas.length} schemas)`))
 
 console.log(chalk.yellow('Building started ⏳'))
 
 const templateDir = path.join(projectDir, 'scripts')
 await fs.copyFile(path.join(templateDir, 'tsconfig.json'), path.join(outputDir, 'tsconfig.json'))
 
+// Render package.json using Mustache template
 const templateFile = path.join(templateDir, 'package.json.mustache')
 const template = await fs.readFile(templateFile, 'utf8')
 const packageJsonFile = path.join(projectDir, 'package.json')
@@ -65,19 +67,16 @@ const outputFile = path.join(outputDir, 'package.json')
 
 const rendered = Mustache.render(template, {
     version: packageJson.version,
-    records: schemas.map((schema, index) => ({
-        schema,
-        last: index === (schemas.length - 1)
-    }))
 })
 
 await fs.writeFile(outputFile, rendered)
-
 await within(async () => {
     $.verbose = false;
     cd(outputDir)
     $.verbose = true;
+    // Compile TypeScript
     await quiet($`npm run build`)
+    // Mark dist directory as src folder
     await fs.copyFile(path.join(outputDir, 'package.json'), path.join(outputDir, 'dist', 'package.json'))
 })
 

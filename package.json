@@ -35,10 +35,9 @@
     "README.md"
   ],
   "devDependencies": {
-    "@lcdp/json-codegen": "1.1.5",
-    "@lcdp/node-openapi-generator-cli": "1.1.5",
-    "@lcdp/react-rest-client-codegen": "1.1.4",
-    "@openapitools/openapi-generator-cli": "2.5.2",
+    "@lcdp/json-codegen": "1.1.9-feature.657",
+    "@lcdp/node-openapi-generator-cli": "1.1.9-feature.657",
+    "@lcdp/react-rest-client-codegen": "1.1.9-feature.657",
     "@redocly/cli": "1.0.0-beta.104",
     "husky": "8.0.1",
     "lint-staged": "13.0.3",
