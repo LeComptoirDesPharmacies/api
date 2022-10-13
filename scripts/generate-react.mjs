@@ -27,7 +27,7 @@ const schemaFiles = await glob([ path.posix.join(schemaDir, '*.yaml'), `!${path.
 const outputDir = path.join(projectDir, 'react_build')
 await fs.emptyDir(outputDir)
 
-console.log(chalk.yellow(`Generation started ⏳ (${schemaFiles.length} schemas)`))
+console.log(chalk.yellow(`Generation started ⏳`))
 
 const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
     const result = await acc;
@@ -51,7 +51,7 @@ const schemas = await schemaFiles.reduce(async (acc, schemaFile) => {
     return Promise.resolve([ ...result, schema ])
 }, Promise.resolve([]))
 
-console.log(chalk.yellow(`Generation done ✨ (${schemas.length} schemas)`))
+console.log(chalk.yellow(`Generation done ✨ (${schemas.length}/${schemaFiles.length} schemas)`))
 
 console.log(chalk.yellow('Building started ⏳'))
 
