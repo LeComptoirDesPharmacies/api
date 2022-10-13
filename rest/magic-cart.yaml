@@ -169,11 +169,17 @@ components:
       title: ExpressOrderCreationParameters
       type: object
       properties:
+        buyerId:
+          description: 'User Id to do the request for'
+          type: integer
+          format: int64
         needs:
           description: 'Products needed by the client'
           type: array
           items:
             $ref: '#/components/schemas/ExpressOrderNeed'
+      required:
+        - buyerId
 
     ExpressOrderNeed:
       type: object
