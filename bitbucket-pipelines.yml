@@ -34,6 +34,11 @@ definitions:
               ACL: 'public-read'
         services:
           - docker
+    - step: &notify-version
+        name: Notify hookdeck about new version
+        script:
+          - VERSION=`awk -F\" '/"version":/ {print $4}' package.json`
+          - curl -X POST -H "Content-Type:\ application/json" -d "{\"lcdpApiVersion\":\"$VERSION\"}" https://events.hookdeck.com/e/src_V5JZAVPECU64
 
 pipelines:
   tags:
@@ -62,6 +67,7 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
         - step: *build-and-deploy-to-s3
+      - step: *notify-version
 
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
