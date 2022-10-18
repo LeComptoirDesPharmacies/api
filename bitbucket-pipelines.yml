@@ -38,7 +38,13 @@ definitions:
         name: Notify hookdeck about new version
         script:
           - export VERSION=`cat VERSION.txt`
-          - curl -X POST -H "Content-Type:\ application/json" -d "{\"lcdpApiVersion\":\"$VERSION\"}" https://events.hookdeck.com/e/src_V5JZAVPECU64
+          - >-
+            curl
+            -X POST
+            -H "x-hookdeck-secret: ${HOOKDECK_SECRET}"
+            -H "Content-Type: application/json"
+            -d "{\"lcdpApiVersion\":\"$VERSION\"}"
+            https://events.hookdeck.com/e/src_V5JZAVPECU64
 
 pipelines:
   tags:
