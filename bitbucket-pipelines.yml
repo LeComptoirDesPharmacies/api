@@ -41,7 +41,7 @@ definitions:
           - >-
             curl
             -X POST
-            -H "x-hookdeck-secret: ${HOOKDECK_SECRET}"
+            -H "Authorization: Basic ${HOOKDECK_SECRET}"
             -H "Content-Type: application/json"
             -d "{\"lcdpApiVersion\":\"$VERSION\"}"
             https://events.hookdeck.com/e/src_V5JZAVPECU64
