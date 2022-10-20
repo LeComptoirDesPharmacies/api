@@ -1,5 +1,5 @@
 image:
-  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk17-node-awscli:latest
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk17-node-awscli:LDS-2686-publish-lcdp-api-as-one-react-s
   aws:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
@@ -17,6 +17,15 @@ definitions:
           - npm run build
         artifacts:
           - json/**
+
+    - step: &prepare-version
+      name: Prepare versions folder
+      script:
+        - mkdir versions
+        - touch versions/.keep
+      artifacts:
+        - versions/*
+
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
@@ -34,22 +43,24 @@ definitions:
               ACL: 'public-read'
         services:
           - docker
-    - step: &notify-version
+
+    - step: &notify-versions
         name: Notify hookdeck about new version
         script:
-          - export VERSION=`cat VERSION.txt`
+          - export VERSIONS=`jq -s 'reduce .[] as $item ({}; . * $item)' versions/*`
           - >-
             curl
             -X POST
             -H "Authorization: Basic ${HOOKDECK_SECRET}"
             -H "Content-Type: application/json"
-            -d "{\"lcdpApiVersion\":\"$VERSION\"}"
+            -d "$VERSIONS"
             https://events.hookdeck.com/e/src_V5JZAVPECU64
 
 pipelines:
   tags:
     '*':
       - step: *generate-json
+      - step: *prepare-version
       - parallel:
         - step:
             caches:
@@ -64,11 +75,11 @@ pipelines:
               # build and deploy npm
               - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
-              - echo -n `awk -F\" '/"version":/ {print $4}' package.json` > VERSION.txt
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - npm install --only=dev
               - npm publish
             artifacts:
-              - VERSION.txt
+              - versions/*
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
@@ -76,11 +87,12 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
         - step: *build-and-deploy-to-s3
-      - step: *notify-version
+      - step: *notify-versions
 
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
       - step: *generate-json
+      - step: *prepare-version
       - parallel:
         - step:
             caches:
@@ -95,18 +107,18 @@ pipelines:
               # build and deploy npm
               - create-npmrc
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
-              - echo -n `awk -F\" '/"version":/ {print $4}' package.json` > VERSION.txt
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - npm install --only=dev
               - npm publish
             artifacts:
-              - VERSION.txt
+              - versions/*
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
-      - step: *notify-version
+      - step: *notify-versions
 
   custom:
     perform-release:
