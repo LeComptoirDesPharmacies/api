@@ -17,15 +17,13 @@ definitions:
           - npm run build
         artifacts:
           - json/**
-
-    - step: &prepare-version
+    - step: &prepare-versions
       name: Prepare versions folder
       script:
         - mkdir versions
         - touch versions/.keep
       artifacts:
         - versions/*
-
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
@@ -43,7 +41,6 @@ definitions:
               ACL: 'public-read'
         services:
           - docker
-
     - step: &notify-versions
         name: Notify hookdeck about new version
         script:
@@ -60,7 +57,7 @@ pipelines:
   tags:
     '*':
       - step: *generate-json
-      - step: *prepare-version
+      - step: *prepare-versions
       - parallel:
         - step:
             caches:
@@ -92,7 +89,7 @@ pipelines:
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
       - step: *generate-json
-      - step: *prepare-version
+      - step: *prepare-versions
       - parallel:
         - step:
             caches:
