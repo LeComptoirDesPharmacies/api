@@ -140,11 +140,11 @@ components:
     ImageVersions:
       type: object
       properties:
-        pubSmall:
+        promoted:
           description: URI to S3 file (width 300px, height computed with original image aspect ratio)
           type: string
           format: uri
-        pubMedium:
+        related:
           description: URI to S3 file (width 490px, height computed with original image aspect ratio)
           type: string
           format: uri
