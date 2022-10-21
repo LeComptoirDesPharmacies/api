@@ -1,19 +1,19 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 paths: {}
 components:
   schemas:
@@ -140,6 +140,14 @@ components:
     ImageVersions:
       type: object
       properties:
+        pubSmall:
+          description: URI to S3 file (width 300px, height computed with original image aspect ratio)
+          type: string
+          format: uri
+        pubMedium:
+          description: URI to S3 file (width 490px, height computed with original image aspect ratio)
+          type: string
+          format: uri
         xsmall:
           description: URI to S3 file (width 100px, height computed with original image aspect ratio)
           type: string
@@ -170,7 +178,7 @@ components:
       type: object
       properties:
         metadata:
-          $ref: "#/components/schemas/PagingMetadata"
+          $ref: '#/components/schemas/PagingMetadata'
       required:
         - metadata
 

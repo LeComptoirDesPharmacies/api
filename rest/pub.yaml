@@ -676,7 +676,7 @@ components:
 
     PubLocationEnum:
       type: string
-      enum: ['DASHBOARD', 'MAINMENU']
+      enum: ['DASHBOARD', 'MAINMENU', 'SEARCH']
       description: 'Location enum'
 
     UserLink:
