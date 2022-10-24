@@ -86,6 +86,10 @@ pipelines:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - >-
+                jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
+            artifacts:
+              - versions/*
         - step: *build-and-deploy-to-s3
       - step: *notify-versions
 
@@ -118,6 +122,10 @@ pipelines:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+              - >-
+                jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
+            artifacts:
+              - versions/*
       - step: *notify-versions
 
   custom:
