@@ -157,7 +157,7 @@ components:
           type: string
           format: uri
         xlarge:
-          description: URI to S3 file (width 2048px, height computed with original image aspect ratio)
+          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
           type: string
           format: uri
         original:
