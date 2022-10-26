@@ -90,6 +90,13 @@ pipelines:
                 jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
             artifacts:
               - versions/*
+        - step:
+            name: Add branch name to artefacts
+            script:
+              - >-
+                echo '{ "branch": "master" }' > versions/branch.json
+            artifacts:
+              - versions/*
         - step: *build-and-deploy-to-s3
       - step: *notify-versions
 
@@ -124,6 +131,13 @@ pipelines:
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
+            artifacts:
+              - versions/*
+        - step:
+            name: Add branch name to artefacts
+            script:
+              - >-
+                echo '{ "branch": "$BITBUCKET_BRANCH" }' > versions/branch.json
             artifacts:
               - versions/*
       - step: *notify-versions
