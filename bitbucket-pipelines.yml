@@ -17,6 +17,15 @@ definitions:
           - npm run build
         artifacts:
           - json/**
+
+    - step: &prepare-versions
+        name: Prepare versions folder
+        script:
+          - mkdir versions
+          - touch versions/.keep
+        artifacts:
+          - versions/*
+
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
@@ -35,10 +44,23 @@ definitions:
         services:
           - docker
 
+    - step: &notify-versions
+        name: Notify hookdeck about new version
+        script:
+          - export VERSIONS=`jq -s 'reduce .[] as $item ({}; . * $item)' versions/*`
+          - >-
+            curl
+            -X POST
+            -H "Authorization: Basic ${HOOKDECK_SECRET}"
+            -H "Content-Type: application/json"
+            -d "$VERSIONS"
+            https://events.hookdeck.com/e/src_V5JZAVPECU64
+
 pipelines:
   tags:
     '*':
       - step: *generate-json
+      - step: *prepare-versions
       - parallel:
         - step:
             caches:
@@ -53,19 +75,35 @@ pipelines:
               # build and deploy npm
               - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - npm install --only=dev
               - npm publish
+            artifacts:
+              - versions/*
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - >-
+                jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
+            artifacts:
+              - versions/*
+        - step:
+            name: Add branch name to artefacts
+            script:
+              - >-
+                echo '{ "branch": "master" }' > versions/branch.json
+            artifacts:
+              - versions/*
         - step: *build-and-deploy-to-s3
+      - step: *notify-versions
 
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
       - step: *generate-json
+      - step: *prepare-versions
       - parallel:
         - step:
             caches:
@@ -80,14 +118,30 @@ pipelines:
               # build and deploy npm
               - create-npmrc
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - npm install --only=dev
               - npm publish
+            artifacts:
+              - versions/*
         - step:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+              - >-
+                jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
+            artifacts:
+              - versions/*
+        - step:
+            name: Add branch name to artefacts
+            script:
+              - >-
+                jq -n --arg branch ${BITBUCKET_BRANCH#*/} '{ "branch": $branch }' > versions/branch.json
+            artifacts:
+              - versions/*
+      - step: *notify-versions
+
   custom:
     perform-release:
       - step:
