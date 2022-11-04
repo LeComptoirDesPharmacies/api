@@ -1,19 +1,19 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 paths: {}
 components:
   schemas:
@@ -141,23 +141,23 @@ components:
       type: object
       properties:
         xsmall:
-          description: URI to S3 file (width 100px, height computed with original image aspect ratio)
+          description: URI to S3 file (width 128px, height computed with original image aspect ratio)
           type: string
           format: uri
         small:
-          description: URI to S3 file (width 350px, height computed with original image aspect ratio)
+          description: URI to S3 file (width 256px, height computed with original image aspect ratio)
           type: string
           format: uri
         medium:
-          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
+          description: URI to S3 file (width 512px, height computed with original image aspect ratio)
           type: string
           format: uri
         large:
-          description: URI to S3 file (width 1920px, height computed with original image aspect ratio)
+          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
           type: string
           format: uri
         xlarge:
-          description: URI to S3 file (width 3840px, height computed with original image aspect ratio)
+          description: URI to S3 file (width 2048px, height computed with original image aspect ratio)
           type: string
           format: uri
         original:
@@ -170,7 +170,7 @@ components:
       type: object
       properties:
         metadata:
-          $ref: "#/components/schemas/PagingMetadata"
+          $ref: '#/components/schemas/PagingMetadata'
       required:
         - metadata
 
