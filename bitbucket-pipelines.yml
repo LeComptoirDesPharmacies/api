@@ -94,7 +94,7 @@ pipelines:
             name: Add branch name to artefacts
             script:
               - >-
-                echo '{ "branch": "main" }' > versions/branch.json
+                echo '{ "branch": "master" }' > versions/branch.json
             artifacts:
               - versions/*
         - step: *build-and-deploy-to-s3
