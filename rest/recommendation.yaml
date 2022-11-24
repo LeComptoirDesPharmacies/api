@@ -247,7 +247,7 @@ paths:
           schema:
             type: boolean
         - in: "query"
-          name: "product[eq]"
+          name: "productId[eq]"
           description: "Filter on product id to include in the search (can be given multiple time which result in a OR condition)"
           schema:
             type: array
@@ -255,7 +255,7 @@ paths:
               type: integer
               format: int64
         - in: "query"
-          name: "product[neq]"
+          name: "productId[neq]"
           description: "Filter on product id to exclude in the search (can be given multiple time which result in a OR condition)"
           schema:
             type: array
