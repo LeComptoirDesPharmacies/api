@@ -164,6 +164,8 @@ components:
           description: URI to S3 file (Original size)
           type: string
           format: uri
+      required:
+        - original
 
     PaginatedObject:
       description: An object which is not complete (only a specific page is available)

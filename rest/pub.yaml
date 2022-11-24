@@ -622,6 +622,15 @@ components:
           type: string
           format: date-time
           description: Last update date of this pub
+      required:
+        - id
+        - name
+        - location
+        - active
+        - target
+        - clickCount
+        - createdAt
+        - updatedAt
 
     PubSchedule:
       type: object
@@ -712,6 +721,10 @@ components:
           description: 'Image is active'
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
+      required:
+        - id
+        - active
+        - versions
 
   securitySchemes:
     bearerAuth:
