@@ -628,7 +628,6 @@ components:
         - location
         - active
         - target
-        - clickCount
         - createdAt
         - updatedAt
 
