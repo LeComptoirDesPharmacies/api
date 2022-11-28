@@ -1567,9 +1567,8 @@ components:
           type: number
           description: "Total price including taxes for this order"
         vat:
-          nullable: true
-          allOf:
-            - $ref: "configuration.yaml#/components/schemas/Vat"
+          type: number
+          description: "Vat value for this meta-order"
 
     OrderItemUpdateParameters:
       type: object
