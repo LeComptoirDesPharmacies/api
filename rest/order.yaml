@@ -1566,6 +1566,10 @@ components:
         totalIncludingTaxes:
           type: number
           description: "Total price including taxes for this order"
+        vat:
+          nullable: true
+          allOf:
+            - $ref: "configuration.yaml#/components/schemas/Vat"
 
     OrderItemUpdateParameters:
       type: object
@@ -1625,10 +1629,6 @@ components:
             name:
               type: string
               description: "Name of the product"
-            vat:
-              nullable: true
-              allOf:
-                - $ref: "configuration.yaml#/components/schemas/Vat"
 
     SaleOfferLink:
       allOf:
