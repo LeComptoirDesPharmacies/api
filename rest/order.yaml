@@ -1470,7 +1470,7 @@ components:
           description: "Total items price excluding taxes for this order"
         totalItemsTaxes:
           type: number
-          description: "Total items V.A.T amount for this order"
+          description: "Total items taxes (V.A.T, ...) amount for this order"
         totalItemsIncludingTaxes:
           type: number
           description: "Total items price including taxes for this order"
@@ -1562,13 +1562,13 @@ components:
           description: "Total price excluding taxes for this meta-order"
         totalTaxes:
           type: number
-          description: "Total V.A.T amount for this meta-order"
+          description: "Total taxes (V.A.T, ...) amount for this meta-order"
         totalIncludingTaxes:
           type: number
           description: "Total price including taxes for this order"
-        vat:
+        vatRate:
           type: number
-          description: "Vat value for this meta-order"
+          description: "Vat rate for this meta-order"
 
     OrderItemUpdateParameters:
       type: object
