@@ -510,7 +510,7 @@ paths:
         '412':
           description: |
             Precondition failed with values :
-             - CODE_009
+             - CODE009
           content:
             application/json:
               schema:

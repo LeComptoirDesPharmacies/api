@@ -833,8 +833,8 @@ paths:
         '412':
           description: |
             Precondition failed with values :
-             - CODE_011
-             - CODE_012
+             - CODE011
+             - CODE012
           content:
             application/json:
               schema:
