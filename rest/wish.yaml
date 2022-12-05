@@ -500,6 +500,8 @@ components:
           description: "Rebate rate"
         status:
           $ref: '#/components/schemas/WishStatus'
+        throttleDelay:
+          $ref: '#/components/schemas/WishThrottleDelay'
 
     WishStatus:
       type: string
