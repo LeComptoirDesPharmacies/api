@@ -469,6 +469,7 @@ components:
           description: "Rebate rate"
         referrer:
           type: integer
+          format: int64
           description: "Favorite Id"
         throttleDelay:
           $ref: '#/components/schemas/WishThrottleDelay'
