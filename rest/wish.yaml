@@ -496,15 +496,12 @@ components:
           format: int64
           description: 'Favorite Id'
         throttleDelay:
-          $ref: '#/components/schemas/WishThrottleDelay'
+          type: integer
+          format: int32
+          description: 'Delay in seconds between two email notification'
       required:
         - quantity
         - rebate
-
-    WishThrottleDelay:
-      type: string
-      description: 'Trigger to send the notification'
-      enum: ['DAILY', 'WEEKLY', 'YEARLY']
 
     WishUpdateParameters:
       type: object
@@ -525,7 +522,9 @@ components:
         status:
           $ref: '#/components/schemas/WishStatus'
         throttleDelay:
-          $ref: '#/components/schemas/WishThrottleDelay'
+          type: integer
+          format: int32
+          description: 'Delay in seconds between two email notification'
 
     WishStatus:
       type: string
