@@ -491,9 +491,8 @@ components:
           maximum: 100
           description: 'Rebate rate'
         referrer:
-          type: integer
-          format: int64
-          description: 'Favorite Id'
+          description: 'Referrer link to the wish'
+          type: string
         throttleDelay:
           type: integer
           format: int32
