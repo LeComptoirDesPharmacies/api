@@ -150,6 +150,14 @@ paths:
           schema:
             type: string
         - in: 'query'
+          name: 'referrer[sw]'
+          description: 'Search referrer start with'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: 'query'
           name: 'referrer[eq]'
           description: 'Referrer to search in'
           schema:
