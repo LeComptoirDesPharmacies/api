@@ -153,9 +153,7 @@ paths:
           name: 'referrer[sw]'
           description: 'Search referrer start with'
           schema:
-            type: array
-            items:
-              type: string
+            type: string
         - in: 'query'
           name: 'referrer[eq]'
           description: 'Referrer to search in'
