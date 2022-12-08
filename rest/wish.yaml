@@ -155,24 +155,21 @@ paths:
           schema:
             type: array
             items:
-              type: integer
-              format: int64
+              type: string
         - in: 'query'
           name: 'referrer[eq]'
           description: 'Referrer to search in'
           schema:
             type: array
             items:
-              type: integer
-              format: int64
+              type: string
         - in: 'query'
           name: 'referrer[neq]'
           description: 'Referrer to search not in'
           schema:
             type: array
             items:
-              type: integer
-              format: int64
+              type: string
         - in: 'query'
           name: 'orderBy'
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
