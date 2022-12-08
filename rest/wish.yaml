@@ -150,20 +150,31 @@ paths:
           schema:
             type: string
         - in: 'query'
-          name: 'referrer[sw]'
-          description: 'Search referrer start with'
+          name: 'referrerId[eq]'
+          description: 'Referrer id to search in'
           schema:
-            type: string
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: 'query'
-          name: 'referrer[eq]'
-          description: 'Referrer to search in'
+          name: 'referrerId[nq]'
+          description: 'Referrer id to search not in'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: 'query'
+          name: 'referrerType[eq]'
+          description: 'Referrer type to search in'
           schema:
             type: array
             items:
               type: string
         - in: 'query'
-          name: 'referrer[neq]'
-          description: 'Referrer to search not in'
+          name: 'referrerType[neq]'
+          description: 'Referrer type to search not in'
           schema:
             type: array
             items:
@@ -577,6 +588,20 @@ components:
                 legalName:
                   type: string
                   nullable: true
+
+    Referrer:
+      description: 'Favorite Id link to the wish'
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Referrer Id'
+          nullable: true
+        type:
+          type: string
+          description: 'Referrer type'
+          enum: [ 'MANUAL', 'FAVORITE' ]
 
   securitySchemes:
     bearerAuth:
