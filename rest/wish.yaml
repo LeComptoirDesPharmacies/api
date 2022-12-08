@@ -452,6 +452,7 @@ components:
         referrer:
           description: 'Referrer link to the wish'
           type: string
+          maxLength: 64
         throttleDelay:
           type: integer
           format: int32
@@ -496,6 +497,7 @@ components:
         referrer:
           description: 'Referrer link to the wish'
           type: string
+          maxLength: 64
         throttleDelay:
           type: integer
           format: int32
