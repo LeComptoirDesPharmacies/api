@@ -384,9 +384,8 @@ components:
           nullable: true
           type: number
           description: |
-            A number between 0 and 1 who determine how much relevant the recommendation is.
-            1 : Best recommendation
-            0 : Not the best recommendation
+            A number who start at 0.
+            Higher the score is, better the recommandation is good
         createdAt:
           type: string
           format: date-time
