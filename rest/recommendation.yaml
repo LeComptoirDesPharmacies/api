@@ -269,7 +269,7 @@ paths:
             type: array
             items:
               type: string
-              enum: ["RELEVANCE:asc", "RELEVANCE:desc", "PRODUCT_NAME:asc", "PRODUCT_NAME:desc",  "CREATED_AT:asc", "CREATED_AT:desc"]
+              enum: ["RELEVANCE:asc", "RELEVANCE:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
             default: ["RELEVANCE:desc"]
         - in: "query"
           name: "p"
