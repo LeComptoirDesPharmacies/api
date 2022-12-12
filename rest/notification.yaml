@@ -504,6 +504,7 @@ components:
         - AD_SOLD_OUT
         - AD_VALIDATED
         - AD_WISHLIST_LINE
+        - AD_WISHLIST_LINE_FAVORITE
         - CLIENT_CREDIT_CARD_EXPIRATION
         - CLIENT_FIRST_AD
         - CLIENT_FIRST_BUY
