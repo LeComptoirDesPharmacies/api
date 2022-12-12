@@ -211,6 +211,95 @@ paths:
         500:
           description: "Server error"
 
+  /favorite-product-recommendations:
+    get:
+      tags:
+        - "SearchFavoriteProductRecommendation"
+      summary: "Get favorite product recommendation"
+      operationId: "getFavoriteProductRecommendations"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - HOLLIDAYS
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - in: "query"
+          name: "userId[eq]"
+          description: "Targeted user"
+          schema:
+            type: integer
+            format: int64
+            description: |
+              Identifier of the targeted user.
+              - If set : will send personnalized favorite product recommendation for the user
+              - If not set : will send favorite product recommendation not filtered by user id
+        - in: "query"
+          name: "userId[pr]"
+          description: |
+            Set to True : return recommendation with userId not null
+            Set to False : return recommendation with userId null ( Default recommendation )
+          schema:
+            type: boolean
+        - in: "query"
+          name: "productId[eq]"
+          description: "Filter on product id to include in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "productId[neq]"
+          description: "Filter on product id to exclude in the search (can be given multiple time which result in a OR condition)"
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: "query"
+          name: "orderBy"
+          description: "Sort by"
+          schema:
+            type: array
+            items:
+              type: string
+              enum: ["RELEVANCE:asc", "RELEVANCE:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
+            default: ["RELEVANCE:desc"]
+        - in: "query"
+          name: "p"
+          description: "Page number to search for (start at 0)"
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: "query"
+          name: "pp"
+          description: "Number of recommendation per page"
+          schema:
+            type: integer
+            maximum: 30
+            minimum: 0
+            default: 30
+      responses:
+        200:
+          description: "Favorite product recommendation list found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedFavoriteProductRecommendations"
+        400:
+          description: "Bad request"
+        403:
+          description: "Access denied"
+        500:
+          description: "Server error"
+
 
 components:
 
@@ -255,6 +344,48 @@ components:
             A number between 0 and 1 who determine how much relevant the recommendation is.
             1 : Best recommendation
             0 : Not the best recommendation
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - product
+
+    PaginatedFavoriteProductRecommendations:
+      allOf:
+        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: "#/components/schemas/FavoriteProductRecommendation"
+          required:
+            - records
+
+    FavoriteProductRecommendation:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "Unique identifier of the favorite product recommendation"
+        user:
+          nullable: true
+          description: |
+            The user owner of the recommendation
+            If null : the recommendation is a default recommendation
+            if not null : the recommendation is personnalized for the user
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        product:
+          allOf:
+            - $ref: '#/components/schemas/ProductLink'
+        score:
+          nullable: true
+          type: number
+          description: |
+            A number who start at 0.
+            Higher the score is, better the recommandation is good
         createdAt:
           type: string
           format: date-time
