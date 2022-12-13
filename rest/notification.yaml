@@ -1,36 +1,35 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-- name: "ManageNotificationType"
-  description: ""
-- name: "SearchNotificationType"
-  description: ""
-- name: "ManageNotification"
-  description: ""
-- name: "SearchNotification"
-  description: ""
+  - name: 'ManageNotificationType'
+    description: ''
+  - name: 'SearchNotificationType'
+    description: ''
+  - name: 'ManageNotification'
+    description: ''
+  - name: 'SearchNotification'
+    description: ''
 paths:
-
   /notifications/{notificationId}:
     get:
       tags:
-        - "SearchNotification"
-      summary: "Get notification link"
-      operationId: "getNotification"
+        - 'SearchNotification'
+      summary: 'Get notification link'
+      operationId: 'getNotification'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -43,32 +42,32 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "notificationId"
+        - in: 'path'
+          name: 'notificationId'
           required: true
           schema:
-            type: "integer"
-            format: "int64"
+            type: 'integer'
+            format: 'int64'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Notification"
+                $ref: '#/components/schemas/Notification'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Notification not found"
+          description: 'Notification not found'
     patch:
       tags:
-        - "ManageNotification"
-      summary: "Mark notification as readed or viewed"
-      operationId: "updateNotification"
+        - 'ManageNotification'
+      summary: 'Mark notification as readed or viewed'
+      operationId: 'updateNotification'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -81,14 +80,14 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "path"
-          name: "notificationId"
+        - in: 'path'
+          name: 'notificationId'
           required: true
           schema:
             type: integer
             format: int64
       requestBody:
-        description: "Modifications to apply to selected items"
+        description: 'Modifications to apply to selected items'
         required: true
         content:
           application/merge-patch+json:
@@ -96,27 +95,27 @@ paths:
               $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Notification'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Notification not found"
+          description: 'Notification not found'
 
   /notifications:
     get:
       tags:
-      - "SearchNotification"
-      summary: "Request all notifications"
-      description: ""
-      operationId: "getNotifications"
+        - 'SearchNotification'
+      summary: 'Request all notifications'
+      description: ''
+      operationId: 'getNotifications'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -129,67 +128,67 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-      - in: "query"
-        name: "type[eq]"
-        description: "Filter on notification type"
-        schema:
-          type: array
-          items:
-            $ref: '#/components/schemas/NotificationTypeId'
-      - in: "query"
-        name: "res[co]"
-        description: "Filter on recipients in this value"
-        schema:
-          type: integer
-          format: int64
-      - in: "query"
-        name: "isr[eq]"
-        description: "Filter on isRead equals this value"
-        schema:
-          type: boolean
-      - in: "query"
-        name: "v[eq]"
-        description: "Filter on viewed equals this value"
-        schema:
-          type: boolean
-      - in: "query"
-        name: "orderBy"
-        description: Sort by
-        schema:
-          type: string
-          enum: ["CREATED_AT:asc", "CREATED_AT:desc"]
-          default: "CREATED_AT:desc"
-      - in: "query"
-        name: "p"
-        description: "Page number to search for"
-        schema:
-          type: integer
-          minimum: 0
-      - in: "query"
-        name: "pp"
-        description: "Number of notifications per page. Tip : Set 0 to get only metadata."
-        schema:
-          type: integer
-          minimum: 0
-          maximum: 50
+        - in: 'query'
+          name: 'type[eq]'
+          description: 'Filter on notification type'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/NotificationTypeId'
+        - in: 'query'
+          name: 'res[co]'
+          description: 'Filter on recipients in this value'
+          schema:
+            type: integer
+            format: int64
+        - in: 'query'
+          name: 'isr[eq]'
+          description: 'Filter on isRead equals this value'
+          schema:
+            type: boolean
+        - in: 'query'
+          name: 'v[eq]'
+          description: 'Filter on viewed equals this value'
+          schema:
+            type: boolean
+        - in: 'query'
+          name: 'orderBy'
+          description: Sort by
+          schema:
+            type: string
+            enum: ['CREATED_AT:asc', 'CREATED_AT:desc']
+            default: 'CREATED_AT:desc'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for'
+          schema:
+            type: integer
+            minimum: 0
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of notifications per page. Tip : Set 0 to get only metadata.'
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 50
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedNotifications"
+                $ref: '#/components/schemas/PaginatedNotifications'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
     patch:
       tags:
-        - "ManageNotification"
-      summary: "Update a list of notifications in one call"
-      operationId: "updateNotifications"
+        - 'ManageNotification'
+      summary: 'Update a list of notifications in one call'
+      operationId: 'updateNotifications'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -202,23 +201,23 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-      - in: "query"
-        name: "type[eq]"
-        description: "Filter on notification type"
-        required: false
-        schema:
-          type: array
-          items:
-            $ref: '#/components/schemas/NotificationTypeId'
-      - in: "query"
-        name: "res[co]"
-        description: "Filter on recipients in this value"
-        required: false
-        schema:
-          type: integer
-          format: int64
+        - in: 'query'
+          name: 'type[eq]'
+          description: 'Filter on notification type'
+          required: false
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/NotificationTypeId'
+        - in: 'query'
+          name: 'res[co]'
+          description: 'Filter on recipients in this value'
+          required: false
+          schema:
+            type: integer
+            format: int64
       requestBody:
-        description: "Modifications to apply to selected items"
+        description: 'Modifications to apply to selected items'
         required: true
         content:
           application/merge-patch+json:
@@ -226,20 +225,20 @@ paths:
               $ref: '#/components/schemas/NotificationUpdateParameters'
       responses:
         204:
-          description: "successful operation"
+          description: 'successful operation'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
 
   /notifications/types:
     get:
       tags:
-        - "SearchNotificationType"
-      summary: "Search notifications types"
-      operationId: "getNotificationTypes"
+        - 'SearchNotificationType'
+      summary: 'Search notifications types'
+      operationId: 'getNotificationTypes'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -247,58 +246,66 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - in: "query"
-          name: "id[eq]"
-          description: "Filter on notification id"
+        - in: 'query'
+          name: 'id[eq]'
+          description: 'Filter on notification id'
           schema:
             type: array
             items:
               $ref: '#/components/schemas/NotificationTypeId'
-        - in: "query"
-          name: "e[eq]"
-          description: "Filter on notification enabled"
+        - in: 'query'
+          name: 'e[eq]'
+          description: 'Filter on notification enabled'
           schema:
             type: boolean
-        - in: "query"
-          name: "orderBy"
+        - in: 'query'
+          name: 'orderBy'
           description: Sort by
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "DAYS_BEFORE_REVIVAL:asc", "DAYS_BEFORE_REVIVAL:desc", "WEIGHT:asc", "WEIGHT:desc"]
-            default: "NAME:desc"
-        - in: "query"
-          name: "p"
-          description: "Page number to search for"
+            enum:
+              [
+                'NAME:asc',
+                'NAME:desc',
+                'DAYS_BEFORE_REVIVAL:asc',
+                'DAYS_BEFORE_REVIVAL:desc',
+                'WEIGHT:asc',
+                'WEIGHT:desc',
+              ]
+            default: 'NAME:desc'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for'
           schema:
             type: integer
             minimum: 0
-        - in: "query"
-          name: "pp"
-          description: "Number of notifications types per page"
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of notifications types per page'
           schema:
             type: integer
             minimum: 0
             maximum: 50
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedNotificationTypes"
+                $ref: '#/components/schemas/PaginatedNotificationTypes'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
 
   /notifications/types/{notificationTypeId}:
     patch:
       tags:
-        - "ManageNotificationType"
-      summary: "Update notification type"
-      operationId: "updateNotificationType"
+        - 'ManageNotificationType'
+      summary: 'Update notification type'
+      operationId: 'updateNotificationType'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -308,7 +315,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/NotificationTypeIdParameter'
       requestBody:
-        description: "Modifications to apply"
+        description: 'Modifications to apply'
         required: true
         content:
           application/merge-patch+json:
@@ -316,26 +323,26 @@ paths:
               $ref: '#/components/schemas/NotificationTypeUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/NotificationType'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Notification type not found"
+          description: 'Notification type not found'
 
   /notifications/types/{notificationTypeId}/attachments:
     post:
       tags:
-        - "ManageNotificationType"
-      summary: "Upload new attachment"
-      operationId: "createNotificationTypeAttachment"
+        - 'ManageNotificationType'
+      summary: 'Upload new attachment'
+      operationId: 'createNotificationTypeAttachment'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -348,27 +355,27 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/NotificationTypeAttachmentCreationParameters"
+              $ref: '#/components/schemas/NotificationTypeAttachmentCreationParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/NotificationTypeAttachment"
+                $ref: '#/components/schemas/NotificationTypeAttachment'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Notification type not found"
+          description: 'Notification type not found'
 
   /notifications/types/{notificationTypeId}/attachments/{attachmentId}:
     get:
       tags:
-        - "SearchNotificationType"
-      summary: "Get an attachment"
-      operationId: "getNotificationTypeAttachment"
+        - 'SearchNotificationType'
+      summary: 'Get an attachment'
+      operationId: 'getNotificationTypeAttachment'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -380,36 +387,36 @@ paths:
         - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           headers:
             Content-Disposition:
               schema:
                 type: string
-                example: "attachment; filename=myFile.pdf"
+                example: 'attachment; filename=myFile.pdf'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/NotificationTypeAttachment"
+                $ref: '#/components/schemas/NotificationTypeAttachment'
             application/octet-stream:
               schema:
                 type: string
                 format: binary
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Notification type not found"
+          description: 'Notification type not found'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
     delete:
       tags:
-        - "ManageNotificationType"
-      summary: "Delete attachment"
-      operationId: "deleteNotificationTypeAttachment"
+        - 'ManageNotificationType'
+      summary: 'Delete attachment'
+      operationId: 'deleteNotificationTypeAttachment'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -421,33 +428,31 @@ paths:
         - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'
       responses:
         204:
-          description: "successful operation"
+          description: 'successful operation'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Notification type not found"
+          description: 'Notification type not found'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
 components:
   parameters:
-
     NotificationTypeIdParameter:
-      in: "path"
-      name: "notificationTypeId"
+      in: 'path'
+      name: 'notificationTypeId'
       required: true
       description: The id of the notification type concerned by the request (Must be a NotificationTypeId)
       schema:
         $ref: '#/components/schemas/NotificationTypeId'
 
-
     NotificationTypeAttachmentIdParameter:
-      in: "path"
-      name: "attachmentId"
+      in: 'path'
+      name: 'attachmentId'
       required: true
       description: The id of the attachment concerned by the request
       schema:
@@ -455,7 +460,6 @@ components:
         format: int64
 
   schemas:
-
     PaginatedNotifications:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -464,7 +468,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Notification"
+                $ref: '#/components/schemas/Notification'
 
     Notification:
       type: object
@@ -493,7 +497,7 @@ components:
 
     NotificationTypeId:
       type: string
-      description: "Notification type name"
+      description: 'Notification type name'
       enum:
         - AD_ARCHIVED
         - AD_ARCHIVED_BY_ADMIN
@@ -551,7 +555,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/NotificationType"
+                $ref: '#/components/schemas/NotificationType'
 
     NotificationType:
       type: object

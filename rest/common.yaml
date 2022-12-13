@@ -43,6 +43,7 @@ components:
             * `CODE015` - Can not release quantity greater than claimed
             * `CODE016` - Can not release a negative quantity of items
             * `CODE017` - Batch is forbidden for sale
+            * `CODE018` - Trial already used
           enum:
             - CODE000
             - CODE001
@@ -62,6 +63,7 @@ components:
             - CODE015
             - CODE016
             - CODE017
+            - CODE018
         message:
           type: string
           description: >
@@ -84,6 +86,7 @@ components:
             * `MESSAGE015` - Can not release quantity greater than claimed
             * `MESSAGE016` - Can not release a negative quantity of items
             * `MESSAGE017` - Batch is forbidden for sale
+            * `MESSAGE018` - Trial already used
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -103,6 +106,7 @@ components:
             - 'Can not release quantity greater than claimed'
             - 'Can not release a negative quantity of items'
             - 'Batch is forbidden for sale'
+            - 'Trial already used'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -122,6 +126,7 @@ components:
             - MESSAGE015
             - MESSAGE016
             - MESSAGE017
+            - MESSAGE018
       required:
         - code
         - message

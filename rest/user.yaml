@@ -833,8 +833,8 @@ paths:
         '412':
           description: |
             Precondition failed with values :
-             - CODE_011
-             - CODE_012
+             - CODE011
+             - CODE012
           content:
             application/json:
               schema:
@@ -1554,6 +1554,7 @@ paths:
       summary: Create a request for password reset
       description: ''
       operationId: createPasswordReset
+      security: []
       requestBody:
         description: ''
         required: true
@@ -1572,6 +1573,7 @@ paths:
       summary: Complete a request for password reset
       description: ''
       operationId: completePasswordReset
+      security: []
       parameters:
         - in: query
           name: token
@@ -2127,6 +2129,7 @@ components:
         soletrader:
           type: boolean
         gender:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Gender'
@@ -2157,10 +2160,12 @@ components:
           type: string
           nullable: true
         shippingAddress:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Address'
         accountantEmail:
+          type: object
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/Email'
@@ -2247,6 +2252,7 @@ components:
         soletrader:
           type: boolean
         gender:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Gender'
@@ -2272,6 +2278,7 @@ components:
           type: string
           nullable: true
         shippingAddress:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Address'
@@ -2294,6 +2301,7 @@ components:
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
+          type: object
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/Email'
@@ -2439,6 +2447,7 @@ components:
           type: string
           nullable: true
         address:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Address'
@@ -2502,6 +2511,7 @@ components:
       type: object
       properties:
         admin:
+          type: object
           nullable: true
           allOf:
             - $ref: 'thread.yaml#/components/schemas/ThreadLink'
@@ -2608,18 +2618,22 @@ components:
       type: object
       properties:
         main:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'
         levy:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'
         subscription:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'
         service:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'

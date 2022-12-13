@@ -1,38 +1,37 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "SearchSubscriptionPlanFeature"
-    description: "Search subscription plan features"
-  - name: "SearchSubscriptionPlan"
-    description: "Search subscription plans"
-  - name: "ManageSubscriptionPlan"
-    description: "Manage subscription plans"
-  - name: "SearchSubscription"
-    description: "Search in subscriptions"
-  - name: "ManageSubscription"
-    description: "Manage subscriptions"
+  - name: 'SearchSubscriptionPlanFeature'
+    description: 'Search subscription plan features'
+  - name: 'SearchSubscriptionPlan'
+    description: 'Search subscription plans'
+  - name: 'ManageSubscriptionPlan'
+    description: 'Manage subscription plans'
+  - name: 'SearchSubscription'
+    description: 'Search in subscriptions'
+  - name: 'ManageSubscription'
+    description: 'Manage subscriptions'
 paths:
-
   /subscriptions/plans/features:
     get:
       tags:
-        - "SearchSubscriptionPlanFeature"
-      summary: "Get all subscription plan features"
-      operationId: "getSubscriptionPlanFeatures"
+        - 'SearchSubscriptionPlanFeature'
+      summary: 'Get all subscription plan features'
+      operationId: 'getSubscriptionPlanFeatures'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -45,7 +44,7 @@ paths:
           - LITIGATION
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
@@ -53,14 +52,14 @@ paths:
                 items:
                   $ref: '#/components/schemas/SubscriptionPlanFeature'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /subscriptions/plans/{subscriptionPlanId}:
     get:
       tags:
-        - "SearchSubscriptionPlan"
-      summary: "Get subscription plan"
-      operationId: "getSubscriptionPlan"
+        - 'SearchSubscriptionPlan'
+      summary: 'Get subscription plan'
+      operationId: 'getSubscriptionPlan'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -75,20 +74,20 @@ paths:
         - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubscriptionPlan'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Plan not found"
+          description: 'Plan not found'
     patch:
       tags:
-        - "ManageSubscriptionPlan"
-      summary: "Update subscription plan"
-      operationId: "updateSubscriptionPlan"
+        - 'ManageSubscriptionPlan'
+      summary: 'Update subscription plan'
+      operationId: 'updateSubscriptionPlan'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -98,7 +97,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
       requestBody:
-        description: "Partial information to update"
+        description: 'Partial information to update'
         required: true
         content:
           application/merge-patch+json:
@@ -106,22 +105,22 @@ paths:
               $ref: '#/components/schemas/SubscriptionPlanUpdateParameters'
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubscriptionPlan'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Plan not found"
+          description: 'Plan not found'
 
   /subscriptions/plans:
     get:
       tags:
-        - "SearchSubscriptionPlan"
-      summary: "Get all subscription plans"
-      operationId: "getSubscriptionPlans"
+        - 'SearchSubscriptionPlan'
+      summary: 'Get all subscription plans'
+      operationId: 'getSubscriptionPlans'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -133,21 +132,21 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in : "query"
-          name: "active[eq]"
-          description: "Plan active or not"
+        - in: 'query'
+          name: 'active[eq]'
+          description: 'Plan active or not'
           schema:
             type: boolean
-        - in: "query"
-          name: "orderBy"
+        - in: 'query'
+          name: 'orderBy'
           description: Sort by
           schema:
             type: string
-            enum: ["POSITION:asc", "POSITION:desc"]
-            default: "POSITION:asc"
+            enum: ['POSITION:asc', 'POSITION:desc']
+            default: 'POSITION:asc'
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
@@ -155,14 +154,14 @@ paths:
                 items:
                   $ref: '#/components/schemas/SubscriptionPlan'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /subscriptions:
     get:
       tags:
-        - "SearchSubscription"
-      summary: "Get subscriptions"
-      operationId: "getSubscriptions"
+        - 'SearchSubscription'
+      summary: 'Get subscriptions'
+      operationId: 'getSubscriptions'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -174,64 +173,74 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - in: "query"
-          name: "s[eq]"
-          description: "Filter on subscriber id equal to this id"
+        - in: 'query'
+          name: 's[eq]'
+          description: 'Filter on subscriber id equal to this id'
           schema:
             type: integer
             format: int64
-        - in: "query"
-          name: "id[eq]"
-          description: "Filter on subscription id equal to this id"
+        - in: 'query'
+          name: 'id[eq]'
+          description: 'Filter on subscription id equal to this id'
           schema:
             type: integer
             format: int64
-        - in: "query"
-          name: "isTrial[eq]"
-          description: "Filter on subscription is in Trial or not"
+        - in: 'query'
+          name: 'isTrial[eq]'
+          description: 'Filter on subscription is in Trial or not'
           schema:
             type: boolean
-        - in: "query"
-          name: "validFrom[lte]"
-          description: "Subscription from Less than or equal"
+        - in: 'query'
+          name: 'validFrom[lte]'
+          description: 'Subscription from Less than or equal'
           schema:
             type: string
             format: date
-        - in: "query"
-          name: "validFrom[gte]"
-          description: "Subscription date Greater than or equal"
+        - in: 'query'
+          name: 'validFrom[gte]'
+          description: 'Subscription date Greater than or equal'
           schema:
             type: string
             format: date
-        - in: "query"
-          name: "validTo[lte]"
-          description: "Subscription date Less than or equal (null value is considered as the last possible date)"
+        - in: 'query'
+          name: 'validTo[lte]'
+          description: 'Subscription date Less than or equal (null value is considered as the last possible date)'
           schema:
             type: string
             format: date
-        - in: "query"
-          name: "validTo[gte]"
-          description: "Subscription date Greater than or equal (null value is considered as the last possible date)"
+        - in: 'query'
+          name: 'validTo[gte]'
+          description: 'Subscription date Greater than or equal (null value is considered as the last possible date)'
           schema:
             type: string
             format: date
-        - in: "query"
-          name: "orderBy"
+        - in: 'query'
+          name: 'orderBy'
           description: Sort by
           schema:
             type: string
-            enum: ["VALID_FROM:ASC", "VALID_FROM:DESC", "VALID_TO:ASC", "VALID_TO:DESC", "NEXT_BILLING_DATE:ASC", "NEXT_BILLING_DATE:DESC", "PLAN_ID:ASC", "PLAN_ID:DESC"]
-            default: "VALID_FROM:ASC"
-        - in: "query"
-          name: "p"
-          description: "Page number to search for (start at 0)"
+            enum:
+              [
+                'VALID_FROM:ASC',
+                'VALID_FROM:DESC',
+                'VALID_TO:ASC',
+                'VALID_TO:DESC',
+                'NEXT_BILLING_DATE:ASC',
+                'NEXT_BILLING_DATE:DESC',
+                'PLAN_ID:ASC',
+                'PLAN_ID:DESC',
+              ]
+            default: 'VALID_FROM:ASC'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
           required: true
           schema:
             type: integer
             minimum: 0
-        - in: "query"
-          name: "pp"
-          description: "Number of user per page"
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of user per page'
           required: true
           schema:
             type: integer
@@ -239,18 +248,18 @@ paths:
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedSubscriptions"
+                $ref: '#/components/schemas/PaginatedSubscriptions'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
     post:
       tags:
-        - "ManageSubscription"
-      summary: "Subscribe to a plan"
+        - 'ManageSubscription'
+      summary: 'Subscribe to a plan'
       description: |
         Create subscription for a specific user. This operation is useful to change current plan of user.
         Note :
@@ -260,7 +269,7 @@ paths:
           - If plan 'price' > 0, client 'mandate' of id 'clientId' should exists.
         # Limitations :
           - 'isTrial' can only be true if no subscription on the user yet or executor is ADMINISTRATOR
-      operationId: "createSubscription"
+      operationId: 'createSubscription'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -272,7 +281,7 @@ paths:
           - UNPAID
           - LITIGATION
       requestBody:
-        description: "Informations about new subscription"
+        description: 'Informations about new subscription'
         required: true
         content:
           application/json:
@@ -280,41 +289,42 @@ paths:
               $ref: '#/components/schemas/SubscriptionCreationParameters'
             example:
               subscriberId: 113
-              planId: "BLUE"
+              planId: 'BLUE'
               isTrial: true
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subscription'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Plan not found"
+          description: 'Plan not found'
         409:
-          description: "Trial already used"
+          description: 'Concurrent modification of user subscription'
         412:
           description: |
             Precondition failed with values :
              - CODE008
+             - CODE018
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
 
   /subscriptions/{subscriptionId}:
     patch:
       tags:
-        - "ManageSubscription"
-      summary: "Update user subscription"
+        - 'ManageSubscription'
+      summary: 'Update user subscription'
       description: |
         # Preconditions :
           - You are the subscriber or ADMINISTRATOR
@@ -341,7 +351,7 @@ paths:
           - Update current subscription :
             - validTo = subscription.validTo || subscription.nextBillingDate || TODAY
             - isTrial = false
-      operationId: "updateSubscription"
+      operationId: 'updateSubscription'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -355,34 +365,34 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SubscriptionIdParameter'
       requestBody:
-        description: "Subscription parameters"
+        description: 'Subscription parameters'
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/SubscriptionUpdateParameters"
+              $ref: '#/components/schemas/SubscriptionUpdateParameters'
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subscription'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         412:
-          description: "Precondition failed"
+          description: 'Precondition failed'
     delete:
       tags:
-        - "ManageSubscription"
-      summary: "Unsubscribe user from subscription"
-      operationId: "deleteSubscription"
+        - 'ManageSubscription'
+      summary: 'Unsubscribe user from subscription'
+      operationId: 'deleteSubscription'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -397,40 +407,36 @@ paths:
         - $ref: '#/components/parameters/SubscriptionIdParameter'
       responses:
         204:
-          description: "Success"
+          description: 'Success'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
-
+          description: 'Access denied'
 
 components:
-
   parameters:
-
     SubscriptionPlanIdParameter:
-      in: "path"
-      name: "subscriptionPlanId"
+      in: 'path'
+      name: 'subscriptionPlanId'
       required: true
-      description: "Id of the plan"
+      description: 'Id of the plan'
       schema:
         $ref: '#/components/schemas/SubscriptionPlanId'
 
     SubscriptionIdParameter:
-      in: "path"
-      name: "subscriptionId"
+      in: 'path'
+      name: 'subscriptionId'
       required: true
-      description: "Id of the subscription"
+      description: 'Id of the subscription'
       schema:
         type: integer
         format: int64
 
   schemas:
-
     SubscriptionCreationParameters:
       type: object
       required:
@@ -472,9 +478,9 @@ components:
     ########################
 
     SubscriptionPlanId:
-      description: "Id of the subscription plan. It is a machine name"
+      description: 'Id of the subscription plan. It is a machine name'
       type: string
-      enum: ["BLUE", "ORANGE", "RED"]
+      enum: ['BLUE', 'ORANGE', 'RED']
 
     SubscriptionPlan:
       type: object
@@ -515,9 +521,9 @@ components:
           type: integer
 
     SubscriptionPlanFeatureId:
-      description: "Id of the subscription plan feature. It is a machine name"
+      description: 'Id of the subscription plan feature. It is a machine name'
       type: string
-      enum: ["UPDATE", "BUY", "SELL"]
+      enum: ['UPDATE', 'BUY', 'SELL']
 
     SubscriptionPlanFeature:
       type: object
@@ -537,7 +543,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/Subscription"
+                $ref: '#/components/schemas/Subscription'
 
     Subscription:
       type: object
@@ -546,7 +552,7 @@ components:
           type: integer
           format: int64
         subscriber:
-          $ref: "#/components/schemas/SubscriberLink"
+          $ref: '#/components/schemas/SubscriberLink'
         plan:
           $ref: '#/components/schemas/SubscriptionPlanLink'
         billingPrice:
@@ -564,10 +570,10 @@ components:
           nullable: true
         isTrial:
           type: boolean
-          description: "True if this subscription is a trial, False if not"
+          description: 'True if this subscription is a trial, False if not'
 
     SubscriberLink:
-      description: "Subscriber link"
+      description: 'Subscriber link'
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
@@ -575,10 +581,10 @@ components:
             id:
               type: integer
               format: int64
-              description: "User id"
+              description: 'User id'
 
     SubscriptionPlanLink:
-      description: "Subscription plan link"
+      description: 'Subscription plan link'
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object

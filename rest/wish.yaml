@@ -599,7 +599,7 @@ components:
         type:
           type: string
           description: 'Referrer type'
-          enum: [ 'MANUAL', 'FAVORITE' ]
+          enum: ['MANUAL', 'FAVORITE']
 
   securitySchemes:
     bearerAuth:
