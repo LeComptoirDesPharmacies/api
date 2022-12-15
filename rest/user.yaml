@@ -2126,6 +2126,7 @@ components:
         - email
         - phone
         - password
+        - birthdate
     UserUpdateParameters:
       type: object
       properties:
