@@ -2106,6 +2106,11 @@ components:
         lastname:
           type: string
           description: User lastname
+        birthdate:
+          type: string
+          format: date
+          nullable: true
+          description: Date of birth
         email:
           $ref: 'common.yaml#/components/schemas/Email'
         phone:
