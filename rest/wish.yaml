@@ -175,14 +175,14 @@ paths:
           schema:
             type: array
             items:
-              type: string
+              $ref: '#/components/schemas/WishReferrerType'
         - in: 'query'
           name: 'referrerType[neq]'
           description: 'Referrer type to search not in'
           schema:
             type: array
             items:
-              type: string
+              $ref: '#/components/schemas/WishReferrerType'
         - in: 'query'
           name: 'orderBy'
           description: "Order wish list using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -592,18 +592,21 @@ components:
                   nullable: true
 
     Referrer:
-      description: 'Favorite Id link to the wish'
+      description: 'Referrer Id link to the wish'
       type: object
       properties:
         id:
           type: integer
           format: int64
-          description: 'Referrer Id'
+          description: 'Referrer Id (nullable only if the type is MANUAL)'
           nullable: true
         type:
-          type: string
-          description: 'Referrer type'
-          enum: ['MANUAL', 'FAVORITE']
+          $ref: '#/components/schemas/WishReferrerType'
+
+    WishReferrerType:
+      description: 'Referrer type'
+      type: string
+      enum: ['MANUAL', 'FAVORITE']
 
   securitySchemes:
     bearerAuth:
