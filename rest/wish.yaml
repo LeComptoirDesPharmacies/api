@@ -138,12 +138,16 @@ paths:
           name: 'st[eq]'
           description: 'Status equal'
           schema:
-            $ref: '#/components/schemas/WishStatus'
+            type: array
+            items:
+              $ref: '#/components/schemas/WishStatus'
         - in: 'query'
           name: 'st[neq]'
           description: 'Status not equal'
           schema:
-            $ref: '#/components/schemas/WishStatus'
+            type: array
+            items:
+              $ref: '#/components/schemas/WishStatus'
         - in: 'query'
           name: 'q'
           description: 'Keyword to search on'
