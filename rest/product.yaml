@@ -182,11 +182,11 @@ paths:
             items:
               type: integer
               format: int64
-        - schema:
-            type: string
-          in: query
+        - in: query
           name: 'name[ieq]'
           description: Product name to search on (case insensitive)
+          schema:
+            type: string
         - in: query
           name: 'sWaitingSaleOfferCount[gte]'
           description: 'Waiting sale offers count greater than or equal'
