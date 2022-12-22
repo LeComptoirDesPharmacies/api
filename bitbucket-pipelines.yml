@@ -21,7 +21,7 @@ definitions:
     - step: &build-and-deploy-to-s3
         name: Build static html and deploy to s3
         script:
-          - if [ ${BITBUCKET_BRANCH#*/} == "develop" ]; then echo "Deploying on s3"; else exit(0); fi
+          - if [ ${BITBUCKET_BRANCH#*/} == "develop" ]; then echo "Deploying on s3"; else exit 0; fi
           # Build html
           - ./build.sh
           # Deploy
