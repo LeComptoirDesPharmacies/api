@@ -1386,6 +1386,7 @@ components:
       type: object
       description: |
         One order contain all items that a buyer request to one seller.
+        If shipping address is empty, use billing address as shipping address
       properties:
         reference:
           type: string
@@ -1421,6 +1422,10 @@ components:
           $ref: '#/components/schemas/UserLink'
         buyer:
           $ref: '#/components/schemas/UserLink'
+        shippingAddress:
+          $ref: 'user.yaml#/components/schemas/Address'
+        billingAddress:
+          $ref: 'user.yaml#/components/schemas/Address'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         maxShipment:
