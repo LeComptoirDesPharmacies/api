@@ -1386,6 +1386,7 @@ components:
       type: object
       description: |
         One order contain all items that a buyer request to one seller.
+        If shipping address is empty, use billing address as shipping address
       properties:
         reference:
           type: string
