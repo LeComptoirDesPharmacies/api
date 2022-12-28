@@ -236,6 +236,8 @@ paths:
       tags:
         - 'ManageWish'
       summary: 'Create wish line from scratch'
+      description: |
+        Wish cannot be created without referrer type, if you dont have a referrer set referrer type to MANUAL
       operationId: 'createWish'
       security:
         - bearerAuth: []
@@ -470,7 +472,7 @@ components:
         throttleDelay:
           type: integer
           format: int32
-          description: 'Delay in seconds between two email notification'
+          description: 'Delay in minutes between two email notification'
         lastTrigger:
           type: string
           format: date
@@ -514,10 +516,11 @@ components:
         throttleDelay:
           type: integer
           format: int32
-          description: 'Delay in seconds between two email notification'
+          description: 'Delay in minutes between two email notification'
       required:
         - quantity
         - rebate
+        - referrer
 
     WishUpdateParameters:
       type: object
@@ -540,7 +543,7 @@ components:
         throttleDelay:
           type: integer
           format: int32
-          description: 'Delay in seconds between two email notification'
+          description: 'Delay in minutes between two email notification'
 
     WishStatus:
       type: string
