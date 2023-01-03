@@ -609,6 +609,7 @@ components:
           nullable: true
           description: Description of the sale offer
         distributionMode:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
@@ -780,14 +781,17 @@ components:
       description: Tagged images for a sale offer
       properties:
         first:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ProductImageLink'
         second:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ProductImageLink'
         third:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ProductImageLink'
@@ -862,6 +866,7 @@ components:
         stock:
           $ref: '#/components/schemas/Stock'
         distributionMode:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/AnyDistributionMode'
@@ -905,6 +910,7 @@ components:
         stock:
           $ref: '#/components/schemas/Stock'
         distributionMode:
+          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/AnyDistributionMode'
