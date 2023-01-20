@@ -1138,6 +1138,40 @@ paths:
         '404':
           description: User or Document not found
   '/users/{userId}/documents/{documentType}/status':
+    get:
+      tags:
+        - searchUserDocument
+      summary: Get document status
+      description: Get document status
+      operationId: getUserDocumentStatus
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - SUBSCRIPTION_IN_PROGRESS
+          - WAITING
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/UserDocumentStatus'
+        '400':
+          description: Bad Request
+        '403':
+          description: Access denied
+        '404':
+          description: Document not found
     put:
       tags:
         - manageUserDocument
