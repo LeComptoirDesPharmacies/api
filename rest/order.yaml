@@ -1694,15 +1694,11 @@ components:
             firstname:
               type: string
               description: User firstname
-              nullable: true
             lastname:
               type: string
               description: User lastname
-              nullable: true
             email:
-              nullable: true
-              allOf:
-                - $ref: 'common.yaml#/components/schemas/Email'
+              $ref: 'common.yaml#/components/schemas/Email'
             nickname:
               type: string
               maxLength: 64
@@ -1714,6 +1710,10 @@ components:
                 legalName:
                   type: string
                   nullable: true
+          required:
+            - id
+            - nickname
+            - company
 
     ProductLink:
       allOf:
