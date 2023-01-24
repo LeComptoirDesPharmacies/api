@@ -1691,6 +1691,18 @@ components:
               type: integer
               format: int64
               description: 'Id of the user'
+            firstname:
+              type: string
+              description: User firstname
+              nullable: true
+            lastname:
+              type: string
+              description: User lastname
+              nullable: true
+            email:
+              nullable: true
+              allOf:
+                - $ref: 'common.yaml#/components/schemas/Email'
             nickname:
               type: string
               maxLength: 64
