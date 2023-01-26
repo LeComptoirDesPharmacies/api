@@ -606,13 +606,6 @@ components:
           $ref: '#/components/schemas/ProductLink'
         stock:
           $ref: '#/components/schemas/Stock'
-        maxBuyableQuantity:
-          type: integer
-          minimum: 1
-          nullable: true
-          description: |
-            Maximum buyable quantity for each order
-            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
         description:
           type: string
           nullable: true
@@ -719,14 +712,16 @@ components:
         unitPrice: 3.52
         minimalQuantity: 12
     DistributionMode:
-      type: object
-      required:
-        - type
-      properties:
-        type:
-          type: string
-          description: Type of distribution for this ad
-          pattern: ^(RANGE|QUOTATION|UNITARY)$
+      allOf:
+        - $ref: '#/components/schemas/DistributionModeConstraints'
+        - type: object
+          required:
+            - type
+          properties:
+            type:
+              type: string
+              description: Type of distribution for this ad
+              pattern: ^(RANGE|QUOTATION|UNITARY)$
     RangeDistributionMode:
       allOf:
         - $ref: '#/components/schemas/DistributionMode'
@@ -769,6 +764,27 @@ components:
           required:
             - unitPrice
             - minimalQuantity
+    DistributionModeConstraints:
+      type: object
+      properties:
+        minimalQuantity:
+          type: integer
+          minimum: 1
+          default:
+          description: |
+            Minimum buyable quantity for each order
+        maximalQuantity:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: |
+            Maximum buyable quantity for each order
+            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
+        step:
+          type: integer
+          minimum: 1
+          description: |
+            Buyable step
     Stock:
       type: object
       properties:
@@ -874,13 +890,6 @@ components:
           description: Id of the product to create ad on.
         stock:
           $ref: '#/components/schemas/Stock'
-        maxBuyableQuantity:
-          type: integer
-          minimum: 1
-          nullable: true
-          description: |
-            Maximum buyable quantity for each order
-            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
         distributionMode:
           type: object
           nullable: true
@@ -925,13 +934,6 @@ components:
       properties:
         stock:
           $ref: '#/components/schemas/Stock'
-        maxBuyableQuantity:
-          type: integer
-          minimum: 1
-          nullable: true
-          description: |
-            Maximum buyable quantity for each order
-            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
         distributionMode:
           type: object
           nullable: true

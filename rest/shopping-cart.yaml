@@ -518,13 +518,6 @@ components:
               $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
-            maxBuyableQuantity:
-              type: integer
-              minimum: 1
-              nullable: true
-              description: |
-                Maximum buyable quantity for each order
-                Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
             bestRebate:
               type: integer
               minimum: 0
