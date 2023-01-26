@@ -606,6 +606,13 @@ components:
           $ref: '#/components/schemas/ProductLink'
         stock:
           $ref: '#/components/schemas/Stock'
+        maxBuyableQuantity:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: |
+            Maximum buyable quantity for each order
+            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
         description:
           type: string
           nullable: true
@@ -778,13 +785,6 @@ components:
           type: string
           description: Name of this stock batch
           nullable: true
-        maxBuyableQuantity:
-          type: integer
-          minimum: 1
-          nullable: true
-          description: |
-            Maximum buyable quantity for each order
-            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
     Images:
       type: object
       description: Tagged images for a sale offer
@@ -874,6 +874,13 @@ components:
           description: Id of the product to create ad on.
         stock:
           $ref: '#/components/schemas/Stock'
+        maxBuyableQuantity:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: |
+            Maximum buyable quantity for each order
+            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
         distributionMode:
           type: object
           nullable: true
@@ -918,6 +925,13 @@ components:
       properties:
         stock:
           $ref: '#/components/schemas/Stock'
+        maxBuyableQuantity:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: |
+            Maximum buyable quantity for each order
+            Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
         distributionMode:
           type: object
           nullable: true
