@@ -758,12 +758,8 @@ components:
             unitPrice:
               type: number
               description: The unit price as a decimal.
-            minimalQuantity:
-              type: integer
-              description: Minimal quantity.
           required:
             - unitPrice
-            - minimalQuantity
     DistributionModeConstraints:
       type: object
       properties:
