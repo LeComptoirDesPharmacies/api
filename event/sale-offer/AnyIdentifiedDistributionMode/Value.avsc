@@ -30,6 +30,12 @@
       "type": ["null", "int"],
       "doc": "Minimal quantity.",
       "default": null
+    },
+    {
+      "name": "maximalQuantity",
+      "type": ["null", "int"],
+      "doc": "Maximal quantity.",
+      "default": null
     }
   ]
 }
