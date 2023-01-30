@@ -160,7 +160,7 @@ paths:
             format: int32
         - in: query
           name: orderBy
-          description: 'Order sale offers using specific sorting. Note : If sorting filter end with ''asc'' or ''desc'' it allow to select ascending or descending.'
+          description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: array
             items:
@@ -750,6 +750,11 @@ components:
       allOf:
         - $ref: '#/components/schemas/DistributionMode'
         - type: object
+          properties:
+            step:
+              type: integer
+              minimum: 1
+              description: Sold by this step value
     UnitaryDistributionMode:
       allOf:
         - $ref: '#/components/schemas/DistributionMode'
@@ -758,6 +763,10 @@ components:
             unitPrice:
               type: number
               description: The unit price as a decimal.
+            step:
+              type: integer
+              minimum: 1
+              description: Sold by this step value
           required:
             - unitPrice
     DistributionModeConstraints:
@@ -776,11 +785,6 @@ components:
           description: |
             Maximum buyable quantity for each order
             Null value signify there is no limit of buyable quantity (just limited by remainingQuantity)
-        step:
-          type: integer
-          minimum: 1
-          description: |
-            Buyable step
     Stock:
       type: object
       properties:
