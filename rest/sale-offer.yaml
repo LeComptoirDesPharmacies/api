@@ -696,6 +696,7 @@ components:
         type: UNITARY
         unitPrice: 3.52
         minimalQuantity: 12
+        maximalQuantity: 24
     AnyIdentifiedDistributionMode:
       oneOf:
         - $ref: '#/components/schemas/IdentifiedRangeDistributionMode'
@@ -711,6 +712,7 @@ components:
         type: UNITARY
         unitPrice: 3.52
         minimalQuantity: 12
+        maximalQuantity: 24
     DistributionMode:
       allOf:
         - $ref: '#/components/schemas/DistributionModeConstraints'
@@ -781,6 +783,8 @@ components:
           minimum: 1
           description: |
             Buyable step
+      required:
+        - minimalQuantity
     Stock:
       type: object
       properties:

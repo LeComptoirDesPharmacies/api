@@ -128,8 +128,6 @@ components:
               $ref: 'sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode'
             stock:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
-            minimalQuantity:
-              type: integer
             bestRebate:
               type: integer
               minimum: 0
@@ -139,7 +137,6 @@ components:
             - reference
             - distributionMode
             - stock
-            - minimalQuantity
 
     UserLink:
       allOf:
