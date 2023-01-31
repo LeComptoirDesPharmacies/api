@@ -42,6 +42,6 @@
       "type": ["null", "int"],
       "doc": "Sold by this step value.",
       "default": null
-    },
+    }
   ]
 }
