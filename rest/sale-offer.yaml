@@ -759,6 +759,8 @@ components:
               type: integer
               minimum: 1
               description: Sold by this step value
+          required:
+            - soldBy
     UnitaryDistributionMode:
       allOf:
         - $ref: '#/components/schemas/DistributionMode'
@@ -773,6 +775,7 @@ components:
               description: Sold by this step value
           required:
             - unitPrice
+            - soldBy
     DistributionModeConstraints:
       type: object
       properties:
@@ -791,6 +794,7 @@ components:
             Null value signify there is no limit of buyable quantity (just limited by Stock.remainingQuantity)
       required:
         - minimalQuantity
+        - maximalQUantity
     Stock:
       type: object
       properties:
