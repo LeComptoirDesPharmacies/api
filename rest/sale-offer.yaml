@@ -794,7 +794,7 @@ components:
             Null value signify there is no limit of buyable quantity (just limited by Stock.remainingQuantity)
       required:
         - minimalQuantity
-        - maximalQUantity
+        - maximalQuantity
     Stock:
       type: object
       properties:
