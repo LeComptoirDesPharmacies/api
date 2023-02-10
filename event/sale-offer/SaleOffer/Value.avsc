@@ -91,12 +91,6 @@
       "default": null
     },
     {
-      "name": "minimalUnitPrice",
-      "type": ["null", "double"],
-      "doc": "The minimal unit price for this sale offer.",
-      "default": null
-    },
-    {
       "name": "bestRebate",
       "type": ["null", "int"],
       "doc": "Best Rebate for this sale offer",

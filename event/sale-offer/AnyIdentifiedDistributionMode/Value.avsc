@@ -30,6 +30,18 @@
       "type": ["null", "int"],
       "doc": "Minimal quantity.",
       "default": null
+    },
+    {
+      "name": "maximalQuantity",
+      "type": ["null", "int"],
+      "doc": "Maximal quantity.",
+      "default": null
+    },
+    {
+      "name": "soldBy",
+      "type": ["null", "int"],
+      "doc": "Sold by this step value.",
+      "default": null
     }
   ]
 }
