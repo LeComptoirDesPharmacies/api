@@ -97,6 +97,18 @@ paths:
           - TEST
           - LITIGATION
           - UNPAID
+      parameters:
+        - in: query
+          name: orderBy
+          description: "Order sub carts using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: string
+            enum:
+              - 'UPDATED_AT:asc'
+              - 'UPDATED_AT:desc'
+              - 'TOTAL_EXCLUDING_TAXES:asc'
+              - 'TOTAL_EXCLUDING_TAXES:desc'
+            default: 'TOTAL_EXCLUDING_TAXES:asc'
       responses:
         200:
           description: 'Sub carts retrieved successfully'
@@ -469,6 +481,11 @@ components:
               type: number
               nullable: true
               description: 'Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees. If no fee carriage threshold, value is null.'
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this sub cart
+
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
