@@ -2169,7 +2169,6 @@ components:
         soletrader:
           type: boolean
         gender:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Gender'
@@ -2200,12 +2199,10 @@ components:
           type: string
           nullable: true
         shippingAddress:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Address'
         accountantEmail:
-          type: object
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/Email'
@@ -2292,7 +2289,6 @@ components:
         soletrader:
           type: boolean
         gender:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Gender'
@@ -2318,7 +2314,6 @@ components:
           type: string
           nullable: true
         shippingAddress:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Address'
@@ -2341,7 +2336,6 @@ components:
         socialNetworks:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         accountantEmail:
-          type: object
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/Email'
@@ -2487,7 +2481,6 @@ components:
           type: string
           nullable: true
         address:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Address'
@@ -2551,7 +2544,6 @@ components:
       type: object
       properties:
         admin:
-          type: object
           nullable: true
           allOf:
             - $ref: 'thread.yaml#/components/schemas/ThreadLink'
@@ -2658,22 +2650,18 @@ components:
       type: object
       properties:
         main:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'
         levy:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'
         subscription:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'
         service:
-          type: object
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserWalletLink'

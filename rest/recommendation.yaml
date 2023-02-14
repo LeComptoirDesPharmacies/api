@@ -381,7 +381,6 @@ components:
           type: string
           description: 'Unique identifier of the favorite product recommendation'
         user:
-          type: object
           nullable: true
           description: |
             The user owner of the recommendation
