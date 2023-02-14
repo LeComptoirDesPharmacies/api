@@ -715,17 +715,31 @@ components:
         unitPrice: 3.52
         minimalQuantity: 12
         maximalQuantity: 24
+
     DistributionMode:
-      allOf:
-        - $ref: '#/components/schemas/DistributionModeConstraints'
-        - type: object
-          required:
-            - type
-          properties:
-            type:
-              type: string
-              description: Type of distribution for this ad
-              pattern: ^(RANGE|QUOTATION|UNITARY)$
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of distribution for this ad
+          pattern: ^(RANGE|QUOTATION|UNITARY)$
+        minimalQuantity:
+          type: integer
+          minimum: 1
+          description: |
+            Minimum buyable quantity for each order
+        maximalQuantity:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: |
+            Maximum buyable quantity for each order
+            Null value signify there is no limit of buyable quantity (just limited by Stock.remainingQuantity)
+      required:
+        - type
+        - minimalQuantity
+        - maximalQuantity
+
     RangeDistributionMode:
       allOf:
         - $ref: '#/components/schemas/DistributionMode'
@@ -776,24 +790,6 @@ components:
           required:
             - unitPrice
             - soldBy
-    DistributionModeConstraints:
-      type: object
-      properties:
-        minimalQuantity:
-          type: integer
-          minimum: 1
-          description: |
-            Minimum buyable quantity for each order
-        maximalQuantity:
-          type: integer
-          minimum: 1
-          nullable: true
-          description: |
-            Maximum buyable quantity for each order
-            Null value signify there is no limit of buyable quantity (just limited by Stock.remainingQuantity)
-      required:
-        - minimalQuantity
-        - maximalQuantity
     Stock:
       type: object
       properties:
