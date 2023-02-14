@@ -782,7 +782,6 @@ components:
         minimalQuantity:
           type: integer
           minimum: 1
-          default:
           description: |
             Minimum buyable quantity for each order
         maximalQuantity:

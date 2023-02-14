@@ -496,9 +496,6 @@ components:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
-        goodQuantity:
-          type: boolean
-          description: 'Indicate if the line has a good quantity'
         distributionRangeId:
           type: integer
           format: int64
