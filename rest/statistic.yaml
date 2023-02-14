@@ -1,32 +1,32 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-pharmaide-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-pharmaide-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "searchSaleOfferStatistics"
-    description: "Search in inventory with different criteria"
+  - name: 'searchSaleOfferStatistics'
+    description: 'Search in inventory with different criteria'
 paths:
   /sale-offer-statistics:
     get:
       tags:
-        - "searchSaleOfferStatistics"
-      summary: "Search sale offers statistics"
-      operationId: "getSaleOfferStatistics"
+        - 'searchSaleOfferStatistics'
+      summary: 'Search sale offers statistics'
+      operationId: 'getSaleOfferStatistics'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - TEST
@@ -39,70 +39,115 @@ paths:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       parameters:
-        - in: "query"
-          name: "ref[eq]"
-          description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
+        - in: 'query'
+          name: 'ref[eq]'
+          description: 'Filter on reference to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: string
-        - in: "query"
-          name: "o[eq]"
-          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+        - in: 'query'
+          name: 'o[eq]'
+          description: 'Filter on owner id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "orderBy"
+        - in: 'query'
+          name: 'orderBy'
           description: "Order statistics using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
             type: array
             items:
               type: string
-              enum: ["REFERENCE:asc", "REFERENCE:desc"]
-            default: ["REFERENCE:desc"]
-        - in: "query"
-          name: "p"
-          description: "Page number to search for (start at 0)"
+              enum: ['REFERENCE:asc', 'REFERENCE:desc']
+            default: ['REFERENCE:desc']
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
           schema:
             type: integer
             minimum: 0
-        - in: "query"
-          name: "pp"
-          description: "Number of sale offer statistics per page"
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of sale offer statistics per page'
           schema:
             type: integer
             maximum: 50
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedSaleOfferStatistics"
+                $ref: '#/components/schemas/PaginatedSaleOfferStatistics'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
+
+  /sale-offer-statistics/{saleOfferStatisticId}:
+    get:
+      tags:
+        - 'searchSaleOfferStatistics'
+      summary: 'Get a sale offer statistic'
+      operationId: 'getSaleOfferStatistic'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: path
+          name: saleOfferStatisticId
+          required: true
+          description: The id of the sale offer statistic to get.
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaleOfferStatistic'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Statistic not found'
 
 components:
   schemas:
     PaginatedSaleOfferStatistics:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/SaleOfferStatistic"
+                $ref: '#/components/schemas/SaleOfferStatistic'
           required:
             - records
 
@@ -111,18 +156,18 @@ components:
       properties:
         id:
           type: string
-          description: "Unique id representing this statistic"
+          description: 'Unique id representing this statistic'
         reference:
           type: string
-          description: "Reference of the sale offer"
+          description: 'Reference of the sale offer'
         lastSaleDate:
           type: string
           format: date-time
-          description: "Date of the last sale which occurred for this sale offer"
+          description: 'Date of the last sale which occurred for this sale offer'
         numberOfSales:
           type: integer
           format: int32
-          description: "Number of sale during lifespan of this sale offer"
+          description: 'Number of sale during lifespan of this sale offer'
         owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'
@@ -135,7 +180,7 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the user"
+              description: 'Id of the user'
 
   securitySchemes:
     bearerAuth:
