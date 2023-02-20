@@ -769,8 +769,6 @@ paths:
                 $ref: '#/components/schemas/Synchroneity'
         403:
           description: 'Access denied'
-        404:
-          description: 'Inventory not found'
 
   /inventories/{inventoryId}/synchroneity:
     get:
@@ -801,8 +799,6 @@ paths:
                 $ref: '#/components/schemas/Synchroneity'
         403:
           description: 'Access denied'
-        404:
-          description: 'Inventory not found'
 
     patch:
       tags:
@@ -839,8 +835,7 @@ paths:
                 $ref: '#/components/schemas/Synchroneity'
         403:
           description: 'Access denied'
-        404:
-          description: 'Inventory not found'
+
 components:
   parameters:
     InventoryIdParameter:
