@@ -1,33 +1,32 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-pharmaide-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-pharmaide-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-- name: "SearchInventory"
-  description: "Search in inventory with different criteria"
-- name: "ManageInventory"
-  description: "Manage user inventory"
+  - name: 'SearchInventory'
+    description: 'Search in inventory with different criteria'
+  - name: 'ManageInventory'
+    description: 'Manage user inventory'
 
 paths:
-
   /inventories/me/active-products:
     get:
       tags:
-        - "SearchInventory"
-      summary: "Search products with params for current user"
-      operationId: "getCurrentInventoryActiveProducts"
+        - 'SearchInventory'
+      summary: 'Search products with params for current user'
+      operationId: 'getCurrentInventoryActiveProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -47,54 +46,66 @@ paths:
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "pt[eq]"
-          description: "Product type to search on"
+        - in: 'query'
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
           name: orderBy
-          description: "Sort by"
+          description: 'Sort by'
           schema:
             type: string
-            default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "PRODUCT_BARCODES_PRINCIPAL:asc", "PRODUCT_BARCODES_PRINCIPAL:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            default: 'PRODUCT_NAME:asc'
+            enum:
+              [
+                'PRODUCT_NAME:asc',
+                'PRODUCT_NAME:desc',
+                'PRODUCT_BARCODES_PRINCIPAL:asc',
+                'PRODUCT_BARCODES_PRINCIPAL:desc',
+                'ACTIVE_STOCK:asc',
+                'ACTIVE_STOCK:desc',
+                'TOTAL_ACTIVE_SALE_OFFERS:asc',
+                'TOTAL_ACTIVE_SALE_OFFERS:desc',
+                'SYNCRHONIZED:asc',
+                'SYNCRHONIZED:desc',
+              ]
         - in: query
           name: p
-          description: "Page number"
+          description: 'Page number'
           schema:
             type: integer
             minimum: 0
         - in: query
           name: pp
-          description: "Number of products per page"
+          description: 'Number of products per page'
           schema:
             type: integer
             maximum: 50
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedActiveProducts"
+                $ref: '#/components/schemas/PaginatedActiveProducts'
         401:
-          description: "Unhauthorized (no pharmaide access)"
+          description: 'Unhauthorized (no pharmaide access)'
         403:
-          description: "Access denied"
+          description: 'Access denied'
     patch:
       tags:
-        - "ManageInventory"
-      summary: "Allows to enable / disable automatic update on products for current user"
-      operationId: "updateCurrentInventoryActiveProducts"
+        - 'ManageInventory'
+      summary: 'Allows to enable / disable automatic update on products for current user'
+      operationId: 'updateCurrentInventoryActiveProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -110,33 +121,33 @@ paths:
       parameters:
         - in: query
           name: p[eq]
-          description: "Product equals to this id"
+          description: 'Product equals to this id'
           schema:
             type: integer
             format: int64
       requestBody:
-        description: "Information about product update"
+        description: 'Information about product update'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActiveProductUpdateParameters"
+              $ref: '#/components/schemas/ActiveProductUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
         401:
-          description: "Unhauthorized (no pharmaide access)"
+          description: 'Unhauthorized (no pharmaide access)'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
 
   /inventories/{inventoryId}/active-products:
     get:
       tags:
-        - "SearchInventory"
-      summary: "Search products with params for an inventory"
-      operationId: "getInventoryActiveProducts"
+        - 'SearchInventory'
+      summary: 'Search products with params for an inventory'
+      operationId: 'getInventoryActiveProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -146,61 +157,71 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
+        - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
           name: q
           description: "Product's name, cip, cip13 or ean start with"
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "pt[eq]"
-          description: "Product type to search on"
+        - in: 'query'
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
           name: orderBy
-          description: "Sort by"
+          description: 'Sort by'
           schema:
             type: string
-            default: "PRODUCT_NAME:asc"
-            enum: ["PRODUCT_NAME:asc", "PRODUCT_NAME:desc", "ACTIVE_STOCK:asc", "ACTIVE_STOCK:desc", "TOTAL_ACTIVE_SALE_OFFERS:asc", "TOTAL_ACTIVE_SALE_OFFERS:desc", "SYNCRHONIZED:asc", "SYNCRHONIZED:desc"]
+            default: 'PRODUCT_NAME:asc'
+            enum:
+              [
+                'PRODUCT_NAME:asc',
+                'PRODUCT_NAME:desc',
+                'ACTIVE_STOCK:asc',
+                'ACTIVE_STOCK:desc',
+                'TOTAL_ACTIVE_SALE_OFFERS:asc',
+                'TOTAL_ACTIVE_SALE_OFFERS:desc',
+                'SYNCRHONIZED:asc',
+                'SYNCRHONIZED:desc',
+              ]
         - in: query
           name: p
-          description: "Page number"
+          description: 'Page number'
           schema:
             type: integer
             minimum: 0
         - in: query
           name: pp
-          description: "Number of products per page"
+          description: 'Number of products per page'
           schema:
             type: integer
             maximum: 50
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedActiveProducts"
+                $ref: '#/components/schemas/PaginatedActiveProducts'
         403:
-          description: "Access denied (no pharmaide access)"
+          description: 'Access denied (no pharmaide access)'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
     patch:
       tags:
-        - "ManageInventory"
-      summary: "Allows to enable / disable automatic update on products for an inventory"
-      operationId: "updateInventoryActiveProducts"
+        - 'ManageInventory'
+      summary: 'Allows to enable / disable automatic update on products for an inventory'
+      operationId: 'updateInventoryActiveProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -210,34 +231,34 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
+        - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
           name: p[eq]
-          description: "Product equals to this id"
+          description: 'Product equals to this id'
           schema:
             type: integer
             format: int64
       requestBody:
-        description: "Information about product update"
+        description: 'Information about product update'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActiveProductUpdateParameters"
+              $ref: '#/components/schemas/ActiveProductUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
         403:
-          description: "Access denied (no pharmaide access)"
+          description: 'Access denied (no pharmaide access)'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
 
   /inventories/me/overstock-products:
     get:
       tags:
-        - "SearchInventory"
-      summary: "Get products that the pharmacian should destock"
-      operationId: "getCurrentInventoryOverstockProducts"
+        - 'SearchInventory'
+      summary: 'Get products that the pharmacian should destock'
+      operationId: 'getCurrentInventoryOverstockProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -252,83 +273,95 @@ paths:
           - PHARMAIDE_SELL
       parameters:
         - in: query
-          name: "q"
+          name: 'q'
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
         - in: query
-          name: "pt[eq]"
-          description: "Product type to search on"
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
-          name: "bl[eq]"
-          description: "Get blacklisted products or not"
+          name: 'bl[eq]'
+          description: 'Get blacklisted products or not'
           schema:
             type: boolean
         - in: query
-          name: "forecast[gte]"
-          description: "Forecast is Greater than or equal (null value is considered as infinite)"
+          name: 'forecast[gte]'
+          description: 'Forecast is Greater than or equal (null value is considered as infinite)'
           schema:
             type: integer
         - in: query
-          name: "forecast[lte]"
-          description: "Subscription date Less than or equal (null value is considered as infinite)"
+          name: 'forecast[lte]'
+          description: 'Subscription date Less than or equal (null value is considered as infinite)'
           schema:
             type: integer
         - in: query
-          name: "forecast[pr]"
-          description: "Filter overstock products if forecast is present or not"
+          name: 'forecast[pr]'
+          description: 'Filter overstock products if forecast is present or not'
           schema:
             type: boolean
         - in: query
-          name: "orderBy"
+          name: 'orderBy'
           schema:
-            default: "PRODUCT_NAME:ASC"
+            default: 'PRODUCT_NAME:ASC'
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "OPPORTUNITY:DESC", "OPPORTUNITY:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+            enum:
+              [
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'CURRENT_STOCK:ASC',
+                'CURRENT_STOCK:DESC',
+                'CURRENT_OVERSTOCK:ASC',
+                'CURRENT_OVERSTOCK:DESC',
+                'OPPORTUNITY:DESC',
+                'OPPORTUNITY:ASC',
+                'FORECAST:DESC',
+                'FORECAST:ASC',
+              ]
         - in: query
-          name: "p"
+          name: 'p'
           schema:
             type: integer
             minimum: 0
         - in: query
-          name: "pp"
+          name: 'pp'
           schema:
             type: integer
             minimum: 0
             maximum: 50
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedOverstockProducts"
+                $ref: '#/components/schemas/PaginatedOverstockProducts'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         401:
-          description: "Unhauthorized (no pharmaide access)"
+          description: 'Unhauthorized (no pharmaide access)'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
     patch:
       tags:
-        - "ManageInventory"
-      summary: "Add product to black list"
-      operationId: "updateCurrentInventoryOverstockProducts"
+        - 'ManageInventory'
+      summary: 'Add product to black list'
+      operationId: 'updateCurrentInventoryOverstockProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -342,35 +375,35 @@ paths:
         capabilities:
           - PHARMAIDE_SELL
       parameters:
-        - in: "query"
-          name: "p[eq]"
-          description: "Product equals to this id"
+        - in: 'query'
+          name: 'p[eq]'
+          description: 'Product equals to this id'
           schema:
             type: integer
             format: int64
       requestBody:
-        description: "Information about product update"
+        description: 'Information about product update'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverstockProductUpdateParameters"
+              $ref: '#/components/schemas/OverstockProductUpdateParameters'
       responses:
         204:
-          description: "Product added to black list"
+          description: 'Product added to black list'
         401:
-          description: "Unhauthorized (no pharmaide access)"
+          description: 'Unhauthorized (no pharmaide access)'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
 
   /inventories/{inventoryId}/overstock-products:
     get:
       tags:
-        - "SearchInventory"
-      summary: "Get products that the pharmacian should destock"
-      operationId: "getInventoryOverstockProducts"
+        - 'SearchInventory'
+      summary: 'Get products that the pharmacian should destock'
+      operationId: 'getInventoryOverstockProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -380,83 +413,95 @@ paths:
         capabilities:
           - PHARMAIDE_SELL
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
+        - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
-          name: "q"
+          name: 'q'
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
         - in: query
-          name: "pt[eq]"
-          description: "Product type to search on"
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
-          name: "bl[eq]"
-          description: "Get blacklisted products or not"
+          name: 'bl[eq]'
+          description: 'Get blacklisted products or not'
           schema:
             type: boolean
         - in: query
-          name: "forecast[gte]"
-          description: "Forecast is Greater than or equal (null value is considered as infinite)"
+          name: 'forecast[gte]'
+          description: 'Forecast is Greater than or equal (null value is considered as infinite)'
           schema:
             type: integer
         - in: query
-          name: "forecast[lte]"
-          description: "Subscription date Less than or equal (null value is considered as infinite)"
+          name: 'forecast[lte]'
+          description: 'Subscription date Less than or equal (null value is considered as infinite)'
           schema:
             type: integer
         - in: query
-          name: "forecast[pr]"
-          description: "Filter overstock products if forecast is present or not"
+          name: 'forecast[pr]'
+          description: 'Filter overstock products if forecast is present or not'
           schema:
             type: boolean
         - in: query
-          name: "orderBy"
+          name: 'orderBy'
           schema:
-            default: "PRODUCT_NAME:ASC"
+            default: 'PRODUCT_NAME:ASC'
             type: string
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "CURRENT_OVERSTOCK:ASC", "CURRENT_OVERSTOCK:DESC", "OPPORTUNITY:DESC", "OPPORTUNITY:ASC", "FORECAST:DESC", "FORECAST:ASC"]
+            enum:
+              [
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'CURRENT_STOCK:ASC',
+                'CURRENT_STOCK:DESC',
+                'CURRENT_OVERSTOCK:ASC',
+                'CURRENT_OVERSTOCK:DESC',
+                'OPPORTUNITY:DESC',
+                'OPPORTUNITY:ASC',
+                'FORECAST:DESC',
+                'FORECAST:ASC',
+              ]
         - in: query
-          name: "p"
+          name: 'p'
           schema:
             type: integer
             minimum: 0
         - in: query
-          name: "pp"
+          name: 'pp'
           schema:
             type: integer
             minimum: 0
             maximum: 50
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedOverstockProducts"
+                $ref: '#/components/schemas/PaginatedOverstockProducts'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied (no pharmaide access)"
+          description: 'Access denied (no pharmaide access)'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
     patch:
       tags:
-        - "ManageInventory"
-      summary: "Add product to black list"
-      operationId: "updateInventoryOverstockProducts"
+        - 'ManageInventory'
+      summary: 'Add product to black list'
+      operationId: 'updateInventoryOverstockProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -466,34 +511,34 @@ paths:
         capabilities:
           - PHARMAIDE_SELL
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
-        - in: "query"
-          name: "p[eq]"
-          description: "Product equals to this id"
+        - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: 'query'
+          name: 'p[eq]'
+          description: 'Product equals to this id'
           schema:
             type: integer
             format: int64
       requestBody:
-        description: "Information about product update"
+        description: 'Information about product update'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverstockProductUpdateParameters"
+              $ref: '#/components/schemas/OverstockProductUpdateParameters'
       responses:
         204:
-          description: "Product added to black list"
+          description: 'Product added to black list'
         403:
-          description: "Access denied (no pharmaide access)"
+          description: 'Access denied (no pharmaide access)'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
 
   /inventories/me/misaligned-products:
     get:
       tags:
-        - "SearchInventory"
+        - 'SearchInventory'
       summary: "Get product's where an action is required"
-      operationId: "getCurrentInventoryMisalignedProducts"
+      operationId: 'getCurrentInventoryMisalignedProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -508,59 +553,69 @@ paths:
           - PHARMAIDE_UPDATE
       parameters:
         - in: query
-          name: "q"
+          name: 'q'
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "pt[eq]"
-          description: "Product type to search on"
+        - in: 'query'
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
-          name: "orderBy"
+          name: 'orderBy'
           schema:
             type: string
-            default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
+            default: 'PRODUCT_NAME:ASC'
+            enum:
+              [
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'CURRENT_STOCK:ASC',
+                'CURRENT_STOCK:DESC',
+                'ACTIVE_STOCK:ASC',
+                'ACTIVE_STOCK:DESC',
+                'TOTAL_ACTIVE_SALE_OFFERS:ASC',
+                'TOTAL_ACTIVE_SALE_OFFERS:DESC',
+              ]
         - in: query
-          name: "p"
+          name: 'p'
           schema:
             type: integer
             minimum: 0
         - in: query
-          name: "pp"
+          name: 'pp'
           schema:
             type: integer
             minimum: 0
             maximum: 50
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedMisalignedProducts'
         401:
-          description: "Unhauthorized (no pharmaide access)"
+          description: 'Unhauthorized (no pharmaide access)'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
 
   /inventories/{inventoryId}/misaligned-products:
     get:
       tags:
-        - "SearchInventory"
+        - 'SearchInventory'
       summary: "Get product's where an action is required"
-      operationId: "getInventoryMisalignedProducts"
+      operationId: 'getInventoryMisalignedProducts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -570,59 +625,69 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
+        - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
-          name: "q"
+          name: 'q'
           schema:
             type: string
         - in: query
-          name: "lab[eq]"
-          description: "Laboratory to search on (can be given multiple time which result in a OR condition)"
+          name: 'lab[eq]'
+          description: 'Laboratory to search on (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "pt[eq]"
-          description: "Product type to search on"
+        - in: 'query'
+          name: 'pt[eq]'
+          description: 'Product type to search on'
           schema:
             type: string
         - in: query
-          name: "orderBy"
+          name: 'orderBy'
           schema:
             type: string
-            default: "PRODUCT_NAME:ASC"
-            enum:  ["PRODUCT_NAME:ASC", "PRODUCT_NAME:DESC", "CURRENT_STOCK:ASC", "CURRENT_STOCK:DESC", "ACTIVE_STOCK:ASC", "ACTIVE_STOCK:DESC", "TOTAL_ACTIVE_SALE_OFFERS:ASC", "TOTAL_ACTIVE_SALE_OFFERS:DESC"]
+            default: 'PRODUCT_NAME:ASC'
+            enum:
+              [
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'CURRENT_STOCK:ASC',
+                'CURRENT_STOCK:DESC',
+                'ACTIVE_STOCK:ASC',
+                'ACTIVE_STOCK:DESC',
+                'TOTAL_ACTIVE_SALE_OFFERS:ASC',
+                'TOTAL_ACTIVE_SALE_OFFERS:DESC',
+              ]
         - in: query
-          name: "p"
+          name: 'p'
           schema:
             type: integer
             minimum: 0
         - in: query
-          name: "pp"
+          name: 'pp'
           schema:
             type: integer
             minimum: 0
             maximum: 50
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedMisalignedProducts'
         403:
-          description: "Access denied (no pharmaide access)"
+          description: 'Access denied (no pharmaide access)'
         404:
-          description: "User or product not found"
+          description: 'User or product not found'
 
   /inventories/me/statistics:
     get:
       tags:
-        - "SearchInventory"
-      summary: "Get advices statistics"
-      operationId: "getCurrentInventoryStatistics"
+        - 'SearchInventory'
+      summary: 'Get advices statistics'
+      operationId: 'getCurrentInventoryStatistics'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -637,20 +702,20 @@ paths:
           - PHARMAIDE_READ
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Statistics'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /inventories/{inventoryId}/statistics:
     get:
       tags:
-        - "SearchInventory"
-      summary: "Get advices statistics"
-      operationId: "getInventoryStatistics"
+        - 'SearchInventory'
+      summary: 'Get advices statistics'
+      operationId: 'getInventoryStatistics'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -660,29 +725,29 @@ paths:
         capabilities:
           - PHARMAIDE_READ
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
+        - $ref: '#/components/parameters/InventoryIdParameter'
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Statistics'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Inventory not found"
+          description: 'Inventory not found'
 
   /inventories/me/synchroneity:
     get:
       tags:
-        - "SearchInventory"
+        - 'SearchInventory'
       description: |
         Allow to retrieve informations about synchronization between the inventory and its sources.
         Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
         Note : 'synchroneity' is not mispelled !
-      summary: "Get synchronization state of inventory"
-      operationId: "getCurrentInventorySynchroneity"
+      summary: 'Get synchronization state of inventory'
+      operationId: 'getCurrentInventorySynchroneity'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -697,26 +762,24 @@ paths:
           - PHARMAIDE_READ
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Synchroneity'
         403:
-          description: "Access denied"
-        404:
-          description: "Inventory not found"
+          description: 'Access denied'
 
   /inventories/{inventoryId}/synchroneity:
     get:
       tags:
-        - "SearchInventory"
+        - 'SearchInventory'
       description: |
         Allow to retrieve informations about synchronization between the inventory and its sources.
         Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
         Note : 'synchroneity' is not mispelled !
-      summary: "Get synchronization state of inventory"
-      operationId: "getInventorySynchroneity"
+      summary: 'Get synchronization state of inventory'
+      operationId: 'getInventorySynchroneity'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -726,25 +789,59 @@ paths:
         capabilities:
           - PHARMAIDE_READ
       parameters:
-        - $ref: "#/components/parameters/InventoryIdParameter"
+        - $ref: '#/components/parameters/InventoryIdParameter'
       responses:
         200:
-          description: "Success"
+          description: 'Success'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Synchroneity'
         403:
-          description: "Access denied"
-        404:
-          description: "Inventory not found"
+          description: 'Access denied'
+
+    patch:
+      tags:
+        - 'ManageInventory'
+      description: |
+        Allow to update sycnrhoneity of an inventory.
+        For example to force resynchronize of a source, you can send source synchronizationScheduled to 'True'.
+        If you want to restart synchronization from the beginning of human life, you can send souyrce lastSynchronizationDate to '0'
+      summary: 'Modify synchroneity state of a user'
+      operationId: 'updateInventorySynchroneity'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_READ
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+      requestBody:
+        description: 'Modifications to apply to selected inventory synchroneity'
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/Synchroneity'
+      responses:
+        200:
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Synchroneity'
+        403:
+          description: 'Access denied'
 
 components:
   parameters:
     InventoryIdParameter:
-      in: "path"
-      name: "inventoryId"
-      description: "Inventory id, match user id"
+      in: 'path'
+      name: 'inventoryId'
+      description: 'Inventory id, match user id'
       required: true
       schema:
         type: integer
@@ -753,19 +850,19 @@ components:
   schemas:
     PaginatedActiveProducts:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/ActiveProduct"
+                $ref: '#/components/schemas/ActiveProduct'
           required:
             - records
 
     PaginatedOverstockProducts:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
@@ -777,7 +874,7 @@ components:
 
     PaginatedMisalignedProducts:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
@@ -792,14 +889,14 @@ components:
       properties:
         synchronized:
           type: boolean
-          description: "Product synchronization is enabled or not"
+          description: 'Product synchronization is enabled or not'
 
     OverstockProductUpdateParameters:
       type: object
       properties:
-        blacklisted :
+        blacklisted:
           type: boolean
-          description: "Product need to be blacklisted or not"
+          description: 'Product need to be blacklisted or not'
 
     ActiveProduct:
       type: object
@@ -808,13 +905,13 @@ components:
           $ref: '#/components/schemas/ProductLink'
         totalActiveSaleOffers:
           type: integer
-          description: "Number of sale offer that are active with this product"
+          description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
-          description: "Quantity of product currently in active sale offers"
+          description: 'Quantity of product currently in active sale offers'
         synchronized:
           type: boolean
-          description: "True if sale offers for this product are synchronized, false if not"
+          description: 'True if sale offers for this product are synchronized, false if not'
 
     OverstockProduct:
       type: object
@@ -823,19 +920,19 @@ components:
           $ref: '#/components/schemas/ProductLink'
         details:
           type: string
-          description: "Details about overstock (in French)"
+          description: 'Details about overstock (in French)'
         currentStock:
           type: integer
-          description: "Quantity of product currently available in user stock"
+          description: 'Quantity of product currently available in user stock'
         currentOverstock:
           type: integer
-          description: "Stock the user should take out of stock"
+          description: 'Stock the user should take out of stock'
         opportunity:
           type: number
-          description: "Retail value of the overstock ( overstock quantity * product price )"
+          description: 'Retail value of the overstock ( overstock quantity * product price )'
         blacklisted:
           type: boolean
-          description: "If product is in the black listed product"
+          description: 'If product is in the black listed product'
         forecast:
           type: integer
           nullable: true
@@ -851,13 +948,13 @@ components:
           $ref: '#/components/schemas/ProductLink'
         totalActiveSaleOffers:
           type: integer
-          description: "Number of sale offer that are active with this product"
+          description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
-          description: "Quantity of product currently in active sale offers"
+          description: 'Quantity of product currently in active sale offers'
         currentStock:
           type: integer
-          description: "Quantity of product currently available in user stock"
+          description: 'Quantity of product currently available in user stock'
 
     Statistics:
       type: object
@@ -874,24 +971,24 @@ components:
       properties:
         totalActive:
           type: integer
-          description: "Number of products for which customer sale offers are active"
+          description: 'Number of products for which customer sale offers are active'
         totalSynchronized:
           type: integer
-          description: "Number of products for which automatic updating is activated"
+          description: 'Number of products for which automatic updating is activated'
 
     StatisticsMisalignedProducts:
       type: object
       properties:
         totalMisalignedSaleOffers:
           type: integer
-          description: "Number of sale offers that require a user decision"
+          description: 'Number of sale offers that require a user decision'
 
     StatisticsOverstockProducts:
       type: object
       properties:
         opportunity:
           type: number
-          description: "Total potential income by taking out of stock"
+          description: 'Total potential income by taking out of stock'
 
     Synchroneity:
       type: object
@@ -902,7 +999,7 @@ components:
             stock:
               $ref: '#/components/schemas/SynchroneitySource'
             overstock:
-             $ref: '#/components/schemas/SynchroneitySource'
+              $ref: '#/components/schemas/SynchroneitySource'
 
     SynchroneitySource:
       type: object
@@ -929,7 +1026,7 @@ components:
               $ref: 'product.yaml#/components/schemas/Barcodes'
             name:
               type: string
-              description: "Name of the product"
+              description: 'Name of the product'
 
   securitySchemes:
     bearerAuth:
