@@ -471,7 +471,6 @@ components:
               description: 'Limit in euro (totalExcludingTaxes) to achieve to have free shipping fees. If no free carriage threshold reachable, value is null.'
             deliveryDelay:
               type: integer
-              nullable: true
               description: Delivery delay in days
           required:
             - minimumPrice
