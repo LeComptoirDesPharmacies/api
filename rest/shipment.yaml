@@ -336,7 +336,7 @@ components:
           type: string
           description: "Unique reservation number for this shipment"
         label:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          $ref: '#/components/schemas/LabelLink'
         pickupDate:
           type: string
           format: date-time
@@ -392,6 +392,18 @@ components:
             id:
               type: string
               description: "Unique identifier for this skybill"
+
+    LabelLink:
+      type: object
+      properties:
+        pdf:
+          description: URI to PDF file
+          type: string
+          format: uri
+        zpl:
+          description: URI to ZPL file
+          type: string
+          format: uri
 
     CancelParcelResponse:
       type: object
