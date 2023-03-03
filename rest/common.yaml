@@ -44,6 +44,7 @@ components:
             * `CODE016` - Can not release a negative quantity of items
             * `CODE017` - Batch is forbidden for sale
             * `CODE018` - Trial already used
+            * `CODE019` - Unable to generate session from disposableToken for admin users
           enum:
             - CODE000
             - CODE001
@@ -64,6 +65,7 @@ components:
             - CODE016
             - CODE017
             - CODE018
+            - CODE019
         message:
           type: string
           description: >
@@ -87,6 +89,7 @@ components:
             * `MESSAGE016` - Can not release a negative quantity of items
             * `MESSAGE017` - Batch is forbidden for sale
             * `MESSAGE018` - Trial already used
+            * `MESSAGE019` - Unable to generate session from disposableToken for admin users
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -107,6 +110,7 @@ components:
             - 'Can not release a negative quantity of items'
             - 'Batch is forbidden for sale'
             - 'Trial already used'
+            - 'Unable to generate session from disposableToken for admin users'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -127,6 +131,7 @@ components:
             - MESSAGE016
             - MESSAGE017
             - MESSAGE018
+            - MESSAGE019
       required:
         - code
         - message
