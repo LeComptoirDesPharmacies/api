@@ -108,7 +108,7 @@ paths:
               - 'UPDATED_AT:desc'
               - 'TOTAL_EXCLUDING_TAXES:asc'
               - 'TOTAL_EXCLUDING_TAXES:desc'
-            default: 'TOTAL_EXCLUDING_TAXES:asc'
+            default: 'TOTAL_EXCLUDING_TAXES:desc'
       responses:
         200:
           description: 'Sub carts retrieved successfully'
