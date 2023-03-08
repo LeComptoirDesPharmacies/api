@@ -335,8 +335,8 @@ components:
         reservationNumber:
           type: string
           description: "Unique reservation number for this shipment"
-        label:
-          $ref: '#/components/schemas/LabelLink'
+        labels:
+          $ref: '#/components/schemas/ShipmentLabels'
         pickupDate:
           type: string
           format: date-time
@@ -393,7 +393,7 @@ components:
               type: string
               description: "Unique identifier for this skybill"
 
-    LabelLink:
+    ShipmentLabels:
       type: object
       properties:
         pdf:
