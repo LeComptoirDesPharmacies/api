@@ -1377,6 +1377,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Order'
+      required:
+        - id
+        - validated
+        - prices
+        - shippingAddress
+        - billingAddress
+        - orders
 
     MetaOrderWarning:
       type: object
@@ -1384,6 +1391,7 @@ components:
         id:
           type: integer
           format: int64
+          nullable: true
           description: 'Id of the order linked to this warning. Note : Could be NULL if all lines from a subcart were ignored.'
         productName:
           type: string
@@ -1406,6 +1414,12 @@ components:
               'FORBIDDEN_SELLER',
             ]
           description: 'Warning cause'
+      required:
+        - id
+        - productName
+        - requestedQuantity
+        - finalQuantity
+        - cause
 
     MetaOrderPrices:
       type: object
@@ -1437,6 +1451,16 @@ components:
         totalSellerCommissionExcludingTaxes:
           type: number
           description: 'Total buyer commission excluding taxes for this meta-order'
+      required:
+        - totalItemsExcludingTaxes
+        - totalItemsTaxes
+        - totalItemsIncludingTaxes
+        - totalShippingFeesIncludingTaxes
+        - totalShippingFeesExcludingTaxes
+        - totalBuyerCommissionIncludingTaxes
+        - totalBuyerCommissionExcludingTaxes
+        - totalSellerCommissionIncludingTaxes
+        - totalSellerCommissionExcludingTaxes
 
     Order:
       type: object
@@ -1517,6 +1541,13 @@ components:
           type: array
           items:
             type: string
+      required:
+        - reference
+        - estimatedDeliveryDate
+        - seller
+        - buyer
+        - billingAddress
+        - shippingAddress
 
     OrderType:
       type: string
