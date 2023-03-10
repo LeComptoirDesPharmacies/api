@@ -44,6 +44,7 @@ components:
             * `CODE016` - Can not release a negative quantity of items
             * `CODE017` - Batch is forbidden for sale
             * `CODE018` - Trial already used
+            * `CODE019` - Unable to generate session from disposableToken for admin users
           enum:
             - CODE000
             - CODE001
@@ -64,6 +65,7 @@ components:
             - CODE016
             - CODE017
             - CODE018
+            - CODE019
         message:
           type: string
           description: >
@@ -87,6 +89,7 @@ components:
             * `MESSAGE016` - Can not release a negative quantity of items
             * `MESSAGE017` - Batch is forbidden for sale
             * `MESSAGE018` - Trial already used
+            * `MESSAGE019` - Unable to generate session from disposableToken for admin users
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -107,6 +110,7 @@ components:
             - 'Can not release a negative quantity of items'
             - 'Batch is forbidden for sale'
             - 'Trial already used'
+            - 'Unable to generate session from disposableToken for admin users'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -127,6 +131,7 @@ components:
             - MESSAGE016
             - MESSAGE017
             - MESSAGE018
+            - MESSAGE019
       required:
         - code
         - message
@@ -136,7 +141,7 @@ components:
       type: object
       properties:
         href:
-          description: Any URI that is using http or https protocol
+          description: Any URL that is using http or https protocol
           type: string
           format: uri
       required:
@@ -146,27 +151,27 @@ components:
       type: object
       properties:
         xsmall:
-          description: URI to S3 file (width 128px, height computed with original image aspect ratio)
+          description: URL to S3 file (width 128px, height computed with original image aspect ratio)
           type: string
           format: uri
         small:
-          description: URI to S3 file (width 256px, height computed with original image aspect ratio)
+          description: URL to S3 file (width 256px, height computed with original image aspect ratio)
           type: string
           format: uri
         medium:
-          description: URI to S3 file (width 512px, height computed with original image aspect ratio)
+          description: URL to S3 file (width 512px, height computed with original image aspect ratio)
           type: string
           format: uri
         large:
-          description: URI to S3 file (width 1024px, height computed with original image aspect ratio)
+          description: URL to S3 file (width 1024px, height computed with original image aspect ratio)
           type: string
           format: uri
         xlarge:
-          description: URI to S3 file (width 2048px, height computed with original image aspect ratio)
+          description: URL to S3 file (width 2048px, height computed with original image aspect ratio)
           type: string
           format: uri
         original:
-          description: URI to S3 file (Original size)
+          description: URL to S3 file (Original size)
           type: string
           format: uri
       required:

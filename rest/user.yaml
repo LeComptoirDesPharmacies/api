@@ -2421,16 +2421,12 @@ components:
           type: integer
           nullable: true
           description: Delivery delay in days
-        showMinimumPrice:
-          type: boolean
-          description: Should minimum price be displayed
       required:
         - freeCarriageEnabled
         - freeCarriageThreshold
         - shippingFeesBase
         - minimumPrice
         - deliveryDelay
-        - showMinimumPrice
     UserMangopayTarget:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'

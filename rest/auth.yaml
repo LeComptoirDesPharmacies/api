@@ -53,7 +53,14 @@ paths:
         400:
           description: "Bad request"
         403:
-          description: "Access denied"
+          description: |
+            Precondition failed with values :
+             - CODE005
+             - CODE019
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         503:
           description: "Service unavailable"
 
