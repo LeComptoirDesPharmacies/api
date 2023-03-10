@@ -467,6 +467,10 @@ components:
         id:
           type: integer
           format: int64
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this sub cart
         transport:
           type: object
           properties:
@@ -484,10 +488,6 @@ components:
             deliveryDelay:
               type: integer
               description: Delivery delay in days
-            updatedAt:
-              type: string
-              format: date-time
-              description: Last update date of this sub cart
           required:
             - minimumPrice
             - totalShippingFeesExcludingTaxes
