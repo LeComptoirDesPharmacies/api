@@ -508,6 +508,7 @@ components:
           description: 'Total price of the cart excluding taxes'
       required:
         - id
+        - updatedAt
         - transport
         - seller
         - lineCount
@@ -530,7 +531,6 @@ components:
           $ref: '#/components/schemas/SaleOfferLink'
         distributionRangeId:
           type: integer
-          nullable: true
           format: int64
         totalExcludingTaxes:
           type: number
@@ -540,7 +540,6 @@ components:
         - quantity
         - product
         - saleOffer
-        - distributionRangeId
         - totalExcludingTaxes
 
     SaleOfferLink:
