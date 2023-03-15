@@ -467,6 +467,10 @@ components:
         id:
           type: integer
           format: int64
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this sub cart
         transport:
           type: object
           properties:
@@ -480,12 +484,15 @@ components:
             freeCarriageThreshold:
               type: number
               nullable: true
-              description: 'Limit in euro (totalExcludingTaxes) to achieve to have free sheeping fees. If no fee carriage threshold, value is null.'
-        updatedAt:
-          type: string
-          format: date-time
-          description: Last update date of this sub cart
-
+              description: 'Limit in euro (totalExcludingTaxes) to achieve to have free shipping fees. If no free carriage threshold reachable, value is null.'
+            deliveryDelay:
+              type: integer
+              description: Delivery delay in days
+          required:
+            - minimumPrice
+            - totalShippingFeesExcludingTaxes
+            - freeCarriageThreshold
+            - deliveryDelay
         seller:
           $ref: '#/components/schemas/SellerLink'
         lineCount:
@@ -499,6 +506,15 @@ components:
         totalExcludingTaxes:
           type: number
           description: 'Total price of the cart excluding taxes'
+      required:
+        - id
+        - updatedAt
+        - transport
+        - seller
+        - lineCount
+        - lines
+        - totalBuyerCommissionExcludingTaxes
+        - totalExcludingTaxes
 
     CartSubCartLine:
       type: object
@@ -519,6 +535,12 @@ components:
         totalExcludingTaxes:
           type: number
           description: 'Total price of the line excluding taxes'
+      required:
+        - id
+        - quantity
+        - product
+        - saleOffer
+        - totalExcludingTaxes
 
     SaleOfferLink:
       allOf:
