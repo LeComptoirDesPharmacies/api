@@ -508,6 +508,7 @@ components:
           description: 'Total price of the cart excluding taxes'
       required:
         - id
+        - updatedAt
         - transport
         - seller
         - lineCount
