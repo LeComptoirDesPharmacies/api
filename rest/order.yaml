@@ -1391,8 +1391,7 @@ components:
         id:
           type: integer
           format: int64
-          nullable: true
-          description: 'Id of the order linked to this warning. Note : Could be NULL if all lines from a subcart were ignored.'
+          description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
         productName:
           type: string
           description: 'Name of the product associated to this line'
@@ -1415,7 +1414,6 @@ components:
             ]
           description: 'Warning cause'
       required:
-        - id
         - productName
         - requestedQuantity
         - finalQuantity
@@ -1543,11 +1541,33 @@ components:
             type: string
       required:
         - reference
+        - type
+        - status
+        - accepted
+        - paused
+        - inLitigation
         - estimatedDeliveryDate
+        - deliveryConfirmed
+        - deliveryVoucher
+        - createdAt
         - seller
         - buyer
-        - billingAddress
         - shippingAddress
+        - billingAddress
+        - shipments
+        - maxShipment
+        - maxShippingDate
+        - maxParcelPerShipment
+        - prices
+        - items
+        - addedItems
+        - removedItems
+        - refundedItems
+        - threads
+        - anomalies
+        - reservations
+        - availableItemsOperations
+        - tags
 
     OrderType:
       type: string

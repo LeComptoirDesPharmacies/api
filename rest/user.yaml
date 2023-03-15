@@ -2265,11 +2265,6 @@ components:
           type: string
           maxLength: 10
           nullable: true
-      required:
-        - name
-        - street
-        - city
-        - zipCode
 
     User:
       type: object
