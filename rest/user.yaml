@@ -2265,6 +2265,7 @@ components:
           type: string
           maxLength: 10
           nullable: true
+
     User:
       type: object
       description: |
