@@ -84,7 +84,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/MetaOrderWarning'
+                  $ref: '#/components/schemas/AnyMetaOrderWarning'
 
   /meta-orders/{metaOrderId}/validated:
     put:
