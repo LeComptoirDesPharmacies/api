@@ -1398,18 +1398,18 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          order: '#/components/schemas/OrderWarning'
-          order_item: '#/components/schemas/OrderItemWarning'
+          ORDER: '#/components/schemas/OrderWarning'
+          ORDER_ITEM: '#/components/schemas/OrderItemWarning'
 
     MetaOrderWarning:
       type: object
-      required:
-        - type
       properties:
         type:
           type: string
           description: 'What type of warning is it'
           pattern: '^(ORDER|ORDER_ITEM)$'
+      required:
+        - type
 
     OrderWarning:
       allOf:
