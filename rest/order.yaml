@@ -1425,7 +1425,7 @@ components:
               description: 'Name of the product associated to this line'
             cause:
               type: string
-              enum: ['MIN_PRICE']
+              enum: ['MINIMUM_PRICE']
               description: 'Warning cause'
           required:
             - sellerName
