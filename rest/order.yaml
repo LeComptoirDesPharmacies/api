@@ -1420,15 +1420,15 @@ components:
               type: integer
               format: int64
               description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
-            sellerName:
+            sellerPseudo:
               type: string
-              description: 'Name of the product associated to this line'
+              description: 'Pseudo of the seller associated to this order'
             cause:
               type: string
               enum: ['MINIMUM_PRICE']
               description: 'Warning cause'
           required:
-            - sellerName
+            - sellerPseudo
             - cause
 
     OrderItemWarning:
