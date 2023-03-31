@@ -722,7 +722,6 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
           allOf:
             - $ref: '#/components/schemas/StorageType'
@@ -911,7 +910,6 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
           allOf:
             - $ref: '#/components/schemas/StorageType'
