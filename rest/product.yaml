@@ -724,7 +724,7 @@ components:
         storageType:
           nullable: true
           allOf:
-            - $ref: '#/components/schemas/ProductStatusStorage'
+            - $ref: '#/components/schemas/ProductStorageType'
         status:
           nullable: true
           allOf:
@@ -807,7 +807,7 @@ components:
           type: string
           description: 'Readable name for display'
 
-    ProductStatusStorage:
+    ProductStorageType:
       type: string
       enum:
         [
@@ -912,7 +912,7 @@ components:
         storageType:
           nullable: true
           allOf:
-            - $ref: '#/components/schemas/ProductStatusStorage'
+            - $ref: '#/components/schemas/ProductStorageType'
         marketStatus:
           nullable: true
           allOf:
