@@ -1416,10 +1416,6 @@ components:
         - $ref: '#/components/schemas/MetaOrderWarning'
         - type: object
           properties:
-            orderId:
-              type: integer
-              format: int64
-              description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
             sellerNickname:
               type: string
               description: 'User nickname of the seller associated to this order'
