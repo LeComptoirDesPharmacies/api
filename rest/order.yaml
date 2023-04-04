@@ -84,7 +84,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/MetaOrderWarning'
+                  $ref: '#/components/schemas/AnyMetaOrderWarning'
 
   /meta-orders/{metaOrderId}/validated:
     put:
@@ -1421,7 +1421,11 @@ components:
               description: 'User nickname of the seller associated to this order'
             cause:
               type: string
-              enum: ['MINIMUM_PRICE']
+              enum:
+                [
+                  'MINIMUM_PRICE',
+                  'FORBIDDEN_SELLER'
+                ]
               description: 'Warning cause'
           required:
             - sellerNickname
@@ -1453,8 +1457,7 @@ components:
                   'BAD_QUANTITY',
                   'MAX_QUANTITY',
                   'OUTDATED_AD',
-                  'RESTRICTED_PRODUCT',
-                  'FORBIDDEN_SELLER',
+                  'RESTRICTED_PRODUCT'
                 ]
               description: 'Warning cause'
           required:
