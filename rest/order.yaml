@@ -73,11 +73,18 @@ paths:
           description: |
             Precondition failed with values :
              - CODE008
-             - CODE010
           content:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
+        422:
+          description: 'No meta order can be created due to multiple warnings'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AnyMetaOrderWarning'
 
   /meta-orders/{metaOrderId}/validated:
     put:
@@ -133,7 +140,6 @@ paths:
             Precondition failed with values :
              - CODE003
              - CODE009
-             - CODE010
              - CODE014
           content:
             application/json:
@@ -1355,7 +1361,7 @@ components:
         warnings:
           type: array
           items:
-            $ref: '#/components/schemas/MetaOrderWarning'
+            $ref: '#/components/schemas/AnyMetaOrderWarning'
 
     MetaOrder:
       type: object
@@ -1385,39 +1391,80 @@ components:
         - billingAddress
         - orders
 
+    AnyMetaOrderWarning:
+      oneOf:
+        - $ref: '#/components/schemas/OrderWarning'
+        - $ref: '#/components/schemas/OrderItemWarning'
+      discriminator:
+        propertyName: type
+        mapping:
+          ORDER: '#/components/schemas/OrderWarning'
+          ORDER_ITEM: '#/components/schemas/OrderItemWarning'
+
     MetaOrderWarning:
       type: object
       properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
-        productName:
+        type:
           type: string
-          description: 'Name of the product associated to this line'
-        requestedQuantity:
-          type: integer
-          description: 'Number of items requested by the user'
-        finalQuantity:
-          type: integer
-          description: 'Number of items finally selected for this line'
-        cause:
-          type: string
-          enum:
-            [
-              'EMPTY_QUANTITY',
-              'BAD_QUANTITY',
-              'MAX_QUANTITY',
-              'OUTDATED_AD',
-              'RESTRICTED_PRODUCT',
-              'FORBIDDEN_SELLER',
-            ]
-          description: 'Warning cause'
+          description: 'What type of warning is it'
+          pattern: '^(ORDER|ORDER_ITEM)$'
       required:
-        - productName
-        - requestedQuantity
-        - finalQuantity
-        - cause
+        - type
+
+    OrderWarning:
+      allOf:
+        - $ref: '#/components/schemas/MetaOrderWarning'
+        - type: object
+          properties:
+            sellerNickname:
+              type: string
+              description: 'User nickname of the seller associated to this order'
+            cause:
+              type: string
+              enum:
+                [
+                  'MINIMUM_PRICE',
+                  'FORBIDDEN_SELLER'
+                ]
+              description: 'Warning cause'
+          required:
+            - sellerNickname
+            - cause
+
+    OrderItemWarning:
+      allOf:
+        - $ref: '#/components/schemas/MetaOrderWarning'
+        - type: object
+          properties:
+            orderId:
+              type: integer
+              format: int64
+              description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
+            productName:
+              type: string
+              description: 'Name of the product associated to this line'
+            requestedQuantity:
+              type: integer
+              description: 'Number of items requested by the user'
+            finalQuantity:
+              type: integer
+              description: 'Number of items finally selected for this line'
+            cause:
+              type: string
+              enum:
+                [
+                  'EMPTY_QUANTITY',
+                  'BAD_QUANTITY',
+                  'MAX_QUANTITY',
+                  'OUTDATED_AD',
+                  'RESTRICTED_PRODUCT'
+                ]
+              description: 'Warning cause'
+          required:
+            - productName
+            - requestedQuantity
+            - finalQuantity
+            - cause
 
     MetaOrderPrices:
       type: object

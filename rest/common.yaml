@@ -35,7 +35,7 @@ components:
             * `CODE007` - Wrong Address according CHRONOPOST
             * `CODE008` - Invalid Mangopay Mandate
             * `CODE009` - Invalid Status
-            * `CODE010` - Empty Meta-Order
+            * `CODE010` - FREE
             * `CODE011` - Empty User Address
             * `CODE012` - Empty User Legal Name
             * `CODE013` - Invalid quantities
@@ -80,7 +80,7 @@ components:
             * `MESSAGE007` - Wrong Address according CHRONOPOST
             * `MESSAGE008` - Invalid Mangopay Mandate
             * `MESSAGE009` - Invalid Status
-            * `MESSAGE010` - Empty Meta-Order
+            * `MESSAGE010` - FREE
             * `MESSAGE011` - Empty User Address
             * `MESSAGE012` - Empty User Legal Name
             * `MESSAGE013` - Invalid quantities
@@ -101,7 +101,7 @@ components:
             - 'Wrong Address according CHRONOPOST'
             - 'Invalid Mangopay Mandate'
             - 'Invalid Status'
-            - 'Empty Meta-Order'
+            - 'FREE'
             - 'Empty User Address'
             - 'Empty User Legal Name'
             - 'Invalid quantities'
