@@ -597,6 +597,11 @@ components:
             shortName:
               type: string
               description: 'Shorted name of the product'
+            storageType:
+              type: string
+              nullable: true
+              description: 'Storage type of the product'
+
 
     CartSubCartLineUpdateParameters:
       type: object
