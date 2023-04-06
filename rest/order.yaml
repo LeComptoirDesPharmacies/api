@@ -1506,6 +1506,11 @@ components:
           $ref: 'user.yaml#/components/schemas/Address'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        storageTypes:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/OrderStorageType'
         maxShipment:
           type: integer
           description: 'Number of maximum shipments available'
@@ -1783,6 +1788,10 @@ components:
             name:
               type: string
               description: 'Name of the product'
+            storageType:
+              nullable: true
+              allOf:
+                - $ref: 'product.yaml#/components/schemas/ProductStorageType'
 
     SaleOfferLink:
       allOf:
@@ -1794,6 +1803,16 @@ components:
               description: 'Sale offer reference'
           required:
             - reference
+
+    OrderStorageType:
+      type: string
+      enum:
+        [
+          'UNKNOWN',
+          'FREE',
+          'FRIDGE',
+          'FRESH',
+        ]
 
     MetaOrderCreationParameters:
       type: object
