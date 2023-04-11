@@ -603,7 +603,12 @@ components:
               description: 'Storage type of the product'
               allOf:
                 - $ref: 'product.yaml#/components/schemas/ProductStorageType'
-
+          required:
+            - id
+            - barcodes
+            - name
+            - shortName
+            - storageType
 
     CartSubCartLineUpdateParameters:
       type: object
