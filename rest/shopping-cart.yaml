@@ -601,6 +601,8 @@ components:
               type: string
               nullable: true
               description: 'Storage type of the product'
+              allOf:
+                - $ref: 'product.yaml#/components/schemas/ProductStorageType'
 
 
     CartSubCartLineUpdateParameters:
