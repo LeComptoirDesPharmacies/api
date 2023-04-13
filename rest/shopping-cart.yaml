@@ -598,9 +598,7 @@ components:
               type: string
               description: 'Shorted name of the product'
             storageType:
-              type: string
               nullable: true
-              description: 'Storage type of the product'
               allOf:
                 - $ref: 'product.yaml#/components/schemas/ProductStorageType'
           required:
