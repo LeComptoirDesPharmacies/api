@@ -81,7 +81,7 @@ components:
             - id
             - name
             - barcodes
-            - unitPrice
+            - storageType
     SaleOfferProposal:
       type: object
       properties:
