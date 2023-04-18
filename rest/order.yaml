@@ -1587,8 +1587,9 @@ components:
         availableItemsOperations:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         freeShippingReachedDate:
-          description: Date when free shipping was reached
+          type: string
           format: date
+          description: Date when free shipping was reached
         tags:
           description: Labels of the order
           type: array
