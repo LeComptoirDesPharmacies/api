@@ -1586,6 +1586,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         availableItemsOperations:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        freeShippingReachedDate:
+          type: string
+          format: date
+          description: Date when free shipping was reached
         tags:
           description: Labels of the order
           type: array
@@ -1619,6 +1623,7 @@ components:
         - anomalies
         - reservations
         - availableItemsOperations
+        - freeShippingReachedDate
         - tags
 
     OrderType:
