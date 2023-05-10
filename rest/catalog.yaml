@@ -20,6 +20,62 @@ tags:
 
 paths:
   /catalog-products:
+    get:
+      tags:
+        - 'SearchCatalogProduct'
+      summary: 'Search for products in catalog'
+      operationId: 'getCatalogProducts'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: query
+          name: 'barcodes[anyeq]'
+          description: 'Any barcode that equal to values'
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: 'orderBy'
+          description: Sort by
+          schema:
+            type: string
+            enum:
+              [
+                'NAME:asc',
+                'NAME:desc',
+                'BARCODES_PRINCIPAL:asc',
+                'BARCODES_PRINCIPAL:desc'
+              ]
+            default: 'NAME:desc'
+        - in: query
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: 'pp'
+          description: 'Number of user per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
+      responses:
+        200:
+          description: "Catalog Product's list found"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCatalogProducts'
+        403:
+          description: 'Access denied'
+        400:
+          description: 'Bad Request'
     post:
       tags:
         - "manageCatalog"
@@ -38,7 +94,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CatalogProductCreationParameters'
+              $ref: '#/components/schemas/CatalogProductCreationOrUpdateParameters'
       responses:
         200:
           description: "Successful operation."
@@ -57,54 +113,111 @@ paths:
         409:
           description: "Product already exists"
 
+  /catalog-products/{productId}:
+    get:
+      tags:
+        - 'SearchCatalogProduct'
+      summary: 'Retrieve a product from catalog with ID'
+      operationId: 'getCatalogProduct'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      responses:
+        200:
+          description: 'Product found'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogProduct'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Product not found'
+
+    patch:
+      tags:
+        - 'ManageCatalog'
+      summary: 'Update product in catalog'
+      operationId: 'updateCatalogProduct'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      requestBody:
+        description: 'Modifications to apply'
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/CatalogProductCreationOrUpdateParameters'
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogProduct'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Product not found'
+    delete:
+      tags:
+        - "ManageCatalog"
+      summary: 'Delete product in catalog'
+      operationId: 'deleteCatalogProduct'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+      responses:
+        204:
+          description: 'successful operation'
+        404:
+          description: 'No product found'
+        403:
+          description: 'Access denied'
+        400:
+          description: 'Bad Request'
+
 components:
 
+  parameters:
+    ProductIdParameter:
+      in: path
+      name: productId
+      required: true
+      description: The id of the product concerned by the request
+      schema:
+        type: integer
+        format: int64
+
   schemas:
-    CatalogProductCreationParameters:
-      type: object
-      properties:
-        productId:
-          type: integer
-          format: int64
-          description: "product id of the catalog"
-        barcodes:
-          $ref: 'product.yaml#/components/schemas/Barcodes'
-        name:
-          type: string
-        dci:
-          type: string
-          nullable: true
-        unitWeight:
-          type: number
-          minimum: 1
-          nullable: true
-          description: 'Weight of a single unit in grams'
-        unitPrice:
-          type: number
-          nullable: true
-          description: 'Public price of the product'
-        typeId:
-          type: string
-          nullable: true
-          description: 'Product Type Identifier'
-        secondaryTypeId:
-          type: string
-          nullable: true
-          description: 'Product Secondary Type Identifier'
-        laboratoryId:
-          type: integer
-          format: int64
-          nullable: true
-          description: 'Laboratory ID'
-        vatId:
-          type: string
-          nullable: true
-          description: 'VAT identifier'
-        storageType:
-          type: string
-          nullable: true
-        status:
-          $ref: 'product.yaml#/components/schemas/ProductStatus'
 
     CatalogProduct:
       type: object
@@ -175,6 +288,64 @@ components:
           type: string
           format: date-time
           description: "Update price date of this product"
+
+    PaginatedCatalogProducts:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/CatalogProduct'
+          required:
+            - records
+
+    CatalogProductCreationOrUpdateParameters:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: "product id of the catalog"
+        barcodes:
+          $ref: 'product.yaml#/components/schemas/Barcodes'
+        name:
+          type: string
+        dci:
+          type: string
+          nullable: true
+        unitWeight:
+          type: number
+          minimum: 1
+          nullable: true
+          description: 'Weight of a single unit in grams'
+        unitPrice:
+          type: number
+          nullable: true
+          description: 'Public price of the product'
+        typeId:
+          type: string
+          nullable: true
+          description: 'Product Type Identifier'
+        secondaryTypeId:
+          type: string
+          nullable: true
+          description: 'Product Secondary Type Identifier'
+        laboratoryId:
+          type: integer
+          format: int64
+          nullable: true
+          description: 'Laboratory ID'
+        vatId:
+          type: string
+          nullable: true
+          description: 'VAT identifier'
+        storageType:
+          type: string
+          nullable: true
+        status:
+          $ref: 'product.yaml#/components/schemas/ProductStatus'
 
   securitySchemes:
     bearerAuth:
