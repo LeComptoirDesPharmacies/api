@@ -1,0 +1,23 @@
+{
+  "namespace": "product",
+  "type": "record",
+  "name": "TypeValue",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "name",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}
