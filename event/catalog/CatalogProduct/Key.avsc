@@ -1,0 +1,15 @@
+{
+  "namespace": "catalog",
+  "type": "record",
+  "name": "CatalogProductKey",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    }
+  ]
+}
