@@ -1,7 +1,7 @@
 {
   "namespace": "catalog",
   "type": "record",
-  "name": "CatalogProductValue",
+  "name": "ProductInsightValue",
   "fields": [
     {
       "name": "id",
