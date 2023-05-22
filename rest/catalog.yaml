@@ -15,16 +15,18 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "manageCatalog"
-    description: "Manage catalog"
+  - name: "manageProductInsight"
+    description: "Manage Product Insight "
+  - name: "searchProductInsight"
+    description: "Search Product Insight "
 
 paths:
-  /catalog-products:
+  /product-insights:
     get:
       tags:
-        - 'SearchCatalogProduct'
-      summary: 'Search for products in catalog'
-      operationId: 'getCatalogProducts'
+        - 'SearchProductInsight'
+      summary: 'Search for product insights'
+      operationId: 'getProductInsights'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -67,22 +69,22 @@ paths:
             minimum: 0
       responses:
         200:
-          description: "Catalog Product's list found"
+          description: "Product insight's found"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedCatalogProducts'
+                $ref: '#/components/schemas/PaginatedProductInsights'
         403:
           description: 'Access denied'
         400:
           description: 'Bad Request'
     post:
       tags:
-        - "manageCatalog"
-      summary: Create a new product in catalog
+        - "manageProductInsight"
+      summary: Create a new product insight
       description: |
-        Create a new product in catalog.
-      operationId: "createCatalogProduct"
+        Create a new product insight.
+      operationId: "createProductInsight"
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -94,14 +96,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CatalogProductCreationOrUpdateParameters'
+              $ref: '#/components/schemas/ProductInsightCreationOrUpdateParameters'
       responses:
         200:
           description: "Successful operation."
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CatalogProduct"
+                $ref: "#/components/schemas/ProductInsight"
         400:
           description: "Bad Request"
           content:
@@ -111,14 +113,14 @@ paths:
         403:
           description: "Access denied"
         409:
-          description: "Product already exists"
+          description: "Product insight already exists"
 
-  /catalog-products/{productId}:
+  /product-insights/{productId}:
     get:
       tags:
-        - 'SearchCatalogProduct'
-      summary: 'Retrieve a product from catalog with ID'
-      operationId: 'getCatalogProduct'
+        - 'SearchProductInsight'
+      summary: 'Retrieve a product insight with ID'
+      operationId: 'getProductInsight'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -126,14 +128,14 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ProductInsightIdParameter'
       responses:
         200:
-          description: 'Product found'
+          description: 'Product insight found'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CatalogProduct'
+                $ref: '#/components/schemas/ProductInsight'
         400:
           description: 'Bad Request'
           content:
@@ -143,13 +145,13 @@ paths:
         403:
           description: 'Access denied'
         404:
-          description: 'Product not found'
+          description: 'Product insight not found'
 
     patch:
       tags:
-        - 'ManageCatalog'
-      summary: 'Update product in catalog'
-      operationId: 'updateCatalogProduct'
+        - 'ManageProductInsight'
+      summary: 'Update product insight'
+      operationId: 'updateProductInsight'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -157,21 +159,21 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ProductInsightIdParameter'
       requestBody:
         description: 'Modifications to apply'
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/CatalogProductCreationOrUpdateParameters'
+              $ref: '#/components/schemas/ProductInsightCreationOrUpdateParameters'
       responses:
         200:
           description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CatalogProduct'
+                $ref: '#/components/schemas/ProductInsight'
         400:
           description: 'Bad Request'
           content:
@@ -181,12 +183,12 @@ paths:
         403:
           description: 'Access denied'
         404:
-          description: 'Product not found'
+          description: 'Product insight not found'
     delete:
       tags:
-        - "ManageCatalog"
-      summary: 'Delete product in catalog'
-      operationId: 'deleteCatalogProduct'
+        - "ManageProductInsight"
+      summary: 'Delete product insight'
+      operationId: 'deleteProductInsight'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -194,12 +196,12 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/ProductInsightIdParameter'
       responses:
         204:
           description: 'successful operation'
         404:
-          description: 'No product found'
+          description: 'No product insight found'
         403:
           description: 'Access denied'
         400:
@@ -208,18 +210,18 @@ paths:
 components:
 
   parameters:
-    ProductIdParameter:
+    ProductInsightIdParameter:
       in: path
-      name: productId
+      name: productInsightId
       required: true
-      description: The id of the product concerned by the request
+      description: The id of the product insight concerned by the request
       schema:
         type: integer
         format: int64
 
   schemas:
 
-    CatalogProduct:
+    ProductInsight:
       type: object
       required:
         - id
@@ -233,7 +235,6 @@ components:
         - laboratory
         - vat
         - storageType
-        - status
         - updatedAt
         - priceUpdatedAt
       properties:
@@ -260,11 +261,11 @@ components:
         type:
           nullable: true
           allOf:
-            - $ref: 'product.yaml#/components/schemas/ProductType'
+            - $ref: '#/components/schemas/ProductTypeLink'
         secondaryType:
           nullable: true
           allOf:
-            - $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
+            - $ref: '#/components/schemas/ProductSecondaryTypeLink'
         laboratory:
           nullable: true
           allOf:
@@ -272,14 +273,10 @@ components:
         vat:
           nullable: true
           allOf:
-            - $ref: 'configuration.yaml#/components/schemas/Vat'
+            - $ref: '#/components/schemas/VatLink'
         storageType:
           type: string
           nullable: true
-        status:
-          nullable: true
-          allOf:
-            - $ref: 'product.yaml#/components/schemas/ProductStatus'
         updatedAt:
           type: string
           format: date-time
@@ -289,7 +286,7 @@ components:
           format: date-time
           description: "Update price date of this product"
 
-    PaginatedCatalogProducts:
+    PaginatedProductInsights:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
@@ -297,17 +294,17 @@ components:
             records:
               type: array
               items:
-                $ref: '#/components/schemas/CatalogProduct'
+                $ref: '#/components/schemas/ProductInsight'
           required:
             - records
 
-    CatalogProductCreationOrUpdateParameters:
+    ProductInsightCreationOrUpdateParameters:
       type: object
       properties:
         productId:
           type: integer
           format: int64
-          description: "product id of the catalog"
+          description: "Product id"
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
@@ -344,8 +341,45 @@ components:
         storageType:
           type: string
           nullable: true
-        status:
-          $ref: 'product.yaml#/components/schemas/ProductStatus'
+
+    ProductTypeLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: 'Id of the product type (machine name)'
+            name:
+              type: string
+              description: 'Readable name for display'
+
+    ProductSecondaryTypeLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: 'Id of the product secondary type'
+            name:
+              type: string
+              description: 'Readable name for display'
+
+    VatLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              description: Vat Id
+              type: string
+            name:
+              description: Vat name
+              type: string
+            value:
+              description: Vat value
+              type: number
 
   securitySchemes:
     bearerAuth:
