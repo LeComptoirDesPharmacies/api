@@ -281,7 +281,7 @@ components:
 
     ProductInsightJournal:
       type: object
-      description: Journal of the sale offer
+      description: Journal of the product insight
       properties:
         updatedAt:
           type: string
