@@ -152,7 +152,7 @@
       "default": null
     },
     {
-      "name": "priceUpdatedAt",
+      "name": "unitPriceUpdatedAt",
       "type": [
         "null",
         "string"
