@@ -223,20 +223,6 @@ components:
 
     ProductInsight:
       type: object
-      required:
-        - id
-        - barcodes
-        - name
-        - dci
-        - unitWeight
-        - unitPrice
-        - type
-        - secondaryType
-        - laboratory
-        - vat
-        - storageType
-        - updatedAt
-        - unitPriceUpdatedAt
       properties:
         id:
           type: integer
@@ -279,6 +265,19 @@ components:
           nullable: true
         journal:
           $ref: '#/components/schemas/ProductInsightJournal'
+      required:
+        - id
+        - barcodes
+        - name
+        - dci
+        - unitWeight
+        - unitPrice
+        - type
+        - secondaryType
+        - laboratory
+        - vat
+        - storageType
+        - journal
 
     ProductInsightJournal:
       type: object
@@ -292,6 +291,9 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated price (RFC 3339, section 5.6)'
+      required:
+        - updatedAt
+        - unitPriceUpdatedAt
 
     PaginatedProductInsights:
       allOf:
