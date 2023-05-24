@@ -280,7 +280,7 @@ components:
         journal:
           $ref: '#/components/schemas/ProductInsightJournal'
 
-    SaleOfferJournal:
+    ProductInsightJournal:
       type: object
       description: Journal of the sale offer
       properties:
