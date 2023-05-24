@@ -115,7 +115,7 @@ paths:
         409:
           description: "Product insight already exists"
 
-  /product-insights/{productId}:
+  /product-insights/{productInsightId}:
     get:
       tags:
         - 'SearchProductInsight'
