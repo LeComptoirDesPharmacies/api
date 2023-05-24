@@ -236,7 +236,7 @@ components:
         - vat
         - storageType
         - updatedAt
-        - priceUpdatedAt
+        - unitPriceUpdatedAt
       properties:
         id:
           type: integer
@@ -277,14 +277,21 @@ components:
         storageType:
           type: string
           nullable: true
+        journal:
+          $ref: '#/components/schemas/ProductInsightJournal'
+
+    SaleOfferJournal:
+      type: object
+      description: Journal of the sale offer
+      properties:
         updatedAt:
           type: string
           format: date-time
           description: 'Update date of this product'
-        priceUpdatedAt:
+        unitPriceUpdatedAt:
           type: string
           format: date-time
-          description: "Update price date of this product"
+          description: 'Date of the updated price (RFC 3339, section 5.6)'
 
     PaginatedProductInsights:
       allOf:
@@ -301,10 +308,6 @@ components:
     ProductInsightCreationOrUpdateParameters:
       type: object
       properties:
-        productId:
-          type: integer
-          format: int64
-          description: "Product id"
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
@@ -338,6 +341,7 @@ components:
           type: string
           nullable: true
           description: 'VAT identifier'
+        # Todo Think to use the new enum for storageType
         storageType:
           type: string
           nullable: true
