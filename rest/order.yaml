@@ -1549,6 +1549,11 @@ components:
           $ref: 'user.yaml#/components/schemas/Address'
         shipments:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        storageTypes:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/OrderStorageType'
         maxShipment:
           type: integer
           description: 'Number of maximum shipments available'
@@ -1577,11 +1582,17 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         availableItemsOperations:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        freeShippingReachedDate:
+          type: string
+          format: date
+          description: Date when free shipping was reached
         tags:
           description: Labels of the order
           type: array
           items:
             type: string
+        journal:
+          $ref: '#/components/schemas/OrderJournal'
       required:
         - reference
         - type
@@ -1611,6 +1622,7 @@ components:
         - reservations
         - availableItemsOperations
         - tags
+        - journal
 
     OrderType:
       type: string
@@ -1655,6 +1667,17 @@ components:
           nullable: true
           allOf:
             - $ref: 'thread.yaml#/components/schemas/ThreadLink'
+
+    OrderJournal:
+      type: object
+      properties:
+        freeShippingReachedDate:
+          type: string
+          format: date
+          nullable: true
+          description: Date when free shipping was reached
+      required:
+        - freeShippingReachedDate
 
     OrderItem:
       type: object
@@ -1825,6 +1848,10 @@ components:
             name:
               type: string
               description: 'Name of the product'
+            storageType:
+              nullable: true
+              allOf:
+                - $ref: 'product.yaml#/components/schemas/ProductStorageType'
 
     SaleOfferLink:
       allOf:
@@ -1836,6 +1863,10 @@ components:
               description: 'Sale offer reference'
           required:
             - reference
+
+    OrderStorageType:
+      type: string
+      enum: ['UNKNOWN', 'FREE', 'FRIDGE', 'FRESH']
 
     MetaOrderCreationParameters:
       type: object
