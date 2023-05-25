@@ -450,6 +450,37 @@ paths:
         403:
           description: 'Access denied'
 
+  /products/type/{typeId}:
+    get:
+      tags:
+        - 'SearchProductMetadata'
+      summary: 'Get product type'
+      operationId: 'getProductType'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/TypeIdParameter"
+      responses:
+        200:
+          description: "Product's type found"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductType'
+        403:
+          description: 'Access denied'
+        404:
+          description: "Product's type not found"
+
   /products/secondary-types:
     get:
       tags:
@@ -478,6 +509,37 @@ paths:
                   $ref: '#/components/schemas/ProductSecondaryType'
         403:
           description: 'Access denied'
+
+  /products/secondary-type/{secondaryTypeId}:
+    get:
+      tags:
+        - 'SearchProductMetadata'
+      summary: 'Get product secondary type'
+      operationId: 'getProductSecondaryType'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/SecondaryTypeIdParameter"
+      responses:
+        200:
+          description: "Product's secondary type found"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSecondaryType'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Secondary Type not found'
 
   /products/{productId}/proscriptions:
     get:
@@ -625,6 +687,24 @@ components:
       name: 'proscriptionId'
       required: true
       description: The id of the product proscription
+      schema:
+        type: integer
+        format: int64
+
+    TypeIdParameter:
+      in: 'path'
+      name: 'typeId'
+      required: true
+      description: The id of the product type
+      schema:
+        type: integer
+        format: int64
+
+    SecondaryTypeIdParameter:
+      in: 'path'
+      name: 'secondaryTypeId'
+      required: true
+      description: The id of the product secondary type
       schema:
         type: integer
         format: int64
