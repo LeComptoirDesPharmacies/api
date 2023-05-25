@@ -1421,11 +1421,7 @@ components:
               description: 'User nickname of the seller associated to this order'
             cause:
               type: string
-              enum:
-                [
-                  'MINIMUM_PRICE',
-                  'FORBIDDEN_SELLER'
-                ]
+              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
               description: 'Warning cause'
           required:
             - sellerNickname
@@ -1457,7 +1453,7 @@ components:
                   'BAD_QUANTITY',
                   'MAX_QUANTITY',
                   'OUTDATED_AD',
-                  'RESTRICTED_PRODUCT'
+                  'RESTRICTED_PRODUCT',
                 ]
               description: 'Warning cause'
           required:
@@ -1595,6 +1591,8 @@ components:
           type: array
           items:
             type: string
+        journal:
+          $ref: '#/components/schemas/OrderJournal'
       required:
         - reference
         - type
@@ -1623,8 +1621,8 @@ components:
         - anomalies
         - reservations
         - availableItemsOperations
-        - freeShippingReachedDate
         - tags
+        - journal
 
     OrderType:
       type: string
@@ -1670,6 +1668,17 @@ components:
           nullable: true
           allOf:
             - $ref: 'thread.yaml#/components/schemas/ThreadLink'
+
+    OrderJournal:
+      type: object
+      properties:
+        freeShippingReachedDate:
+          type: string
+          format: date
+          nullable: true
+          description: Date when free shipping was reached
+      required:
+        - freeShippingReachedDate
 
     OrderItem:
       type: object
@@ -1858,13 +1867,7 @@ components:
 
     OrderStorageType:
       type: string
-      enum:
-        [
-          'UNKNOWN',
-          'FREE',
-          'FRIDGE',
-          'FRESH',
-        ]
+      enum: ['UNKNOWN', 'FREE', 'FRIDGE', 'FRESH']
 
     MetaOrderCreationParameters:
       type: object
