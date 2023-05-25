@@ -69,7 +69,7 @@ paths:
                   'TOTAL_QUANTITY:asc',
                   'TOTAL_QUANTITY:desc',
                 ]
-              default: 'PRODUCT_NAME:asc'
+            default: ['PRODUCT_NAME:asc']
         - in: 'query'
           name: 'p'
           description: 'Page number to search for (start at 0)'
