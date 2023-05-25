@@ -695,19 +695,17 @@ components:
       in: 'path'
       name: 'typeId'
       required: true
-      description: The id of the product type
+      description: Product type identifier
       schema:
-        type: integer
-        format: int64
+        type: string
 
     SecondaryTypeIdParameter:
       in: 'path'
       name: 'secondaryTypeId'
       required: true
-      description: The id of the product secondary type
+      description: Product secondary type identifier
       schema:
-        type: integer
-        format: int64
+        type: string
 
   schemas:
     ########################
