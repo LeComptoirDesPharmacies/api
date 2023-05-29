@@ -15,9 +15,9 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "manageProductInsight"
+  - name: "ManageProductInsight"
     description: "Manage Product Insight "
-  - name: "searchProductInsight"
+  - name: "SearchProductInsight"
     description: "Search Product Insight "
 
 paths:
@@ -48,12 +48,12 @@ paths:
             type: string
             enum:
               [
-                'NAME:asc',
-                'NAME:desc',
+                'PRODUCT_NAME:asc',
+                'PRODUCT_NAME:desc',
                 'BARCODES_PRINCIPAL:asc',
                 'BARCODES_PRINCIPAL:desc'
               ]
-            default: 'NAME:desc'
+            default: 'PRODUCT_NAME:desc'
         - in: query
           name: 'p'
           description: 'Page number to search for (start at 0)'
