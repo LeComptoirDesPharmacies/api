@@ -48,12 +48,12 @@ paths:
             type: string
             enum:
               [
-                'PRODUCT_NAME:asc',
-                'PRODUCT_NAME:desc',
-                'BARCODES_PRINCIPAL:asc',
-                'BARCODES_PRINCIPAL:desc'
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'BARCODES_PRINCIPAL:ASC',
+                'BARCODES_PRINCIPAL:DESC'
               ]
-            default: 'PRODUCT_NAME:desc'
+            default: 'PRODUCT_NAME:DESC'
         - in: query
           name: 'p'
           description: 'Page number to search for (start at 0)'
