@@ -146,7 +146,6 @@ paths:
           description: 'Access denied'
         404:
           description: 'Product insight not found'
-
     patch:
       tags:
         - 'ManageProductInsight'
@@ -184,6 +183,8 @@ paths:
           description: 'Access denied'
         404:
           description: 'Product insight not found'
+        409:
+          description: "Product insight already exists with this barcode"
     delete:
       tags:
         - "ManageProductInsight"
