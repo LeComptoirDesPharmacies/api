@@ -837,10 +837,13 @@ components:
           description: 'Associated tags for this product'
           items:
             type: string
-        metaData:
-          nullable: false
+        metadata:
           allOf:
-            - $ref: '#/components/schemas/ProductMetaData'
+            - $ref: '#/components/schemas/ProductMetadata'
+      required:
+        - id
+        - name
+        - metadata
 
     Statistics:
       type: object
@@ -901,14 +904,16 @@ components:
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
 
-    ProductMetaData:
+    ProductMetadata:
       type: object
       properties:
         sources:
           allOf:
-            - $ref: '#/components/schemas/ProductMetaDataSources'
+            - $ref: '#/components/schemas/ProductMetadataSources'
+      required:
+        - sources
 
-    ProductMetaDataSources:
+    ProductMetadataSources:
       type: object
       properties:
         barcodes:
@@ -935,6 +940,18 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProductProvider'
+      required:
+        - barcodes
+        - name
+        - dci
+        - unitWeight
+        - unitPrice
+        - type
+        - secondaryType
+        - laboratory
+        - vat
+        - storageType
+        - images
 
     ########################
     # Enums
@@ -968,7 +985,7 @@ components:
 
     ProductProvider:
       type: string
-      enum: ['VIDAL', 'BCB', 'LCDP']
+      enum: ['VIDAL', 'BCB', 'LCDP', 'USER']
 
     ########################
     # Parameters
