@@ -332,17 +332,15 @@ components:
 
     ProductRecommendation:
       type: object
+      description: |
+        If user is null : the recommendation is a default recommendation
+        if user is not null : the recommendation is personnalized for the user
       properties:
         id:
           type: string
           description: 'unique identifier of the product recommendation'
         user:
-          type: object
           nullable: true
-          description: |
-            The user owner of the recommendation
-            If null : the recommendation is a default recommendation
-            if not null : the recommendation is personnalized for the user
           allOf:
             - $ref: '#/components/schemas/UserLink'
         product:
@@ -376,16 +374,15 @@ components:
 
     FavoriteProductRecommendation:
       type: object
+      description: |
+        If user is null : the recommendation is a default recommendation
+        if user is not null : the recommendation is personnalized for the user
       properties:
         id:
           type: string
           description: 'Unique identifier of the favorite product recommendation'
         user:
           nullable: true
-          description: |
-            The user owner of the recommendation
-            If null : the recommendation is a default recommendation
-            if not null : the recommendation is personnalized for the user
           allOf:
             - $ref: '#/components/schemas/UserLink'
         product:

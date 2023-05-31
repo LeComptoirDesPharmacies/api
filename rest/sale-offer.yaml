@@ -198,7 +198,7 @@ paths:
                 - 'JOURNAL_STATUS_UPDATED_AT:desc'
                 - 'STATISTIC_LAST_SALE_DATE:asc'
                 - 'STATISTIC_LAST_SALE_DATE:desc'
-              default: 'PRODUCT_NAME:asc'
+            default: ['PRODUCT_NAME:asc']
         - in: query
           name: distinctBy
           description: Allow to group request result with this value
