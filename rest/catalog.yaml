@@ -228,7 +228,7 @@ components:
         id:
           type: integer
           format: int64
-          description: 'catalog id'
+          description: 'Product Insight Id'
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
