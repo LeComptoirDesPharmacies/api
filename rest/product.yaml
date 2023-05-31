@@ -837,6 +837,10 @@ components:
           description: 'Associated tags for this product'
           items:
             type: string
+        metaData:
+          nullable: false
+          allOf:
+            - $ref: '#/components/schemas/ProductMetaData'
 
     Statistics:
       type: object
@@ -884,6 +888,58 @@ components:
           type: string
           description: 'Readable name for display'
 
+    Image:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Image identifier'
+        active:
+          type: boolean
+          description: 'Image is active'
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
+
+    ProductMetaData:
+      type: object
+      properties:
+        sources:
+          allOf:
+            - $ref: '#/components/schemas/ProductMetaDataSources'
+
+    ProductMetaDataSources:
+      type: object
+      properties:
+        barcodes:
+          $ref: '#/components/schemas/ProductProvider'
+        name:
+          $ref: '#/components/schemas/ProductProvider'
+        dci:
+          $ref: '#/components/schemas/ProductProvider'
+        unitWeight:
+          $ref: '#/components/schemas/ProductProvider'
+        unitPrice:
+          $ref: '#/components/schemas/ProductProvider'
+        type:
+          $ref: '#/components/schemas/ProductProvider'
+        secondaryType:
+          $ref: '#/components/schemas/ProductProvider'
+        laboratory:
+          $ref: '#/components/schemas/ProductProvider'
+        vat:
+          $ref: '#/components/schemas/ProductProvider'
+        storageType:
+          $ref: '#/components/schemas/ProductProvider'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductProvider'
+
+    ########################
+    # Enums
+    ########################
+
     ProductStatus:
       type: string
       enum:
@@ -912,20 +968,11 @@ components:
 
     ProductProvider:
       type: string
-      enum: ['VIDAL', 'BCB']
+      enum: ['VIDAL', 'BCB', 'LCDP']
 
-    Image:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Image identifier'
-        active:
-          type: boolean
-          description: 'Image is active'
-        versions:
-          $ref: 'common.yaml#/components/schemas/ImageVersions'
+    ########################
+    # Parameters
+    ########################
 
     ProductCreationOrUpdateParameters:
       type: object
