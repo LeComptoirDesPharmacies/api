@@ -800,8 +800,9 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         status:
           nullable: true
           allOf:
@@ -883,6 +884,16 @@ components:
         name:
           type: string
           description: 'Readable name for display'
+
+    ProductStorageType:
+      type: string
+      enum:
+        [
+          'FREE',
+          'FRIDGE',
+          'FREEZER',
+          'FRESH',
+        ]
 
     ProductStatus:
       type: string
@@ -977,8 +988,9 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         marketStatus:
           nullable: true
           allOf:
