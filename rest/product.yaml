@@ -103,11 +103,10 @@ paths:
         200:
           description: 'successful operation'
           headers:
-            X-Quantity-Exceeded:
+            X-Launch-Sync:
               schema:
-                type: integer
-                format: int32
-                description: 'Value of desired quantity exceeded for this sale offer'
+                type: boolean
+                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -297,6 +296,11 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            X-Launch-Sync:
+              schema:
+                type: boolean
+                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -846,9 +850,6 @@ components:
             - $ref: '#/components/schemas/ProductMetadata'
         lastSyncDate:
           description: 'Last synchronization date'
-
-          # Ajouter un champs dans le header pour PUT, PATCH, POST pour lancer la synchro
-
       required:
         - id
         - name
