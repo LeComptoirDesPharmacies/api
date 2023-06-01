@@ -846,8 +846,7 @@ components:
           items:
             type: string
         metadata:
-          allOf:
-            - $ref: '#/components/schemas/ProductMetadata'
+          $ref: '#/components/schemas/ProductMetadata'
         lastSyncDate:
           description: 'Last synchronization date'
       required:
@@ -919,8 +918,7 @@ components:
       type: object
       properties:
         sources:
-          allOf:
-            - $ref: '#/components/schemas/ProductMetadataSources'
+          $ref: '#/components/schemas/ProductMetadataSources'
       required:
         - sources
 
