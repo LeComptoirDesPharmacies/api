@@ -262,8 +262,9 @@ components:
           allOf:
             - $ref: '#/components/schemas/VatLink'
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
         journal:
           $ref: '#/components/schemas/ProductInsightJournal'
       required:
@@ -344,10 +345,10 @@ components:
           type: string
           nullable: true
           description: 'VAT identifier'
-        # Todo Think to use the new enum for storageType
         storageType:
-          type: string
           nullable: true
+          type: string
+          description: 'Storage type'
 
     ProductTypeLink:
       allOf:

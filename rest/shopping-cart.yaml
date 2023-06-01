@@ -597,6 +597,16 @@ components:
             shortName:
               type: string
               description: 'Shorted name of the product'
+            storageType:
+              nullable: true
+              allOf:
+                - $ref: 'product.yaml#/components/schemas/ProductStorageType'
+          required:
+            - id
+            - barcodes
+            - name
+            - shortName
+            - storageType
 
     CartSubCartLineUpdateParameters:
       type: object

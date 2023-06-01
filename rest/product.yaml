@@ -102,6 +102,12 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            X-Quantity-Exceeded:
+              schema:
+                type: integer
+                format: int32
+                description: 'Value of desired quantity exceeded for this sale offer'
           content:
             application/json:
               schema:
@@ -754,9 +760,6 @@ components:
         id:
           type: integer
           format: int64
-        isExternalSyncEnabled:
-          type: boolean
-          description: 'Indicates if automatic external synchronization is enabled'
         providers:
           type: array
           items:
@@ -800,8 +803,9 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         status:
           nullable: true
           allOf:
@@ -840,10 +844,16 @@ components:
         metadata:
           allOf:
             - $ref: '#/components/schemas/ProductMetadata'
+        lastSyncDate:
+          description: 'Last synchronization date'
+
+          # Ajouter un champs dans le header pour PUT, PATCH, POST pour lancer la synchro
+
       required:
         - id
         - name
         - metadata
+        - lastSyncDate
 
     Statistics:
       type: object
@@ -979,6 +989,16 @@ components:
           'PHARMACO_ONEYEAR',
         ]
 
+    ProductStorageType:
+      type: string
+      enum:
+        [
+          'FREE',
+          'FRIDGE',
+          'FREEZER',
+          'FRESH',
+        ]
+
     ProductDispensationPlace:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
@@ -994,13 +1014,6 @@ components:
     ProductCreationOrUpdateParameters:
       type: object
       properties:
-        isExternalSyncEnabled:
-          type: boolean
-          description: |
-            Triggers (single) synchronization from external provider if set to true.
-            Restrictions :
-              - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
-                you can just set it from true to true to trigger a (single) external provider synchronization.
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -1041,8 +1054,9 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         marketStatus:
           nullable: true
           allOf:
