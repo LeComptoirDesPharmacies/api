@@ -757,10 +757,6 @@ components:
         isExternalSyncEnabled:
           type: boolean
           description: 'Indicates if automatic external synchronization is enabled'
-        providers:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductProvider'
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -918,29 +914,29 @@ components:
       type: object
       properties:
         barcodes:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         name:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         dci:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         unitWeight:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         unitPrice:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         type:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         secondaryType:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         laboratory:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         vat:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         storageType:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         images:
           type: array
           items:
-            $ref: '#/components/schemas/ProductProvider'
+            $ref: '#/components/schemas/DataProvider'
       required:
         - barcodes
         - name
@@ -994,7 +990,7 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductProvider:
+    DataProvider:
       type: string
       enum: ['VIDAL', 'BCB', 'LCDP', 'USER']
 
