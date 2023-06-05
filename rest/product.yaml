@@ -994,16 +994,6 @@ components:
           'PHARMACO_ONEYEAR',
         ]
 
-    ProductStorageType:
-      type: string
-      enum:
-        [
-          'FREE',
-          'FRIDGE',
-          'FREEZER',
-          'FRESH',
-        ]
-
     ProductDispensationPlace:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
