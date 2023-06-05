@@ -1,39 +1,39 @@
 # Auth Based on OAuth 2.0
 # https://tools.ietf.org/html/rfc6749
 
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP Levy"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP Levy'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "ManageLevy"
-    description: "Manage Levy"
-  - name: "SearchLevy"
-    description: "Search Levy"
-  - name: "searchOrderPayment"
-    description: "Search Order Payment"
-  - name: "manageOrderPayment"
-    description: "Allow to act on order payment"
+  - name: 'ManageLevy'
+    description: 'Manage Levy'
+  - name: 'SearchLevy'
+    description: 'Search Levy'
+  - name: 'searchOrderPayment'
+    description: 'Search Order Payment'
+  - name: 'manageOrderPayment'
+    description: 'Allow to act on order payment'
 paths:
   /levies:
     get:
       tags:
-        - "SearchLevy"
-      summary: "Search in levies"
-      description: ""
-      operationId: "getLevies"
+        - 'SearchLevy'
+      summary: 'Search in levies'
+      description: ''
+      operationId: 'getLevies'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -98,9 +98,24 @@ paths:
           description: Sort by
           schema:
             type: string
-            enum: ["DEBITED_USER_COMPANY_LEGAL_NAME:asc", "DEBITED_USER_COMPANY_LEGAL_NAME:desc", "DEBITED_FUNDS:asc", "DEBITED_FUNDS:desc",
-                   "FEES:asc", "FEES:desc", "TAG:asc", "TAG:desc", "STATUS:asc", "STATUS:desc", "PAYMENT_STATUS:asc", "PAYMENT_STATUS:desc", "CREATED_AT:asc", "CREATED_AT:desc"]
-            default: "CREATED_AT:desc"
+            enum:
+              [
+                'DEBITED_USER_COMPANY_LEGAL_NAME:asc',
+                'DEBITED_USER_COMPANY_LEGAL_NAME:desc',
+                'DEBITED_FUNDS:asc',
+                'DEBITED_FUNDS:desc',
+                'FEES:asc',
+                'FEES:desc',
+                'TAG:asc',
+                'TAG:desc',
+                'STATUS:asc',
+                'STATUS:desc',
+                'PAYMENT_STATUS:asc',
+                'PAYMENT_STATUS:desc',
+                'CREATED_AT:asc',
+                'CREATED_AT:desc',
+              ]
+            default: 'CREATED_AT:desc'
         - in: query
           name: p
           description: Page number to search for (start at 0)
@@ -116,7 +131,7 @@ paths:
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
@@ -125,9 +140,9 @@ paths:
           description: 'Access denied'
     post:
       tags:
-        - "ManageLevy"
-      summary: "Create levy"
-      operationId:  "createLevy"
+        - 'ManageLevy'
+      summary: 'Create levy'
+      operationId: 'createLevy'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -141,24 +156,24 @@ paths:
               $ref: '#/components/schemas/LevyCreationParameters'
       responses:
         201:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Levy'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Debited User not found"
+          description: 'Debited User not found'
 
   /levies/{levyId}:
     get:
       tags:
-        - "SearchLevy"
-      summary: "Get Levy"
-      operationId: "getLevy"
+        - 'SearchLevy'
+      summary: 'Get Levy'
+      operationId: 'getLevy'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -169,21 +184,21 @@ paths:
         - $ref: '#/components/parameters/LevyIdParameter'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Levy'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Levy not found"
+          description: 'Levy not found'
 
     patch:
       tags:
-        - "ManageLevy"
-      summary: "update Levy"
-      operationId: "updateLevy"
+        - 'ManageLevy'
+      summary: 'update Levy'
+      operationId: 'updateLevy'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -199,23 +214,23 @@ paths:
               $ref: '#/components/schemas/LevyUpdateParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Levy'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Levy not found"
+          description: 'Levy not found'
 
   /order-payments:
     get:
       tags:
-      - "searchOrderPayment"
-      summary: "Get payments for orders"
-      description: ""
-      operationId: "getOrderPayments"
+        - 'searchOrderPayment'
+      summary: 'Get payments for orders'
+      description: ''
+      operationId: 'getOrderPayments'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -228,52 +243,52 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-      - in: "query"
-        name: "ref[eq]"
-        description: "Filter on reference to include in the search (can be given multiple time which result in a OR condition)"
-        schema:
-          type: array
-          items:
+        - in: 'query'
+          name: 'ref[eq]'
+          description: 'Filter on reference to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              type: string
+        - in: 'query'
+          name: 'orderBy'
+          description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
             type: string
-      - in: "query"
-        name: "orderBy"
-        description: "Order orders using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
-        schema:
-          type: string
-          enum: ["ORDER_REFERENCE:ASC", "ORDER_REFERENCE:DESC"]
-          default: "ORDER_REFERENCE:DESC"
-      - in: "query"
-        name: "p"
-        description: "Page number to search for (start at 0)"
-        schema:
-          type: integer
-          minimum: 0
-      - in: "query"
-        name: "pp"
-        description: "Number of orders per page"
-        schema:
-          type: integer
-          maximum: 50
-          minimum: 0
+            enum: ['ORDER_REFERENCE:ASC', 'ORDER_REFERENCE:DESC']
+            default: 'ORDER_REFERENCE:DESC'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            minimum: 0
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of orders per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedOrderPayments'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /order-payments/{orderPaymentReference}/deposit:
     put:
       tags:
-      - "manageOrderPayment"
-      summary: "Allow to trigger or retry order payment deposit"
+        - 'manageOrderPayment'
+      summary: 'Allow to trigger or retry order payment deposit'
       description: |
         # Note :
           - If a transaction is succeeded, it will be retained in the new deposit object
-      operationId: "createOrUpdateOrderPaymentDeposit"
+      operationId: 'createOrUpdateOrderPaymentDeposit'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -281,33 +296,33 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - $ref: "#/components/parameters/OrderPaymentReference"
+        - $ref: '#/components/parameters/OrderPaymentReference'
       requestBody:
-        description: "Parameters for order payment deposit creation"
+        description: 'Parameters for order payment deposit creation'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OrderPaymentDepositCreationParameters"
+              $ref: '#/components/schemas/OrderPaymentDepositCreationParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/OrderPaymentDeposit"
+                $ref: '#/components/schemas/OrderPaymentDeposit'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /order-payments/{orderPaymentReference}/withdraw:
     put:
       tags:
-      - "manageOrderPayment"
-      summary: "Allow to trigger or retry order payment withdraw"
+        - 'manageOrderPayment'
+      summary: 'Allow to trigger or retry order payment withdraw'
       description: |
         # Note :
           - If a transaction is succeeded, it will be retained in the new withdraw object
-      operationId: "createOrUpdateOrderPaymentWithdraw"
+      operationId: 'createOrUpdateOrderPaymentWithdraw'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -315,23 +330,23 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - $ref: "#/components/parameters/OrderPaymentReference"
+        - $ref: '#/components/parameters/OrderPaymentReference'
       requestBody:
-        description: "Parameters for order payment withdraw creation"
+        description: 'Parameters for order payment withdraw creation'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OrderPaymentWithdrawCreationParameters"
+              $ref: '#/components/schemas/OrderPaymentWithdrawCreationParameters'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/OrderPaymentWithdraw"
+                $ref: '#/components/schemas/OrderPaymentWithdraw'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
 components:
   parameters:
@@ -480,7 +495,7 @@ components:
               description: User nickname
             company:
               type: object
-              description: "Infos about the user company"
+              description: 'Infos about the user company'
               properties:
                 legalName:
                   type: string
@@ -491,13 +506,13 @@ components:
 
     PaginatedOrderPayments:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/OrderPayment"
+                $ref: '#/components/schemas/OrderPayment'
           required:
             - records
 
@@ -506,7 +521,7 @@ components:
       properties:
         reference:
           type: string
-          description: "Reference of this order payment. Should be the same than order reference."
+          description: 'Reference of this order payment. Should be the same than order reference.'
         order:
           $ref: '#/components/schemas/OrderLink'
         wallets:
@@ -521,18 +536,16 @@ components:
       properties:
         buyer:
           nullable: true
-          description: "Wallet used by the buyer for this order"
           allOf:
-            - $ref: "#/components/schemas/Wallet"
+            - $ref: '#/components/schemas/Wallet'
         seller:
           nullable: true
-          description: "Wallet used by the seller for this order"
           allOf:
-            - $ref: "#/components/schemas/Wallet"
+            - $ref: '#/components/schemas/Wallet'
 
     OrderPaymentDeposit:
       type: object
-      description: "Transactions required to execute deposit"
+      description: 'Transactions required to execute deposit'
       properties:
         payin:
           nullable: true
@@ -541,7 +554,7 @@ components:
 
     OrderPaymentWithdraw:
       type: object
-      description: "Transactions required to execute withdraw"
+      description: 'Transactions required to execute withdraw'
       properties:
         refund:
           nullable: true
@@ -567,18 +580,18 @@ components:
           $ref: '#/components/schemas/TransactionMangopayTarget'
         status:
           type: string
-          enum: ["CREATED", "SUCCEEDED", "FAILED", "UNKNOWN"]
-          description: "Status of this transaction. FAILED transaction can be retried."
+          enum: ['CREATED', 'SUCCEEDED', 'FAILED', 'UNKNOWN']
+          description: 'Status of this transaction. FAILED transaction can be retried.'
         executionCode:
           type: string
-          description: "Code obtained when transaction occurs"
+          description: 'Code obtained when transaction occurs'
         executionMessage:
           type: string
-          description: "Message when when transaction occurs"
+          description: 'Message when when transaction occurs'
         executionDate:
           type: string
           format: date-time
-          description: "Last date where transaction tried to be executed"
+          description: 'Last date where transaction tried to be executed'
 
     TransactionMangopayTarget:
       allOf:
@@ -587,7 +600,7 @@ components:
           properties:
             id:
               type: string
-              description: "Id of the mangopay transaction"
+              description: 'Id of the mangopay transaction'
 
     Wallet:
       type: object
@@ -602,7 +615,7 @@ components:
           properties:
             id:
               type: string
-              description: "Id of the mangopay wallet"
+              description: 'Id of the mangopay wallet'
 
     OrderLink:
       allOf:
@@ -611,7 +624,7 @@ components:
           properties:
             reference:
               type: string
-              description: "Unique identifier for this order"
+              description: 'Unique identifier for this order'
 
     OrderPaymentDepositCreationParameters:
       type: object

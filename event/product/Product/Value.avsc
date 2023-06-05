@@ -107,6 +107,14 @@
         "double"
       ],
       "default": null
+    },
+    {
+      "name": "storageType",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
     }
   ]
 }

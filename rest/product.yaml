@@ -450,7 +450,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /products/type/{typeId}:
+  /products/types/{typeId}:
     get:
       tags:
         - 'SearchProductMetadata'
@@ -510,7 +510,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /products/secondary-type/{secondaryTypeId}:
+  /products/secondary-types/{secondaryTypeId}:
     get:
       tags:
         - 'SearchProductMetadata'
@@ -800,8 +800,9 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         status:
           nullable: true
           allOf:
@@ -957,6 +958,16 @@ components:
     # Enums
     ########################
 
+    ProductStorageType:
+      type: string
+      enum:
+        [
+          'FREE',
+          'FRIDGE',
+          'FREEZER',
+          'FRESH',
+        ]
+
     ProductStatus:
       type: string
       enum:
@@ -1041,8 +1052,9 @@ components:
           type: boolean
           nullable: true
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         marketStatus:
           nullable: true
           allOf:

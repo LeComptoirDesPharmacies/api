@@ -9,6 +9,7 @@
         "null",
         "string"
       ],
+      "doc": "Unique identifier of the secondary type",
       "default": null
     },
     {
@@ -17,6 +18,7 @@
         "null",
         "string"
       ],
+      "doc": "Secondary type of a product",
       "default": null
     }
   ]
