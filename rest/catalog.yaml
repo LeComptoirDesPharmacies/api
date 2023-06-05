@@ -53,7 +53,7 @@ paths:
                 'BARCODES_PRINCIPAL:ASC',
                 'BARCODES_PRINCIPAL:DESC'
               ]
-            default: 'PRODUCT_NAME:DESC'
+            default: 'PRODUCT_NAME:ASC'
         - in: query
           name: 'p'
           description: 'Page number to search for (start at 0)'
@@ -347,8 +347,8 @@ components:
           description: 'VAT identifier'
         storageType:
           nullable: true
-          type: string
-          description: 'Storage type'
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
 
     ProductTypeLink:
       allOf:

@@ -9,6 +9,7 @@
         "null",
         "string"
       ],
+      "doc": "Unique identifier of the type",
       "default": null
     },
     {
@@ -17,6 +18,7 @@
         "null",
         "string"
       ],
+      "doc": "Principal type of a product",
       "default": null
     }
   ]
