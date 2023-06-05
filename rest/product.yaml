@@ -460,7 +460,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /products/type/{typeId}:
+  /products/types/{typeId}:
     get:
       tags:
         - 'SearchProductMetadata'
@@ -520,7 +520,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /products/secondary-type/{secondaryTypeId}:
+  /products/secondary-types/{secondaryTypeId}:
     get:
       tags:
         - 'SearchProductMetadata'
@@ -764,10 +764,6 @@ components:
         id:
           type: integer
           format: int64
-        providers:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductProvider'
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -926,29 +922,29 @@ components:
       type: object
       properties:
         barcodes:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         name:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         dci:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         unitWeight:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         unitPrice:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         type:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         secondaryType:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         laboratory:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         vat:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         storageType:
-          $ref: '#/components/schemas/ProductProvider'
+          $ref: '#/components/schemas/DataProvider'
         images:
           type: array
           items:
-            $ref: '#/components/schemas/ProductProvider'
+            $ref: '#/components/schemas/DataProvider'
       required:
         - barcodes
         - name
@@ -965,6 +961,16 @@ components:
     ########################
     # Enums
     ########################
+
+    ProductStorageType:
+      type: string
+      enum:
+        [
+          'FREE',
+          'FRIDGE',
+          'FREEZER',
+          'FRESH',
+        ]
 
     ProductStatus:
       type: string
@@ -1002,7 +1008,7 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductProvider:
+    DataProvider:
       type: string
       enum: ['VIDAL', 'BCB', 'LCDP', 'USER']
 
