@@ -450,7 +450,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /products/type/{typeId}:
+  /products/types/{typeId}:
     get:
       tags:
         - 'SearchProductMetadata'
@@ -510,7 +510,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /products/secondary-type/{secondaryTypeId}:
+  /products/secondary-types/{secondaryTypeId}:
     get:
       tags:
         - 'SearchProductMetadata'
