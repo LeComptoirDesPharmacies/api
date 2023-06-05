@@ -27,7 +27,7 @@
         "null",
         "double"
       ],
-      "doc": "Value of the vat",
+      "doc": "Value of the vat in percent",
       "default": null
     }
   ]
