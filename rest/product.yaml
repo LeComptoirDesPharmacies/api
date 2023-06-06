@@ -720,6 +720,7 @@ components:
       description: If true, will sync the product against catalogs
       schema:
         type: boolean
+        default: false
 
   schemas:
     ########################
