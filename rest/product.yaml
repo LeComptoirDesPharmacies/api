@@ -100,6 +100,11 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            X-Launch-Sync:
+              schema:
+                type: boolean
+                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -289,6 +294,11 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            X-Launch-Sync:
+              schema:
+                type: boolean
+                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -752,9 +762,6 @@ components:
         id:
           type: integer
           format: int64
-        isExternalSyncEnabled:
-          type: boolean
-          description: 'Indicates if automatic external synchronization is enabled'
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -835,6 +842,8 @@ components:
             type: string
         metadata:
           $ref: '#/components/schemas/ProductMetadata'
+        lastSyncDate:
+          description: 'Last synchronization date'
       required:
         - id
         - barcodes
@@ -861,6 +870,7 @@ components:
         - proscriptions
         - tags
         - metadata
+        - lastSyncDate
 
     Statistics:
       type: object
@@ -1032,13 +1042,6 @@ components:
     ProductCreationOrUpdateParameters:
       type: object
       properties:
-        isExternalSyncEnabled:
-          type: boolean
-          description: |
-            Triggers (single) synchronization from external provider if set to true.
-            Restrictions :
-              - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
-                you can just set it from true to true to trigger a (single) external provider synchronization.
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
