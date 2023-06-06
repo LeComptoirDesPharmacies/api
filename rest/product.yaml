@@ -15,8 +15,6 @@ info:
     name: 'Apache 2.0'
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: 'SearchProductMetadata'
-    description: "Get product's types"
   - name: 'SearchProduct'
     description: 'The product reader'
   - name: 'ManageProduct'
@@ -434,7 +432,7 @@ paths:
   /products/types:
     get:
       tags:
-        - 'SearchProductMetadata'
+        - 'SearchProduct'
       summary: 'Get product types'
       operationId: 'getProductTypes'
       security:
@@ -463,7 +461,7 @@ paths:
   /products/types/{typeId}:
     get:
       tags:
-        - 'SearchProductMetadata'
+        - 'SearchProduct'
       summary: 'Get product type'
       operationId: 'getProductType'
       security:
@@ -478,7 +476,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/TypeIdParameter"
+        - $ref: '#/components/parameters/TypeIdParameter'
       responses:
         200:
           description: "Product's type found"
@@ -494,7 +492,7 @@ paths:
   /products/secondary-types:
     get:
       tags:
-        - 'SearchProductMetadata'
+        - 'SearchProduct'
       summary: 'Get product secondary types'
       operationId: 'getProductSecondaryTypes'
       security:
@@ -523,7 +521,7 @@ paths:
   /products/secondary-types/{secondaryTypeId}:
     get:
       tags:
-        - 'SearchProductMetadata'
+        - 'SearchProduct'
       summary: 'Get product secondary type'
       operationId: 'getProductSecondaryType'
       security:
@@ -538,7 +536,7 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/SecondaryTypeIdParameter"
+        - $ref: '#/components/parameters/SecondaryTypeIdParameter'
       responses:
         200:
           description: "Product's secondary type found"
@@ -820,6 +818,7 @@ components:
             - $ref: '#/components/schemas/ProductDispensationPlace'
         isOtc:
           type: boolean
+          nullable: true
         isDrugInSport:
           type: boolean
           nullable: true
@@ -847,7 +846,29 @@ components:
           description: 'Last synchronization date'
       required:
         - id
+        - barcodes
         - name
+        - shortName
+        - dci
+        - unitWeight
+        - unitPrice
+        - type
+        - secondaryType
+        - laboratory
+        - vat
+        - narcoticPrescription
+        - storageType
+        - status
+        - marketStatus
+        - dispensationPlace
+        - isOtc
+        - isDrugInSport
+        - images
+        - createdAt
+        - statistics
+        - restricted
+        - proscriptions
+        - tags
         - metadata
         - lastSyncDate
 
@@ -925,6 +946,8 @@ components:
           $ref: '#/components/schemas/DataProvider'
         name:
           $ref: '#/components/schemas/DataProvider'
+        shortname:
+          $ref: '#/components/schemas/DataProvider'
         dci:
           $ref: '#/components/schemas/DataProvider'
         unitWeight:
@@ -939,7 +962,17 @@ components:
           $ref: '#/components/schemas/DataProvider'
         vat:
           $ref: '#/components/schemas/DataProvider'
+        narcoticPrescription:
+          $ref: '#/components/schemas/DataProvider'
         storageType:
+          $ref: '#/components/schemas/DataProvider'
+        marketStatus:
+          $ref: '#/components/schemas/DataProvider'
+        dispensationPlace:
+          $ref: '#/components/schemas/DataProvider'
+        isOtc:
+          $ref: '#/components/schemas/DataProvider'
+        isDrugInSport:
           $ref: '#/components/schemas/DataProvider'
         images:
           type: array
@@ -948,6 +981,7 @@ components:
       required:
         - barcodes
         - name
+        - shortName
         - dci
         - unitWeight
         - unitPrice
@@ -955,7 +989,12 @@ components:
         - secondaryType
         - laboratory
         - vat
+        - narcoticPrescription
         - storageType
+        - marketStatus
+        - dispensationPlace
+        - isOtc
+        - isDrugInSport
         - images
 
     ########################
@@ -964,13 +1003,7 @@ components:
 
     ProductStorageType:
       type: string
-      enum:
-        [
-          'FREE',
-          'FRIDGE',
-          'FREEZER',
-          'FRESH',
-        ]
+      enum: ['FREE', 'FRIDGE', 'FREEZER', 'FRESH']
 
     ProductStatus:
       type: string
