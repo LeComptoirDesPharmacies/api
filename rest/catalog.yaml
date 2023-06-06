@@ -15,9 +15,9 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 tags:
-  - name: "manageProductInsight"
+  - name: "ManageProductInsight"
     description: "Manage Product Insight "
-  - name: "searchProductInsight"
+  - name: "SearchProductInsight"
     description: "Search Product Insight "
 
 paths:
@@ -48,12 +48,12 @@ paths:
             type: string
             enum:
               [
-                'NAME:asc',
-                'NAME:desc',
-                'BARCODES_PRINCIPAL:asc',
-                'BARCODES_PRINCIPAL:desc'
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'BARCODES_PRINCIPAL:ASC',
+                'BARCODES_PRINCIPAL:DESC'
               ]
-            default: 'NAME:desc'
+            default: 'PRODUCT_NAME:ASC'
         - in: query
           name: 'p'
           description: 'Page number to search for (start at 0)'
@@ -146,7 +146,6 @@ paths:
           description: 'Access denied'
         404:
           description: 'Product insight not found'
-
     patch:
       tags:
         - 'ManageProductInsight'
@@ -184,6 +183,8 @@ paths:
           description: 'Access denied'
         404:
           description: 'Product insight not found'
+        409:
+          description: "Product insight already exists with this barcode"
     delete:
       tags:
         - "ManageProductInsight"
@@ -227,7 +228,7 @@ components:
         id:
           type: integer
           format: int64
-          description: 'catalog id'
+          description: 'Product Insight Id'
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
@@ -261,8 +262,9 @@ components:
           allOf:
             - $ref: '#/components/schemas/VatLink'
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
         journal:
           $ref: '#/components/schemas/ProductInsightJournal'
       required:
@@ -343,10 +345,10 @@ components:
           type: string
           nullable: true
           description: 'VAT identifier'
-        # Todo Think to use the new enum for storageType
         storageType:
-          type: string
           nullable: true
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
 
     ProductTypeLink:
       allOf:

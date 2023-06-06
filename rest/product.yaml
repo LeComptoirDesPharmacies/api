@@ -102,6 +102,11 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            X-Launch-Sync:
+              schema:
+                type: boolean
+                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -291,6 +296,11 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            X-Launch-Sync:
+              schema:
+                type: boolean
+                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -450,6 +460,37 @@ paths:
         403:
           description: 'Access denied'
 
+  /products/types/{typeId}:
+    get:
+      tags:
+        - 'SearchProductMetadata'
+      summary: 'Get product type'
+      operationId: 'getProductType'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/TypeIdParameter"
+      responses:
+        200:
+          description: "Product's type found"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductType'
+        403:
+          description: 'Access denied'
+        404:
+          description: "Product's type not found"
+
   /products/secondary-types:
     get:
       tags:
@@ -478,6 +519,37 @@ paths:
                   $ref: '#/components/schemas/ProductSecondaryType'
         403:
           description: 'Access denied'
+
+  /products/secondary-types/{secondaryTypeId}:
+    get:
+      tags:
+        - 'SearchProductMetadata'
+      summary: 'Get product secondary type'
+      operationId: 'getProductSecondaryType'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - UNPAID
+          - LITIGATION
+      parameters:
+        - $ref: "#/components/parameters/SecondaryTypeIdParameter"
+      responses:
+        200:
+          description: "Product's secondary type found"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSecondaryType'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Secondary Type not found'
 
   /products/{productId}/proscriptions:
     get:
@@ -629,6 +701,22 @@ components:
         type: integer
         format: int64
 
+    TypeIdParameter:
+      in: 'path'
+      name: 'typeId'
+      required: true
+      description: Product type identifier
+      schema:
+        type: string
+
+    SecondaryTypeIdParameter:
+      in: 'path'
+      name: 'secondaryTypeId'
+      required: true
+      description: Product secondary type identifier
+      schema:
+        type: string
+
   schemas:
     ########################
     # Entities
@@ -676,13 +764,6 @@ components:
         id:
           type: integer
           format: int64
-        isExternalSyncEnabled:
-          type: boolean
-          description: 'Indicates if automatic external synchronization is enabled'
-        providers:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductProvider'
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
@@ -760,6 +841,15 @@ components:
           description: 'Associated tags for this product'
           items:
             type: string
+        metadata:
+          $ref: '#/components/schemas/ProductMetadata'
+        lastSyncDate:
+          description: 'Last synchronization date'
+      required:
+        - id
+        - name
+        - metadata
+        - lastSyncDate
 
     Statistics:
       type: object
@@ -807,6 +897,71 @@ components:
           type: string
           description: 'Readable name for display'
 
+    Image:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Image identifier'
+        active:
+          type: boolean
+          description: 'Image is active'
+        versions:
+          $ref: 'common.yaml#/components/schemas/ImageVersions'
+
+    ProductMetadata:
+      type: object
+      properties:
+        sources:
+          $ref: '#/components/schemas/ProductMetadataSources'
+      required:
+        - sources
+
+    ProductMetadataSources:
+      type: object
+      properties:
+        barcodes:
+          $ref: '#/components/schemas/DataProvider'
+        name:
+          $ref: '#/components/schemas/DataProvider'
+        dci:
+          $ref: '#/components/schemas/DataProvider'
+        unitWeight:
+          $ref: '#/components/schemas/DataProvider'
+        unitPrice:
+          $ref: '#/components/schemas/DataProvider'
+        type:
+          $ref: '#/components/schemas/DataProvider'
+        secondaryType:
+          $ref: '#/components/schemas/DataProvider'
+        laboratory:
+          $ref: '#/components/schemas/DataProvider'
+        vat:
+          $ref: '#/components/schemas/DataProvider'
+        storageType:
+          $ref: '#/components/schemas/DataProvider'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataProvider'
+      required:
+        - barcodes
+        - name
+        - dci
+        - unitWeight
+        - unitPrice
+        - type
+        - secondaryType
+        - laboratory
+        - vat
+        - storageType
+        - images
+
+    ########################
+    # Enums
+    ########################
+
     ProductStorageType:
       type: string
       enum:
@@ -843,33 +998,17 @@ components:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
 
-    ProductProvider:
+    DataProvider:
       type: string
-      enum: ['VIDAL', 'BCB']
+      enum: ['VIDAL', 'BCB', 'LCDP', 'USER']
 
-    Image:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Image identifier'
-        active:
-          type: boolean
-          description: 'Image is active'
-        versions:
-          $ref: 'common.yaml#/components/schemas/ImageVersions'
+    ########################
+    # Parameters
+    ########################
 
     ProductCreationOrUpdateParameters:
       type: object
       properties:
-        isExternalSyncEnabled:
-          type: boolean
-          description: |
-            Triggers (single) synchronization from external provider if set to true.
-            Restrictions :
-              - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
-                you can just set it from true to true to trigger a (single) external provider synchronization.
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
