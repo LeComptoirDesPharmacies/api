@@ -90,6 +90,7 @@ paths:
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/WithSyncParameter'
       requestBody:
         description: 'Modifications to apply'
         required: true
@@ -100,11 +101,6 @@ paths:
       responses:
         200:
           description: 'successful operation'
-          headers:
-            X-Launch-Sync:
-              schema:
-                type: boolean
-                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
@@ -284,6 +280,8 @@ paths:
           - TEST
           - UNPAID
           - LITIGATION
+      parameters:
+        - $ref: '#/components/parameters/WithSyncParameter'
       requestBody:
         description: 'Product to add'
         required: true
@@ -715,6 +713,14 @@ components:
       schema:
         type: string
 
+    WithSyncParameter:
+      in: 'header'
+      name: X-With-Sync
+      required: false
+      description: If true, will sync the product against catalogs
+      schema:
+        type: boolean
+
   schemas:
     ########################
     # Entities
@@ -842,8 +848,8 @@ components:
             type: string
         metadata:
           $ref: '#/components/schemas/ProductMetadata'
-        lastSyncDate:
-          description: 'Last synchronization date'
+        journal:
+          $ref: '#/components/schemas/ProductJournal'
       required:
         - id
         - barcodes
@@ -870,7 +876,7 @@ components:
         - proscriptions
         - tags
         - metadata
-        - lastSyncDate
+        - journal
 
     Statistics:
       type: object
@@ -996,6 +1002,17 @@ components:
         - isOtc
         - isDrugInSport
         - images
+
+    ProductJournal:
+      type: object
+      description: Journal of the product
+      properties:
+        lastSyncedDate:
+          type: string
+          format: date-time
+          description: 'Last synced date for this product'
+      required:
+        - lastSyncedDate
 
     ########################
     # Enums
