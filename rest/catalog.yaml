@@ -1,24 +1,24 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7077/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7077/api/v1'
 info:
-  description: "This is the REST API of LCDP catalog"
-  version: "1.0.0"
-  title: "lcdp-catalog"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP catalog'
+  version: '1.0.0'
+  title: 'lcdp-catalog'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "ManageProductInsight"
-    description: "Manage Product Insight "
-  - name: "SearchProductInsight"
-    description: "Search Product Insight "
+  - name: 'ManageProductInsight'
+    description: 'Manage Product Insight '
+  - name: 'SearchProductInsight'
+    description: 'Search Product Insight '
 
 paths:
   /product-insights:
@@ -51,7 +51,7 @@ paths:
                 'PRODUCT_NAME:ASC',
                 'PRODUCT_NAME:DESC',
                 'BARCODES_PRINCIPAL:ASC',
-                'BARCODES_PRINCIPAL:DESC'
+                'BARCODES_PRINCIPAL:DESC',
               ]
             default: 'PRODUCT_NAME:ASC'
         - in: query
@@ -80,11 +80,11 @@ paths:
           description: 'Bad Request'
     post:
       tags:
-        - "manageProductInsight"
+        - 'manageProductInsight'
       summary: Create a new product insight
       description: |
         Create a new product insight.
-      operationId: "createProductInsight"
+      operationId: 'createProductInsight'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -99,21 +99,21 @@ paths:
               $ref: '#/components/schemas/ProductInsightCreationOrUpdateParameters'
       responses:
         200:
-          description: "Successful operation."
+          description: 'Successful operation.'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProductInsight"
+                $ref: '#/components/schemas/ProductInsight'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         409:
-          description: "Product insight already exists"
+          description: 'Product insight already exists'
 
   /product-insights/{productInsightId}:
     get:
@@ -163,7 +163,7 @@ paths:
         description: 'Modifications to apply'
         required: true
         content:
-          application/merge-patch+json:
+          application/json:
             schema:
               $ref: '#/components/schemas/ProductInsightCreationOrUpdateParameters'
       responses:
@@ -184,10 +184,10 @@ paths:
         404:
           description: 'Product insight not found'
         409:
-          description: "Product insight already exists with this barcode"
+          description: 'Product insight already exists with this barcode'
     delete:
       tags:
-        - "ManageProductInsight"
+        - 'ManageProductInsight'
       summary: 'Delete product insight'
       operationId: 'deleteProductInsight'
       security:
@@ -209,7 +209,6 @@ paths:
           description: 'Bad Request'
 
 components:
-
   parameters:
     ProductInsightIdParameter:
       in: path
@@ -221,7 +220,6 @@ components:
         format: int64
 
   schemas:
-
     ProductInsight:
       type: object
       properties:
@@ -270,15 +268,6 @@ components:
       required:
         - id
         - barcodes
-        - name
-        - dci
-        - unitWeight
-        - unitPrice
-        - type
-        - secondaryType
-        - laboratory
-        - vat
-        - storageType
         - journal
 
     ProductInsightJournal:
@@ -295,7 +284,6 @@ components:
           description: 'Date of the updated price (RFC 3339, section 5.6)'
       required:
         - updatedAt
-        - unitPriceUpdatedAt
 
     PaginatedProductInsights:
       allOf:
