@@ -292,11 +292,6 @@ paths:
       responses:
         200:
           description: 'successful operation'
-          headers:
-            X-Launch-Sync:
-              schema:
-                type: boolean
-                description: 'Launch the sync with providers'
           content:
             application/json:
               schema:
