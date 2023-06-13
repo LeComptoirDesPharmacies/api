@@ -976,6 +976,14 @@ components:
           $ref: '#/components/schemas/DataProvider'
         isDrugInSport:
           $ref: '#/components/schemas/DataProvider'
+        proscriptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataProvider'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataProvider'
         images:
           type: array
           items:
