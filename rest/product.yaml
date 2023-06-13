@@ -757,6 +757,8 @@ components:
         createdAt:
           type: string
           format: date-time
+        source:
+          $ref: '#/components/schemas/DataProvider'
 
     Product:
       type: object
@@ -932,6 +934,8 @@ components:
           description: 'Image is active'
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
+        source:
+          $ref: '#/components/schemas/DataProvider'
 
     ProductMetadata:
       type: object
@@ -976,15 +980,7 @@ components:
           $ref: '#/components/schemas/DataProvider'
         isDrugInSport:
           $ref: '#/components/schemas/DataProvider'
-        proscriptions:
-          type: array
-          items:
-            $ref: '#/components/schemas/DataProvider'
         tags:
-          type: array
-          items:
-            $ref: '#/components/schemas/DataProvider'
-        images:
           type: array
           items:
             $ref: '#/components/schemas/DataProvider'
@@ -1005,7 +1001,7 @@ components:
         - dispensationPlace
         - isOtc
         - isDrugInSport
-        - images
+        - tags
 
     ProductJournal:
       type: object
