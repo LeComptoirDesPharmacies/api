@@ -621,7 +621,6 @@ components:
           description: The minimal unit price for this sale offer.
         bestRebate:
           type: integer
-          minimum: 0
           maximum: 100
           description: Best Rebate for this sale offer
         owner:
@@ -676,7 +675,6 @@ components:
               description: Range id.
             rebate:
               type: integer
-              minimum: 0
               maximum: 100
               description: Rebate for this distribution range
           required:
