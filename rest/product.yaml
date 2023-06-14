@@ -758,7 +758,7 @@ components:
           type: string
           format: date-time
         source:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
 
     Product:
       type: object
@@ -935,7 +935,7 @@ components:
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
         source:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
 
     ProductMetadata:
       type: object
@@ -952,52 +952,50 @@ components:
           type: object
           properties:
             cip:
-              $ref: '#/components/schemas/DataProvider'
+              $ref: 'common.yaml#/components/schemas/DataProvider'
             cip13:
-              $ref: '#/components/schemas/DataProvider'
+              $ref: 'common.yaml#/components/schemas/DataProvider'
             eans:
-              $ref: '#/components/schemas/DataProvider'
+              $ref: 'common.yaml#/components/schemas/DataProvider'
             principal:
-              $ref: '#/components/schemas/DataProvider'
+              $ref: 'common.yaml#/components/schemas/DataProvider'
           required:
             - cip
             - cip13
             - eans
             - principal
         name:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         shortname:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         dci:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         unitWeight:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         unitPrice:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         type:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         secondaryType:
-          $ref: '#/components/schemas/DataProvider'
-        laboratory:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         vat:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         narcoticPrescription:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         storageType:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         marketStatus:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         dispensationPlace:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         isOtc:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         isDrugInSport:
-          $ref: '#/components/schemas/DataProvider'
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         tags:
           type: array
           items:
-            $ref: '#/components/schemas/DataProvider'
+            $ref: 'common.yaml#/components/schemas/DataProvider'
       required:
         - barcodes
         - name
@@ -1061,10 +1059,6 @@ components:
     ProductDispensationPlace:
       type: string
       enum: ['PHARMACY', 'HOSPITAL']
-
-    DataProvider:
-      type: string
-      enum: ['VIDAL', 'BCB', 'LCDP', 'USER']
 
     ########################
     # Parameters
