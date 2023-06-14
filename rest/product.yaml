@@ -949,7 +949,21 @@ components:
       type: object
       properties:
         barcodes:
-          $ref: '#/components/schemas/DataProvider'
+          type: object
+          properties:
+            cip:
+              $ref: '#/components/schemas/DataProvider'
+            cip13:
+              $ref: '#/components/schemas/DataProvider'
+            eans:
+              $ref: '#/components/schemas/DataProvider'
+            principal:
+              $ref: '#/components/schemas/DataProvider'
+          required:
+            - cip
+            - cip13
+            - eans
+            - principal
         name:
           $ref: '#/components/schemas/DataProvider'
         shortname:
