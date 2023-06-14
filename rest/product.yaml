@@ -978,6 +978,8 @@ components:
           $ref: 'common.yaml#/components/schemas/DataProvider'
         secondaryType:
           $ref: 'common.yaml#/components/schemas/DataProvider'
+        laboratory:
+          $ref: 'common.yaml#/components/schemas/DataProvider'
         vat:
           $ref: 'common.yaml#/components/schemas/DataProvider'
         narcoticPrescription:
