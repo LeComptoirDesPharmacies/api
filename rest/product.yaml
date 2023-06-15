@@ -757,8 +757,16 @@ components:
         createdAt:
           type: string
           format: date-time
+        metdata:
+          $ref: '#/components/schemas/ProductProscriptionMetadata'
+
+    ProductProscriptionMetadata:
+      type: object
+      properties:
         source:
           $ref: 'common.yaml#/components/schemas/DataProvider'
+      required:
+        - source
 
     Product:
       type: object
@@ -934,8 +942,16 @@ components:
           description: 'Image is active'
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
+        metadata:
+          $ref: '#/components/schemas/ImageMetadata'
+
+    ImageMetadata:
+      type: object
+      properties:
         source:
           $ref: 'common.yaml#/components/schemas/DataProvider'
+      required:
+        - source
 
     ProductMetadata:
       type: object
