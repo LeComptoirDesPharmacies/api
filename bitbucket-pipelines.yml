@@ -77,7 +77,7 @@ pipelines:
             script:
               # build and deploy PyPi
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
             artifacts:
