@@ -757,16 +757,8 @@ components:
         createdAt:
           type: string
           format: date-time
-        metdata:
-          $ref: '#/components/schemas/ProductProscriptionMetadata'
-
-    ProductProscriptionMetadata:
-      type: object
-      properties:
         source:
           $ref: 'common.yaml#/components/schemas/DataProvider'
-      required:
-        - source
 
     Product:
       type: object
@@ -852,8 +844,8 @@ components:
           description: 'Associated tags for this product'
           items:
             type: string
-        metadata:
-          $ref: '#/components/schemas/ProductMetadata'
+        source:
+          $ref: '#/components/schemas/ProductSource'
         journal:
           $ref: '#/components/schemas/ProductJournal'
       required:
@@ -942,26 +934,30 @@ components:
           description: 'Image is active'
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
-        metadata:
-          $ref: '#/components/schemas/ImageMetadata'
-
-    ImageMetadata:
-      type: object
-      properties:
         source:
           $ref: 'common.yaml#/components/schemas/DataProvider'
-      required:
-        - source
 
-    ProductMetadata:
+    ProductSource:
       type: object
       properties:
-        sources:
-          $ref: '#/components/schemas/ProductMetadataSources'
+        bcbId:
+          type: integer
+          format: int64
+        vidalId:
+          type: integer
+          format: int64
+        lcdpCatalogId:
+          type: integer
+          format: int64
+        fields:
+          $ref: '#/components/schemas/ProductSourceFields'
       required:
-        - sources
+        - bcbId
+        - vidalId
+        - lcdpCatalogId
+        - fields
 
-    ProductMetadataSources:
+    ProductSourceFields:
       type: object
       properties:
         barcodes:
