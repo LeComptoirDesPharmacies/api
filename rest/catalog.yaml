@@ -35,8 +35,8 @@ paths:
           - ADMINISTRATOR
       parameters:
         - in: query
-          name: 'barcodes[anyeq]'
-          description: 'Any barcode that equal to values'
+          name: 'signatures[anyeq]'
+          description: 'Any signature that equal to values'
           schema:
             type: array
             items:
@@ -184,7 +184,7 @@ paths:
         404:
           description: 'Product insight not found'
         409:
-          description: 'Product insight already exists with this barcode'
+          description: 'Product insight already exists with this signature'
     delete:
       tags:
         - 'ManageProductInsight'
@@ -227,6 +227,11 @@ components:
           type: integer
           format: int64
           description: 'Product Insight Id'
+        signatures:
+          type: array
+          items:
+            type: string
+            description: 'Any string that identify the insight, you may use barcode'
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
@@ -268,7 +273,6 @@ components:
           $ref: '#/components/schemas/ProductInsightJournal'
       required:
         - id
-        - barcodes
         - journal
 
     ProductInsightJournal:
@@ -301,6 +305,11 @@ components:
     ProductInsightCreationOrUpdateParameters:
       type: object
       properties:
+        signatures:
+          type: array
+          items:
+            type: string
+            description: 'Any string that identify the insight, you may use barcode'
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:

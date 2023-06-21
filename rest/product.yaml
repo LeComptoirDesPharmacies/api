@@ -873,7 +873,7 @@ components:
         - restricted
         - proscriptions
         - tags
-        - metadata
+        - source
         - journal
 
     Statistics:
@@ -943,12 +943,15 @@ components:
         bcbId:
           type: integer
           format: int64
+          nullable: true
         vidalId:
           type: integer
           format: int64
+          nullable: true
         lcdpCatalogId:
           type: integer
           format: int64
+          nullable: true
         fields:
           $ref: '#/components/schemas/ProductSourceFields'
       required:
