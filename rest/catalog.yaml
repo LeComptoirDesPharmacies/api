@@ -96,7 +96,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductInsightCreationOrUpdateParameters'
+              $ref: '#/components/schemas/ProductInsightCreationParameters'
       responses:
         200:
           description: 'Successful operation.'
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductInsightCreationOrUpdateParameters'
+              $ref: '#/components/schemas/ProductInsightUpdateParameters'
       responses:
         200:
           description: 'successful operation'
@@ -302,14 +302,9 @@ components:
           required:
             - records
 
-    ProductInsightCreationOrUpdateParameters:
+    ProductInsightUpdateParameters:
       type: object
       properties:
-        signatures:
-          type: array
-          items:
-            type: string
-            description: 'Any string that identify the insight, you may use barcode'
         barcodes:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
@@ -347,6 +342,17 @@ components:
           nullable: true
           allOf:
             - $ref: 'product.yaml#/components/schemas/ProductStorageType'
+
+    ProductInsightCreationParameters:
+      allOf:
+        - $ref: '#/components/schemas/ProductInsightUpdateParameters'
+        - type: object
+          properties:
+            signatures:
+              type: array
+              items:
+                type: string
+                description: 'Any string that identify the insight, you may use barcode'
 
     ProductTypeLink:
       allOf:
