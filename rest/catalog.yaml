@@ -221,6 +221,14 @@ components:
 
   schemas:
     ProductInsight:
+      description: |
+        A product insight is an element that describe particular values for some product fields.
+        Note that an insight dispose of a unique numeric 'id' identifier and is also identifiable by its signatures.
+        Signatures are a list of string which are uniquely associated to this insight, they are oftenly composed of
+        product barcodes. A consumer can fill insight signatures with any string (eg: product barcode) and consumer 
+        can then retrieve insights by these signatures.
+        Important note : Difference between 'signatures' and 'barcodes' is that the first one is used to identify uniquely an insight
+           and second one is used to give relevant field value to product, without unicity constraint.
       type: object
       properties:
         id:
