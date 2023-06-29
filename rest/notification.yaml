@@ -262,17 +262,19 @@ paths:
           name: 'orderBy'
           description: Sort by
           schema:
-            type: string
-            enum:
-              [
-                'NAME:asc',
-                'NAME:desc',
-                'DAYS_BEFORE_REVIVAL:asc',
-                'DAYS_BEFORE_REVIVAL:desc',
-                'WEIGHT:asc',
-                'WEIGHT:desc',
-              ]
-            default: 'NAME:desc'
+            type: array
+            items:
+              type: string
+              enum:
+                [
+                  'NAME:asc',
+                  'NAME:desc',
+                  'DAYS_BEFORE_REVIVAL:asc',
+                  'DAYS_BEFORE_REVIVAL:desc',
+                  'WEIGHT:asc',
+                  'WEIGHT:desc',
+                ]
+            default: ['NAME:desc']
         - in: 'query'
           name: 'p'
           description: 'Page number to search for'
