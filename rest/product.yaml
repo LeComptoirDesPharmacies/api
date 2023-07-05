@@ -993,7 +993,7 @@ components:
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/DataProvider'
-        shortname:
+        shortName:
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/DataProvider'
