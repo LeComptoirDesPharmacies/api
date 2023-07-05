@@ -969,48 +969,86 @@ components:
           type: object
           properties:
             cip:
-              $ref: 'common.yaml#/components/schemas/DataProvider'
+              nullable: true
+              allOf:
+                - $ref: 'common.yaml#/components/schemas/DataProvider'
             cip13:
-              $ref: 'common.yaml#/components/schemas/DataProvider'
+              nullable: true
+              allOf:
+                - $ref: 'common.yaml#/components/schemas/DataProvider'
             eans:
-              $ref: 'common.yaml#/components/schemas/DataProvider'
+              nullable: true
+              allOf:
+                - $ref: 'common.yaml#/components/schemas/DataProvider'
             principal:
-              $ref: 'common.yaml#/components/schemas/DataProvider'
+              nullable: true
+              allOf:
+                - $ref: 'common.yaml#/components/schemas/DataProvider'
           required:
             - cip
             - cip13
             - eans
             - principal
         name:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         shortname:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         dci:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         unitWeight:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         unitPrice:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         type:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         secondaryType:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         laboratory:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         vat:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         narcoticPrescription:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         storageType:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         marketStatus:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         dispensationPlace:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         isOtc:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         isDrugInSport:
-          $ref: 'common.yaml#/components/schemas/DataProvider'
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         tags:
           type: array
           items:
