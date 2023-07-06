@@ -114,6 +114,8 @@ paths:
           description: 'Access denied'
         409:
           description: 'Product insight already exists'
+        412:
+          description: 'Precondition failed, for example you duplicate element in signature'
 
   /product-insights/{productInsightId}:
     get:
@@ -185,6 +187,8 @@ paths:
           description: 'Product insight not found'
         409:
           description: 'Product insight already exists with this signature'
+        412:
+          description: 'Precondition failed, for example you duplicate element in signature'
     delete:
       tags:
         - 'ManageProductInsight'
