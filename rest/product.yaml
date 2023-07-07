@@ -787,6 +787,11 @@ components:
           type: number
           nullable: true
           description: 'Public price of the product'
+        unitPriceEffectiveDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Date on which the unit price take effect'
         type:
           nullable: true
           allOf:
@@ -858,6 +863,7 @@ components:
         - dci
         - unitWeight
         - unitPrice
+        - unitPriceEffectiveDate
         - type
         - secondaryType
         - laboratory
@@ -942,18 +948,42 @@ components:
     ProductSource:
       type: object
       properties:
-        bcbId:
-          type: integer
-          format: int64
-          nullable: true
-        vidalId:
-          type: integer
-          format: int64
-          nullable: true
-        lcdpCatalogId:
-          type: integer
-          format: int64
-          nullable: true
+        bcb:
+          type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              nullable: true
+            unitPriceEffectiveDate:
+              type: string
+              format: date-time
+              nullable: true
+              description: 'Date on which the unit price take effect'
+        vidal:
+          type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              nullable: true
+            unitPriceEffectiveDate:
+              type: string
+              format: date-time
+              nullable: true
+              description: 'Date on which the unit price take effect'
+        lcdpCatalog:
+          type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              nullable: true
+            unitPriceEffectiveDate:
+              type: string
+              format: date-time
+              nullable: true
+              description: 'Date on which the unit price take effect'
         fields:
           $ref: '#/components/schemas/ProductSourceFields'
       required:
@@ -1009,6 +1039,10 @@ components:
           nullable: true
           allOf:
             - $ref: 'common.yaml#/components/schemas/DataProvider'
+        unitPriceEffectiveDate:
+          nullable: true
+          allOf:
+            - $ref: 'common.yaml#/components/schemas/DataProvider'
         type:
           nullable: true
           allOf:
@@ -1060,6 +1094,7 @@ components:
         - dci
         - unitWeight
         - unitPrice
+        - unitPriceEffectiveDate
         - type
         - secondaryType
         - laboratory
@@ -1144,6 +1179,11 @@ components:
           type: number
           nullable: true
           description: 'Public price of the product'
+        unitPriceEffectiveDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Date on which the unit price take effect'
         typeId:
           type: string
           nullable: true
