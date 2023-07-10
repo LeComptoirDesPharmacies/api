@@ -331,6 +331,7 @@ components:
           $ref: 'product.yaml#/components/schemas/Barcodes'
         name:
           type: string
+          nullable: true
         dci:
           type: string
           nullable: true
