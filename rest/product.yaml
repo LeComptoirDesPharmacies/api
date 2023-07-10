@@ -950,6 +950,7 @@ components:
       properties:
         bcb:
           type: object
+          nullable: true
           properties:
             id:
               type: integer
@@ -965,6 +966,7 @@ components:
             - unitPriceEffectiveDate
         vidal:
           type: object
+          nullable: true
           properties:
             id:
               type: integer
@@ -980,6 +982,7 @@ components:
             - unitPriceEffectiveDate
         lcdpCatalog:
           type: object
+          nullable: true
           properties:
             id:
               type: integer
