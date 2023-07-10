@@ -960,6 +960,9 @@ components:
               format: date-time
               nullable: true
               description: 'Date on which the unit price take effect'
+          required:
+            - id
+            - unitPriceEffectiveDate
         vidal:
           type: object
           properties:
@@ -972,6 +975,9 @@ components:
               format: date-time
               nullable: true
               description: 'Date on which the unit price take effect'
+          required:
+            - id
+            - unitPriceEffectiveDate
         lcdpCatalog:
           type: object
           properties:
@@ -984,12 +990,15 @@ components:
               format: date-time
               nullable: true
               description: 'Date on which the unit price take effect'
+          required:
+            - id
+            - unitPriceEffectiveDate
         fields:
           $ref: '#/components/schemas/ProductSourceFields'
       required:
-        - bcbId
-        - vidalId
-        - lcdpCatalogId
+        - bcb
+        - vidal
+        - lcdpCatalog
         - fields
 
     ProductSourceFields:
