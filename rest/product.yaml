@@ -967,8 +967,6 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
-            - unitPrice
-            - unitPriceEffectiveDate
         vidal:
           type: object
           nullable: true
@@ -988,8 +986,6 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
-            - unitPrice
-            - unitPriceEffectiveDate
         lcdpCatalog:
           type: object
           nullable: true
@@ -1009,8 +1005,6 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
-            - unitPrice
-            - unitPriceEffectiveDate
         fields:
           $ref: '#/components/schemas/ProductSourceFields'
       required:
