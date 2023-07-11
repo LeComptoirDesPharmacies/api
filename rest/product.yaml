@@ -956,6 +956,10 @@ components:
               type: integer
               format: int64
               nullable: true
+            unitPrice:
+              type: number
+              nullable: true
+              description: 'Public price of the product'
             unitPriceEffectiveDate:
               type: string
               format: date-time
@@ -963,6 +967,7 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
+            - unitPrice
             - unitPriceEffectiveDate
         vidal:
           type: object
@@ -972,6 +977,10 @@ components:
               type: integer
               format: int64
               nullable: true
+            unitPrice:
+              type: number
+              nullable: true
+              description: 'Public price of the product'
             unitPriceEffectiveDate:
               type: string
               format: date-time
@@ -979,6 +988,7 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
+            - unitPrice
             - unitPriceEffectiveDate
         lcdpCatalog:
           type: object
@@ -988,6 +998,10 @@ components:
               type: integer
               format: int64
               nullable: true
+            unitPrice:
+              type: number
+              nullable: true
+              description: 'Public price of the product'
             unitPriceEffectiveDate:
               type: string
               format: date-time
@@ -995,6 +1009,7 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
+            - unitPrice
             - unitPriceEffectiveDate
         fields:
           $ref: '#/components/schemas/ProductSourceFields'
