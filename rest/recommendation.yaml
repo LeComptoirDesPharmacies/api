@@ -57,7 +57,7 @@ paths:
             items:
               type: string
               enum:
-                ['PRICE:asc', 'PRICE:desc', 'UPDATED_AT:asc', 'UPDATED_AT:desc']
+                ['PRICE:asc', 'PRICE:desc', 'CREATED_AT:asc', 'CREATED_AT:desc']
             default: ['PRICE:asc']
         - in: 'query'
           name: 'p'
@@ -488,7 +488,7 @@ components:
         price:
           type: number
           description: 'Recommended sale price for the product'
-        updatedAt:
+        createdAt:
           type: string
           format: date-time
       required:
