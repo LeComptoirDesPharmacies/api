@@ -262,17 +262,19 @@ paths:
           name: 'orderBy'
           description: Sort by
           schema:
-            type: string
-            enum:
-              [
-                'NAME:asc',
-                'NAME:desc',
-                'DAYS_BEFORE_REVIVAL:asc',
-                'DAYS_BEFORE_REVIVAL:desc',
-                'WEIGHT:asc',
-                'WEIGHT:desc',
-              ]
-            default: 'NAME:desc'
+            type: array
+            items:
+              type: string
+              enum:
+                [
+                  'NAME:asc',
+                  'NAME:desc',
+                  'DAYS_BEFORE_REVIVAL:asc',
+                  'DAYS_BEFORE_REVIVAL:desc',
+                  'WEIGHT:asc',
+                  'WEIGHT:desc',
+                ]
+            default: ['NAME:desc']
         - in: 'query'
           name: 'p'
           description: 'Page number to search for'
@@ -301,6 +303,34 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
 
   /notifications/types/{notificationTypeId}:
+    get:
+      tags:
+        - 'SearchNotificationType'
+      summary: 'Get one notification type'
+      operationId: 'getNotificationType'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/NotificationTypeIdParameter'
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationType'
+        403:
+          description: 'Access denied'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        404:
+          description: 'Notification type not found'
     patch:
       tags:
         - 'ManageNotificationType'
