@@ -371,6 +371,50 @@ paths:
           description: successful operation
         '403':
           description: Access denied
+    put:
+      tags:
+        - manageSaleOfferBulk
+      summary: Update lot of sale offers
+      operationId: updateSaleOffers
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      requestBody:
+        description: New sale offer status
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleOfferBulkUpdateParameters'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/SaleOfferStatus'
+        '400':
+          description: Bad Request
+        '403':
+          description: Access denied
+        '412':
+          description: |
+            Precondition failed with values :
+             - CODE009
+          content:
+            application/json:
+              schema:
+                $ref: common.yaml#/components/schemas/RestError
   '/sale-offers/{saleOfferReference}':
     get:
       tags:
@@ -864,6 +908,42 @@ components:
                 legalName:
                   type: string
                   nullable: true
+
+    SaleOfferBulkUpdateParameters:
+      type: object
+      description: t
+      properties:
+        status:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/SaleOfferStatusUpdateParameter'
+        stock:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/SaleOfferStockUpdateParameter'
+
+
+    SaleOfferStatusUpdateParameter:
+      type: object
+      properties:
+        saleOfferId:
+          type: integer
+          format: int64
+        status:
+          $ref: '#/components/schemas/SaleOfferStatus'
+
+    SaleOfferStockUpdateParameter:
+      type: object
+      properties:
+        saleOfferId:
+          type: integer
+          format: int64
+        stock:
+          type: integer
+          format: int
+
     SaleOfferStatus:
       type: string
       enum:
