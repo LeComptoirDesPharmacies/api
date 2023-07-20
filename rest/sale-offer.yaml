@@ -19,6 +19,8 @@ tags:
     description: Search Sale Offers
   - name: manageSaleOffer
     description: Manage Sale Offers
+  - name: manageSaleOfferBulk
+    description: Manage Sale Offers in bulk action
 paths:
   /sale-offers:
     get:
@@ -371,7 +373,7 @@ paths:
           description: successful operation
         '403':
           description: Access denied
-    put:
+    patch:
       tags:
         - manageSaleOfferBulk
       summary: Update lot of sale offers
@@ -389,20 +391,24 @@ paths:
         capabilities:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
+      parameters:
+        - in: query
+          name: 'ref[eq]'
+          description: Filter on reference to include in the search (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: string
       requestBody:
-        description: New sale offer status
+        description: Modification to apply to selected items
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/SaleOfferBulkUpdateParameters'
+              $ref: '#/components/schemas/SaleOfferStatus'
       responses:
-        '200':
+        '204':
           description: successful operation
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/SaleOfferStatus'
         '400':
           description: Bad Request
         '403':
@@ -502,6 +508,56 @@ paths:
             application/json:
               schema:
                 $ref: common.yaml#/components/schemas/RestError
+
+    patch:
+      tags:
+        - manageSaleOffer
+      summary: Update a list of sale offers in one call'
+      operationId: updateSaleOffer
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+          - UNPAID
+          - LITIGATION
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: path
+          name: saleOfferReference
+          required: true
+          description: The reference of the sale offer to update.
+          schema:
+            type: string
+      requestBody:
+        description: 'Modifications to apply'
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/SaleOfferUpdateParameters'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/SaleOffer'
+        403:
+          description: 'Access denied'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+
+
+
   '/sale-offers/{saleOfferReference}/status':
     put:
       tags:
@@ -908,42 +964,14 @@ components:
                 legalName:
                   type: string
                   nullable: true
-
-    SaleOfferBulkUpdateParameters:
-      type: object
-      description: t
-      properties:
-        status:
-          type: array
-          nullable: true
-          items:
-            $ref: '#/components/schemas/SaleOfferStatusUpdateParameter'
-        stock:
-          type: array
-          nullable: true
-          items:
-            $ref: '#/components/schemas/SaleOfferStockUpdateParameter'
-
-
-    SaleOfferStatusUpdateParameter:
+    SaleOfferUpdateParameters:
       type: object
       properties:
-        saleOfferId:
-          type: integer
-          format: int64
-        status:
-          $ref: '#/components/schemas/SaleOfferStatus'
-
-    SaleOfferStockUpdateParameter:
-      type: object
-      properties:
-        saleOfferId:
-          type: integer
-          format: int64
         stock:
           type: integer
           format: int
-
+      required:
+        - stock
     SaleOfferStatus:
       type: string
       enum:
