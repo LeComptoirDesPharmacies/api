@@ -405,7 +405,9 @@ paths:
         content:
           application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/SaleOfferStatus'
+              type: array
+              items:
+                $ref: '#/components/schemas/SaleOfferUpdateParameter'
       responses:
         '204':
           description: successful operation
@@ -420,7 +422,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
   '/sale-offers/{saleOfferReference}':
     get:
       tags:
@@ -508,7 +510,6 @@ paths:
             application/json:
               schema:
                 $ref: common.yaml#/components/schemas/RestError
-
     patch:
       tags:
         - manageSaleOffer
@@ -541,7 +542,7 @@ paths:
         content:
           application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/SaleOfferUpdateParameters'
+              $ref: '#/components/schemas/SaleOfferUpdateParameter'
       responses:
         '200':
           description: successful operation
@@ -555,9 +556,6 @@ paths:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
-
-
-
   '/sale-offers/{saleOfferReference}/status':
     put:
       tags:
@@ -964,14 +962,17 @@ components:
                 legalName:
                   type: string
                   nullable: true
-    SaleOfferUpdateParameters:
+    SaleOfferUpdateParameter:
       type: object
       properties:
+        status:
+          $ref: '#/components/schemas/SaleOfferStatus'
         stock:
-          type: integer
-          format: int
-      required:
-        - stock
+          type: object
+          properties:
+            remainingQuantity:
+              type: integer
+              format: int
     SaleOfferStatus:
       type: string
       enum:
