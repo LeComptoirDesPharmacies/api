@@ -196,10 +196,12 @@ paths:
             format: int32
         - in: query
           name: 'srcLcdpCatalogId[eq]'
-          description: 'Filter on product where lcdp catalog id equal this id'
+          description: 'Filter on product where lcdp catalog id equal these ids'
           schema:
-            type: integer
-            format: int32
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: 'query'
           name: 'tag[co]'
           description: 'Filter on tags contains this values'
