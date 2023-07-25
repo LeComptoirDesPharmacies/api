@@ -393,6 +393,7 @@ paths:
         - in: query
           name: 'ref[eq]'
           description: Filter on reference to be affected by the modification (can be given multiple time which result in a OR condition)
+          required: true
           schema:
             type: array
             items:
