@@ -86,7 +86,7 @@ paths:
           description: 'Bad Request'
     post:
       tags:
-        - 'manageProductInsight'
+        - 'ManageProductInsight'
       summary: Create a new product insight
       description: |
         Create a new product insight.
