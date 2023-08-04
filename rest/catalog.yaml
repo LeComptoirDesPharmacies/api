@@ -34,14 +34,20 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - in: query
+        - in: 'query'
           name: 'signatures[anyeq]'
           description: 'Any signature that equal to values'
           schema:
             type: array
             items:
               type: string
-        - in: query
+        - in: 'query'
+          name: 'jUpdatedAt[gte]'
+          description: 'Filter on journal -> UpdatedAt greater than (equals) to this date'
+          schema:
+            type: string
+            format: date-time
+        - in: 'query'
           name: 'orderBy'
           description: Sort by
           schema:
@@ -54,13 +60,13 @@ paths:
                 'BARCODES_PRINCIPAL:DESC',
               ]
             default: 'PRODUCT_NAME:ASC'
-        - in: query
+        - in: 'query'
           name: 'p'
           description: 'Page number to search for (start at 0)'
           schema:
             type: integer
             minimum: 0
-        - in: query
+        - in: 'query'
           name: 'pp'
           description: 'Number of user per page'
           schema:
@@ -80,7 +86,7 @@ paths:
           description: 'Bad Request'
     post:
       tags:
-        - 'manageProductInsight'
+        - 'ManageProductInsight'
       summary: Create a new product insight
       description: |
         Create a new product insight.
