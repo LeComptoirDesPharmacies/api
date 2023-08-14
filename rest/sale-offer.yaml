@@ -391,9 +391,16 @@ paths:
           - LABORATORY_READ
       parameters:
         - in: query
+          name: 'o[eq]'
+          description: Filter on owner id to be affected by the modification (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
           name: 'ref[eq]'
           description: Filter on reference to be affected by the modification (can be given multiple time which result in a OR condition)
-          required: true
           schema:
             type: array
             items:
@@ -566,7 +573,6 @@ paths:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
-
 
   '/sale-offers/{saleOfferReference}/versions':
     post:
