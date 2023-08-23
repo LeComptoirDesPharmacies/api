@@ -434,10 +434,6 @@ paths:
       responses:
         204:
           description: 'Cart lines deleted successfully'
-        404:
-          description: 'Shopping cart line not found'
-        403:
-          description: 'Access denied'
         5XX:
           description: 'Server error'
           content:
