@@ -371,6 +371,66 @@ paths:
           description: successful operation
         '403':
           description: Access denied
+    patch:
+      tags:
+        - manageSaleOffer
+      summary: Update lot of sale offers
+      operationId: updateSaleOffers
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: query
+          name: 'o[eq]'
+          description: Filter on owner id to be affected by the modification (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'ref[eq]'
+          description: Filter on reference to be affected by the modification (can be given multiple time which result in a OR condition)
+          schema:
+            type: array
+            items:
+              type: string
+      requestBody:
+        description: Modification to apply to selected items
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/SaleOfferUpdateParameters'
+      responses:
+        '204':
+          description: successful operation
+        400:
+          description: 'Some arguments are invalid'
+        401:
+          description: 'User is not authorized to modify this sale offer'
+        403:
+          description: 'Access denied'
+        404:
+          description: Sale Offer not found
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE009
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
   '/sale-offers/{saleOfferReference}':
     get:
       tags:
@@ -411,7 +471,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
         '403':
           description: Access denied
         '404':
@@ -449,7 +509,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
         '403':
           description: Access denied
         '404':
@@ -457,30 +517,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
-  '/sale-offers/{saleOfferReference}/status':
-    put:
+                $ref: 'common.yaml#/components/schemas/RestError'
+    patch:
       tags:
-        - manageSaleOfferStatus
-      summary: Update a sale offer status
-      description: |
-        Set the status for sale offer, with following preconditions according destination :
-        # ARCHIVED :
-          - You are the owner or you are ADMINISTRATOR
-          - Sale offer in status (WAITING_FOR_PRODUCT, ENABLED, HOLIDAY, ASKING_FOR_INVOICE)
-        # OTHERS :
-          - You are ADMINISTRATOR
-      operationId: updateSaleOfferStatus
+        - manageSaleOffer
+      summary: Update sale offer'
+      operationId: updateSaleOffer
       security:
         - bearerAuth: []
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
+          - TEST
+          - UNPAID
+          - LITIGATION
         capabilities:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
@@ -488,37 +541,39 @@ paths:
         - in: path
           name: saleOfferReference
           required: true
-          description: The reference of the sale offer to update status.
+          description: The reference of the sale offer to update.
           schema:
             type: string
       requestBody:
-        description: New sale offer status
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/SaleOfferStatus'
+              $ref: '#/components/schemas/SaleOfferUpdateParameters'
       responses:
-        '200':
+        200:
           description: successful operation
           content:
             text/plain:
               schema:
-                $ref: '#/components/schemas/SaleOfferStatus'
-        '400':
-          description: Bad Request
-        '403':
-          description: Access denied
-        '404':
+                $ref: '#/components/schemas/SaleOffer'
+        400:
+          description: 'Some arguments are invalid'
+        401:
+          description: 'User is not authorized to modify this sale offer'
+        403:
+          description: 'Access denied'
+        404:
           description: Sale Offer not found
-        '412':
+        412:
           description: |
             Precondition failed with values :
              - CODE009
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
+
   '/sale-offers/{saleOfferReference}/versions':
     post:
       tags:
@@ -864,6 +919,27 @@ components:
                 legalName:
                   type: string
                   nullable: true
+
+    SaleOfferUpdateParameters:
+      description: |
+        For sale offer status, with following preconditions according destination:
+          # ARCHIVED :
+            - You are the owner or you are ADMINISTRATOR
+            - Sale offer in status (WAITING_FOR_PRODUCT, ENABLED, HOLIDAY, ASKING_FOR_INVOICE)
+          # OTHERS :
+            - You are ADMINISTRATOR
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/SaleOfferStatus'
+        stock:
+          type: object
+          properties:
+            remainingQuantity:
+              type: integer
+              format: int
+              nullable: true
+
     SaleOfferStatus:
       type: string
       enum:
@@ -875,6 +951,7 @@ components:
         - HOLIDAY
         - ASKING_FOR_INVOICE
       description: Sale offer status
+
     SaleOfferCreationParameters:
       type: object
       description: All these fields are required for ad creation from scratch but optional when copying from an existing ad
