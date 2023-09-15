@@ -191,9 +191,21 @@ components:
         quantity:
           type: integer
           minimum: 1
+        minimalDiscount:
+          type: integer
+          format: int32
+          description: Minimal discount can be negative cause discount can be negative
+          example: 35 means that the minimal discount must be greater or equal to 35%
+        lapsingDuration:
+          type: string
+          format: duration
+          description: The expiration date must be reached after this time.
+          example: P3M means that the expiration date must be after 3 months from today
       required:
         - productId
         - quantity
+        - minimalDiscount
+        - lapsingDuration
 
   securitySchemes:
     bearerAuth:
