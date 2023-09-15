@@ -204,8 +204,6 @@ components:
       required:
         - productId
         - quantity
-        - minimalDiscount
-        - lapsingDuration
 
   securitySchemes:
     bearerAuth:
