@@ -202,7 +202,7 @@ components:
           format: duration
           nullable: true
           description: The expiration date must be reached after this time. (see ISO-8601 https://tc39.es/proposal-temporal/docs/duration.html)
-          example: P3M means that the expiration date must be after 3 months from today
+          example: P4M means that the expiration date must be after 4 months from today
       required:
         - productId
         - quantity
