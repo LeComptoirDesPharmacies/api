@@ -198,13 +198,13 @@ components:
           format: int32
           nullable: true
           description: minimalDiscount can be negative cause discount can be negative
-          example: 35 means that the minimal discount must be greater or equal to 35%
-        lapsingDuration:
+          example: 35
+        minimalLapsingDuration:
           type: string
           format: duration
           nullable: true
           description: The lapsing date must be reached after this date. (see ISO-8601 https://tc39.es/proposal-temporal/docs/duration.html)
-          example: P4M means that the expiration date must be after 4 months from today
+          example: P4M
       required:
         - productId
         - quantity
