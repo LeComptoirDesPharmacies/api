@@ -188,9 +188,23 @@ components:
         productId:
           type: integer
           format: int64
+          description: Concerned product
         quantity:
           type: integer
           minimum: 1
+          description: Minimal quantity needed
+        minimalDiscount:
+          type: integer
+          format: int32
+          nullable: true
+          description: minimalDiscount can be negative cause discount can be negative
+          example: 35
+        minimalLapsingDuration:
+          type: string
+          format: duration
+          nullable: true
+          description: The lapsing date must be reached after this date. (see ISO-8601 https://tc39.es/proposal-temporal/docs/duration.html)
+          example: P4M
       required:
         - productId
         - quantity
