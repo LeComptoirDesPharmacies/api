@@ -3,7 +3,7 @@ servers:
   - url: 'https://www.lcdp.ovh/api/v1'
   - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
   - url: 'http://www.lcdp.local/api/v1'
-  - url: 'http://localhost:7072/api/v1'
+  - url: 'http://localhost:7076/api/v1'
 info:
   description: 'This is the REST API of LCDP products'
   version: '1.0.0'
@@ -68,6 +68,7 @@ paths:
           description: 'Page number to search for (start at 0)'
           schema:
             type: integer
+            default: 0
             minimum: 0
         - in: 'query'
           name: 'pp'
@@ -75,6 +76,7 @@ paths:
           schema:
             type: integer
             maximum: 50
+            default: 50
             minimum: 0
       responses:
         200:

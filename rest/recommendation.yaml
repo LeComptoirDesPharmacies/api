@@ -19,8 +19,6 @@ tags:
     description: 'Get product recommendation'
   - name: 'SearchProductPriceRecommendation'
     description: 'Get product price recommendation'
-  - name: 'ManageProductRecommendationFeedback'
-    description: 'Manage feedback on product recommendation'
 paths:
   /product-price-recommendations:
     get:
@@ -57,7 +55,7 @@ paths:
             items:
               type: string
               enum:
-                ['PRICE:asc', 'PRICE:desc', 'UPDATED_AT:asc', 'UPDATED_AT:desc']
+                ['PRICE:asc', 'PRICE:desc', 'CREATED_AT:asc', 'CREATED_AT:desc']
             default: ['PRICE:asc']
         - in: 'query'
           name: 'p'
@@ -170,51 +168,6 @@ paths:
           description: 'Bad request'
         403:
           description: 'Access denied'
-        500:
-          description: 'Server error'
-
-  /product-recommendations/{productRecommendationId}/feedbacks:
-    post:
-      tags:
-        - 'ManageProductRecommendationFeedback'
-      summary: 'Create product recommendation feedback'
-      operationId: 'createProductRecommendationFeedback'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-          - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
-      parameters:
-        - in: path
-          name: productRecommendationId
-          required: true
-          description: The id of the product recommendation concerned by the request
-          schema:
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RecommendationFeedbackCreationParameters'
-      responses:
-        201:
-          description: 'Product recommendation feedback created'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProductRecommendationFeedback'
-        400:
-          description: 'Bad Request'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Recommendation not found'
         500:
           description: 'Server error'
 
@@ -409,41 +362,6 @@ components:
         - BUYING_SIMILARITY : Based on similarity with other user purchases
         - SELLING_SIMILARITY : Based on similarity with other user sales
 
-    RecommendationFeedbackCreationParameters:
-      type: object
-      properties:
-        userId:
-          type: integer
-          format: int64
-          description: 'Identifier of the user who send the feedback'
-        isRelevant:
-          type: boolean
-          description: |
-            Feedback to determine if the recommendation was relevant
-            - "false" the recommendation is not relevante
-            - "true" the recommendation is relevante
-      required:
-        - userId
-        - isRelevant
-
-    ProductRecommendationFeedback:
-      type: object
-      properties:
-        id:
-          type: string
-          description: 'Unique identifier of the product recommendation feedback'
-        user:
-          allOf:
-            - $ref: '#/components/schemas/UserLink'
-        product:
-          allOf:
-            - $ref: '#/components/schemas/ProductLink'
-        isRelevant:
-          type: boolean
-        createdAt:
-          type: string
-          format: date-time
-
     ProductLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -488,7 +406,7 @@ components:
         price:
           type: number
           description: 'Recommended sale price for the product'
-        updatedAt:
+        createdAt:
           type: string
           format: date-time
       required:
