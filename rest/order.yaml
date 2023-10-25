@@ -403,7 +403,10 @@ paths:
 
       x-restrict:
         roles:
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
       parameters:
         - in: path
           name: 'orderReference'
