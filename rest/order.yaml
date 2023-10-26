@@ -205,7 +205,6 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - UNPAID
@@ -542,15 +541,29 @@ paths:
       tags:
         - 'manageOrder'
       summary: 'Update an order'
-      description: ''
+      description: |
+        # Preconditions :
+          ## tags
+            - You are an admin
+          ## statusReason / statusCause
+            - You are the user who set the status or you are currently setting the status
+          ## Status
+            ### CANCELED: 
+              - You are the seller
+              - Current status is 'WAITING_FOR_ACCEPTANCE'
+            ### OTHERS :
+              - You are an admin
       operationId: 'updateOrder'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
@@ -573,6 +586,8 @@ paths:
           description: 'Access denied'
         404:
           description: 'Order not found'
+        429:
+          description: 'Too many requests. This can occurs if multiple person try to modify this order at the same time.'
 
   /orders:
     get:
@@ -1029,53 +1044,6 @@ paths:
         412:
           description: 'Precondition failed'
 
-  /orders/{orderReference}/status:
-    put:
-      tags:
-        - 'manageOrder'
-      summary: 'Update order status'
-      description: |
-        Allow to update order status directly.
-      operationId: 'updateOrderStatus'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - in: path
-          name: orderReference
-          required: true
-          description: The ref of the order to update status.
-          schema:
-            type: string
-      requestBody:
-        description: 'New order status'
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdateOrderStatusParameters'
-      responses:
-        200:
-          description: 'successful operation'
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/OrderStatus'
-        400:
-          description: 'Bad Request'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Order not found'
-        429:
-          description: 'Too many requests. This can occurs if multiple person try to modify this order at the same time.'
-
   /orders/{orderReference}/added-items:
     get:
       tags:
@@ -1516,6 +1484,12 @@ components:
           $ref: '#/components/schemas/OrderType'
         status:
           $ref: '#/components/schemas/OrderStatus'
+        statusReason:
+          $ref: '#/components/schemas/OrderStatusReason'
+        statusComment:
+          type: string
+          nullable: true
+          description: 'Smart sentence given detail about the current status'
         accepted:
           type: boolean
           description: 'True if the seller accepted the order, false if not'
@@ -1593,6 +1567,8 @@ components:
         - reference
         - type
         - status
+        - statusReason
+        - statusComment
         - accepted
         - paused
         - inLitigation
@@ -1624,6 +1600,12 @@ components:
       type: string
       enum: ['LABORATORY', 'PHARMACY']
       description: 'Immutable and deduced at order creation according to multiple factors (seller role, etc...).'
+
+    OrderStatusReason:
+      type: string
+      enum: ['MAX_QUANTITY', 'OUTDATED_AD', 'OTHER']
+      default: 'OTHER'
+      description: 'Reason of the status change or current status. Note that if you do not give any reason during status change, field will be set to default'
 
     OrderPrices:
       type: object
@@ -1667,12 +1649,18 @@ components:
     OrderJournal:
       type: object
       properties:
+        statusModifiedBy:
+          type: integer
+          format: int64
+          nullable: true
+          description: Id of the user that modified status
         freeShippingReachedDate:
           type: string
           format: date-time
           nullable: true
           description: Date when free shipping was reached
       required:
+        - statusModifiedBy
         - freeShippingReachedDate
 
     OrderItem:
@@ -1782,15 +1770,12 @@ components:
       enum:
         [
           'WAITING_FOR_ACCEPTANCE',
-          'ACCEPTANCE_DELAY',
           'WAITING_FOR_SENDING',
-          'SENDING_DELAY',
           'DELIVERY_ONGOING',
           'WAITING_FOR_VALIDATION',
           'CANCELED',
           'ARCHIVED',
           'WAITING_FOR_ADMIN_VALIDATION',
-          'DELIVERY_LATE',
         ]
       description: 'Updatable order status'
 
@@ -1942,6 +1927,14 @@ components:
     OrderUpdateParameters:
       type: object
       properties:
+        status:
+          $ref: '#/components/schemas/UpdateOrderStatusParameters'
+        statusReason:
+          $ref: '#/components/schemas/OrderStatusReason'
+        statusComment:
+          type: string
+          nullable: true
+          description: 'Smart sentence given detail about the new status'
         tags:
           description: Labels of the order
           type: array
