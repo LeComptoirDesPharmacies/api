@@ -197,10 +197,16 @@ paths:
       description: |
         Set the accepted flag for order identified by OrderId.
         # Preconditions :
-          - 'paused' property is false
-          - Status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
-          - 'accepted' property is false (Limitation that may be removed in the future)
-          - You are the SELLER
+          ## Common
+            - 'paused' property is false
+            - 'accepted' property is false (Limitation that may be removed in the future)
+            - Status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
+          ## As seller
+            - Status in (WAITING_FOR_SELLER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY)
+          ## As buyer
+            - Status in (WAITING_FOR_BUYER_ACCEPTANCE, BUYER_ACCEPTANCE_DELAY)
+          ## As admin
+            - No additional
       operationId: 'setOrderAccepted'
       security:
         - bearerAuth: []
@@ -213,6 +219,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
+        - $ref: 'common.yaml#/components/parameters/IfMatch'
         - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
         required: true
@@ -547,12 +554,18 @@ paths:
             - You are an admin
           ## statusReason / statusCause
             - You are the user who set the status or you are currently setting the status
-          ## Status
-            ### CANCELED: 
-              - You are the seller
-              - Current status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
-            ### OTHERS :
-              - You are an admin
+          ## Status (As Admin)
+            - Always possible
+          ## Status (As Seller)
+            - CANCELED: 
+              > Current status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
+            - OTHERS:
+              > Not authorized
+           ## Status (As buyer)
+            - CANCELED:
+              > Current status in (WAITING_FOR_BUYER_ACCEPTANCE, BUYER_ACCEPTANCE_DELAY)
+            - OTHERS:
+              > Not authorized
       operationId: 'updateOrder'
       security:
         - bearerAuth: []
@@ -986,7 +999,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -1034,7 +1046,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - UNPAID
           - LITIGATION
           - ADMINISTRATOR
@@ -1667,6 +1678,8 @@ components:
     OrderJournal:
       type: object
       properties:
+        pricesOnCreation:
+          $ref: '#/components/schemas/OrderPrices'
         statusModifiedBy:
           type: integer
           format: int64
