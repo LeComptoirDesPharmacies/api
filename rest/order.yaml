@@ -198,7 +198,7 @@ paths:
         Set the accepted flag for order identified by OrderId.
         # Preconditions :
           - 'paused' property is false
-          - Status in (WAITING_FOR_ACCEPTANCE, ACCEPTANCE_DELAY)
+          - Status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
           - 'accepted' property is false (Limitation that may be removed in the future)
           - You are the SELLER
       operationId: 'setOrderAccepted'
@@ -499,7 +499,6 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - TEST
@@ -509,6 +508,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
+        - $ref: 'common.yaml#/components/parameters/Etag'
         - $ref: '#/components/parameters/OrderReferenceParameter'
       responses:
         200:
@@ -550,7 +550,7 @@ paths:
           ## Status
             ### CANCELED: 
               - You are the seller
-              - Current status is 'WAITING_FOR_ACCEPTANCE'
+              - Current status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
             ### OTHERS :
               - You are an admin
       operationId: 'updateOrder'
@@ -973,19 +973,25 @@ paths:
         Important note :
           As a business concern, it is best to use "deleteOrderItem" when possible to free up the line in the order.
           See OrderItemsOperations to check when "deleteOrderItem" can be called.
+          If you call this route with '0' quantity and "deleteOrderItem" can be called, you will receive 412 - Precondition failed.
         Restrictions :
           - Order item new quantity should be less or equals the current one
         Preconditions :
           - No invoice edited for this order
           - No payment transaction linked to this order
+          - You are the seller of the order or you are administrator
       operationId: 'updateOrderItem'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
         - $ref: '#/components/parameters/OrderItemIdParameter'
@@ -1021,14 +1027,19 @@ paths:
           - Order items can be removed (If refund is needed, deletion will be forbidden)
           - No invoice edited for this order
           - No payment transaction linked to this order
+          - You are the seller of the order or you are administrator
       operationId: 'deleteOrderItem'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
         - $ref: '#/components/parameters/OrderItemIdParameter'
@@ -1094,14 +1105,21 @@ paths:
       tags:
         - 'searchOrderItem'
       summary: 'Get removed items for order identified by orderReference'
-      description: ''
+      description: |
+        # Preconditions : 
+          - You are buyer/seller of the order or you are administrator
       operationId: 'getOrderRemovedItems'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
         - in: 'query'
@@ -1749,8 +1767,10 @@ components:
       type: string
       enum:
         [
-          'WAITING_FOR_ACCEPTANCE',
-          'ACCEPTANCE_DELAY',
+          'WAITING_FOR_SELLER_ACCEPTANCE',
+          'WAITING_FOR_BUYER_ACCEPTANCE',
+          'SELLER_ACCEPTANCE_DELAY',
+          'BUYER_ACCEPTANCE_DELAY',
           'WAITING_FOR_SENDING',
           'SENDING_DELAY',
           'DELIVERY_ONGOING',
@@ -1769,7 +1789,8 @@ components:
       type: string
       enum:
         [
-          'WAITING_FOR_ACCEPTANCE',
+          'WAITING_FOR_SELLER_ACCEPTANCE',
+          'WAITING_FOR_BUYER_ACCEPTANCE',
           'WAITING_FOR_SENDING',
           'DELIVERY_ONGOING',
           'WAITING_FOR_VALIDATION',
