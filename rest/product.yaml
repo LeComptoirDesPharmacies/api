@@ -1212,7 +1212,7 @@ components:
           type: string
           format: date-time
           nullable: true
-          description: 'Date on which the unit price take effect'
+          description: 'Date on which the unit price take effect. Must to be non null when a unitPrice exists'
         typeId:
           type: string
           nullable: true
