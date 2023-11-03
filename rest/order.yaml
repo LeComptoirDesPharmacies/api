@@ -508,11 +508,13 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-        - $ref: 'common.yaml#/components/parameters/Etag'
         - $ref: '#/components/parameters/OrderReferenceParameter'
       responses:
         200:
           description: 'successful operation'
+          headers:
+            Etag:
+              $ref: 'common.yaml#/components/headers/Etag'
           content:
             application/json:
               schema:
