@@ -1476,6 +1476,8 @@ components:
       description: |
         One order contain all items that a buyer request to one seller.
         If shipping address is empty, use billing address as shipping address
+        * Important note : 
+          Only administrator and the user who modified the status can see the 'statusComment' field
       properties:
         reference:
           type: string
@@ -1568,7 +1570,6 @@ components:
         - type
         - status
         - statusReason
-        - statusComment
         - accepted
         - paused
         - inLitigation
