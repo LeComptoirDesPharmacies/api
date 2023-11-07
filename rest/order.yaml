@@ -565,7 +565,7 @@ paths:
               > Not authorized
            ## Status (As buyer)
             - CANCELED:
-              > Current status in (WAITING_FOR_BUYER_ACCEPTANCE, BUYER_ACCEPTANCE_DELAY)
+              > Current status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
             - OTHERS:
               > Not authorized
       operationId: 'updateOrder'
