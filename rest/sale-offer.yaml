@@ -669,9 +669,7 @@ components:
           nullable: true
           description: Description of the sale offer
         distributionMode:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
+          $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
         minimalUnitPrice:
           type: number
           description: The minimal unit price for this sale offer.
@@ -955,7 +953,12 @@ components:
 
     SaleOfferCreationParameters:
       type: object
-      description: All these fields are required for ad creation from scratch but optional when copying from an existing ad
+      description: |
+        All these fields are optional when copying from an existing ad.
+        List of fields required in case of sale offer creation from scratch :
+          - ownerId
+          - productId
+          - distributionMode
       properties:
         ownerId:
           type: integer
@@ -968,9 +971,7 @@ components:
         stock:
           $ref: '#/components/schemas/Stock'
         distributionMode:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AnyDistributionMode'
+          $ref: '#/components/schemas/AnyDistributionMode'
         description:
           type: string
           nullable: true
@@ -1012,9 +1013,7 @@ components:
         stock:
           $ref: '#/components/schemas/Stock'
         distributionMode:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AnyDistributionMode'
+          $ref: '#/components/schemas/AnyDistributionMode'
         images:
           $ref: '#/components/schemas/SaleOfferCreationImagesParameters'
         description:
