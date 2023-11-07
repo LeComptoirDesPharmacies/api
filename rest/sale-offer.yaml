@@ -247,6 +247,7 @@ paths:
         # All :
           - Owner should have a valid mangopay mandate
           - Unit price should be lower than product unitPrice
+          - For unitary sale offer, minimalQuantity should be lower than stock remainingQuantity
         # Pharmacy :
           - Can only create UNITARY sale offer
           - Sale offer should have at least one item in quantity
@@ -779,7 +780,7 @@ components:
           type: integer
           minimum: 1
           description: |
-            Minimum buyable quantity for each order. Must to be lower or egal to Stock.remainingQuantity
+            Minimum buyable quantity for each order
         maximalQuantity:
           type: integer
           minimum: 1
@@ -985,10 +986,6 @@ components:
           items:
             type: string
           description: Labels of the sale offer
-      required:
-        - ownerId
-        - productId
-        - distributionMode
 
     SaleOfferCreationImagesParameters:
       type: object
