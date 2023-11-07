@@ -558,14 +558,9 @@ paths:
             - You are the user who set the status or you are currently setting the status
           ## Status (As Admin)
             - Always possible
-          ## Status (As Seller)
+          ## Status (As Buyer/Seller)
             - CANCELED: 
               > Current status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
-            - OTHERS:
-              > Not authorized
-           ## Status (As buyer)
-            - CANCELED:
-              > Current status in (WAITING_FOR_BUYER_ACCEPTANCE, BUYER_ACCEPTANCE_DELAY)
             - OTHERS:
               > Not authorized
       operationId: 'updateOrder'
