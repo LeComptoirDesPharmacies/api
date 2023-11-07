@@ -197,10 +197,16 @@ paths:
       description: |
         Set the accepted flag for order identified by OrderId.
         # Preconditions :
-          - 'paused' property is false
-          - Status in (WAITING_FOR_ACCEPTANCE, ACCEPTANCE_DELAY)
-          - 'accepted' property is false (Limitation that may be removed in the future)
-          - You are the SELLER
+          ## Common
+            - 'paused' property is false
+            - 'accepted' property is false (Limitation that may be removed in the future)
+            - Status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
+          ## As seller
+            - Status in (WAITING_FOR_SELLER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY)
+          ## As buyer
+            - Status in (WAITING_FOR_BUYER_ACCEPTANCE, BUYER_ACCEPTANCE_DELAY)
+          ## As admin
+            - No additional
       operationId: 'setOrderAccepted'
       security:
         - bearerAuth: []
@@ -213,6 +219,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
+        - $ref: 'common.yaml#/components/parameters/IfMatch'
         - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
         required: true
@@ -499,7 +506,6 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - TEST
@@ -513,6 +519,9 @@ paths:
       responses:
         200:
           description: 'successful operation'
+          headers:
+            Etag:
+              $ref: 'common.yaml#/components/headers/Etag'
           content:
             application/json:
               schema:
@@ -547,12 +556,18 @@ paths:
             - You are an admin
           ## statusReason / statusCause
             - You are the user who set the status or you are currently setting the status
-          ## Status
-            ### CANCELED: 
-              - You are the seller
-              - Current status is 'WAITING_FOR_ACCEPTANCE'
-            ### OTHERS :
-              - You are an admin
+          ## Status (As Admin)
+            - Always possible
+          ## Status (As Seller)
+            - CANCELED: 
+              > Current status in (WAITING_FOR_SELLER_ACCEPTANCE, WAITING_FOR_BUYER_ACCEPTANCE, SELLER_ACCEPTANCE_DELAY, BUYER_ACCEPTANCE_DELAY)
+            - OTHERS:
+              > Not authorized
+           ## Status (As buyer)
+            - CANCELED:
+              > Current status in (WAITING_FOR_BUYER_ACCEPTANCE, BUYER_ACCEPTANCE_DELAY)
+            - OTHERS:
+              > Not authorized
       operationId: 'updateOrder'
       security:
         - bearerAuth: []
@@ -971,21 +986,27 @@ paths:
       summary: 'Update order item'
       description: |
         Important note :
-          As a business concern, it is best to use "deleteOrderItem" when possible to free up the line in the order.
-          See OrderItemsOperations to check when "deleteOrderItem" can be called.
+          In case of remove: As a business concern, it's mandatory to use "deleteOrderItem" to free up the line in the order.
+            See OrderItemsOperations to check when "deleteOrderItem" can be called.
+            If you call this route with '0' quantity and "deleteOrderItem" must be called, you will receive 412 - Precondition failed.
+          In case of refund: you can set the quantity at 0
         Restrictions :
           - Order item new quantity should be less or equals the current one
         Preconditions :
           - No invoice edited for this order
           - No payment transaction linked to this order
+          - You are the seller of the order or you are administrator
       operationId: 'updateOrderItem'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
         - $ref: '#/components/parameters/OrderItemIdParameter'
@@ -1021,14 +1042,18 @@ paths:
           - Order items can be removed (If refund is needed, deletion will be forbidden)
           - No invoice edited for this order
           - No payment transaction linked to this order
+          - You are the seller of the order or you are administrator
       operationId: 'deleteOrderItem'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
         - $ref: '#/components/parameters/OrderItemIdParameter'
@@ -1094,14 +1119,21 @@ paths:
       tags:
         - 'searchOrderItem'
       summary: 'Get removed items for order identified by orderReference'
-      description: ''
+      description: |
+        # Preconditions : 
+          - You are buyer/seller of the order or you are administrator
       operationId: 'getOrderRemovedItems'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
       x-restrict:
         roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
         - in: 'query'
@@ -1650,6 +1682,8 @@ components:
     OrderJournal:
       type: object
       properties:
+        pricesOnCreation:
+          $ref: '#/components/schemas/OrderPrices'
         statusModifiedBy:
           type: integer
           format: int64
@@ -1750,8 +1784,10 @@ components:
       type: string
       enum:
         [
-          'WAITING_FOR_ACCEPTANCE',
-          'ACCEPTANCE_DELAY',
+          'WAITING_FOR_SELLER_ACCEPTANCE',
+          'WAITING_FOR_BUYER_ACCEPTANCE',
+          'SELLER_ACCEPTANCE_DELAY',
+          'BUYER_ACCEPTANCE_DELAY',
           'WAITING_FOR_SENDING',
           'SENDING_DELAY',
           'DELIVERY_ONGOING',
@@ -1770,7 +1806,8 @@ components:
       type: string
       enum:
         [
-          'WAITING_FOR_ACCEPTANCE',
+          'WAITING_FOR_SELLER_ACCEPTANCE',
+          'WAITING_FOR_BUYER_ACCEPTANCE',
           'WAITING_FOR_SENDING',
           'DELIVERY_ONGOING',
           'WAITING_FOR_VALIDATION',
