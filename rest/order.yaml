@@ -986,9 +986,10 @@ paths:
       summary: 'Update order item'
       description: |
         Important note :
-          As a business concern, it is best to use "deleteOrderItem" when possible to free up the line in the order.
-          See OrderItemsOperations to check when "deleteOrderItem" can be called.
-          If you call this route with '0' quantity and "deleteOrderItem" can be called, you will receive 412 - Precondition failed.
+          In case of remove: As a business concern, it's mandatory to use "deleteOrderItem" to free up the line in the order.
+            See OrderItemsOperations to check when "deleteOrderItem" can be called.
+            If you call this route with '0' quantity and "deleteOrderItem" must be called, you will receive 412 - Precondition failed.
+          In case of refund: you can set the quantity at 0
         Restrictions :
           - Order item new quantity should be less or equals the current one
         Preconditions :
@@ -1507,6 +1508,8 @@ components:
       description: |
         One order contain all items that a buyer request to one seller.
         If shipping address is empty, use billing address as shipping address
+        * Important note : 
+          Only administrator and the user who modified the status can see the 'statusComment' field
       properties:
         reference:
           type: string
@@ -1599,7 +1602,6 @@ components:
         - type
         - status
         - statusReason
-        - statusComment
         - accepted
         - paused
         - inLitigation
