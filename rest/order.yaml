@@ -1637,8 +1637,7 @@ components:
     OrderStatusReason:
       type: string
       enum: ['MAX_QUANTITY', 'OUTDATED_AD', 'OTHER']
-      default: 'OTHER'
-      description: 'Reason of the status change or current status. Note that if you do not give any reason during status change, field will be set to default'
+      description: 'Reason of the status change or current status. Note that if you do not give any reason during status change, field will be set to OTHER'
 
     OrderPrices:
       type: object
