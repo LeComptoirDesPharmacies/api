@@ -145,17 +145,17 @@ components:
               type: string
               nullable: true
               description: 'Smart sentence given detail about the new status'
-            modifiedBy:
+            updatedBy:
               type: integer
               format: int64
               nullable: true
-              description: Id of the user that modified status
+              description: Id of the user that updated status
           required:
             - type
             - order
             - reason
             - comment
-            - modifiedBy
+            - updatedBy
 
   securitySchemes:
     bearerAuth:

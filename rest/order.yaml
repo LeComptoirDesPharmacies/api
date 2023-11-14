@@ -1642,8 +1642,7 @@ components:
     OrderStatusReason:
       type: string
       enum: ['MAX_QUANTITY', 'OUTDATED_AD', 'OTHER']
-      default: 'OTHER'
-      description: 'Reason of the status change or current status. Note that if you do not give any reason during status change, field will be set to default'
+      description: 'Reason of the status change or current status. Note that if you do not give any reason during status change, field will be set to OTHER'
 
     OrderPrices:
       type: object
@@ -1689,18 +1688,23 @@ components:
       properties:
         pricesOnCreation:
           $ref: '#/components/schemas/OrderPrices'
-        statusModifiedBy:
+        statusUpdatedBy:
           type: integer
           format: int64
           nullable: true
           description: Id of the user that modified status
+        statusUpdatedAt:
+          type: string
+          format: date-time
+          description: 'Date of the updated status (RFC 3339, section 5.6)'
         freeShippingReachedDate:
           type: string
           format: date-time
           nullable: true
           description: Date when free shipping was reached
       required:
-        - statusModifiedBy
+        - statusUpdatedBy
+        - statusUpdatedAt
         - freeShippingReachedDate
 
     OrderItem:
