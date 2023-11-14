@@ -1602,6 +1602,9 @@ components:
             type: string
         journal:
           $ref: '#/components/schemas/OrderJournal'
+        eTag:
+          type: string
+          description: 'Version of the order'
       required:
         - reference
         - type
@@ -1633,6 +1636,7 @@ components:
         - availableItemsOperations
         - tags
         - journal
+        - eTag
 
     OrderType:
       type: string
