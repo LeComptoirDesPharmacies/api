@@ -1604,7 +1604,7 @@ components:
           $ref: '#/components/schemas/OrderJournal'
         eTag:
           type: string
-          description: 'Version of the order'
+          description: 'Version of the order. It is changed each time the order or items are updated'
       required:
         - reference
         - type
