@@ -247,6 +247,7 @@ paths:
         # All :
           - Owner should have a valid mangopay mandate
           - Unit price should be lower than product unitPrice
+          - For unitary sale offer, minimalQuantity should be lower than stock remainingQuantity
         # Pharmacy :
           - Can only create UNITARY sale offer
           - Sale offer should have at least one item in quantity
@@ -668,9 +669,7 @@ components:
           nullable: true
           description: Description of the sale offer
         distributionMode:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
+          $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
         minimalUnitPrice:
           type: number
           description: The minimal unit price for this sale offer.
@@ -954,7 +953,12 @@ components:
 
     SaleOfferCreationParameters:
       type: object
-      description: All these fields are required for ad creation from scratch but optional when copying from an existing ad
+      description: |
+        All these fields are optional when copying from an existing ad.
+        List of fields required in case of sale offer creation from scratch :
+          - ownerId
+          - productId
+          - distributionMode
       properties:
         ownerId:
           type: integer
@@ -967,9 +971,7 @@ components:
         stock:
           $ref: '#/components/schemas/Stock'
         distributionMode:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AnyDistributionMode'
+          $ref: '#/components/schemas/AnyDistributionMode'
         description:
           type: string
           nullable: true
@@ -985,6 +987,7 @@ components:
           items:
             type: string
           description: Labels of the sale offer
+
     SaleOfferCreationImagesParameters:
       type: object
       description: Tagged images for a sale offer
@@ -1010,9 +1013,7 @@ components:
         stock:
           $ref: '#/components/schemas/Stock'
         distributionMode:
-          nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AnyDistributionMode'
+          $ref: '#/components/schemas/AnyDistributionMode'
         images:
           $ref: '#/components/schemas/SaleOfferCreationImagesParameters'
         description:
@@ -1031,6 +1032,9 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
+      required:
+        - statusUpdatedAt
+
     SaleOfferStatisticLink:
       allOf:
         - $ref: common.yaml#/components/schemas/HttpLink
