@@ -585,6 +585,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
+        - $ref: 'common.yaml#/components/parameters/IfMatch'
         - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
         content:
