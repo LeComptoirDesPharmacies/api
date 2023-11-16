@@ -402,14 +402,19 @@ paths:
       tags:
         - 'searchOrder'
       summary: Get reservations for an order
+      description: |
+        Preconditions :
+          - You are administrator, BUYER or SELLER
       operationId: 'getOrderReservations'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
+          - UNPAID
+          - LITIGATION
           - ADMINISTRATOR
+          - SELLER_BUYER
       parameters:
         - in: path
           name: 'orderReference'
@@ -442,11 +447,11 @@ paths:
       description: |
         # Preconditions :
           - 'released' can not be greater than 'claimed'
+          - 'released' can be modified only if 'limitedStock' is true
       operationId: 'updateOrderReservation'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -580,6 +585,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
+        - $ref: 'common.yaml#/components/parameters/IfMatch'
         - $ref: '#/components/parameters/OrderReferenceParameter'
       requestBody:
         content:
@@ -1597,6 +1603,9 @@ components:
             type: string
         journal:
           $ref: '#/components/schemas/OrderJournal'
+        eTag:
+          type: string
+          description: 'Version of the order. It is changed each time the order or items are updated'
       required:
         - reference
         - type
@@ -1628,6 +1637,7 @@ components:
         - availableItemsOperations
         - tags
         - journal
+        - eTag
 
     OrderType:
       type: string
@@ -1949,6 +1959,11 @@ components:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
+        limitedStock:
+          type: boolean
+          description: |
+            True if the associated sale offer have a limited stock. False if not.
+            Important note : You can not release claimed items for a non limited-stock sale offer.
         total:
           type: integer
           description: 'Total number of item linked to this order (claimed + released)'
