@@ -242,10 +242,11 @@ paths:
         403:
           description: 'Access denied'
         412:
-          description: 'Precondition failed if order state is unexpected'
+          description: |
+            Precondition failed with values :
+              - CODE020
         429:
           description: 'Too many requests. This can occurs if multiple person try to modify this order at the same time.'
-
         503:
           description: 'Service unavailable'
 
@@ -607,6 +608,10 @@ paths:
           description: 'Access denied'
         404:
           description: 'Order not found'
+        412:
+          description: |
+            Precondition failed with values :
+              - CODE020
         429:
           description: 'Too many requests. This can occurs if multiple person try to modify this order at the same time.'
 
