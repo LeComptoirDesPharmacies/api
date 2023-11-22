@@ -74,6 +74,7 @@ components:
             * `CODE017` - Batch is forbidden for sale
             * `CODE018` - Trial already used
             * `CODE019` - Unable to generate session from disposableToken for admin users
+            * `CODE020` - ETag do not match
           enum:
             - CODE000
             - CODE001
@@ -95,6 +96,7 @@ components:
             - CODE017
             - CODE018
             - CODE019
+            - CODE020
         message:
           type: string
           description: >
@@ -119,6 +121,7 @@ components:
             * `MESSAGE017` - Batch is forbidden for sale
             * `MESSAGE018` - Trial already used
             * `MESSAGE019` - Unable to generate session from disposableToken for admin users
+            * `MESSAGE020` - ETag do not match
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -140,6 +143,7 @@ components:
             - 'Batch is forbidden for sale'
             - 'Trial already used'
             - 'Unable to generate session from disposableToken for admin users'
+            - 'ETag do not match'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -161,6 +165,7 @@ components:
             - MESSAGE017
             - MESSAGE018
             - MESSAGE019
+            - MESSAGE020
       required:
         - code
         - message
