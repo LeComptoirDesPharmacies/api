@@ -217,7 +217,8 @@ paths:
           description: 'Number of sale offers per page. Tip : Set 0 to get only metadata.'
           schema:
             type: integer
-            maximum: 50
+            maximum: 5000
+            default: 5000
             minimum: 0
       responses:
         '200':
