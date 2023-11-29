@@ -247,7 +247,8 @@ paths:
           description: 'Number of user per page'
           schema:
             type: integer
-            maximum: 50
+            maximum: 30000
+            default: 30000
             minimum: 0
       responses:
         200:
