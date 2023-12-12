@@ -576,6 +576,7 @@ components:
         - PHARMAIDE_FIRST_SUBSCRIPTION
         - PHARMAIDE_SB_TEST_EXPIRATION
         - PHARMAIDE_TEST_TEST_EXPIRATION
+        - REQUEST_FOR_ORDER_INVOICE
 
     NotificationUpdateParameters:
       type: object
