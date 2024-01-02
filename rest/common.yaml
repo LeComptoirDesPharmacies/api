@@ -274,4 +274,4 @@ components:
 
     DataProvider:
       type: string
-      enum: ['VIDAL', 'BCB', 'LCDP_CATALOG', 'USER']
+      enum: ['VIDAL', 'BCB', 'MEDIPIM', 'LCDP_CATALOG', 'USER']

@@ -995,6 +995,15 @@ components:
               description: 'Date on which the unit price take effect'
           required:
             - id
+        medipim:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+              nullable: true
+          required:
+            - id
         lcdpCatalog:
           type: object
           nullable: true
@@ -1019,6 +1028,7 @@ components:
       required:
         - bcb
         - vidal
+        - medipim
         - lcdpCatalog
         - fields
 
