@@ -1001,14 +1001,7 @@ components:
             overstock:
               $ref: '#/components/schemas/SynchroneitySource'
             status:
-              type: object
-              properties:
-                current:
-                  type: string
-                  description: Current status of offisante synchronization
-                synchronizationScheduled:
-                  type: boolean
-                  description: If true, the offisante status will be updated
+              $ref: '#/components/schemas/SynchroneityStatus'
 
     SynchroneitySource:
       type: object
@@ -1022,6 +1015,17 @@ components:
         synchronizationScheduled:
           type: boolean
           description: If true, the source will be synchronized ASAP
+
+    SynchroneityStatus:
+      type: object
+      description: This object contain informations about synchronization and current status
+      properties:
+        current:
+          type: string
+          description: Current status of offisante synchronization
+        synchronizationScheduled:
+          type: boolean
+          description: If true, the offisante status will be updated
 
     ProductLink:
       allOf:
