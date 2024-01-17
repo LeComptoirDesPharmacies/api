@@ -1,57 +1,57 @@
 # Auth Based on OAuth 2.0
 # https://tools.ietf.org/html/rfc6749
 
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "auth"
-    description: "Authentication/Authorization of users"
-  - name: "ManageApiKey"
-    description: "Management of API keys"
-  - name: "SearchApiKey"
-    description: "Search of API keys"
+  - name: 'auth'
+    description: 'Authentication/Authorization of users'
+  - name: 'ManageApiKey'
+    description: 'Management of API keys'
+  - name: 'SearchApiKey'
+    description: 'Search of API keys'
 paths:
   /tokens:
     post:
       tags:
-        - "auth"
-      summary: "Create a new session"
-      description: "Create a new session with credentials given in request body."
-      operationId: "login"
+        - 'auth'
+      summary: 'Create a new session'
+      description: 'Create a new session with credentials given in request body.'
+      operationId: 'login'
       requestBody:
-        description: "Credentials to use in order to create the session"
+        description: 'Credentials to use in order to create the session'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnyAuthenticationCredential"
+              $ref: '#/components/schemas/AnyAuthenticationCredential'
             example:
-              login: "example@example.fr"
-              password: "mymagicpassword"
-              grantType: "password"
+              login: 'example@example.fr'
+              password: 'mymagicpassword'
+              grantType: 'password'
       responses:
         201:
-          description: "Session created"
+          description: 'Session created'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Session"
+                $ref: '#/components/schemas/Session'
         400:
-          description: "Bad request"
+          description: 'Bad request'
         403:
           description: |
             Precondition failed with values :
@@ -62,35 +62,35 @@ paths:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
         503:
-          description: "Service unavailable"
+          description: 'Service unavailable'
 
     delete:
       tags:
-        - "auth"
-      summary: "Delete an existing session"
-      description: ""
-      operationId: "logout"
+        - 'auth'
+      summary: 'Delete an existing session'
+      description: ''
+      operationId: 'logout'
       security:
         - bearerAuth: []
       responses:
         204:
-          description: "Session deleted"
+          description: 'Session deleted'
 
   /disposable-tokens:
     post:
       tags:
-        - "auth"
-      summary: "Create disposable token"
+        - 'auth'
+      summary: 'Create disposable token'
       description: |
         Create a disposable token that could be used on "/tokens" route in order to authenticate a user
-      operationId: "createDisposableToken"
+      operationId: 'createDisposableToken'
       security:
         - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       requestBody:
-        description: "User for which to create disposable token"
+        description: 'User for which to create disposable token'
         required: true
         content:
           application/json:
@@ -98,29 +98,44 @@ paths:
               $ref: '#/components/schemas/DisposableTokenCreationParameters'
       responses:
         201:
-          description: "Disposable token generated"
+          description: 'Disposable token generated'
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/DisposableToken"
+                $ref: '#/components/schemas/DisposableToken'
         401:
-          description: "Unauthorized"
+          description: 'Unauthorized'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "User not found"
+          description: 'User not found'
+
+  /raven-hash:
+    get:
+      tags:
+        - 'SearchApiKey'
+      summary: 'Get raven hash to receive/send notification'
+      description: 'Get raven hash according to being connected or not'
+      operationId: 'getRavenHash'
+      responses:
+        200:
+          description: 'Return Raven hash'
+          content:
+            text/plain:
+              schema:
+                type: string
 
   /algolia-api-keys:
     post:
       tags:
-        - "ManageApiKey"
-      summary: "Create algolia search only api key"
-      description: "Create algolia search only  api key"
-      operationId: "createAlgoliaApiKey"
+        - 'ManageApiKey'
+      summary: 'Create algolia search only api key'
+      description: 'Create algolia search only  api key'
+      operationId: 'createAlgoliaApiKey'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -134,27 +149,27 @@ paths:
           - LABORATORY
       responses:
         201:
-          description: "Algolia api key generated"
+          description: 'Algolia api key generated'
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/AlgoliaApiKey"
+                $ref: '#/components/schemas/AlgoliaApiKey'
         401:
-          description: "Unauthorized"
+          description: 'Unauthorized'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "User not found"
+          description: 'User not found'
 
   /api-keys:
     get:
       tags:
-        - "SearchApiKey"
+        - 'SearchApiKey'
       description: |
         Search for API keys
         Restrictions :
          - Getting API keys of other users is forbidden (except role 'ADMINISTRATOR')
-      operationId: "getApiKeys"
+      operationId: 'getApiKeys'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -168,95 +183,103 @@ paths:
           - LITIGATION
       parameters:
         - in: query
-          name: "q"
+          name: 'q'
           description: "Name or public part of the hidden API key value contains 'q'"
           schema:
             type: string
         - in: query
-          name: "o[eq]"
-          description: "Filter on owner id to include in the search (can be given multiple time which result in a OR condition)"
+          name: 'o[eq]'
+          description: 'Filter on owner id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
         - in: query
-          name: "o[neq]"
-          description: "Filter on owner id to exclude in the search (can be given multiple time which result in a AND condition)"
+          name: 'o[neq]'
+          description: 'Filter on owner id to exclude in the search (can be given multiple time which result in a AND condition)'
           schema:
             type: array
             items:
               type: integer
               format: int64
-        - in: "query"
-          name: "isinter[eq]"
-          description: "Filter on isInternal equals this value"
+        - in: 'query'
+          name: 'isinter[eq]'
+          description: 'Filter on isInternal equals this value'
           schema:
             type: boolean
         - in: query
-          name: "cdate[gte]"
-          description: "Filter on creation date greater than (equals) to this date"
+          name: 'cdate[gte]'
+          description: 'Filter on creation date greater than (equals) to this date'
           schema:
             type: string
             format: date-time
-        - in: "query"
-          name: "cdate[lte]"
-          description: "Filter on creation date less than (equals) to this date"
+        - in: 'query'
+          name: 'cdate[lte]'
+          description: 'Filter on creation date less than (equals) to this date'
           schema:
             type: string
             format: date-time
         - in: query
-          name: "ludate[gte]"
-          description: "Filter on last use date greater than (equals) to this date"
+          name: 'ludate[gte]'
+          description: 'Filter on last use date greater than (equals) to this date'
           schema:
             type: string
             format: date-time
-        - in: "query"
-          name: "ludate[lte]"
-          description: "Filter on last use date less than (equals) to this date"
+        - in: 'query'
+          name: 'ludate[lte]'
+          description: 'Filter on last use date less than (equals) to this date'
           schema:
             type: string
             format: date-time
-        - in: "query"
-          name: "orderBy"
-          description: "Order logs using specific sorting"
+        - in: 'query'
+          name: 'orderBy'
+          description: 'Order logs using specific sorting'
           schema:
             type: string
-            enum: ["NAME:asc", "NAME:desc", "CREATED_AT:asc", "CREATED_AT:desc", "LAST_USED_AT:asc", "LAST_USED_AT:desc"]
-            default: "LAST_USED_AT:desc"
+            enum:
+              [
+                'NAME:asc',
+                'NAME:desc',
+                'CREATED_AT:asc',
+                'CREATED_AT:desc',
+                'LAST_USED_AT:asc',
+                'LAST_USED_AT:desc',
+              ]
+            default: 'LAST_USED_AT:desc'
         - in: query
           name: p
-          description: "Page number"
+          description: 'Page number'
           schema:
             type: integer
             minimum: 0
         - in: query
           name: pp
-          description: "Number of api keys per page"
+          description: 'Number of api keys per page'
           schema:
             type: integer
             maximum: 50
             minimum: 0
       responses:
         200:
-          description: "Successful operation"
+          description: 'Successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedApiKeys'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Api key not found"
+          description: 'Api key not found'
     post:
       tags:
-        - "ManageApiKey"
+        - 'ManageApiKey'
       description: |
         Create API key
         Restrictions :
          - You must set yourself as owner of the API key (except role 'ADMINISTRATOR')
          - You cannot set the value of isInternal to true (except role 'ADMINISTRATOR')
-      operationId: "createApiKey"
+      operationId: 'createApiKey'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -276,31 +299,31 @@ paths:
               $ref: '#/components/schemas/ApiKeyCreationParameters'
       responses:
         201:
-          description: "Api key created"
+          description: 'Api key created'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/RevealedApiKey'
         400:
-          description: "Bad request"
+          description: 'Bad request'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "User not found"
+          description: 'User not found'
 
   /api-keys/{apiKeyId}:
     get:
       tags:
-        - "SearchApiKey"
+        - 'SearchApiKey'
       description: |
         Get API key
         Restrictions :
          - You must be owner of the API key (except role 'ADMINISTRATOR')
-      operationId: "getApiKey"
+      operationId: 'getApiKey'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -316,24 +339,24 @@ paths:
         - $ref: '#/components/parameters/ApiKeyIdParameter'
       responses:
         200:
-          description: "Successful operation"
+          description: 'Successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiKey'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Api key not found"
+          description: 'Api key not found'
     delete:
       tags:
-        - "ManageApiKey"
+        - 'ManageApiKey'
       description: |
         Delete API key
         Restrictions :
          - You must be owner of the API key (except role 'ADMINISTRATOR')
          - You cannot delete internal API keys (except role 'ADMINISTRATOR')
-      operationId: "deleteApiKey"
+      operationId: 'deleteApiKey'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -349,15 +372,15 @@ paths:
         - $ref: '#/components/parameters/ApiKeyIdParameter'
       responses:
         204:
-          description: "Api key deleted"
+          description: 'Api key deleted'
         403:
-          description: "Access denied"
+          description: 'Access denied'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         404:
-          description: "Api key not found"
+          description: 'Api key not found'
 
 components:
   parameters:
@@ -365,7 +388,7 @@ components:
       in: path
       name: apiKeyId
       required: true
-      description: "The id of the API key"
+      description: 'The id of the API key'
       schema:
         type: integer
         format: int64
@@ -375,17 +398,17 @@ components:
     # Et le serveur devra implémenter la validation des champs
     AnyAuthenticationCredential:
       oneOf:
-        - $ref: "#/components/schemas/LoginCredential"
-        - $ref: "#/components/schemas/RefreshCredential"
-        - $ref: "#/components/schemas/DisposableCredential"
-        - $ref: "#/components/schemas/ApiKeyCredential"
+        - $ref: '#/components/schemas/LoginCredential'
+        - $ref: '#/components/schemas/RefreshCredential'
+        - $ref: '#/components/schemas/DisposableCredential'
+        - $ref: '#/components/schemas/ApiKeyCredential'
       discriminator:
         propertyName: grantType
         mapping:
-          password: "#/components/schemas/LoginCredential"
-          refresh_token: "#/components/schemas/RefreshCredential"
-          disposable_token: "#/components/schemas/DisposableCredential"
-          api_key: "#/components/schemas/ApiKeyCredential"
+          password: '#/components/schemas/LoginCredential'
+          refresh_token: '#/components/schemas/RefreshCredential'
+          disposable_token: '#/components/schemas/DisposableCredential'
+          api_key: '#/components/schemas/ApiKeyCredential'
 
     AuthenticationCredential:
       type: object
@@ -394,27 +417,27 @@ components:
       properties:
         grantType:
           type: string
-          description: "Action allowed by the request"
-          pattern: "^(password|refresh_token|disposable_token|api_key)$"
+          description: 'Action allowed by the request'
+          pattern: '^(password|refresh_token|disposable_token|api_key)$'
 
     LoginCredential:
       allOf:
-        - $ref: "#/components/schemas/AuthenticationCredential"
+        - $ref: '#/components/schemas/AuthenticationCredential'
         - type: object
           properties:
             login:
               type: string
-              description: "User e-mail"
+              description: 'User e-mail'
             password:
               type: string
-              description: "User password"
+              description: 'User password'
           required:
             - login
             - password
 
     RefreshCredential:
       allOf:
-        - $ref: "#/components/schemas/AuthenticationCredential"
+        - $ref: '#/components/schemas/AuthenticationCredential'
         - type: object
           properties:
             refreshToken:
@@ -424,49 +447,49 @@ components:
 
     DisposableCredential:
       allOf:
-        - $ref: "#/components/schemas/AuthenticationCredential"
+        - $ref: '#/components/schemas/AuthenticationCredential'
         - type: object
           properties:
             disposableToken:
-              $ref: "#/components/schemas/DisposableToken"
+              $ref: '#/components/schemas/DisposableToken'
           required:
             - disposableToken
 
     DisposableToken:
       type: string
-      description: "Token that could be used only once to connect a user"
+      description: 'Token that could be used only once to connect a user'
 
     AlgoliaApiKey:
       type: string
-      description: "Algolia search only API Key"
+      description: 'Algolia search only API Key'
 
     ApiKeyCredential:
       allOf:
-        - $ref: "#/components/schemas/AuthenticationCredential"
+        - $ref: '#/components/schemas/AuthenticationCredential'
         - type: object
           properties:
             apiKey:
-              $ref: "#/components/schemas/ApiKeyValue"
+              $ref: '#/components/schemas/ApiKeyValue'
           required:
             - apiKey
 
     ApiKeyValue:
       type: string
-      description: "Value of API key"
+      description: 'Value of API key'
 
     Session:
       type: object
       properties:
         accessToken:
           type: string
-          description: "Access Token who permit the user to connect"
+          description: 'Access Token who permit the user to connect'
         refreshToken:
           type: string
-          description: "Refresh Token who permit the user to renew his token"
+          description: 'Refresh Token who permit the user to renew his token'
         expiredIn:
           type: integer
           format: int64
-          description: "Expiration of access token in seconds"
+          description: 'Expiration of access token in seconds'
       required:
         - accessToken
         - refreshToken
@@ -474,35 +497,35 @@ components:
 
     AnyUser:
       oneOf:
-        - $ref: "#/components/schemas/AnonymousUser"
-        - $ref: "#/components/schemas/IdentifiedUser"
+        - $ref: '#/components/schemas/AnonymousUser'
+        - $ref: '#/components/schemas/IdentifiedUser'
       discriminator:
         propertyName: type
         mapping:
-          ANONYMOUS: "#/components/schemas/AnonymousUser"
-          IDENTIFIED: "#/components/schemas/IdentifiedUser"
+          ANONYMOUS: '#/components/schemas/AnonymousUser'
+          IDENTIFIED: '#/components/schemas/IdentifiedUser'
 
     User:
       type: object
       properties:
         type:
           type: string
-          description: "Type of user"
-          pattern: "^(ANONYMOUS|IDENTIFIED)$"
+          description: 'Type of user'
+          pattern: '^(ANONYMOUS|IDENTIFIED)$'
       required:
         - type
 
     AnonymousUser:
       allOf:
-        - $ref: "#/components/schemas/User"
+        - $ref: '#/components/schemas/User'
         - type: object
           properties:
             email:
               type: string
-              description: "User email"
+              description: 'User email'
             cipPharma:
               type: string
-              description: "CIP of user pharma"
+              description: 'CIP of user pharma'
       required:
         - type
         - email
@@ -510,12 +533,12 @@ components:
 
     IdentifiedUser:
       allOf:
-        - $ref: "#/components/schemas/User"
+        - $ref: '#/components/schemas/User'
         - type: object
           properties:
             externalId:
               type: string
-              description: "Unique external id identifying this user"
+              description: 'Unique external id identifying this user'
       required:
         - type
         - externalId
@@ -524,7 +547,7 @@ components:
       type: object
       properties:
         userId:
-          description: "User Id to create account token"
+          description: 'User Id to create account token'
           type: integer
           format: int64
 
@@ -535,13 +558,13 @@ components:
           type: integer
           format: int64
         name:
-          description: "Api key name"
+          description: 'Api key name'
           type: string
         owner:
           $ref: '#/components/schemas/UserLink'
         isInternal:
           type: boolean
-          description: "Indicates if the API key is for internal use in our company"
+          description: 'Indicates if the API key is for internal use in our company'
         createdAt:
           type: string
           format: date-time
@@ -550,25 +573,25 @@ components:
           format: date-time
         hiddenValue:
           type: string
-          description: "Hidden value of the API key"
+          description: 'Hidden value of the API key'
 
     RevealedApiKey:
       allOf:
-        - $ref: "#/components/schemas/ApiKey"
+        - $ref: '#/components/schemas/ApiKey'
         - type: object
           properties:
             value:
-              $ref: "#/components/schemas/ApiKeyValue"
+              $ref: '#/components/schemas/ApiKeyValue'
 
     PaginatedApiKeys:
       allOf:
-        - $ref: "common.yaml#/components/schemas/PaginatedObject"
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/ApiKey"
+                $ref: '#/components/schemas/ApiKey'
           required:
             - records
 
@@ -576,14 +599,14 @@ components:
       type: object
       properties:
         name:
-          description: "Api key name"
+          description: 'Api key name'
           type: string
         ownerId:
           type: integer
           format: int64
         isInternal:
           type: boolean
-          description: "Indicates if the API key is for internal use in our company"
+          description: 'Indicates if the API key is for internal use in our company'
       required:
         - ownerId
         - name
@@ -597,14 +620,14 @@ components:
             id:
               type: integer
               format: int64
-              description: "Id of the user"
+              description: 'Id of the user'
             nickname:
               type: string
               maxLength: 64
-              description: "User nickname"
+              description: 'User nickname'
             company:
               type: object
-              description: "Infos about the user company"
+              description: 'Infos about the user company'
               properties:
                 legalName:
                   type: string
