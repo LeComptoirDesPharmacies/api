@@ -96,6 +96,41 @@ paths:
           description: "Access denied"
         404:
           description: "Variable name not found"
+    put:
+      tags:
+        - "ManageVariable"
+      summary: "Update existing variable"
+      operationId: "updateVariable"
+      security:
+          - bearerAuth: []
+          - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: "#/components/parameters/VariableIdParameter"
+      requestBody:
+        description: "Variable to update"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Variable"
+      responses:
+        204:
+          description: "Variable updated"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+        404:
+          description: "Variable not found"
+        409:
+          description: "Variable already exists"
 
   /variables/{variableId}/value:
     put:
