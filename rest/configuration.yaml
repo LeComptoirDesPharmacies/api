@@ -99,7 +99,7 @@ paths:
     put:
       tags:
         - "ManageVariable"
-      summary: "Update existing variable"
+      summary: "Update existing variable. Note: VariableId renaming is only allowed for variableId prefix: free.carriage.threshold.* and free.carriage.monthly.*"
       operationId: "updateVariable"
       security:
           - bearerAuth: []
