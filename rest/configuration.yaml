@@ -41,6 +41,41 @@ paths:
                   $ref: "#/components/schemas/Variable"
         403:
           description: "Access denied"
+    post:
+      tags:
+        - "ManageVariable"
+      summary: "Create new variable"
+      operationId: "createVariable"
+      security:
+          - bearerAuth: []
+          - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: "Variable to create"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Variable"
+      responses:
+        201:
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Variable"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        409:
+          description: "Variable already exists"
 
   /variables/{variableId}:
     get:
