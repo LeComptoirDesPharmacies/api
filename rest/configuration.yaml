@@ -96,49 +96,13 @@ paths:
           description: "Access denied"
         404:
           description: "Variable name not found"
-    put:
-      tags:
-        - "ManageVariable"
-      summary: "Update existing variable"
-      description: |
-        Important Note :
-         - VariableId renaming is only allowed for variableId prefix: free.carriage.threshold.* and free.carriage.monthly.*
-      operationId: "updateVariable"
-      security:
-          - bearerAuth: []
-          - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: "#/components/parameters/VariableIdParameter"
-      requestBody:
-        description: "Variable to update"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Variable"
-      responses:
-        204:
-          description: "Variable updated"
-        400:
-          description: "Bad request"
-          content:
-            application/json:
-              schema:
-                $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
-        404:
-          description: "Variable not found"
-        409:
-          description: "Variable already exists"
     delete:
       tags:
           - "ManageVariable"
       summary: "Delete existing variable"
-      description: "Only allowed for variableId prefix can be deleted: free.carriage.threshold.* and free.carriage.monthly.*"
+      description: |
+        Important Note : 
+          - Only allowed for variableId prefix can be deleted: free.carriage.threshold.* and free.carriage.monthly.*
       operationId: "deleteVariable"
       security:
           - bearerAuth: []
