@@ -99,7 +99,10 @@ paths:
     put:
       tags:
         - "ManageVariable"
-      summary: "Update existing variable. Note: VariableId renaming is only allowed for variableId prefix: free.carriage.threshold.* and free.carriage.monthly.*"
+      summary: "Update existing variable"
+      description: |
+        Important Note :
+         - VariableId renaming is only allowed for variableId prefix: free.carriage.threshold.* and free.carriage.monthly.*
       operationId: "updateVariable"
       security:
           - bearerAuth: []
@@ -131,6 +134,27 @@ paths:
           description: "Variable not found"
         409:
           description: "Variable already exists"
+    delete:
+      tags:
+          - "ManageVariable"
+      summary: "Delete existing variable"
+      description: "Only allowed for variableId prefix can be deleted: free.carriage.threshold.* and free.carriage.monthly.*"
+      operationId: "deleteVariable"
+      security:
+          - bearerAuth: []
+          - apiKeyAuth: []
+      x-restrict:
+          roles:
+          - ADMINISTRATOR
+      parameters:
+          - $ref: "#/components/parameters/VariableIdParameter"
+      responses:
+          204:
+            description: "Variable deleted"
+          403:
+            description: "Access denied or variable cant be deleted (see description)"
+          404:
+            description: "Variable not found"
 
   /variables/{variableId}/value:
     put:
