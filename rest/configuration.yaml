@@ -47,7 +47,7 @@ paths:
       summary: "Create new variable"
       description: |
         Important Note : 
-          - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be created
+          - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be created.
       operationId: "createVariable"
       security:
           - bearerAuth: []
@@ -101,7 +101,7 @@ paths:
       summary: "Delete existing variable"
       description: |
         Important Note : 
-          - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be deleted
+          - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be deleted.
       operationId: "deleteVariable"
       security:
           - bearerAuth: []
