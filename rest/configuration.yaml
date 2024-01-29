@@ -297,12 +297,11 @@ components:
     ########################
 
     VariableCreationParameter:
+      required:
+        - id
+        - value
       allOf:
         - $ref: "#/components/schemas/Variable"
-        - type: object
-          required:
-            - id
-            - value
 
     Variable:
       type: object
