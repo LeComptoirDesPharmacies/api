@@ -746,7 +746,7 @@ paths:
           schema:
             type: boolean
         - in: 'query'
-          name: 'tag[co]'
+          name: 'tags[co]'
           description: 'Filter on tags contains this values'
           schema:
             type: array
@@ -1707,7 +1707,7 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
-        freeShippingReachedDate:
+        freeCarriageThresholdReachedDate:
           type: string
           format: date-time
           nullable: true
@@ -1715,7 +1715,7 @@ components:
       required:
         - statusUpdatedBy
         - statusUpdatedAt
-        - freeShippingReachedDate
+        - freeCarriageThresholdReachedDate
 
     OrderItem:
       type: object
