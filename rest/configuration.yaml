@@ -1,130 +1,108 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
-  - url: "https://www.lcdp.ovh/api/v1"
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "ManageVariable"
-    description: "Modify variables"
-  - name: "SearchVariable"
-    description: "Get variables"
-  - name: "ManageVat"
-    description: "Modify Vats"
-  - name: "SearchVat"
-    description: "Get Vats"
+  - name: 'ManageVariable'
+    description: 'Modify variables'
+  - name: 'SearchVariable'
+    description: 'Get variables'
+  - name: 'ManageVat'
+    description: 'Modify Vats'
+  - name: 'SearchVat'
+    description: 'Get Vats'
 paths:
   /variables:
     get:
       tags:
-        - "SearchVariable"
-      summary: "Get all variables"
-      operationId: "getVariables"
+        - 'SearchVariable'
+      summary: 'Get all variables'
+      operationId: 'getVariables'
       responses:
         200:
-          description: "Succeed"
+          description: 'Succeed'
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Variable"
+                  $ref: '#/components/schemas/Variable'
         403:
-          description: "Access denied"
+          description: 'Access denied'
     post:
       tags:
-        - "ManageVariable"
-      summary: "Create new variable"
+        - 'ManageVariable'
+      summary: 'Create new variable'
       description: |
         Important Note : 
           - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be created.
-      operationId: "createVariable"
+      operationId: 'createVariable'
       security:
-          - bearerAuth: []
-          - apiKeyAuth: []
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
       requestBody:
-        description: "Variable to create"
+        description: 'Variable to create'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VariableCreationParameter"
+              $ref: '#/components/schemas/VariableCreationParameters'
       responses:
         201:
-          description: "Created"
+          description: 'Created'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Variable"
+                $ref: '#/components/schemas/Variable'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         400:
-          description: "Bad request"
+          description: 'Bad request'
         409:
-          description: "Variable already exists"
+          description: 'Variable already exists'
 
   /variables/{variableId}:
     get:
       tags:
-        - "SearchVariable"
-      summary: "Get variable value"
-      operationId: "getVariable"
+        - 'SearchVariable'
+      summary: 'Get variable value'
+      operationId: 'getVariable'
       parameters:
-        - $ref: "#/components/parameters/VariableIdParameter"
+        - $ref: '#/components/parameters/VariableIdParameter'
       responses:
         200:
-          description: "Succeed"
+          description: 'Succeed'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Variable"
+                $ref: '#/components/schemas/Variable'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Variable name not found"
+          description: 'Variable name not found'
     delete:
       tags:
-          - "ManageVariable"
-      summary: "Delete existing variable"
+        - 'ManageVariable'
+      summary: 'Delete existing variable'
       description: |
         Important Note : 
           - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be deleted.
-      operationId: "deleteVariable"
-      security:
-          - bearerAuth: []
-          - apiKeyAuth: []
-      x-restrict:
-          roles:
-          - ADMINISTRATOR
-      parameters:
-          - $ref: "#/components/parameters/VariableIdParameter"
-      responses:
-          204:
-            description: "Variable deleted"
-          403:
-            description: "Access denied or variable cant be deleted (see description)"
-          404:
-            description: "Variable not found"
-
-  /variables/{variableId}/value:
-    put:
-      tags:
-        - "ManageVariable"
-      summary: "Update variable value"
-      operationId: "setVariableValue"
+      operationId: 'deleteVariable'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -132,9 +110,31 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/VariableIdParameter"
+        - $ref: '#/components/parameters/VariableIdParameter'
+      responses:
+        204:
+          description: 'Variable deleted'
+        403:
+          description: 'Access denied or variable cant be deleted (see description)'
+        404:
+          description: 'Variable not found'
+
+  /variables/{variableId}/value:
+    put:
+      tags:
+        - 'ManageVariable'
+      summary: 'Update variable value'
+      operationId: 'setVariableValue'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/VariableIdParameter'
       requestBody:
-        description: "New variable value"
+        description: 'New variable value'
         required: true
         content:
           application/json:
@@ -142,24 +142,24 @@ paths:
               type: string
       responses:
         204:
-          description: "Succeed"
+          description: 'Succeed'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Variable not found"
+          description: 'Variable not found'
         400:
-          description: "Bad request"
+          description: 'Bad request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
 
   /vats:
     get:
       tags:
-        - "SearchVat"
-      summary: "Get all vats"
-      operationId: "getVats"
+        - 'SearchVat'
+      summary: 'Get all vats'
+      operationId: 'getVats'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -173,22 +173,22 @@ paths:
           - LITIGATION
       responses:
         200:
-          description: "Succeed"
+          description: 'Succeed'
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Vat"
+                  $ref: '#/components/schemas/Vat'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /vats/{vatId}:
     get:
       tags:
-        - "SearchVat"
-      summary: "Get a specific VAT"
-      operationId: "getVat"
+        - 'SearchVat'
+      summary: 'Get a specific VAT'
+      operationId: 'getVat'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -201,23 +201,23 @@ paths:
           - UNPAID
           - LITIGATION
       parameters:
-        - $ref: "#/components/parameters/VatIdParameter"
+        - $ref: '#/components/parameters/VatIdParameter'
       responses:
         200:
-          description: "Succeed"
+          description: 'Succeed'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Vat"
+                $ref: '#/components/schemas/Vat'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Vat not found"
+          description: 'Vat not found'
     delete:
       tags:
-        - "ManageVat"
-      summary: "Delete existing Vat"
-      operationId: "deleteVat"
+        - 'ManageVat'
+      summary: 'Delete existing Vat'
+      operationId: 'deleteVat'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -225,21 +225,21 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/VatIdParameter"
+        - $ref: '#/components/parameters/VatIdParameter'
       responses:
         204:
-          description: "Succeed"
+          description: 'Succeed'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Vat not found"
+          description: 'Vat not found'
 
   /vats/{vatId}/value:
     put:
       tags:
-        - "ManageVat"
-      summary: "Update specific VAT value"
-      operationId: "setVatValue"
+        - 'ManageVat'
+      summary: 'Update specific VAT value'
+      operationId: 'setVatValue'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -247,9 +247,9 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: "#/components/parameters/VatIdParameter"
+        - $ref: '#/components/parameters/VatIdParameter'
       requestBody:
-        description: "New Vat value"
+        description: 'New Vat value'
         required: true
         content:
           application/json:
@@ -257,21 +257,21 @@ paths:
               type: number
       responses:
         200:
-          description: "Succeed"
+          description: 'Succeed'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Vat"
+                $ref: '#/components/schemas/Vat'
         400:
-          description: "Bad request"
+          description: 'Bad request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Vat not found"
+          description: 'Vat not found'
 
 components:
   parameters:
@@ -296,12 +296,8 @@ components:
     # Entities
     ########################
 
-    VariableCreationParameter:
-      required:
-        - id
-        - value
-      allOf:
-        - $ref: "#/components/schemas/Variable"
+    VariableCreationParameters:
+      $ref: '#/components/schemas/Variable'
 
     Variable:
       type: object
@@ -312,6 +308,9 @@ components:
         value:
           description: variable value
           type: string
+      required:
+        - id
+        - value
 
     Vat:
       type: object
@@ -325,6 +324,10 @@ components:
         value:
           description: Vat value
           type: number
+      required:
+        - id
+        - name
+        - value
 
   securitySchemes:
     bearerAuth:
