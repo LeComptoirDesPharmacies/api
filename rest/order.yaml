@@ -1417,8 +1417,7 @@ paths:
           name: 'usedAt[pr]'
           description: 'True if usedAt is present and so coupon have been used. False to get unused coupons.'
           schema:
-            type: string
-            format: date-time
+            type: boolean
         - in: 'query'
           name: 'tags[co]'
           description: 'Filter on tags contains this values'
@@ -2190,7 +2189,8 @@ components:
       properties:
         id:
           description: 'Id of the coupon'
-          type: string
+          type: integer
+          format: int64
         owner:
           $ref: '#/components/schemas/FreeCarriageCouponOwnerLink'
         validFrom:
