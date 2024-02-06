@@ -25,6 +25,10 @@ tags:
     description: 'Manage Order Item'
   - name: 'searchOrderItem'
     description: 'search Order Item'
+  - name: 'manageFreeCarriageCoupon'
+    description: 'Manage Free Carriage Coupon'
+  - name: 'searchFreeCarriageCoupon'
+    description: 'Search Free Carriage Coupon'
 paths:
   /meta-orders:
     post:
@@ -1320,6 +1324,174 @@ paths:
         404:
           description: 'Order not found'
 
+  /free-carriage-coupons:
+    post:
+      tags:
+        - 'manageFreeCarriageCoupon'
+      summary: 'Create free carriage coupons'
+      description: |
+        This endpoint allow you to create one or multiple coupons in one API call
+      operationId: 'createFreeCarriageCoupons'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        required: true
+        description: 'List of coupons to create'
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/FreeCarriageCouponCreationParameters'
+              minItems: 1
+      responses:
+        201:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FreeCarriageCoupon'
+        400:
+          description: 'Bad Request'
+        403:
+          description: 'Access denied'
+
+    get:
+      tags:
+        - 'searchFreeCarriageCoupon'
+      summary: 'Get free carriage coupons'
+      description: |
+        This endpoint allow you to retrieve the free carriage coupons of the system
+      operationId: 'getFreeCarriageCoupons'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - UNPAID
+          - LITIGATION
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - in: 'query'
+          name: 'owner[eq]'
+          description: 'Filter on owner id to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: 'query'
+          name: 'validFrom[gte]'
+          description: 'Coupons that start being valid after this date'
+          schema:
+            type: string
+            format: date-time
+        - in: 'query'
+          name: 'validFrom[lte]'
+          description: 'Coupons that start being valid before this date'
+          schema:
+            type: string
+            format: date-time
+        - in: 'query'
+          name: 'validTo[gte]'
+          description: 'Coupons that expires after this date'
+          schema:
+            type: string
+            format: date-time
+        - in: 'query'
+          name: 'validTo[lte]'
+          description: 'Coupons that expires before this date'
+          schema:
+            type: string
+            format: date-time
+        - in: 'query'
+          name: 'usedAt[pr]'
+          description: 'True if usedAt is present and so coupon have been used. False to get unused coupons.'
+          schema:
+            type: boolean
+        - in: 'query'
+          name: 'tags[co]'
+          description: 'Filter on tags contains this values'
+          schema:
+            type: array
+            items:
+              type: string
+        - in: 'query'
+          name: 'tags[nco]'
+          description: 'Filter on tags not containing this values'
+          schema:
+            type: array
+            items:
+              type: string
+        - in: 'query'
+          name: 'orderBy'
+          description: "Order coupons using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: string
+            enum: ['CREATED_AT:ASC', 'CREATED_AT:DESC']
+            default: 'CREATED_AT:desc'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            minimum: 0
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of free carriage coupon per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFreeCarriageCoupons'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+
+  /free-carriage-coupons/{freeCarriageCouponId}:
+    delete:
+      tags:
+        - 'ManageFreeCarriageCoupon'
+      summary: 'Remove a coupon from the system'
+      operationId: 'deleteFreeCarriageCoupon'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/FreeCarriageCouponIdParameter'
+      responses:
+        204:
+          description: 'successful operation'
+        404:
+          description: 'No free carriage coupon found'
+        403:
+          description: 'Access denied'
+        400:
+          description: 'Bad Request'
+
 components:
   parameters:
     OrderReferenceParameter:
@@ -1347,6 +1519,15 @@ components:
       description: |
         Id of the removed order item
       required: true
+      schema:
+        type: integer
+        format: int64
+
+    FreeCarriageCouponIdParameter:
+      in: path
+      name: freeCarriageCouponId
+      required: true
+      description: The id of the free carriage coupon concerned by the request
       schema:
         type: integer
         format: int64
@@ -2002,6 +2183,113 @@ components:
           type: array
           items:
             type: string
+
+    FreeCarriageCoupon:
+      type: object
+      properties:
+        id:
+          description: 'Id of the coupon'
+          type: integer
+          format: int64
+        owner:
+          $ref: '#/components/schemas/FreeCarriageCouponOwnerLink'
+        validFrom:
+          description: 'Coupon is valid starting from this date (Format uses RFC 3339, section 5.6 - null value is considered as start of universe which means coupon will is valid until validTo)'
+          type: string
+          format: date-time
+          nullable: true
+        validTo:
+          description: 'Coupon is valid until this date (Format uses RFC 3339, section 5.6 - null value is considered as infinite which means coupon will never expires)'
+          type: string
+          format: date-time
+          nullable: true
+        weight:
+          type: integer
+          description: 'Indicate the priority of the coupon. The higher the value, the higher the priority'
+        tags:
+          description: 'A list of free texts to qualify the coupon'
+          type: array
+          items:
+            type: string
+        createdAt:
+          description: 'Creation date of this Content'
+          type: string
+          format: date-time
+        updatedAt:
+          description: 'Last update date of this Content'
+          type: string
+          format: date-time
+        usedAt:
+          description: 'Date when coupon was used. If null, the coupon is still unused.'
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - owner
+        - validFrom
+        - validTo
+        - weight
+        - tags
+        - createdAt
+        - updatedAt
+        - usedAt
+
+    FreeCarriageCouponOwnerLink:
+      description: Owner of the free carriage coupon
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              description: 'Id of the owner'
+              type: integer
+              format: int64
+          required:
+            - id
+
+    PaginatedFreeCarriageCoupons:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/FreeCarriageCoupon'
+          required:
+            - records
+
+    FreeCarriageCouponCreationParameters:
+      type: object
+      properties:
+        ownerId:
+          description: 'Client owner of the free carriage coupon'
+          type: integer
+          format: int64
+        validFrom:
+          description: 'Coupon is valid starting from this date (Format uses RFC 3339, section 5.6 - null value is considered as start of universe which means coupon will is valid until validTo)'
+          type: string
+          format: date-time
+          nullable: true
+        validTo:
+          description: 'Coupon is valid until this date (Format uses RFC 3339, section 5.6 - null value is considered as infinite which means coupon will never expires)'
+          type: string
+          format: date-time
+          nullable: true
+        weight:
+          description: 'Indicate the priority of the coupon. The higher the value, the higher the priority'
+          type: integer
+        tags:
+          description: 'A list of free texts to qualify the coupon'
+          type: array
+          items:
+            type: string
+      required:
+        - ownerId
+        - validFrom
+        - validTo
+        - weight
 
   securitySchemes:
     bearerAuth:
