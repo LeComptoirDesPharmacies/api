@@ -2206,6 +2206,10 @@ components:
         weight:
           type: integer
           description: 'Indicate the priority of the coupon. The higher the value, the higher the priority'
+        comment:
+          type: string
+          nullable: true
+          description: Comment about coupon
         tags:
           description: 'A list of free texts to qualify the coupon'
           type: array
@@ -2280,6 +2284,10 @@ components:
         weight:
           description: 'Indicate the priority of the coupon. The higher the value, the higher the priority'
           type: integer
+        comment:
+          type: string
+          nullable: true
+          description: Comment about coupon
         tags:
           description: 'A list of free texts to qualify the coupon'
           type: array
