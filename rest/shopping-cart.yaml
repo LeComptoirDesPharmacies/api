@@ -37,7 +37,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         200:
           description: 'Cart retrieved successfully'
@@ -64,7 +63,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         200:
           description: 'Cart created successfully'
@@ -96,7 +94,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       parameters:
         - in: query
           name: orderBy
@@ -146,7 +143,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         200:
           description: 'Sub cart retrieved successfully'
@@ -180,7 +176,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         204:
           description: 'Sub cart deleted successfully'
@@ -212,7 +207,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         200:
           description: 'Sub cart lines retrived successfully'
@@ -254,7 +248,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       requestBody:
         required: true
         description: 'Sale offer shopped by the client'
@@ -318,7 +311,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         200:
           description: 'Cart line updated successfully'
@@ -360,7 +352,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       requestBody:
         required: true
         description: 'Line to update by the client'
@@ -430,7 +421,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - LITIGATION
-          - UNPAID
       responses:
         204:
           description: 'Cart lines deleted successfully'

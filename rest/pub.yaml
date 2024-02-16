@@ -37,7 +37,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PUB_READ
@@ -212,7 +211,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PUB_READ
@@ -452,7 +450,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PUB_READ

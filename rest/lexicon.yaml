@@ -34,7 +34,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -73,7 +72,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -112,7 +110,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       responses:
         200:

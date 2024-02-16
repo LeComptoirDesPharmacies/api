@@ -46,7 +46,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
@@ -88,7 +87,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
@@ -135,7 +133,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: query
@@ -289,7 +286,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/WithSyncParameter'
@@ -448,7 +444,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       responses:
         200:
@@ -477,7 +472,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/TypeIdParameter'
@@ -508,7 +502,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       responses:
         200:
@@ -537,7 +530,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/SecondaryTypeIdParameter'

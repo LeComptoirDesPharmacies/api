@@ -1,32 +1,31 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: "searchOutrageMessage"
-    description: "List outrage messages"
-  - name: "manageOutrageMessage"
-    description: "Manage outrage messages"
+  - name: 'searchOutrageMessage'
+    description: 'List outrage messages'
+  - name: 'manageOutrageMessage'
+    description: 'Manage outrage messages'
 paths:
-
   /outrage-messages:
     get:
       tags:
-        - "searchOutrageMessage"
-      summary: "Get outrages messages"
-      operationId: "getOutrageMessages"
+        - 'searchOutrageMessage'
+      summary: 'Get outrages messages'
+      operationId: 'getOutrageMessages'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -36,56 +35,61 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
-        - in: "query"
-          name: "active[eq]"
-          description: "Active outrage message or not"
+        - in: 'query'
+          name: 'active[eq]'
+          description: 'Active outrage message or not'
           schema:
-            type: "boolean"
-        - in: "query"
-          name: "id[eq]"
-          description: "Filter messages by ids"
+            type: 'boolean'
+        - in: 'query'
+          name: 'id[eq]'
+          description: 'Filter messages by ids'
           schema:
-            type: "array"
+            type: 'array'
             items:
-              type: "integer"
-              format: "int64"
-        - in: "query"
-          name: "orderBy"
-          description: "Sort outrage messages by"
+              type: 'integer'
+              format: 'int64'
+        - in: 'query'
+          name: 'orderBy'
+          description: 'Sort outrage messages by'
           schema:
-            type: "string"
-            enum: ["CREATED_AT:asc", "CREATED_AT:desc", "UPDATED_AT:asc", "UPDATED_AT:desc"]
-            default: "CREATED_AT:asc"
-        - in: "query"
-          name: "p"
-          description: "Page number"
+            type: 'string'
+            enum:
+              [
+                'CREATED_AT:asc',
+                'CREATED_AT:desc',
+                'UPDATED_AT:asc',
+                'UPDATED_AT:desc',
+              ]
+            default: 'CREATED_AT:asc'
+        - in: 'query'
+          name: 'p'
+          description: 'Page number'
           schema:
-            type: "integer"
-        - in: "query"
-          name: "pp"
-          description: "Items per page"
+            type: 'integer'
+        - in: 'query'
+          name: 'pp'
+          description: 'Items per page'
           schema:
             type: integer
             maximum: 50
             minimum: 0
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PaginatedOutrageMessages"
+                $ref: '#/components/schemas/PaginatedOutrageMessages'
         403:
-          description: "Access denied"
+          description: 'Access denied'
     post:
       tags:
-        - "manageOutrageMessage"
-      summary: "Create new outrage message"
-      description: ""
-      operationId: "createOutrageMessage"
+        - 'manageOutrageMessage'
+      summary: 'Create new outrage message'
+      description: ''
+      operationId: 'createOutrageMessage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -94,31 +98,31 @@ paths:
         roles:
           - ADMINISTRATOR
       requestBody:
-        description: "Object used to create the outrage message"
+        description: 'Object used to create the outrage message'
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutrageMessageCreationParameters"
+              $ref: '#/components/schemas/OutrageMessageCreationParameters'
             example:
-              text: "outrage message description"
+              text: 'outrage message description'
               active: true
       responses:
         201:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/OutrageMessage'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /outrage-messages/{outrageMessageId}:
     get:
       tags:
-        - "searchOutrageMessage"
-      summary: "Get outrage message detail"
-      operationId: "getOutrageMessage"
+        - 'searchOutrageMessage'
+      summary: 'Get outrage message detail'
+      operationId: 'getOutrageMessage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -129,28 +133,27 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/OutrageMessageIdParameter'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/OutrageMessage'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Outrage message not found"
+          description: 'Outrage message not found'
 
     patch:
       tags:
-        - "manageOutrageMessage"
-      summary: "Update partial selected outrage message"
-      description: ""
-      operationId: "updateOutrageMessage"
+        - 'manageOutrageMessage'
+      summary: 'Update partial selected outrage message'
+      description: ''
+      operationId: 'updateOutrageMessage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -161,33 +164,33 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OutrageMessageIdParameter'
       requestBody:
-        description: "Object to use in order to update the outrage message"
+        description: 'Object to use in order to update the outrage message'
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: "#/components/schemas/OutrageMessageUpdateParameters"
+              $ref: '#/components/schemas/OutrageMessageUpdateParameters'
             example:
-              text: "outrage message à afficher en front"
+              text: 'outrage message à afficher en front'
               active: true
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/OutrageMessage'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "outrage message not found"
+          description: 'outrage message not found'
 
     delete:
       tags:
-        - "manageOutrageMessage"
-      summary: "Delete selected outrage message"
-      description: ""
-      operationId: "deleteOutrageMessage"
+        - 'manageOutrageMessage'
+      summary: 'Delete selected outrage message'
+      description: ''
+      operationId: 'deleteOutrageMessage'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -199,17 +202,14 @@ paths:
         - $ref: '#/components/parameters/OutrageMessageIdParameter'
       responses:
         204:
-          description: "successful operation"
+          description: 'successful operation'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "outrage message not found"
-
+          description: 'outrage message not found'
 
 components:
-
   parameters:
-
     OutrageMessageIdParameter:
       in: path
       name: outrageMessageId
@@ -219,9 +219,7 @@ components:
         type: integer
         format: int64
 
-
   schemas:
-
     PaginatedOutrageMessages:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -230,7 +228,7 @@ components:
             records:
               type: array
               items:
-                $ref: "#/components/schemas/OutrageMessage"
+                $ref: '#/components/schemas/OutrageMessage'
 
     OutrageMessageCreationParameters:
       type: object

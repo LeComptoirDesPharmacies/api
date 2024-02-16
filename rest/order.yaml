@@ -39,7 +39,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -105,7 +104,6 @@ paths:
 
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -213,7 +211,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -269,7 +266,6 @@ paths:
 
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -412,7 +408,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -515,7 +510,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -580,7 +574,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -628,7 +621,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -906,7 +898,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -1013,7 +1004,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -1060,7 +1050,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
@@ -1140,7 +1129,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER

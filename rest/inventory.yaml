@@ -35,7 +35,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_UPDATE
@@ -114,7 +113,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_UPDATE
@@ -267,7 +265,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_SELL
@@ -370,7 +367,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_SELL
@@ -547,7 +543,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_UPDATE
@@ -696,7 +691,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_READ
@@ -756,7 +750,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - PHARMAIDE_READ

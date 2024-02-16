@@ -40,7 +40,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       responses:
         200:
@@ -68,7 +67,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
@@ -129,7 +127,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -170,7 +167,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -278,7 +274,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       requestBody:
         description: 'Informations about new subscription'
@@ -360,7 +355,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/SubscriptionIdParameter'
@@ -401,7 +395,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/SubscriptionIdParameter'

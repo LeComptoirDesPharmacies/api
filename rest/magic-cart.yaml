@@ -47,7 +47,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
           - LITIGATION
         capabilities:
           - MAGIC_CART_READ

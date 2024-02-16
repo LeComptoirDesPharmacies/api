@@ -44,7 +44,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -150,7 +149,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - in: path
@@ -206,7 +204,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/InvoiceTypeParameter'
@@ -336,7 +333,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       parameters:
         - $ref: '#/components/parameters/InvoiceTypeParameter'
@@ -424,7 +420,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
           - LITIGATION
       requestBody:
         description: 'Invoice summary creation parameters'

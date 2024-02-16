@@ -35,7 +35,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -101,7 +100,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'
@@ -186,7 +184,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
-          - UNPAID
           - LITIGATION
       parameters:
         - in: 'query'

@@ -237,7 +237,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
           - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
