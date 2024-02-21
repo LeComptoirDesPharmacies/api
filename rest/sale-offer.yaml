@@ -33,7 +33,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -266,7 +265,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -320,7 +318,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -380,7 +377,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -442,7 +438,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -483,7 +478,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -528,7 +522,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMDESTOCK_READ
           - LABORATORY_READ
@@ -584,7 +577,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY

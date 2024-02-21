@@ -39,7 +39,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'active[eq]'
@@ -152,7 +151,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
       responses:

@@ -237,7 +237,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY

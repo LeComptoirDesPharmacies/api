@@ -62,7 +62,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - in: query
           name: q
@@ -247,7 +246,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       responses:
         '200':
           description: Features found
@@ -275,7 +273,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -364,7 +361,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -396,7 +392,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -437,7 +432,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -460,7 +454,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:

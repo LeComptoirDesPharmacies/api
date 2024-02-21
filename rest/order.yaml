@@ -39,7 +39,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
         capabilities:
@@ -104,7 +103,6 @@ paths:
 
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -211,7 +209,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -266,7 +263,6 @@ paths:
 
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -408,7 +404,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -510,7 +505,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -574,7 +568,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -621,7 +614,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY

@@ -31,7 +31,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -110,7 +109,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       requestBody:

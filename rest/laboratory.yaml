@@ -36,7 +36,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'q'
@@ -101,7 +100,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       requestBody:
         description: 'Name of the laboratory to create'
         required: true
@@ -136,7 +134,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - in: path
           name: 'laboratoryId'

@@ -37,7 +37,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
       parameters:
         - in: path
@@ -79,7 +78,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
       parameters:
         - in: path

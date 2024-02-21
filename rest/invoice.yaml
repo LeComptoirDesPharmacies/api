@@ -44,7 +44,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'ref[eq]'
@@ -149,7 +148,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - in: path
           name: orderTallyReference
@@ -204,7 +202,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/InvoiceTypeParameter'
         - in: 'query'
@@ -333,7 +330,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/InvoiceTypeParameter'
         - $ref: '#/components/parameters/ReferenceParameter'

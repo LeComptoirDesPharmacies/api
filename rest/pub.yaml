@@ -37,7 +37,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PUB_READ
       parameters:
@@ -211,7 +210,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PUB_READ
       parameters:
@@ -450,7 +448,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PUB_READ
       parameters:

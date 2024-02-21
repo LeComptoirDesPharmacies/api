@@ -34,7 +34,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'name[sw]'
@@ -72,7 +71,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'name[sw]'
@@ -110,7 +108,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         200:
           description: 'successful operation'

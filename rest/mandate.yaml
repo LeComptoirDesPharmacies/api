@@ -33,7 +33,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       responses:
         200:
           description: successful operation
@@ -62,7 +61,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         description: 'Request mandate creation with challenge'
@@ -99,7 +97,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       responses:
         204:
           description: Successful operation
@@ -128,7 +125,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         description: 'Create a mandate challenge for a specific client bank account'

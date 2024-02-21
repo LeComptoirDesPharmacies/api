@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         200:
           description: 'Cart retrieved successfully'
@@ -62,7 +61,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         200:
           description: 'Cart created successfully'
@@ -93,7 +91,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - in: query
           name: orderBy
@@ -142,7 +139,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         200:
           description: 'Sub cart retrieved successfully'
@@ -175,7 +171,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         204:
           description: 'Sub cart deleted successfully'
@@ -206,7 +201,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         200:
           description: 'Sub cart lines retrived successfully'
@@ -247,7 +241,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         description: 'Sale offer shopped by the client'
@@ -310,7 +303,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         200:
           description: 'Cart line updated successfully'
@@ -351,7 +343,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         description: 'Line to update by the client'
@@ -420,7 +411,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         204:
           description: 'Cart lines deleted successfully'

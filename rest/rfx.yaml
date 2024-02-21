@@ -60,7 +60,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       requestBody:
         description: 'Fields to use for rfo creation'
         required: false
@@ -123,7 +122,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       requestBody:
@@ -161,7 +159,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -245,7 +242,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       requestBody:

@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'totalQuantity[gt]'
@@ -112,7 +111,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'o[eq]'
@@ -245,7 +243,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       requestBody:
         description: 'Wish line to create'
         required: true
