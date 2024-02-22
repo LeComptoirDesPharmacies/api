@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         description: 'Form data'

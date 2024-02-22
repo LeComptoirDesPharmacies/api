@@ -270,7 +270,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         content:
@@ -313,7 +312,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ApiKeyIdParameter'
       responses:
@@ -345,7 +343,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ApiKeyIdParameter'
       responses:

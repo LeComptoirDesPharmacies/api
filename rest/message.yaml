@@ -268,7 +268,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       requestBody:
         description: 'User has seen the message'
         required: true

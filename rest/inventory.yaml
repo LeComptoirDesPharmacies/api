@@ -112,7 +112,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -264,7 +263,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMAIDE_SELL
       parameters:
@@ -366,7 +364,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMAIDE_SELL
       parameters:
@@ -542,7 +539,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -690,7 +686,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMAIDE_READ
       responses:
@@ -749,7 +744,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
         capabilities:
           - PHARMAIDE_READ
       responses:

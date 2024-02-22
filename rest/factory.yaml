@@ -316,7 +316,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
@@ -366,7 +365,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
@@ -416,7 +414,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
@@ -447,7 +444,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/AssemblyIdParameter'
       requestBody:
@@ -489,7 +485,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/AssemblyIdParameter'
         - $ref: '#/components/parameters/AssemblyOperationIdParameter'

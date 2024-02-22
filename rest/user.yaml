@@ -513,7 +513,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -628,7 +627,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       responses:
         '200':
           description: successful operation
@@ -682,7 +680,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -709,7 +706,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -749,7 +745,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       requestBody:
         required: true
         content:
@@ -835,7 +830,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -890,7 +884,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -940,7 +933,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
@@ -983,7 +975,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
@@ -1058,7 +1049,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -1097,7 +1087,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -1127,7 +1116,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -1200,7 +1188,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -1231,7 +1218,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -1296,7 +1282,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1323,7 +1308,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1397,7 +1381,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1425,7 +1408,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1458,7 +1440,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1607,7 +1588,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1637,7 +1617,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1677,7 +1656,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1709,7 +1687,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1737,7 +1714,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1775,7 +1751,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -2525,7 +2500,6 @@ components:
         - WAITING
         - TEST
         - SELLER_BUYER
-        - LITIGATION
         - ARCHIVED
         - BLOCKED
         - ADMINISTRATOR
