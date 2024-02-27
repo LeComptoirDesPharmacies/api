@@ -41,6 +41,40 @@ paths:
                   $ref: '#/components/schemas/Variable'
         403:
           description: 'Access denied'
+    post:
+      tags:
+        - 'ManageVariable'
+      summary: 'Create new variable'
+      description: |
+        Important Note : 
+          - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be created.
+      operationId: 'createVariable'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      requestBody:
+        description: 'Variable to create'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VariableCreationParameters'
+      responses:
+        201:
+          description: 'Created'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variable'
+        403:
+          description: 'Access denied'
+        400:
+          description: 'Bad request'
+        409:
+          description: 'Variable already exists'
 
   /variables/{variableId}:
     get:
@@ -61,6 +95,29 @@ paths:
           description: 'Access denied'
         404:
           description: 'Variable name not found'
+    delete:
+      tags:
+        - 'ManageVariable'
+      summary: 'Delete existing variable'
+      description: |
+        Important Note : 
+          - Only variabledId prefixed by 'free.carriage.threshold.*' and 'free.carriage.monthly.*' can be deleted.
+      operationId: 'deleteVariable'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/VariableIdParameter'
+      responses:
+        204:
+          description: 'Variable deleted'
+        403:
+          description: 'Access denied or variable cant be deleted (see description)'
+        404:
+          description: 'Variable not found'
 
   /variables/{variableId}/value:
     put:
@@ -112,6 +169,8 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
+          - UNPAID
+          - LITIGATION
       responses:
         200:
           description: 'Succeed'
@@ -139,6 +198,8 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
+          - UNPAID
+          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/VatIdParameter'
       responses:
@@ -235,6 +296,9 @@ components:
     # Entities
     ########################
 
+    VariableCreationParameters:
+      $ref: '#/components/schemas/Variable'
+
     Variable:
       type: object
       properties:
@@ -244,6 +308,9 @@ components:
         value:
           description: variable value
           type: string
+      required:
+        - id
+        - value
 
     Vat:
       type: object
@@ -257,6 +324,10 @@ components:
         value:
           description: Vat value
           type: number
+      required:
+        - id
+        - name
+        - value
 
   securitySchemes:
     bearerAuth:
