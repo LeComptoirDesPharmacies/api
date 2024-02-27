@@ -132,7 +132,7 @@ paths:
             type: integer
             format: int64
         - in: query
-          name: 'tag[co]'
+          name: 'tags[co]'
           description: Filter on tags contains this values
           schema:
             type: array
