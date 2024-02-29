@@ -35,8 +35,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'pId[eq]'
@@ -101,8 +99,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'userId[eq]'
@@ -186,8 +182,6 @@ paths:
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'userId[eq]'

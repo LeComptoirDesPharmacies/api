@@ -169,8 +169,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         200:
           description: 'Succeed'
@@ -198,8 +196,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/VatIdParameter'
       responses:

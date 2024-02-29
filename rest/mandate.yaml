@@ -1,19 +1,19 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
   - name: manageMandates
     description: Manage mandates
@@ -33,8 +33,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         200:
           description: successful operation
@@ -43,14 +41,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/Mandate'
         404:
-          description: "Mandate not found"
+          description: 'Mandate not found'
         401:
-          description: "Unauthorized"
+          description: 'Unauthorized'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
     post:
-      summary: "Create mandate identified by current user"
+      summary: 'Create mandate identified by current user'
       tags:
         - manageMandates
       operationId: createCurrentUserMandate
@@ -63,8 +61,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       requestBody:
         required: true
         description: 'Request mandate creation with challenge'
@@ -80,13 +76,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/Mandate'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         409:
-          description: "Mandate already exist"
+          description: 'Mandate already exist'
         503:
-          description: "Service unavailable"
+          description: 'Service unavailable'
     delete:
       summary: 'Delete mandate for current user'
       tags:
@@ -101,17 +97,15 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         204:
           description: Successful operation
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
         401:
-          description: "Unauthorized"
+          description: 'Unauthorized'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /mandate-challenges:
     post:
@@ -131,8 +125,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       requestBody:
         required: true
         description: 'Create a mandate challenge for a specific client bank account'
@@ -148,11 +140,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/MandateChallenge'
         401:
-          description: "Unauthorized"
+          description: 'Unauthorized'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         503:
-          description: "Service unavailable"
+          description: 'Service unavailable'
 
 components:
   schemas:
@@ -171,13 +163,13 @@ components:
       properties:
         mangopayBankAccountId:
           type: string
-          description: "Mangopay bank account id"
+          description: 'Mangopay bank account id'
       required:
         - mangopayBankAccountId
 
     MandateChallenge:
       allOf:
-        - $ref: "challenge.yaml#/components/schemas/Challenge"
+        - $ref: 'challenge.yaml#/components/schemas/Challenge'
         - type: 'object'
           properties:
             url:
@@ -199,7 +191,7 @@ components:
         status:
           type: string
           description: 'Mandate status'
-          enum:  ["CREATED", "SUBMITTED", "ACTIVE", "EXPIRED", "FAILED"]
+          enum: ['CREATED', 'SUBMITTED', 'ACTIVE', 'EXPIRED', 'FAILED']
         url:
           description: 'Url to the mandate'
           type: string

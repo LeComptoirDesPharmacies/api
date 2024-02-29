@@ -46,8 +46,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
       responses:
@@ -88,8 +86,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
         - $ref: '#/components/parameters/WithSyncParameter'
@@ -135,8 +131,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: query
           name: 'q'
@@ -289,8 +283,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/WithSyncParameter'
       requestBody:
@@ -448,8 +440,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         200:
           description: "Product's types found"
@@ -477,8 +467,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/TypeIdParameter'
       responses:
@@ -508,8 +496,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         200:
           description: "Product's types found"
@@ -537,8 +523,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/SecondaryTypeIdParameter'
       responses:

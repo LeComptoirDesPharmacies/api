@@ -39,8 +39,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'active[eq]'
@@ -153,8 +151,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/MessageIdParameter'
       responses:
@@ -272,8 +268,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       requestBody:
         description: 'User has seen the message'
         required: true

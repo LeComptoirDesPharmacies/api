@@ -30,8 +30,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -106,8 +104,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY

@@ -43,11 +43,10 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
         capabilities:
+          - CAN_BUY
           - PHARMDESTOCK_READ
           - LABORATORY_READ
       requestBody:
@@ -106,13 +105,14 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
+        capabilities:
+          - CAN_BUY
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
       parameters:
         - in: path
           name: 'metaOrderId'
@@ -161,7 +161,6 @@ paths:
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -217,8 +216,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -273,8 +270,6 @@ paths:
 
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -416,8 +411,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -519,8 +512,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -584,8 +575,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -632,8 +621,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -872,7 +859,6 @@ paths:
       x-restrict:
         roles:
           - LABORATORY
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -910,8 +896,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -1017,8 +1001,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -1064,8 +1046,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -1144,8 +1124,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -1375,8 +1353,6 @@ paths:
       x-restrict:
         roles:
           - TEST
-          - UNPAID
-          - LITIGATION
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY

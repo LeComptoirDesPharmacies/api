@@ -36,8 +36,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'totalQuantity[gt]'
@@ -113,8 +111,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'o[eq]'
@@ -247,8 +243,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       requestBody:
         description: 'Wish line to create'
         required: true
@@ -282,8 +276,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/WishIdParameter'
       responses:
@@ -310,8 +302,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/WishIdParameter'
       requestBody:
@@ -347,8 +337,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/WishIdParameter'
       responses:

@@ -39,8 +39,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'path'
           name: 'notificationId'
@@ -77,8 +75,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'path'
           name: 'notificationId'
@@ -125,8 +121,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'type[eq]'
@@ -198,8 +192,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: 'query'
           name: 'type[eq]'

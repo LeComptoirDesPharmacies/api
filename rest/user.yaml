@@ -62,8 +62,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - in: query
           name: q
@@ -248,8 +246,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         '200':
           description: Features found
@@ -277,8 +273,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -367,8 +361,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -400,8 +392,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -442,8 +432,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -466,8 +454,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -527,8 +513,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -643,8 +627,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       responses:
         '200':
           description: successful operation
@@ -698,8 +680,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -726,8 +706,6 @@ paths:
           - LABORATORY
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -767,8 +745,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       requestBody:
         required: true
         content:
@@ -854,8 +830,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -910,8 +884,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -961,8 +933,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
@@ -1005,8 +975,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
@@ -1081,8 +1049,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -1121,8 +1087,6 @@ paths:
           - SELLER_BUYER
           - LABORATORY
           - TEST
-          - UNPAID
-          - LITIGATION
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -1152,8 +1116,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -1226,8 +1188,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -1258,8 +1218,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -1324,8 +1282,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1352,8 +1308,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1427,8 +1381,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1456,8 +1408,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1490,8 +1440,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1640,8 +1588,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1671,8 +1617,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1712,8 +1656,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1745,8 +1687,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1774,8 +1714,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1813,8 +1751,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - UNPAID
-          - LITIGATION
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -2280,6 +2216,9 @@ components:
           $ref: '#/components/schemas/UserMangopayTarget'
         role:
           $ref: '#/components/schemas/UserRole'
+        haveUnpaid:
+          type: boolean
+          description: 'True if the user have unpaid invoice'
         holidayModeEnabled:
           type: boolean
           description: 'True if user have holiday mode enabled, False if not'
@@ -2561,8 +2500,6 @@ components:
         - WAITING
         - TEST
         - SELLER_BUYER
-        - UNPAID
-        - LITIGATION
         - ARCHIVED
         - BLOCKED
         - ADMINISTRATOR
