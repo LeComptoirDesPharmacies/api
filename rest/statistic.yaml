@@ -258,23 +258,18 @@ components:
           description: 'Number of sale during lifespan of this sale offer'
         salesErrorRate:
           type: number
-          format: number
           description: 'Error rate of sales'
         salesCanceledRate:
           type: number
-          format: number
           description: 'Rate of canceled sales'
         salesLitigationRate:
           type: number
-          format: number
           description: 'Rate of sales in litigation'
         salesResponsivenessDelay:
           type: number
-          format: number
           description: 'Average delay of responsiveness for sales'
         deliveryDelay:
           type: number
-          format: number
           description: 'Average delay of delivery for sales'
 
     UserLink:
