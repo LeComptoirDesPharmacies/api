@@ -2327,7 +2327,7 @@ components:
         journal:
           $ref: '#/components/schemas/UserJournal'
         statistic:
-          $ref: '#/components/schemas/UserStatistic'
+          $ref: '#/components/schemas/UserStatisticLink'
 
     Transport:
       type: object
