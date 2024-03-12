@@ -135,6 +135,64 @@ paths:
         404:
           description: 'Statistic not found'
 
+  /user-statistics:
+    get:
+      tags:
+        - 'searchUserStatistics'
+      summary: 'Search users statistics'
+      operationId: 'getUserStatistics'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: 'query'
+          name: 'userId[eq]'
+          description: 'Filter on user id to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of user statistics per page'
+          schema:
+            type: integer
+            maximum: 50
+            default: 50
+            minimum: 0
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserStatistics'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+
 components:
   schemas:
     PaginatedSaleOfferStatistics:
@@ -169,6 +227,52 @@ components:
         owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'
+
+    PaginatedUserStatistics:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserStatistic'
+          required:
+            - records
+            -
+    UserStatistic:
+      type: object
+      properties:
+        id:
+          type: string
+          description: 'Unique id representing this statistic'
+        user:
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        numberOfSales:
+          type: integer
+          format: int32
+          description: 'Number of sale during lifespan of this sale offer'
+        salesErrorRate:
+          type: number
+          format: float
+          description: 'Error rate of sales'
+        salesCanceledRate:
+          type: number
+          format: float
+          description: 'Rate of canceled sales'
+        salesLitigationRate:
+          type: number
+          format: float
+          description: 'Rate of sales in litigation'
+        salesResponsivenessDelay:
+          type: number
+          format: float
+          description: 'Average delay of responsiveness for sales'
+        deliveryDelay:
+          type: number
+          format: float
+          description: 'Average delay of delivery for sales'
 
     UserLink:
       allOf:

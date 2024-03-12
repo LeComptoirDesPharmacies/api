@@ -2326,6 +2326,9 @@ components:
           description: Created date
         journal:
           $ref: '#/components/schemas/UserJournal'
+        statistic:
+          $ref: '#/components/schemas/UserStatistic'
+
     Transport:
       type: object
       properties:
@@ -2779,6 +2782,37 @@ components:
       enum:
         - LIGHT
         - REGULAR
+
+    UserStatisticLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            numberOfSales:
+              type: integer
+              format: int32
+              description: 'Number of sale during lifespan of this sale offer'
+            salesErrorRate:
+              type: number
+              format: float
+              description: 'Error rate of sales'
+            salesCanceledRate:
+              type: number
+              format: float
+              description: 'Rate of canceled sales'
+            salesLitigationRate:
+              type: number
+              format: float
+              description: 'Rate of sales in litigation'
+            salesResponsivenessDelay:
+              type: number
+              format: float
+              description: 'Average delay of responsiveness for sales'
+            deliveryDelay:
+              type: number
+              format: float
+              description: 'Average delay of delivery for sales'
+
   securitySchemes:
     bearerAuth:
       type: http
