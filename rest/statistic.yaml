@@ -239,7 +239,7 @@ components:
                 $ref: '#/components/schemas/UserStatistic'
           required:
             - records
-            -
+
     UserStatistic:
       type: object
       properties:
