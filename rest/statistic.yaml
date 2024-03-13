@@ -255,19 +255,19 @@ components:
         numberOfSales:
           type: integer
           format: int32
-          description: 'Number of sale during lifespan of this sale offer'
+          description: 'Number of sales'
         salesErrorRate:
           type: number
-          description: 'Error rate of sales'
+          description: 'Rate of sales that were modified by the seller'
         salesCanceledRate:
           type: number
-          description: 'Rate of canceled sales'
+          description: 'Rate of sales that were canceled by the seller or by the buyer after order modifications'
         salesLitigationRate:
           type: number
           description: 'Rate of sales in litigation'
         salesResponsivenessDelay:
           type: number
-          description: 'Average delay of responsiveness for sales'
+          description: 'Average delay of responsiveness for sales (delay between order creation by buyer and accepted by seller)'
         deliveryDelay:
           type: number
           description: 'Average delay of delivery for sales'
