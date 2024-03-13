@@ -1,0 +1,103 @@
+openapi: 3.0.0
+servers:
+  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://localhost:7072/api/v1'
+info:
+  description: This is the REST API of LCDP products
+  version: 1.0.0
+  title: lcdp-monolith-service
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
+  contact:
+    email: contact@lecomptoirdespharmacies.fr
+  license:
+    name: Apache 2.0
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
+tags:
+  - name: thirdParty
+    description: Manage third party links
+paths:
+  /third-party-links:
+    post:
+      tags:
+        - thirdParty
+      summary: Generate link to access a third party for the user on the requested slug
+      operationId: thirdPartyLinks
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ThirdPartyLinksParameters'
+      responses:
+        200:
+          description: 'Link generated'
+          headers:
+            Expires:
+              schema:
+                type: string
+                format: date-time
+              description: 'Date when the link will expire'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThirdPartyLinksResponse'
+        400:
+          description: 'Bad request'
+        403:
+          description: 'Access denied'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        404:
+          description: 'User/Slug not found'
+
+components:
+  schemas:
+    ThirdPartyLinksParameters:
+      type: object
+      properties:
+        userId:
+          description: 'User id for which the link url will be generated'
+          type: integer
+          format: int64
+        slug:
+          description: 'Slug on which the partner link will be generated for the user'
+          type: string
+      required:
+        - userId
+        - slug
+    ThirdPartyLinksResponse:
+      type: object
+      properties:
+        href:
+          description: 'Link to the third party'
+          type: string
+        metadata:
+          description: 'Metadata about this link'
+          type: object
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+    apiKeyCaptcha:
+      type: apiKey
+      in: header
+      name: x-recaptcha-token

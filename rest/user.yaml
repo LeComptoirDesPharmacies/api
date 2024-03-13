@@ -45,8 +45,6 @@ tags:
     description: Search in user restrictions (restricted features and restricted product types)
   - name: manageUserRestriction
     description: Manage in user restrictions (restricted features and restricted product types)
-  - name: generatePartnerUrl
-    description: Generate partner url for user on requested slug
 paths:
   /users:
     get:
@@ -2007,45 +2005,6 @@ paths:
           description: Access denied
         '404':
           description: Rule not found
-
-  /generate-partner-url:
-    post:
-      tags:
-        - generatePartnerUrl
-      summary: Generate partner url for the user
-      operationId: generatePartnerUrl
-      security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
-      x-restrict:
-        roles:
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/GeneratePartnerUrlParameters'
-      responses:
-        200:
-          description: 'Url generated'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/GeneratedPartnerUrl'
-        400:
-          description: 'Bad request'
-        403:
-          description: 'Access denied'
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
-        404:
-          description: 'User/Slug not found'
-
 components:
   parameters:
     DocumentTypeParameter:
@@ -2820,20 +2779,6 @@ components:
       enum:
         - LIGHT
         - REGULAR
-    GeneratePartnerUrlParameters:
-      type: object
-      properties:
-        slug:
-          description: 'Slug on which the partner url will be generated for the user'
-          type: string
-      required:
-        - slug
-    GeneratedPartnerUrl:
-        type: object
-        properties:
-          url:
-            description: 'Generated partner url'
-            type: string
   securitySchemes:
     bearerAuth:
       type: http
