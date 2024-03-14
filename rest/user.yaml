@@ -2326,6 +2326,10 @@ components:
           description: Created date
         journal:
           $ref: '#/components/schemas/UserJournal'
+        badges:
+          type: array
+          items:
+            type: string
         statistic:
           $ref: '#/components/schemas/UserStatisticLink'
 
