@@ -46,7 +46,7 @@ paths:
             Expires:
               schema:
                 type: string
-              description: 'Date when the link will expire (RFC 1123)'
+              description: 'Date when the link will expire (RFC 7231)'
           content:
             application/json:
               schema:
