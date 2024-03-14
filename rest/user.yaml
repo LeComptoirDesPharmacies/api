@@ -2332,6 +2332,16 @@ components:
             type: string
         statistic:
           $ref: '#/components/schemas/UserStatisticLink'
+      required:
+        - id
+        - role
+        - nickname
+        - holidayModeEnabled
+        - transport
+        - paymentDelay
+        - socialNetworks
+        - delegatedServices
+        - statistic
 
     Transport:
       type: object
