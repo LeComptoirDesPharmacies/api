@@ -2791,23 +2791,25 @@ components:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
+          description: |
+            All these statistics are computed based on a sampling taking the last [Variable] 'user.statistics.sampling_days' days
           properties:
             numberOfSales:
               type: integer
               format: int32
-              description: 'Number of sale during lifespan of this sale offer'
+              description: 'Number of sales'
             salesErrorRate:
               type: number
-              description: 'Error rate of sales'
+              description: 'Rate of sales that have at least one removed or refunded item'
             salesCanceledRate:
               type: number
-              description: 'Rate of canceled sales'
+              description: 'Rate of sales that have been canceled, ignoring cancellation issued by the buyer without any reason'
             salesLitigationRate:
               type: number
-              description: 'Rate of sales in litigation'
+              description: 'Rate of sales that are associated to a litigation'
             salesResponsivenessDelay:
               type: number
-              description: 'Average delay of responsiveness for sales'
+              description: 'Average delay of responsiveness for sales (delay between order created by buyer and accepted/modified/canceled by seller or administrator)'
             deliveryDelay:
               type: number
               description: 'Average delay of delivery for sales'
