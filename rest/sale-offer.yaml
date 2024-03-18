@@ -661,7 +661,9 @@ components:
         bestRebate:
           type: integer
           maximum: 100
-          description: Best Rebate for this sale offer
+          description: |
+            Best Rebate for this sale offer
+            Zero in case of 'QUOTATION' distribution mode
         owner:
           $ref: '#/components/schemas/OwnerLink'
         updateDate:
@@ -687,6 +689,24 @@ components:
           $ref: '#/components/schemas/SaleOfferJournal'
         statistic:
           $ref: '#/components/schemas/SaleOfferStatisticLink'
+      required:
+        - reference
+        - status
+        - product
+        - stock
+        - description
+        - distributionMode
+        - minimalUnitPrice
+        - bestRebate
+        - owner
+        - updateDate
+        - createdAt
+        - images
+        - rank
+        - tags
+        - journal
+        - statistic
+
     DistributionRange:
       type: object
       properties:
@@ -703,6 +723,7 @@ components:
         - quantity
         - unitPrice
         - freeUnits
+
     IdentifiedDistributionRange:
       allOf:
         - $ref: '#/components/schemas/DistributionRange'
