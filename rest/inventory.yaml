@@ -891,9 +891,11 @@ components:
           $ref: '#/components/schemas/ProductLink'
         totalActiveSaleOffers:
           type: integer
+          format: int32
           description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
+          format: int64
           description: 'Quantity of product currently in active sale offers'
         synchronized:
           type: boolean
