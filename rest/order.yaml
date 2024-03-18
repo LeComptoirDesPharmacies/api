@@ -1869,6 +1869,27 @@ components:
           format: date-time
           nullable: true
           description: Date when free shipping was reached
+        purchasedAt:
+          type: string
+          format: date-time
+          description: Date when the order have been officially created by the buyer and so received by the seller
+        deliveredAt:
+          type: string
+          format: date-time
+          description: |
+            Date when the order have been delivered to the buyer.
+            Important Note : If the transport is not delegated to LCDP, we can not provide this field value.
+        committedAt:
+          type: string
+          format: date-time
+          description: |
+            Date when the seller announced that he is in capability to fulfill the items in order according to
+            their quantities and expiration date.
+        counterProposalAt:
+          type: string
+          format: date-time
+          description: |
+            Date when the seller modified the order by lowering some quantities due to stock / expiration dates.
       required:
         - statusUpdatedBy
         - statusUpdatedAt
