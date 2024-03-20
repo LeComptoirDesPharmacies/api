@@ -1,0 +1,83 @@
+{
+  "namespace": "statistic",
+  "type": "record",
+  "name": "UserStatisticValue",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+    },
+    {
+      "name": "user",
+      "type": [
+        "null", {
+          "name": "UserLink",
+          "type" : "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "numberOfSales",
+      "type": [
+        "null",
+        "int"
+      ],
+      "default": null
+    },
+    {
+      "name": "salesErrorRate",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    },
+    {
+      "name": "salesCanceledRate",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    },
+    {
+      "name": "salesLitigationRate",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    },
+    {
+      "name": "salesResponsivenessDelay",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    },
+    {
+      "name": "deliveryDelay",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    }
+  ]
+}

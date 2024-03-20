@@ -17,6 +17,9 @@ info:
 tags:
   - name: 'searchSaleOfferStatistics'
     description: 'Search in inventory with different criteria'
+  - name: 'searchUserStatistics'
+    description: 'Search in inventory with different criteria'
+
 paths:
   /sale-offer-statistics:
     get:
@@ -135,6 +138,107 @@ paths:
         404:
           description: 'Statistic not found'
 
+  /user-statistics:
+    get:
+      tags:
+        - 'searchUserStatistics'
+      summary: 'Search users statistics'
+      operationId: 'getUserStatistics'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: 'query'
+          name: 'userId[eq]'
+          description: 'Filter on user id to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of user statistics per page'
+          schema:
+            type: integer
+            maximum: 50
+            default: 50
+            minimum: 0
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserStatistics'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+
+  /user-statistics/{userStatisticId}:
+    get:
+      tags:
+        - 'searchUserStatistics'
+      summary: 'Get a user statistic'
+      operationId: 'getUserStatistic'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - TEST
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+        capabilities:
+          - PHARMDESTOCK_READ
+          - LABORATORY_READ
+      parameters:
+        - in: path
+          name: userStatisticId
+          required: true
+          description: The id of the user statistic to get.
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserStatistic'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Statistic not found'
+
 components:
   schemas:
     PaginatedSaleOfferStatistics:
@@ -169,6 +273,49 @@ components:
         owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'
+
+    PaginatedUserStatistics:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserStatistic'
+          required:
+            - records
+
+    UserStatistic:
+      type: object
+      description: |
+        All these statistics are computed based on a sampling taking the last [Variable] 'user.statistics.sampling_days' days
+      properties:
+        id:
+          type: string
+          description: 'Unique id representing this statistic'
+        user:
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        numberOfSales:
+          type: integer
+          format: int32
+          description: 'Number of sales'
+        salesErrorRate:
+          type: number
+          description: 'Rate of sales that have at least one removed or refunded item'
+        salesCanceledRate:
+          type: number
+          description: 'Rate of sales that have been canceled, ignoring cancellation issued by the buyer without any reason'
+        salesLitigationRate:
+          type: number
+          description: 'Rate of sales that are associated to a litigation'
+        salesResponsivenessDelay:
+          type: number
+          description: 'Average delay of responsiveness for sales (delay between order created by buyer and accepted/modified/canceled by seller or administrator)'
+        deliveryDelay:
+          type: number
+          description: 'Average delay of delivery for sales'
 
     UserLink:
       allOf:
