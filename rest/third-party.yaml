@@ -74,6 +74,8 @@ components:
         slug:
           description: 'Slug on which the partner link will be generated for the user'
           type: string
+          enum:
+            - BADGES_STATISTICS_DASHBOARD
       required:
         - userId
         - slug
