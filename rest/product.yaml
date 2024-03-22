@@ -314,6 +314,11 @@ paths:
           description: 'Object not found'
         417:
           description: 'Expectation failed'
+        503:
+          description: |
+            Service unavailable
+            When using header [X-With-Sync=true], this status code is returned if one of our external catalogs is unreachable.
+            Good practice is to retry your call after few seconds.
 
   /products/{productId}/images:
     get:
