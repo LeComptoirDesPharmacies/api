@@ -2331,7 +2331,9 @@ components:
           items:
             type: string
         statistic:
-          $ref: '#/components/schemas/UserStatisticLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserStatisticLink'
       required:
         - id
         - role
