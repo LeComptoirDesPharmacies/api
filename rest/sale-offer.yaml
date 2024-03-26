@@ -648,7 +648,9 @@ components:
         product:
           $ref: '#/components/schemas/ProductLink'
         stock:
-          $ref: '#/components/schemas/Stock'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Stock'
         description:
           type: string
           nullable: true
@@ -977,7 +979,9 @@ components:
           format: int64
           description: Id of the product to create ad on.
         stock:
-          $ref: '#/components/schemas/Stock'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Stock'
         distributionMode:
           $ref: '#/components/schemas/AnyDistributionMode'
         description:
@@ -1019,7 +1023,9 @@ components:
       type: object
       properties:
         stock:
-          $ref: '#/components/schemas/Stock'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Stock'
         distributionMode:
           $ref: '#/components/schemas/AnyDistributionMode'
         images:
