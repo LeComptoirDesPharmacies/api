@@ -695,7 +695,6 @@ components:
         - reference
         - status
         - product
-        - stock
         - description
         - distributionMode
         - minimalUnitPrice
