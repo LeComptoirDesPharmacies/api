@@ -1984,6 +1984,10 @@ components:
           $ref: '#/components/schemas/ProductLink'
         saleOffer:
           $ref: '#/components/schemas/SaleOfferLink'
+        distributionRangeId:
+          type: integer
+          format: int64
+          description: 'Id of the distribution range'
         quantity:
           type: integer
           description: 'Number of pack to buy'
