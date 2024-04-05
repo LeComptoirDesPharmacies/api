@@ -569,6 +569,9 @@ components:
         - PHARMAIDE_SB_TEST_EXPIRATION
         - PHARMAIDE_TEST_TEST_EXPIRATION
         - REQUEST_FOR_ORDER_INVOICE
+        - CLIENT_BADGE_RECEIVED
+        - CLIENT_BADGE_LOST
+        - CLIENT_BADGE_INCENTIVE
 
     NotificationUpdateParameters:
       type: object
