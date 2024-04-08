@@ -1270,6 +1270,50 @@ paths:
         404:
           description: 'Removed item not found'
 
+  /orders/{orderReference}/refunded-items:
+    get:
+      tags:
+        - 'searchOrderItem'
+      summary: 'Get refunded items for order identified by orderReference'
+      description: ''
+      operationId: 'getOrderRefundedItems'
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/OrderReferenceParameter'
+        - in: 'query'
+          name: 'orderBy'
+          description: 'Sort by'
+          schema:
+            type: string
+            enum:
+              [
+                'PRODUCT_NAME:ASC',
+                'PRODUCT_NAME:DESC',
+                'CREATED_AT:ASC',
+                'CREATED_AT:DESC',
+                'UPDATED_AT:ASC',
+                'UPDATED_AT:DESC',
+              ]
+            default: 'PRODUCT_NAME:ASC'
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderRefundedItem'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Order not found'
+
   /orders/{orderReference}/refunded-items/{refundedItemId}:
     put:
       tags:
