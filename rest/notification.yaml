@@ -572,6 +572,7 @@ components:
         - CLIENT_BADGE_RECEIVED
         - CLIENT_BADGE_LOST
         - CLIENT_BADGE_INCENTIVE
+        - OFFISANTE_DOCUMENT_NOTIFICATION
 
     NotificationUpdateParameters:
       type: object
