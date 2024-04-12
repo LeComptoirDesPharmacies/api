@@ -1285,7 +1285,6 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
-        - $ref: '#/components/parameters/OrderItemIdParameter'
       requestBody:
         description: 'Create refunded order item'
         required: true
