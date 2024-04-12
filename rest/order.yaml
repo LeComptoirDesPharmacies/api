@@ -2115,7 +2115,6 @@ components:
           description: 'Quantity of the order item to refund'
       required:
         - saleOfferReference
-        - distributionRangeId
         - quantity
 
     OrderStatus:
