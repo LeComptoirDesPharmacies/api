@@ -1956,6 +1956,33 @@ components:
         totalSellerCommissionExcludingTaxes:
           type: number
           description: 'Total buyer commission excluding taxes for this order'
+        totalRefundedItemsExcludingTaxes:
+          type: number
+          description: 'Total refunded items price excluding taxes for this order'
+        totalRefundedItemsTaxes:
+            type: number
+            description: 'Total refunded items taxes (V.A.T, ...) amount for this order'
+        totalRefundedItemsIncludingTaxes:
+            type: number
+            description: 'Total refunded items price including taxes for this order'
+        totalRefundedShippingFeesExcludingTaxes:
+            type: number
+            description: 'Total refunded shipping feeds excluding taxes for this order'
+        totalRefundedShippingFeesIncludingTaxes:
+            type: number
+            description: 'Total refunded shipping feeds including taxes for this order'
+        totalRefundedBuyerCommissionExcludingTaxes:
+            type: number
+            description: 'Total refunded buyer commission excluding taxes for this order'
+        totalRefundedBuyerCommissionIncludingTaxes:
+            type: number
+            description: 'Total refunded buyer commission including taxes for this order'
+        totalRefundedSellerCommissionIncludingTaxes:
+            type: number
+            description: 'Total refunded buyer commission including taxes for this order'
+        totalRefundedSellerCommissionExcludingTaxes:
+            type: number
+            description: 'Total refunded buyer commission excluding taxes for this order'
 
     OrderThreads:
       type: object
