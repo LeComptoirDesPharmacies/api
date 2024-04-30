@@ -39,15 +39,15 @@ paths:
           - User Company group is filled
 
         # Note - RFO will be sent to Offisante with following informations :
-          - User name
+          - User lastname / firstname 
           - User email
           - User address
           - User phone number
-          - User Company commercial name
           - User Company legal name
           - User Company CIP
           - User Company finess
-          - User Company management software
+          - User Company social form
+          - User Company LGO
           - User Company siret
           - User Company location type
           - User Company group
@@ -78,6 +78,8 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         403:
           description: 'Access denied'
+        409:
+          description: 'RFO has already been generated'
         428:
           description: 'A precondition for RFO not meet'
 
