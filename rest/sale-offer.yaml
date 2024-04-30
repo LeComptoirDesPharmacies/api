@@ -688,12 +688,13 @@ components:
         journal:
           $ref: '#/components/schemas/SaleOfferJournal'
         statistic:
-          $ref: '#/components/schemas/SaleOfferStatisticLink'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/SaleOfferStatisticLink'
       required:
         - reference
         - status
         - product
-        - stock
         - description
         - distributionMode
         - minimalUnitPrice
