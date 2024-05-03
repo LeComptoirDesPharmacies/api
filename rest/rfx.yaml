@@ -46,8 +46,7 @@ paths:
           - User Company legal name
           - User Company CIP
           - User Company finess
-          - User Company social form
-          - User Company LGO
+          - User Company management software
           - User Company siret
           - User Company location type
           - User Company group
