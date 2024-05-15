@@ -259,7 +259,11 @@ paths:
           - Downgrade user plan wait termination of current subscription
         # Preconditions :
           - If plan 'price' > 0, client 'mandate' of id 'clientId' should exists.
-          - For Offisante subscription :
+          - If user have offisante status 'NOT_SET' :
+            - User email is filled
+            - User firstname is filled
+            - User lastname is filled
+            - User company SIRET is filled
             - User Company CIP is filled
             - User Company finess is filled
             - User Company management software is filled
@@ -311,6 +315,7 @@ paths:
             Precondition failed with values :
              - CODE008
              - CODE018
+             - CODE021
           content:
             application/json:
               schema:

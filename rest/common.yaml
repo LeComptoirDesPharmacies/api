@@ -75,6 +75,7 @@ components:
             * `CODE018` - Trial already used
             * `CODE019` - Unable to generate session from disposableToken for admin users
             * `CODE020` - ETag do not match
+            * `CODE021` - Missing informations for Offisante subscription
           enum:
             - CODE000
             - CODE001
@@ -97,6 +98,7 @@ components:
             - CODE018
             - CODE019
             - CODE020
+            - CODE021
         message:
           type: string
           description: >
@@ -122,6 +124,7 @@ components:
             * `MESSAGE018` - Trial already used
             * `MESSAGE019` - Unable to generate session from disposableToken for admin users
             * `MESSAGE020` - ETag do not match
+            * `MESSAGE021` - Missing informations for Offisante subscription
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -144,6 +147,7 @@ components:
             - 'Trial already used'
             - 'Unable to generate session from disposableToken for admin users'
             - 'ETag do not match'
+            - 'Missing informations for Offisante subscription'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -166,6 +170,7 @@ components:
             - MESSAGE018
             - MESSAGE019
             - MESSAGE020
+            - MESSAGE021
       required:
         - code
         - message
