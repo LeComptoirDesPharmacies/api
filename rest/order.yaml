@@ -2007,6 +2007,11 @@ components:
           format: date-time
           description: |
             Date when the seller modified the order by lowering some quantities due to stock / expiration dates.
+        deliveryVoucherLastViewedAt:
+          type: string
+          format: date-time
+          description: |
+            Date when the buyer last viewed the delivery voucher.
       required:
         - statusUpdatedBy
         - statusUpdatedAt
