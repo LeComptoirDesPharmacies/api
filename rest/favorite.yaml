@@ -33,6 +33,9 @@ paths:
           - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
+        capabilities:
+          - PHARMDESTOCK_READ
+          - PHARMAIDE_UPDATE
       parameters:
         - in: 'query'
           name: 'q'
