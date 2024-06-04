@@ -160,7 +160,7 @@ paths:
           name: 'stReason[eq]'
           description: Filter on statusReason
           schema:
-            type: string
+            $ref: '#/components/schemas/SaleOfferStatusReason'
         - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -1065,7 +1065,7 @@ components:
 
     SaleOfferStatusReason:
       type: string
-      enum: ['OUTDATED', 'DEPLETED']
+      enum: ['OUTDATED', 'SOLD_OUT', 'PRODUCT_PROSCRIPTION', 'CLIENT_STATUS', 'PRODUCT_STATUS']
       description: 'Reason of the status change or current status.'
 
   securitySchemes:
