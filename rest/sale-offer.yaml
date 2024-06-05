@@ -159,19 +159,15 @@ paths:
         - in: query
           name: 'stockRemainingQuantity[gte]'
           description: |
-            Filter on stock -> remainingQuantity greater than (equals) to this number
-            Note: if stock null, it will be considered as infinite => always true
+            Filter on Stock.remainingQuantity greater than (equals) to this number (null value is considered as infinite)
           schema:
             type: integer
-            format: int32
         - in: query
           name: 'stockRemainingQuantity[lte]'
           description: |
-            Filter on stock -> remainingQuantity less than (equals) to this number
-            Note: if stock null, it will be considered as infinite => always false
+            Filter on Stock.remainingQuantity less than (equals) to this number (null value is considered as infinite)
           schema:
             type: integer
-            format: int32
         - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
