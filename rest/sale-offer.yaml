@@ -1071,7 +1071,7 @@ components:
           'OUTDATED',
           'SOLD_OUT',
           'PRODUCT_PROSCRIPTION',
-          'CLIENT_STATUS',
+          'OWNER_SELLING_CAPABILITY',
           'PRODUCT_STATUS',
         ]
       description: 'Reason of the status change or current status.'
