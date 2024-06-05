@@ -701,6 +701,7 @@ components:
       required:
         - reference
         - status
+        - statusReason
         - product
         - description
         - distributionMode
@@ -1065,7 +1066,14 @@ components:
 
     SaleOfferStatusReason:
       type: string
-      enum: ['OUTDATED', 'SOLD_OUT', 'PRODUCT_PROSCRIPTION', 'CLIENT_STATUS', 'PRODUCT_STATUS']
+      enum:
+        [
+          'OUTDATED',
+          'SOLD_OUT',
+          'PRODUCT_PROSCRIPTION',
+          'CLIENT_STATUS',
+          'PRODUCT_STATUS',
+        ]
       description: 'Reason of the status change or current status.'
 
   securitySchemes:
