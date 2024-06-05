@@ -157,6 +157,11 @@ paths:
             type: integer
             format: int32
         - in: query
+          name: 'stReason[eq]'
+          description: Filter on statusReason
+          schema:
+            $ref: '#/components/schemas/SaleOfferStatusReason'
+        - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
@@ -645,6 +650,8 @@ components:
           description: Unique identifier for this sale offer
         status:
           $ref: '#/components/schemas/SaleOfferStatus'
+        statusReason:
+          $ref: '#/components/schemas/SaleOfferStatusReason'
         product:
           $ref: '#/components/schemas/ProductLink'
         stock:
@@ -694,6 +701,7 @@ components:
       required:
         - reference
         - status
+        - statusReason
         - product
         - description
         - distributionMode
@@ -1055,6 +1063,19 @@ components:
               type: integer
               format: int32
               description: Number of sale during lifespan of this sale offer
+
+    SaleOfferStatusReason:
+      type: string
+      enum:
+        [
+          'OUTDATED',
+          'SOLD_OUT',
+          'PRODUCT_PROSCRIPTION',
+          'OWNER_SELLING_CAPABILITY',
+          'PRODUCT_STATUS',
+        ]
+      description: 'Reason of the status change or current status.'
+
   securitySchemes:
     bearerAuth:
       type: http
