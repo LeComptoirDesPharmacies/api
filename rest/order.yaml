@@ -1233,8 +1233,8 @@ paths:
       description: ''
       operationId: 'getOrderRefundedItems'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1278,8 +1278,8 @@ paths:
           - Quantity should be greater than 0
       operationId: 'createOrderRefundedItem'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1320,8 +1320,8 @@ paths:
           - Quantity requested cannot be greater than depending order item quantity.
       operationId: 'updateOrderRefundedItem'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1359,8 +1359,8 @@ paths:
       operationId: 'deleteOrderRefundedItem'
       description: 'Allow to delete a refunded item'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -2007,11 +2007,16 @@ components:
           format: date-time
           description: |
             Date when the seller modified the order by lowering some quantities due to stock / expiration dates.
-        deliveryVoucherLastViewedAt:
+        deliveryVoucherBuyerLastViewedAt:
           type: string
           format: date-time
           description: |
             Date when the buyer last viewed the delivery voucher.
+        deliveryVoucherSellerLastViewedAt:
+          type: string
+          format: date-time
+          description: |
+            Date when the seller last viewed the delivery voucher.
       required:
         - statusUpdatedBy
         - statusUpdatedAt
