@@ -145,20 +145,8 @@ paths:
             type: string
             format: date-time
         - in: query
-          name: 'udate[gte]'
-          description: Filter on update date greater than (equals) to this date
-          schema:
-            type: string
-            format: date-time
-        - in: query
           name: 'stdate[gte]'
           description: Filter on journal -> statusUpdatedAt greater than (equals) to this date
-          schema:
-            type: string
-            format: date-time
-        - in: query
-          name: 'lapsingDate[lte]'
-          description: Filter on lapsing date less than (equals) to this date
           schema:
             type: string
             format: date-time
