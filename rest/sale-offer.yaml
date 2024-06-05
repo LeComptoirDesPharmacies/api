@@ -162,6 +162,18 @@ paths:
           schema:
             $ref: '#/components/schemas/SaleOfferStatusReason'
         - in: query
+          name: 'stockRemainingQuantity[gte]'
+          description: |
+            Filter on Stock.remainingQuantity greater than (equals) to this number (null value is considered as infinite)
+          schema:
+            type: integer
+        - in: query
+          name: 'stockRemainingQuantity[lte]'
+          description: |
+            Filter on Stock.remainingQuantity less than (equals) to this number (null value is considered as infinite)
+          schema:
+            type: integer
+        - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
