@@ -221,6 +221,8 @@ paths:
                 - 'OWNER_COMPANY_LEGAL_NAME:desc'
                 - 'CREATED_AT:desc'
                 - 'CREATED_AT:asc'
+                - 'UPDATED_AT:asc'
+                - 'UPDATED_AT:desc'
                 - 'JOURNAL_STATUS_UPDATED_AT:asc'
                 - 'JOURNAL_STATUS_UPDATED_AT:desc'
                 - 'STATISTIC_LAST_SALE_DATE:asc'
@@ -697,7 +699,7 @@ components:
             Zero in case of 'QUOTATION' distribution mode
         owner:
           $ref: '#/components/schemas/OwnerLink'
-        updateDate:
+        updatedAt:
           type: string
           format: date-time
           description: 'Last update date time (RFC 3339, section 5.6)'
@@ -732,7 +734,7 @@ components:
         - minimalUnitPrice
         - bestRebate
         - owner
-        - updateDate
+        - updatedAt
         - createdAt
         - images
         - rank
