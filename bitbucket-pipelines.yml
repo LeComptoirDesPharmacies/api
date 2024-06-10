@@ -107,6 +107,8 @@ pipelines:
             script:
               # build and deploy npm
               - create-npmrc
+              # Upgrade version to next patch for develop, feature, bugfix and hotfix
+              - npm version patch
               - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - npm install --only=dev
@@ -157,14 +159,9 @@ pipelines:
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
-            # Merge master to develop and patch version
+            # Merge master to develop
             - git checkout develop
             - git merge master
-            - git push
-             # Upgrade version to next patch for develop
-            - npm version patch
-            - git add .
-            - git diff --quiet && git diff --staged --quiet || git commit -m "Patch version ${NEW_VERSION}"
             - git push
             # Delete release branch
             - git push origin --delete ${BITBUCKET_BRANCH}
