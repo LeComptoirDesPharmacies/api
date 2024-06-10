@@ -1099,6 +1099,7 @@ components:
           'PRODUCT_PROSCRIPTION',
           'OWNER_SELLING_CAPABILITY',
           'PRODUCT_STATUS',
+          'OTHER',
         ]
       description: 'Reason of the status change or current status.'
 
