@@ -332,6 +332,11 @@ paths:
             type: integer
             minimum: 0
             maximum: 50
+        - in: query
+          name: 'isUnsold[eq]'
+          description: 'If true, retrieve only products unsold within a year.'
+          schema:
+            type: boolean
       responses:
         200:
           description: 'Success'
@@ -472,6 +477,11 @@ paths:
             type: integer
             minimum: 0
             maximum: 50
+        - in: query
+          name: 'isUnsold[eq]'
+          description: 'If true, retrieve only products unsold within a year.'
+          schema:
+            type: boolean
       responses:
         200:
           description: 'Success'
@@ -928,6 +938,18 @@ components:
             The forecast is the number of days client will take to get rid of all his product stock.
             Important note : If forecast is 'null', it means that we can not compute this value as product was
             unsold since more than one year.
+        isUnsold:
+          type: boolean
+          description: True if the product has not been sold by the pharmacist within a year.
+      required:
+        - product
+        - details
+        - currentStock
+        - currentOverstock
+        - opportunity
+        - blacklisted
+        - forecast
+        - isUnsold
 
     MisalignedProduct:
       type: object
