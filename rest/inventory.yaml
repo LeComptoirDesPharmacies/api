@@ -772,6 +772,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
         capabilities:
           - PHARMAIDE_READ
       parameters:
