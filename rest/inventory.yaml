@@ -304,6 +304,11 @@ paths:
           schema:
             type: boolean
         - in: query
+          name: 'isUnsold[eq]'
+          description: 'If true, retrieve only products unsold within a year.'
+          schema:
+            type: boolean
+        - in: query
           name: 'orderBy'
           schema:
             default: 'PRODUCT_NAME:ASC'
@@ -332,11 +337,6 @@ paths:
             type: integer
             minimum: 0
             maximum: 50
-        - in: query
-          name: 'isUnsold[eq]'
-          description: 'If true, retrieve only products unsold within a year.'
-          schema:
-            type: boolean
       responses:
         200:
           description: 'Success'
@@ -449,6 +449,11 @@ paths:
           schema:
             type: boolean
         - in: query
+          name: 'isUnsold[eq]'
+          description: 'If true, retrieve only products unsold within a year.'
+          schema:
+            type: boolean
+        - in: query
           name: 'orderBy'
           schema:
             default: 'PRODUCT_NAME:ASC'
@@ -477,11 +482,6 @@ paths:
             type: integer
             minimum: 0
             maximum: 50
-        - in: query
-          name: 'isUnsold[eq]'
-          description: 'If true, retrieve only products unsold within a year.'
-          schema:
-            type: boolean
       responses:
         200:
           description: 'Success'
