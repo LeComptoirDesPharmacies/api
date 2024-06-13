@@ -304,6 +304,11 @@ paths:
           schema:
             type: boolean
         - in: query
+          name: 'isUnsold[eq]'
+          description: 'If true, retrieve only products unsold within a year.'
+          schema:
+            type: boolean
+        - in: query
           name: 'orderBy'
           schema:
             default: 'PRODUCT_NAME:ASC'
@@ -441,6 +446,11 @@ paths:
         - in: query
           name: 'forecast[pr]'
           description: 'Filter overstock products if forecast is present or not'
+          schema:
+            type: boolean
+        - in: query
+          name: 'isUnsold[eq]'
+          description: 'If true, retrieve only products unsold within a year.'
           schema:
             type: boolean
         - in: query
@@ -930,6 +940,18 @@ components:
             The forecast is the number of days client will take to get rid of all his product stock.
             Important note : If forecast is 'null', it means that we can not compute this value as product was
             unsold since more than one year.
+        isUnsold:
+          type: boolean
+          description: True if the product has not been sold by the pharmacist within a year.
+      required:
+        - product
+        - details
+        - currentStock
+        - currentOverstock
+        - opportunity
+        - blacklisted
+        - forecast
+        - isUnsold
 
     MisalignedProduct:
       type: object
