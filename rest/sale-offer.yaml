@@ -186,6 +186,26 @@ paths:
           schema:
             type: integer
         - in: query
+          name: 'stockLapsingDate[lte]'
+          description: |
+            Filter on Stock.lapsingDate less than (equals) to this date. (when a stock is null, stockLapsingDate is considered as infinite)
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: 'stockLapsingDate[gte]'
+          description: |
+            Filter on Stock.lapsingDate greater than (equals) to this date. (when a stock is null, stockLapsingDate is considered as infinite)
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: 'sDepletedSoon[eq]'
+          description: |
+            Filter on stock remaining quantity that will be depleted soon
+          schema:
+            type: boolean
+        - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
@@ -1089,6 +1109,13 @@ components:
               type: integer
               format: int32
               description: Number of sale during lifespan of this sale offer
+            depletedSoon:
+              type: boolean
+              description: True if the stock is depleted soon
+            depletionForecast:
+              type: string
+              format: duration
+              description: Forecast of the stock depletion (see https://www.digi.com/resources/documentation/digidocs/90001488-13/reference/r_iso_8601_duration_format.htm)
 
     SaleOfferStatusReason:
       type: string
