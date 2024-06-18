@@ -38,6 +38,23 @@
         ],
         "default": null
     },
+
+    {
+      "name": "depletedSoon",
+      "type": [
+        "null",
+        "boolean"
+      ],
+      "default": null
+    },
+    {
+      "name": "depletionForecast",
+      "type": [
+        "null",
+        "fixed"
+      ],
+      "default": null
+    },
     {
       "name": "owner", 
       "type": [
