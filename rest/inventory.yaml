@@ -782,6 +782,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
         capabilities:
           - PHARMAIDE_READ
       parameters:
@@ -800,7 +801,7 @@ paths:
       tags:
         - 'ManageInventory'
       description: |
-        Allow to update sycnrhoneity of an inventory.
+        Allow to update synchroneity of an inventory.
         For example to force resynchronize of a source, you can send source synchronizationScheduled to 'True'.
         If you want to restart synchronization from the beginning of human life, you can send souyrce lastSynchronizationDate to '0'
       summary: 'Modify synchroneity state of a user'
@@ -811,6 +812,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
         capabilities:
           - PHARMAIDE_READ
       parameters:
