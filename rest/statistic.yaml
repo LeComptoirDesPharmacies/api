@@ -270,6 +270,13 @@ components:
           type: integer
           format: int32
           description: 'Number of sale during lifespan of this sale offer'
+        soldOutSoon:
+          type: boolean
+          description: 'True when sale offer is near sold out'
+        soldOutForecast:
+          type: string
+          format: duration
+          description: 'Forecast to sold out sale offer'
         owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'
