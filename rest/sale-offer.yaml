@@ -200,7 +200,7 @@ paths:
             type: string
             format: date-time
         - in: query
-          name: 'sSoldOutSoon[eq]'
+          name: 'soldOutSoon[eq]'
           description: |
             Filter on stock remaining quantity that will be sold out soon
           schema:
@@ -1112,10 +1112,14 @@ components:
             soldOutSoon:
               type: boolean
               description: True if the stock is sold out soon
-            depletionForecast:
-              type: string
-              format: duration
-              description: Forecast of the stock depletion (see https://www.digi.com/resources/documentation/digidocs/90001488-13/reference/r_iso_8601_duration_format.htm)
+            soldOutCoefficient:
+              type: number
+              format: float
+              description: Sold out coefficient
+            soldOutThreshold:
+              type: number
+              format: float
+              description: Threshold of the stock out
 
     SaleOfferStatusReason:
       type: string

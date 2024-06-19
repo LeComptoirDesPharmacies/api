@@ -48,16 +48,13 @@
       "default": null
     },
     {
-      "name": "soldOutForecast",
-      "type": [
-        "null",
-        {
-          "type": "fixed",
-          "name": "Duration",
-          "size": 12,
-          "doc": "Duration format ISO 8601"
-        }
-      ],
+      "name": "soldOutCoefficient",
+      "type": ["null", "double"],
+      "default": null
+    },
+    {
+      "name": "soldOutThreshold",
+      "type": ["null", "double"],
       "default": null
     },
     {
