@@ -40,7 +40,7 @@
     },
 
     {
-      "name": "depletedSoon",
+      "name": "soldOutSoon",
       "type": [
         "null",
         "boolean"
@@ -48,10 +48,15 @@
       "default": null
     },
     {
-      "name": "depletionForecast",
+      "name": "soldOutForecast",
       "type": [
         "null",
-        "fixed"
+        {
+          "type": "fixed",
+          "name": "Duration",
+          "size": 12,
+          "doc": "Duration format ISO 8601"
+        }
       ],
       "default": null
     },

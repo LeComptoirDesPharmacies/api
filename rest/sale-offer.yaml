@@ -200,9 +200,9 @@ paths:
             type: string
             format: date-time
         - in: query
-          name: 'sDepletedSoon[eq]'
+          name: 'sSoldOutSoon[eq]'
           description: |
-            Filter on stock remaining quantity that will be depleted soon
+            Filter on stock remaining quantity that will be sold out soon
           schema:
             type: boolean
         - in: query
@@ -1109,9 +1109,9 @@ components:
               type: integer
               format: int32
               description: Number of sale during lifespan of this sale offer
-            depletedSoon:
+            soldOutSoon:
               type: boolean
-              description: True if the stock is depleted soon
+              description: True if the stock is sold out soon
             depletionForecast:
               type: string
               format: duration
