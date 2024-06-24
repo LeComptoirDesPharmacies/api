@@ -188,14 +188,14 @@ paths:
         - in: query
           name: 'stockLapsingDate[lte]'
           description: |
-            Filter on Stock.lapsingDate less than (equals) to this date. (when a stock is null, stockLapsingDate is considered as infinite)
+            Filter on Stock.lapsingDate less than (equals) to this date. (null value is considered as infinite)
           schema:
             type: string
             format: date
         - in: query
           name: 'stockLapsingDate[gte]'
           description: |
-            Filter on Stock.lapsingDate greater than (equals) to this date. (when a stock is null, stockLapsingDate is considered as infinite)
+            Filter on Stock.lapsingDate greater than (equals) to this date. (null value is considered as infinite)
           schema:
             type: string
             format: date
