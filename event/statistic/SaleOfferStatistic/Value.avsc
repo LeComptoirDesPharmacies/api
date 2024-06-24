@@ -39,6 +39,16 @@
         "default": null
     },
     {
+      "name": "soldOutCoefficient",
+      "type": ["null", "double"],
+      "default": null
+    },
+    {
+      "name": "soldOutThreshold",
+      "type": ["null", "double"],
+      "default": null
+    },
+    {
       "name": "owner", 
       "type": [
         "null", {
