@@ -333,6 +333,8 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
+          - TEST
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
       responses:
