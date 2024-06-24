@@ -38,15 +38,6 @@
         ],
         "default": null
     },
-
-    {
-      "name": "soldOutSoon",
-      "type": [
-        "null",
-        "boolean"
-      ],
-      "default": null
-    },
     {
       "name": "soldOutCoefficient",
       "type": ["null", "double"],

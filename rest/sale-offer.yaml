@@ -191,14 +191,14 @@ paths:
             Filter on Stock.lapsingDate less than (equals) to this date. (when a stock is null, stockLapsingDate is considered as infinite)
           schema:
             type: string
-            format: date-time
+            format: date
         - in: query
           name: 'stockLapsingDate[gte]'
           description: |
             Filter on Stock.lapsingDate greater than (equals) to this date. (when a stock is null, stockLapsingDate is considered as infinite)
           schema:
             type: string
-            format: date-time
+            format: date
         - in: query
           name: 'soldOutSoon[eq]'
           description: |
@@ -717,6 +717,10 @@ components:
           description: |
             Best Rebate for this sale offer
             Zero in case of 'QUOTATION' distribution mode
+        soldOutSoon:
+          type: boolean
+          nullable: true
+          description: True if the stock is sold out soon
         owner:
           $ref: '#/components/schemas/OwnerLink'
         updatedAt:
@@ -753,6 +757,7 @@ components:
         - distributionMode
         - minimalUnitPrice
         - bestRebate
+        - soldOutSoon
         - owner
         - updatedAt
         - createdAt
@@ -1109,9 +1114,6 @@ components:
               type: integer
               format: int32
               description: Number of sale during lifespan of this sale offer
-            soldOutSoon:
-              type: boolean
-              description: True if the stock is sold out soon
             soldOutCoefficient:
               type: number
               format: float
