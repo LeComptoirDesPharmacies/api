@@ -720,7 +720,7 @@ components:
         soldOutSoon:
           type: boolean
           nullable: true
-          description: True if the stock is sold out soon
+          description: True if the stock is sold out soon. If 'null' then not been computed yet or not enough data to compute.
         owner:
           $ref: '#/components/schemas/OwnerLink'
         updatedAt:
