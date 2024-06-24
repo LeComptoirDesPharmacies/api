@@ -270,13 +270,16 @@ components:
           type: integer
           format: int32
           description: 'Number of sale during lifespan of this sale offer'
-        soldOutSoon:
-          type: boolean
-          description: 'True when sale offer is near sold out'
-        soldOutForecast:
-          type: string
-          format: duration
-          description: 'Forecast to sold out sale offer'
+        soldOutCoefficient:
+          type: number
+          format: float
+          description: 'Sold out coefficient to factor with sale offer reamining quantity'
+        soldOutThreshold:
+          type: number
+          format: float
+          description: |
+            Threshold under which a sale offer will be considered as sold out soon, such as :
+            soldOutSoon = (soldOutCoefficient * remainingQuantity) < soldOutThreshold
         owner:
           allOf:
             - $ref: '#/components/schemas/UserLink'

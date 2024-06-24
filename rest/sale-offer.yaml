@@ -1117,11 +1117,13 @@ components:
             soldOutCoefficient:
               type: number
               format: float
-              description: Sold out coefficient
+              description: Sold out coefficient to factor with sale offer reamining quantity
             soldOutThreshold:
               type: number
               format: float
-              description: Threshold of the stock out
+              description: |
+                Threshold under which a sale offer will be considered as sold out soon, such as :
+                soldOutSoon = (soldOutCoefficient * remainingQuantity) < soldOutThreshold
 
     SaleOfferStatusReason:
       type: string
