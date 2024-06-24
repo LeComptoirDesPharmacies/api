@@ -186,26 +186,6 @@ paths:
           schema:
             type: integer
         - in: query
-          name: 'stockLapsingDate[lte]'
-          description: |
-            Filter on Stock.lapsingDate less than (equals) to this date. (null value is considered as infinite)
-          schema:
-            type: string
-            format: date
-        - in: query
-          name: 'stockLapsingDate[gte]'
-          description: |
-            Filter on Stock.lapsingDate greater than (equals) to this date. (null value is considered as infinite)
-          schema:
-            type: string
-            format: date
-        - in: query
-          name: 'soldOutSoon[eq]'
-          description: |
-            Filter on stock remaining quantity that will be sold out soon
-          schema:
-            type: boolean
-        - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
@@ -717,10 +697,6 @@ components:
           description: |
             Best Rebate for this sale offer
             Zero in case of 'QUOTATION' distribution mode
-        soldOutSoon:
-          type: boolean
-          nullable: true
-          description: True if the stock is sold out soon. If 'null' then not been computed yet or not enough data to compute.
         owner:
           $ref: '#/components/schemas/OwnerLink'
         updatedAt:
@@ -757,7 +733,6 @@ components:
         - distributionMode
         - minimalUnitPrice
         - bestRebate
-        - soldOutSoon
         - owner
         - updatedAt
         - createdAt
@@ -1114,16 +1089,6 @@ components:
               type: integer
               format: int32
               description: Number of sale during lifespan of this sale offer
-            soldOutCoefficient:
-              type: number
-              format: float
-              description: Sold out coefficient to factor with sale offer reamining quantity
-            soldOutThreshold:
-              type: number
-              format: float
-              description: |
-                Threshold under which a sale offer will be considered as sold out soon, such as :
-                soldOutSoon = (soldOutCoefficient * remainingQuantity) < soldOutThreshold
 
     SaleOfferStatusReason:
       type: string
