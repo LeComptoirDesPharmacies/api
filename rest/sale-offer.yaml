@@ -285,7 +285,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
         '403':
           description: Access denied
     post:
@@ -348,7 +348,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
         '401':
           description: Unauthorized
         '403':
@@ -670,7 +670,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: common.yaml#/components/schemas/RestError
+                $ref: 'common.yaml#/components/schemas/RestError'
         '417':
           description: No modification from the current version
         '503':
@@ -679,7 +679,7 @@ components:
   schemas:
     PaginatedSaleOffers:
       allOf:
-        - $ref: common.yaml#/components/schemas/PaginatedObject
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
           properties:
             records:
@@ -816,6 +816,7 @@ components:
         unitPrice: 3.52
         minimalQuantity: 12
         maximalQuantity: 24
+        soldBy: 1
     AnyIdentifiedDistributionMode:
       oneOf:
         - $ref: '#/components/schemas/IdentifiedRangeDistributionMode'
@@ -832,6 +833,7 @@ components:
         unitPrice: 3.52
         minimalQuantity: 12
         maximalQuantity: 24
+        soldBy: 1
 
     DistributionMode:
       type: object
@@ -941,7 +943,7 @@ components:
             - $ref: '#/components/schemas/ProductImageLink'
     ProductImageLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -949,10 +951,10 @@ components:
               format: int64
               description: Id of the image
             versions:
-              $ref: common.yaml#/components/schemas/ImageVersions
+              $ref: 'common.yaml#/components/schemas/ImageVersions'
     ProductLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -963,10 +965,10 @@ components:
               type: string
               description: Name of the product
             barcodes:
-              $ref: product.yaml#/components/schemas/Barcodes
+              $ref: 'product.yaml#/components/schemas/Barcodes'
     OwnerLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             id:
@@ -1103,7 +1105,7 @@ components:
 
     SaleOfferStatisticLink:
       allOf:
-        - $ref: common.yaml#/components/schemas/HttpLink
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           properties:
             lastSaleDate:
