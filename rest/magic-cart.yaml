@@ -177,6 +177,7 @@ components:
           description: 'Number of seconds allocated to the request in order to process'
           type: integer
           format: int64
+          default: 15
         buyerId:
           description: 'User Id to do the request for'
           type: integer
