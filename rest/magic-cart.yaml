@@ -173,7 +173,7 @@ components:
       title: ExpressOrderCreationParameters
       type: object
       properties:
-        maxRequestTime:
+        maxRequestDuration:
           description: 'Number of seconds allocated to the request in order to process'
           type: integer
           format: int64
