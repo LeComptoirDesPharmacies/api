@@ -25,17 +25,6 @@ paths:
     post:
       summary: Request Express Order proposition
       operationId: createExpressOrder
-      responses:
-        '201':
-          description: Created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ExpressOrder'
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
       tags:
         - manageExpressOrder
       description: Create Express Order using algorithm to make optimized buying propositions
@@ -49,12 +38,25 @@ paths:
           - TEST
         capabilities:
           - MAGIC_CART_READ
+      parameters: []
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/ExpressOrderCreationParameters'
-    parameters: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpressOrder'
+        '400':
+          description: Bad Request
+        '408':
+          description: No solution found in the given time
+        '401':
+          description: Unauthorized
 components:
   schemas:
     ProductLink:
@@ -159,6 +161,9 @@ components:
       type: object
       description: Express Order as a list of sale offer proposal grouped by sellers
       properties:
+        optimal:
+          description: 'True if the solution is optimal. False if solution could have been better with more time.'
+          type: boolean
         sellerProposals:
           type: array
           items:
@@ -168,6 +173,10 @@ components:
       title: ExpressOrderCreationParameters
       type: object
       properties:
+        maxRequestTime:
+          description: 'Number of seconds allocated to the request in order to process'
+          type: integer
+          format: int64
         buyerId:
           description: 'User Id to do the request for'
           type: integer
