@@ -1,0 +1,22 @@
+{
+    "namespace": "stock",
+    "type": "record",
+    "name": "StockKey",
+    "fields": [
+        {
+            "name": "clientId",
+            "type": [
+                "null",
+                "long"
+            ]
+        },
+        {
+            "name": "productId",
+            "type": [
+                "null",
+                "long"
+            ]
+        }
+    ],
+    "default": null
+}
