@@ -8,15 +8,16 @@
             "type": [
                 "null",
                 "long"
-            ]
+            ],
+            "default": null
         },
         {
             "name": "productId",
             "type": [
                 "null",
                 "long"
-            ]
+            ],
+            "default": null
         }
     ],
-    "default": null
 }
