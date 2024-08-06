@@ -184,11 +184,11 @@ paths:
             items:
               type: integer
               format: int64
-        - in: 'query'
-          name: 'isinter[eq]'
-          description: 'Filter on isInternal equals this value'
+        - in: query
+          name: 'tags[co]'
+          description: 'Filter on tags contains this value'
           schema:
-            type: boolean
+            type: string
         - in: query
           name: 'cdate[gte]'
           description: 'Filter on creation date greater than (equals) to this date'
@@ -537,13 +537,17 @@ components:
           type: string
         owner:
           $ref: '#/components/schemas/UserLink'
-        isInternal:
-          type: boolean
-          description: 'Indicates if the API key is for internal use in our company'
+        tags:
+          type: array
+          items:
+              type: string
         createdAt:
           type: string
           format: date-time
         lastUsedAt:
+          type: string
+          format: date-time
+        expiredAt:
           type: string
           format: date-time
         hiddenValue:
@@ -579,9 +583,15 @@ components:
         ownerId:
           type: integer
           format: int64
-        isInternal:
-          type: boolean
-          description: 'Indicates if the API key is for internal use in our company'
+        tags:
+          type: array
+          items:
+            type: string
+          description: 'Tags to add to the API key'
+        expiredAt:
+          type: string
+          format: date-time
+          description: 'Expiration date of the API key'
       required:
         - ownerId
         - name
