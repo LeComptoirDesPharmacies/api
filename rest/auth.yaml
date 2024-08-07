@@ -259,7 +259,6 @@ paths:
         Create API key
         Restrictions :
          - You must set yourself as owner of the API key (except role 'ADMINISTRATOR')
-         - You cannot set the value of isInternal to true (except role 'ADMINISTRATOR')
       operationId: 'createApiKey'
       security:
         - bearerAuth: []
@@ -595,7 +594,6 @@ components:
       required:
         - ownerId
         - name
-        - isInternal
 
     UserLink:
       allOf:
