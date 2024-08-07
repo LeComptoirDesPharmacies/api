@@ -546,7 +546,7 @@ components:
         lastUsedAt:
           type: string
           format: date-time
-        expiredAt:
+        expirationDate:
           type: string
           format: date-time
         hiddenValue:
@@ -587,7 +587,7 @@ components:
           items:
             type: string
           description: 'Tags to add to the API key'
-        expiredAt:
+        expirationDate:
           type: string
           format: date-time
           description: 'Expiration date of the API key'
