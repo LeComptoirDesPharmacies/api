@@ -188,7 +188,9 @@ paths:
           name: 'tags[co]'
           description: 'Filter on tags contains this value'
           schema:
-            type: string
+            type: array
+            items:
+              type: string
         - in: query
           name: 'cdate[gte]'
           description: 'Filter on creation date greater than (equals) to this date'
