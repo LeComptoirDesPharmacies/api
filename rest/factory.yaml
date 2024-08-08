@@ -27,6 +27,26 @@ tags:
     description: 'Manage assembly operation'
 
 paths:
+
+  /smugglers/salaries:
+    post:
+      tags:
+        - "manageSmugglers"
+      summary: "Pay a smuggler"
+      description: ""
+      operationId: "receiveSalary"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: "common.yaml#/components/schemas/RestError"
+        403:
+          description: "Access denied"
+
   /assembly-lines:
     get:
       tags:
@@ -134,20 +154,6 @@ paths:
             items:
               type: integer
               format: int64
-        - in: 'query'
-          name: 'st[eq]'
-          description: 'Filter on status to include in the search (can be given multiple time which result in a OR condition)'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/AssemblyStatus'
-        - in: 'query'
-          name: 'st[neq]'
-          description: 'Filter on status to exclude from the search (can be given multiple time which result in a AND condition)'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/AssemblyStatus'
         - in: query
           name: 'cdate[gte]'
           description: 'Filter on creation date greater than (equals) to this date'
@@ -246,6 +252,39 @@ paths:
         403:
           description: 'Access denied'
 
+  /assemblies/operations:
+    post:
+      tags:
+        - 'manageAssemblyOperation'
+      description: |
+        Create assembly operation
+      operationId: 'createAssemblyOperation'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - TEST
+      requestBody:
+        required: true
+        description: Assembly operation
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssemblyOperation'
+      responses:
+        200:
+          description: 'successful operation'
+        400:
+          description: 'Bad Request'
+        409:
+          description: 'Assembly is already in this state'
+        403:
+          description: 'Access denied'
+
   /assemblies/{assemblyId}:
     get:
       tags:
@@ -325,21 +364,9 @@ paths:
             Content-Disposition:
               schema:
                 type: string
-                example: 'attachment; filename=myFile.pdf'
+                example: 'attachment; filename=myFile.json'
           content:
-            application/pdf:
-              schema:
-                type: string
-                format: binary
-            application/vnd.ms-excel:
-              schema:
-                type: string
-                format: binary
-            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
-              schema:
-                type: string
-                format: binary
-            text/csv:
+            application/json:
               schema:
                 type: string
         403:
@@ -374,21 +401,9 @@ paths:
             Content-Disposition:
               schema:
                 type: string
-                example: 'attachment; filename=myFile.pdf'
+                example: 'attachment; filename=myFile.json'
           content:
-            application/pdf:
-              schema:
-                type: string
-                format: binary
-            application/vnd.ms-excel:
-              schema:
-                type: string
-                format: binary
-            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
-              schema:
-                type: string
-                format: binary
-            text/csv:
+            application/json:
               schema:
                 type: string
         403:
@@ -396,76 +411,6 @@ paths:
         404:
           description: 'Assembly not found'
 
-  /assemblies/{assemblyId}/operations:
-    get:
-      tags:
-        - 'searchAssemblyOperation'
-      description: |
-        Get assembly operations
-        Restrictions :
-         - You must be owner of the assembly (except role 'ADMINISTRATOR')
-      operationId: 'getAssemblyOperations'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      parameters:
-        - $ref: '#/components/parameters/AssemblyIdParameter'
-      responses:
-        200:
-          description: 'successful operation'
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AssemblyOperation'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Assembly not found'
-    post:
-      tags:
-        - 'manageAssemblyOperation'
-      description: |
-        Create assembly operation
-      operationId: 'createAssemblyOperation'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      parameters:
-        - $ref: '#/components/parameters/AssemblyIdParameter'
-      requestBody:
-        required: true
-        description: Assembly operation
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AssemblyOperationType'
-      responses:
-        200:
-          description: 'successful operation'
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AssemblyOperation'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Assembly not found'
 
   /assemblies/{assemblyId}/operations/{assemblyOperationId}:
     get:
@@ -571,8 +516,6 @@ components:
           $ref: '#/components/schemas/AssemblyLineLink'
         owner:
           $ref: '#/components/schemas/UserLink'
-        status:
-          $ref: '#/components/schemas/AssemblyStatus'
         totalSteps:
           type: integer
           description: 'Number of steps'
@@ -586,8 +529,6 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         input:
           $ref: 'common.yaml#/components/schemas/HttpLink'
-        operations:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
         updatedAt:
           type: string
           format: date-time
@@ -596,18 +537,6 @@ components:
           type: string
           format: date-time
           description: Creation date of this assembly
-
-    AssemblyStatus:
-      type: string
-      description: assembly status values
-      enum:
-        - PENDING
-        - PROCESSING_INPUT
-        - PROCESSING_OUTPUT
-        - INSUFFICIENT_CREDENTIALS
-        - FAILED
-        - SUCCEEDED
-        - CANCELED
 
     AssemblyCreationParameters:
       type: object
@@ -618,39 +547,25 @@ components:
         ownerId:
           type: integer
           format: int64
+        factoryType:
+          type: string
+          enum:
+            - PRODUCT
+            - PHARMACY
+            - LABORATORY
       required:
         - input
         - ownerId
         - assemblyLineId
 
     AssemblyOperation:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        type:
-          $ref: '#/components/schemas/AssemblyOperationType'
-        status:
-          $ref: '#/components/schemas/AssemblyOperationStatus'
-
-    AssemblyOperationType:
       type: string
       description: assembly operation types
       enum:
-        - RESTART
         - PAUSE
         - RESUME
-        - CANCEL
-
-    AssemblyOperationStatus:
-      type: string
-      description: assembly operation status values
-      enum:
-        - PENDING
-        - PROCESSING
-        - FAILED
-        - SUCCEEDED
+      required:
+        - type
 
     UserLink:
       allOf:
