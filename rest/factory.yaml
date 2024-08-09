@@ -478,19 +478,31 @@ components:
         id:
           type: integer
           format: int64
+        status:
+          type: string
+          enum:
+              - PENDING
+              - PREPROCESSING
+              - PROCESSING
+              - POSTPROCESSING
+              - PREPROCESSING_FAILED
+              - PROCESSING_FAILED
+              - POSTPROCESSING_FAILED
+              - DONE
+          description: Status of the assembly
         assemblyLine:
           $ref: '#/components/schemas/AssemblyLineLink'
         owner:
           $ref: '#/components/schemas/UserLink'
         totalSteps:
           type: integer
-          description: 'Number of steps'
+          description: Number of steps
         successfulSteps:
           type: integer
-          description: 'Number of done steps'
+          description: Number of done steps
         failedSteps:
           type: integer
-          description: 'Number of failed steps'
+          description: Number of failed steps
         output:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         input:
