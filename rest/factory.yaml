@@ -418,8 +418,8 @@ components:
       required: true
       description: 'The id of the assembly'
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
 
     AssemblyLineIdParameter:
       in: path
