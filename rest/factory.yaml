@@ -92,7 +92,7 @@ paths:
           - LABORATORY
           - TEST
       parameters:
-        - $ref: '#/components/parameters/assemblyLineIdParameter'
+        - $ref: '#/components/parameters/AssemblyLineIdParameter'
       responses:
         200:
           description: 'successful operation'
@@ -410,39 +410,6 @@ paths:
           description: 'Assembly not found'
 
 
-  /assemblies/{assemblyId}/operations/{assemblyOperationId}:
-    get:
-      tags:
-        - 'searchAssemblyOperation'
-      description: |
-        Get assembly operation
-        Restrictions :
-         - You must be owner of the assembly (except role 'ADMINISTRATOR')
-      operationId: 'getAssemblyOperation'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      parameters:
-        - $ref: '#/components/parameters/AssemblyIdParameter'
-        - $ref: '#/components/parameters/AssemblyOperationIdParameter'
-      responses:
-        200:
-          description: 'successful operation'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AssemblyOperation'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Assembly not found'
-
 components:
   parameters:
     AssemblyIdParameter:
@@ -454,7 +421,7 @@ components:
         type: integer
         format: int64
 
-    assemblyLineIdParameter:
+    AssemblyLineIdParameter:
       in: path
       name: assemblyLineId
       required: true
@@ -462,28 +429,29 @@ components:
       schema:
         type: string
 
-    AssemblyOperationIdParameter:
-      in: path
-      name: assemblyOperationId
-      required: true
-      description: 'The id of the assembly operation'
-      schema:
-        type: integer
-        format: int64
-
   schemas:
     AssemblyLine:
       type: object
       properties:
         assemblyLineId:
           type: string
-          description: 'UUID of the assembly line'
+          format: uuid
+          description: UUID of the assembly line
         description:
-          description: 'Description of the assembly line'
+          description: Description of the assembly line
           type: string
-        version:
-          description: 'Version of the assembly line'
+        birthDate:
           type: string
+          format: date-time
+          description: Date of birth
+        expectedSalary:
+          type: string
+          format: duration
+          description: Expected salary for this servant
+        lastSalary:
+          type: string
+          format: date-time
+          description: Date of last received salary
 
     AssemblyLineLink:
       allOf:
