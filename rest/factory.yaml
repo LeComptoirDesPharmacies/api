@@ -128,16 +128,14 @@ paths:
           schema:
             type: array
             items:
-              type: integer
-              format: int64
+              type: string
         - in: query
           name: 'alid[neq]'
           description: 'Filter on assembly line id to exclude in the search (can be given multiple time which result in a AND condition)'
           schema:
             type: array
             items:
-              type: integer
-              format: int64
+              type: string
         - in: query
           name: 'o[eq]'
           description: 'Filter on owner id to include in the search (can be given multiple time which result in a OR condition)'
