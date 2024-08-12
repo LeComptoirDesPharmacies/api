@@ -15,16 +15,10 @@ info:
     name: 'Apache 2.0'
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: 'searchAssemblyLine'
-    description: 'Search assembly line'
   - name: 'searchAssembly'
     description: 'Search assembly'
   - name: 'manageAssembly'
     description: 'Manage assembly'
-  - name: 'searchAssemblyOperation'
-    description: 'Search assembly operation'
-  - name: 'manageAssemblyOperation'
-    description: 'Manage assembly operation'
 
 paths:
 
@@ -46,64 +40,6 @@ paths:
                 $ref: "common.yaml#/components/schemas/RestError"
         403:
           description: "Access denied"
-
-  /assembly-lines:
-    get:
-      tags:
-        - 'searchAssemblyLine'
-      summary: 'Get assembly lines'
-      description: ''
-      operationId: 'getAssemblyLines'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      responses:
-        200:
-          description: 'successful operation'
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AssemblyLine'
-        403:
-          description: 'Access denied'
-
-  /assembly-lines/{assemblyLineId}:
-    get:
-      tags:
-        - 'searchAssemblyLine'
-      summary: 'Get an assembly line'
-      description: ''
-      operationId: 'getAssemblyLine'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      parameters:
-        - $ref: '#/components/parameters/AssemblyLineIdParameter'
-      responses:
-        200:
-          description: 'successful operation'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AssemblyLine'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Assembly line not found'
 
   /assemblies:
     get:
@@ -250,39 +186,6 @@ paths:
         403:
           description: 'Access denied'
 
-  /assemblies/operations:
-    post:
-      tags:
-        - 'manageAssemblyOperation'
-      description: |
-        Create assembly operation
-      operationId: 'createAssemblyOperation'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      requestBody:
-        required: true
-        description: Assembly operation
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AssemblyOperation'
-      responses:
-        200:
-          description: 'successful operation'
-        400:
-          description: 'Bad Request'
-        409:
-          description: 'Assembly is already in this state'
-        403:
-          description: 'Access denied'
-
   /assemblies/{assemblyId}:
     get:
       tags:
@@ -421,25 +324,15 @@ components:
         type: string
         format: uuid
 
-    AssemblyLineIdParameter:
-      in: path
-      name: assemblyLineId
-      required: true
-      description: 'UUID of the assembly line'
-      schema:
-        type: string
-
   schemas:
-    AssemblyLine:
+
+    Smuggler:
       type: object
       properties:
-        assemblyLineId:
+        id:
           type: string
           format: uuid
           description: UUID of the assembly line
-        description:
-          description: Description of the assembly line
-          type: string
         birthDate:
           type: string
           format: date-time
@@ -452,15 +345,9 @@ components:
           type: string
           format: date-time
           description: Date of last received salary
-
-    AssemblyLineLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            assemblyLineId:
-              type: string
-              description: 'UUID of the assembly line'
+      required:
+        - id
+        - lastSalary
 
     PaginatedAssemblies:
       allOf:
@@ -476,8 +363,9 @@ components:
       type: object
       properties:
         id:
-          type: integer
-          format: int64
+          type: string
+          format: uuid
+          description: UUID of the assembly
         status:
           type: string
           enum:
@@ -491,7 +379,7 @@ components:
               - DONE
           description: Status of the assembly
         assemblyLine:
-          $ref: '#/components/schemas/AssemblyLineLink'
+          $ref: '#/components/schemas/FactoryTypeEnum'
         owner:
           $ref: '#/components/schemas/UserLink'
         totalSteps:
@@ -516,34 +404,20 @@ components:
           format: date-time
           description: Creation date of this assembly
 
+    # todo  ecrire discriminant avec input / output
     AssemblyCreationParameters:
       type: object
       properties:
         input: {}
-        assemblyLineId:
-          type: string
         ownerId:
           type: integer
           format: int64
         factoryType:
-          type: string
-          enum:
-            - PRODUCT
-            - PHARMACY
-            - LABORATORY
+          $ref: '#/components/schemas/FactoryTypeEnum'
       required:
         - input
         - ownerId
         - assemblyLineId
-
-    AssemblyOperation:
-      type: string
-      description: assembly operation types
-      enum:
-        - PAUSE
-        - RESUME
-      required:
-        - type
 
     UserLink:
       allOf:
@@ -554,6 +428,13 @@ components:
               type: integer
               format: int64
               description: 'Id of the owner'
+
+    FactoryTypeEnum:
+      type: string
+      enum:
+        - PRODUCT
+        - PHARMACY
+        - LABORATORY
 
   securitySchemes:
     bearerAuth:
