@@ -408,7 +408,8 @@ components:
     AssemblyCreationParameters:
       type: object
       properties:
-        input: {}
+        input:
+          type: string
         ownerId:
           type: integer
           format: int64
