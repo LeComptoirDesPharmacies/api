@@ -367,17 +367,7 @@ components:
           format: uuid
           description: UUID of the assembly
         status:
-          type: string
-          enum:
-              - PENDING
-              - PREPROCESSING
-              - PROCESSING
-              - POSTPROCESSING
-              - PREPROCESSING_FAILED
-              - PROCESSING_FAILED
-              - POSTPROCESSING_FAILED
-              - DONE
-          description: Status of the assembly
+          $ref: '#/components/schemas/StatusEnum'
         factoryType:
           $ref: '#/components/schemas/FactoryTypeEnum'
         owner:
@@ -436,6 +426,20 @@ components:
         - PRODUCT
         - PHARMACY
         - LABORATORY
+      description: Type of the factory/algorithm to use for this assembly
+
+    StatusEnum:
+      type: string
+      enum:
+        - PENDING
+        - PREPROCESSING
+        - PROCESSING
+        - POSTPROCESSING
+        - PREPROCESSING_FAILED
+        - PROCESSING_FAILED
+        - POSTPROCESSING_FAILED
+        - DONE
+      description: Status of the assembly
 
   securitySchemes:
     bearerAuth:
