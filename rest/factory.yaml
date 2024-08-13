@@ -378,7 +378,7 @@ components:
               - POSTPROCESSING_FAILED
               - DONE
           description: Status of the assembly
-        assemblyLine:
+        factoryType:
           $ref: '#/components/schemas/FactoryTypeEnum'
         owner:
           $ref: '#/components/schemas/UserLink'
