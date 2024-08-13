@@ -417,7 +417,7 @@ components:
       required:
         - input
         - ownerId
-        - assemblyLineId
+        - factoryType
 
     UserLink:
       allOf:
