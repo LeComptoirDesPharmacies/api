@@ -69,10 +69,7 @@
             "name": "lastSaleDate",
             "type": [
                 "null",
-                {
-                    "type": "long",
-                    "logicalType": "timestamp-millis"
-                }
+                "string",
             ],
             "default": null
         }

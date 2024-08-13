@@ -4,7 +4,7 @@
     "name": "StockKey",
     "fields": [
         {
-            "name": "clientId",
+            "name": "userId",
             "type": [
                 "null",
                 "long"
