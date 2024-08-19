@@ -379,7 +379,6 @@ components:
         - POSTPROCESSING_FAILED
         - DONE
 
-    # todo  ecrire discriminant avec input / output
     AssemblyCreationParameters:
       type: object
       properties:
@@ -388,12 +387,12 @@ components:
         ownerId:
           type: integer
           format: int64
-        factoryType:
+        factory:
           $ref: '#/components/schemas/AnyFactory'
       required:
         - input
         - ownerId
-        - factoryType
+        - factory
 
     UserLink:
       allOf:
@@ -411,11 +410,14 @@ components:
         - $ref: '#/components/schemas/SaleOfferUpsertFactory'
         - $ref: '#/components/schemas/OfferPlanificationFactory'
       discriminator:
-        propertyName: factoryType
+        propertyName: type
         mapping:
           PRODUCT_UPSERT: '#/components/schemas/ProductUpsertFactory'
           SALE_OFFER_UPSERT: '#/components/schemas/SaleOfferUpsertFactory'
           OFFER_PLANIFICATION: '#/components/schemas/OfferPlanificationFactory'
+      example:
+        type: PRODUCT_UPSERT
+        cip: '1234567890123'
 
     FactoryTypeEnum:
       type: string
@@ -427,9 +429,22 @@ components:
       required:
         - type
 
+    Factory:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - PRODUCT_UPSERT
+            - SALE_OFFER_UPSERT
+            - OFFER_PLANIFICATION
+          description: Type of the factory/algorithm to use for this assembly
+      required:
+        - type
+
     ProductUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             cip:
@@ -438,7 +453,7 @@ components:
 
     SaleOfferUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             reference:
@@ -447,7 +462,7 @@ components:
 
     OfferPlanificationFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             cip:
