@@ -38,8 +38,6 @@ paths:
             application/json:
               schema:
                 $ref: "common.yaml#/components/schemas/RestError"
-        403:
-          description: "Access denied"
 
   /assemblies:
     get:
@@ -60,14 +58,14 @@ paths:
       parameters:
         - in: query
           name: 'alid[eq]'
-          description: 'Filter on assembly line id to include in the search (can be given multiple time which result in a OR condition)'
+          description: 'Filter on assembly id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: string
         - in: query
           name: 'alid[neq]'
-          description: 'Filter on assembly line id to exclude in the search (can be given multiple time which result in a AND condition)'
+          description: 'Filter on assembly id to exclude in the search (can be given multiple time which result in a AND condition)'
           schema:
             type: array
             items:
@@ -88,6 +86,20 @@ paths:
             items:
               type: integer
               format: int64
+        - in: 'query'
+          name: 'st[eq]'
+          description: 'Filter on status to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/AssemblyStatus'
+        - in: 'query'
+          name: 'st[neq]'
+          description: 'Filter on status to exclude from the search (can be given multiple time which result in a AND condition)'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/AssemblyStatus'
         - in: query
           name: 'cdate[gte]'
           description: 'Filter on creation date greater than (equals) to this date'
@@ -332,7 +344,7 @@ components:
         id:
           type: string
           format: uuid
-          description: UUID of the assembly line
+          description: UUID of the smuggler
         birthDate:
           type: string
           format: date-time
@@ -340,7 +352,7 @@ components:
         expectedSalary:
           type: string
           format: duration
-          description: Expected salary for this servant
+          description: Expected salary for the smuggler
         lastSalary:
           type: string
           format: date-time
@@ -394,6 +406,18 @@ components:
           format: date-time
           description: Creation date of this assembly
 
+    AssemblyStatus:
+      type: string
+      description: assembly status values
+      enum:
+        - PENDING
+        - PROCESSING_INPUT
+        - PROCESSING_OUTPUT
+        - INSUFFICIENT_CREDENTIALS
+        - FAILED
+        - SUCCEEDED
+        - CANCELED
+
     # todo  ecrire discriminant avec input / output
     AssemblyCreationParameters:
       type: object
@@ -423,9 +447,9 @@ components:
     FactoryTypeEnum:
       type: string
       enum:
-        - PRODUCT
-        - PHARMACY
-        - LABORATORY
+        - PRODUCT_UPDATE
+        - SALE_OFFER_UPDATE
+        - OFFER_UPDATE
       description: Type of the factory/algorithm to use for this assembly
 
     StatusEnum:
