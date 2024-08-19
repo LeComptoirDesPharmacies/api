@@ -371,12 +371,13 @@ components:
       description: assembly status values
       enum:
         - PENDING
-        - PROCESSING_INPUT
-        - PROCESSING_OUTPUT
-        - INSUFFICIENT_CREDENTIALS
-        - FAILED
-        - SUCCEEDED
-        - CANCELED
+        - PREPROCESSING
+        - PROCESSING
+        - POSTPROCESSING
+        - PREPROCESSING_FAILED
+        - PROCESSING_FAILED
+        - POSTPROCESSING_FAILED
+        - DONE
 
     # todo  ecrire discriminant avec input / output
     AssemblyCreationParameters:
