@@ -389,7 +389,7 @@ components:
           type: integer
           format: int64
         factoryType:
-          $ref: '#/components/schemas/FactoryTypeEnum'
+          $ref: '#/components/schemas/AnyFactory'
       required:
         - input
         - ownerId
@@ -405,13 +405,54 @@ components:
               format: int64
               description: 'Id of the owner'
 
+    AnyFactory:
+      oneOf:
+        - $ref: '#/components/schemas/ProductUpsertFactory'
+        - $ref: '#/components/schemas/SaleOfferUpsertFactory'
+        - $ref: '#/components/schemas/OfferPlanificationFactory'
+      discriminator:
+        propertyName: factoryType
+        mapping:
+          PRODUCT_UPSERT: '#/components/schemas/ProductUpsertFactory'
+          SALE_OFFER_UPSERT: '#/components/schemas/SaleOfferUpsertFactory'
+          OFFER_PLANIFICATION: '#/components/schemas/OfferPlanificationFactory'
+
     FactoryTypeEnum:
       type: string
       enum:
-        - PRODUCT_UPDATE
-        - SALE_OFFER_UPDATE
-        - OFFER_UPDATE
+        - PRODUCT_UPSERT
+        - SALE_OFFER_UPSERT
+        - OFFER_PLANIFICATION
       description: Type of the factory/algorithm to use for this assembly
+      required:
+        - type
+
+    ProductUpsertFactory:
+      allOf:
+        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - type: object
+          properties:
+            cip:
+              type: string
+              description: 'CIP of the product to upsert'
+
+    SaleOfferUpsertFactory:
+      allOf:
+        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - type: object
+          properties:
+            reference:
+              type: string
+              description: 'Sale offer reference'
+
+    OfferPlanificationFactory:
+      allOf:
+        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - type: object
+          properties:
+            cip:
+              type: string
+              description: 'CIP of the product to upsert'
 
     StatusEnum:
       type: string
