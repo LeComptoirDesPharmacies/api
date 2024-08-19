@@ -434,13 +434,16 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - PRODUCT_UPSERT
-            - SALE_OFFER_UPSERT
-            - OFFER_PLANIFICATION
           description: Type of the factory/algorithm to use for this assembly
-      required:
-        - type
+          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
+#          type: string
+#          enum:
+#            - PRODUCT_UPSERT
+#            - SALE_OFFER_UPSERT
+#            - OFFER_PLANIFICATION
+#          description: Type of the factory/algorithm to use for this assembly
+#      required:
+#        - type
 
     ProductUpsertFactory:
       allOf:
