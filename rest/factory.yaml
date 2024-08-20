@@ -438,7 +438,7 @@ components:
 
     ProductUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/Factory'
+        - $ref: '#/components/schemas/FactoryTypeEnum'
         - type: object
           properties:
             cip:
@@ -449,25 +449,31 @@ components:
 
     SaleOfferUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/Factory'
+        - $ref: '#/components/schemas/FactoryTypeEnum'
         - type: object
           properties:
-            cip:
+            reference:
               type: string
-              description: 'CIP of the product to upsert'
+              description: 'Ref'
           required:
             - cip
 
     OfferPlanificationFactory:
       allOf:
-        - $ref: '#/components/schemas/Factory'
+        - $ref: '#/components/schemas/FactoryTypeEnum'
         - type: object
           properties:
             cip:
               type: string
               description: 'CIP of the product to upsert'
+            stock:
+              type: integer
+            price:
+              type: number
           required:
             - cip
+            - stock
+            - price
 
     StatusEnum:
       type: string
