@@ -463,15 +463,11 @@ components:
         - $ref: '#/components/schemas/FactoryTypeEnum'
         - type: object
           properties:
-            cip:
-              type: string
-              description: 'CIP of the product to upsert'
             stock:
               type: integer
             price:
               type: number
           required:
-            - cip
             - stock
             - price
 
