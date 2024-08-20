@@ -433,56 +433,41 @@ components:
           type: string
           description: Type of the factory/algorithm to use for this assembly
           pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
-#          type: string
-#          enum:
-#            - PRODUCT_UPSERT
-#            - SALE_OFFER_UPSERT
-#            - OFFER_PLANIFICATION
-#          description: Type of the factory/algorithm to use for this assembly
-#      required:
-#        - type
+      required:
+        - type
 
     ProductUpsertFactory:
-      type: object
-      properties:
-        type:
-          type: string
-          description: Type of the factory/algorithm to use for this assembly
-          pattern: ^(PRODUCT_UPSERT)$
-        cip:
-          type: string
-          description: 'CIP of the product to upsert'
-      required:
-        - type
-        - cip
+      allOf:
+        - $ref: '#/components/schemas/Factory'
+        - type: object
+          properties:
+            cip:
+              type: string
+              description: 'CIP of the product to upsert'
+          required:
+            - cip
 
     SaleOfferUpsertFactory:
-      type: object
-      properties:
-        type:
-          type: string
-          description: Type of the factory/algorithm to use for this assembly
-          pattern: ^(SALE_OFFER_UPSERT)$
-        cip:
-          type: string
-          description: 'CIP of the product to upsert'
-      required:
-        - type
-        - cip
+      allOf:
+        - $ref: '#/components/schemas/Factory'
+        - type: object
+          properties:
+            cip:
+              type: string
+              description: 'CIP of the product to upsert'
+          required:
+            - cip
 
     OfferPlanificationFactory:
-      type: object
-      properties:
-        type:
-          type: string
-          description: Type of the factory/algorithm to use for this assembly
-          pattern: ^(OFFER_PLANIFICATION)$
-        cip:
-          type: string
-          description: 'CIP of the product to upsert'
-      required:
-        - type
-        - cip
+      allOf:
+        - $ref: '#/components/schemas/Factory'
+        - type: object
+          properties:
+            cip:
+              type: string
+              description: 'CIP of the product to upsert'
+          required:
+            - cip
 
     StatusEnum:
       type: string
