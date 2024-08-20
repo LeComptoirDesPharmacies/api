@@ -456,7 +456,7 @@ components:
               type: string
               description: 'Ref'
           required:
-            - cip
+            - reference
 
     OfferPlanificationFactory:
       allOf:
