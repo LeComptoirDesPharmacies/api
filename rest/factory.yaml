@@ -382,15 +382,12 @@ components:
     AssemblyCreationParameters:
       type: object
       properties:
-        input:
-          type: string
         ownerId:
           type: integer
           format: int64
         factory:
           $ref: '#/components/schemas/AnyFactory'
       required:
-        - input
         - ownerId
         - factory
 
@@ -446,13 +443,18 @@ components:
 #        - type
 
     ProductUpsertFactory:
-      allOf:
-        - $ref: '#/components/schemas/Factory'
-        - type: object
-          properties:
-            cip:
-              type: string
-              description: 'CIP of the product to upsert'
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of the factory/algorithm to use for this assembly
+          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
+        cip:
+          type: string
+          description: 'CIP of the product to upsert'
+      required:
+        - type
+        - cip
 
     SaleOfferUpsertFactory:
       allOf:
