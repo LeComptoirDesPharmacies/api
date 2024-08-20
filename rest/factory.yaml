@@ -30,8 +30,8 @@ paths:
       description: ''
       operationId: 'getAssemblies'
       security:
-        - bearerAuth: []
-        - apiKeyAuth: []
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -153,8 +153,8 @@ paths:
       description: ''
       operationId: 'createAssembly'
       security:
-        - bearerAuth: []
-        - apiKeyAuth: []
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -191,8 +191,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssembly'
       security:
-        - bearerAuth: []
-        - apiKeyAuth: []
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -218,8 +218,8 @@ paths:
       description: 'Delete assembly'
       operationId: 'deleteAssembly'
       security:
-        - bearerAuth: []
-        - apiKeyAuth: []
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -243,8 +243,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyOutput'
       security:
-        - bearerAuth: []
-        - apiKeyAuth: []
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -280,8 +280,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyInput'
       security:
-        - bearerAuth: []
-        - apiKeyAuth: []
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -438,7 +438,7 @@ components:
 
     ProductUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             cip:
@@ -449,7 +449,7 @@ components:
 
     SaleOfferUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             reference:
@@ -460,7 +460,7 @@ components:
 
     OfferPlanificationFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryTypeEnum'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             stock:
