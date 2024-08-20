@@ -448,7 +448,7 @@ components:
         type:
           type: string
           description: Type of the factory/algorithm to use for this assembly
-          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
+          pattern: ^(PRODUCT_UPSERT)$
         cip:
           type: string
           description: 'CIP of the product to upsert'
@@ -457,22 +457,32 @@ components:
         - cip
 
     SaleOfferUpsertFactory:
-      allOf:
-        - $ref: '#/components/schemas/Factory'
-        - type: object
-          properties:
-            reference:
-              type: string
-              description: 'Sale offer reference'
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of the factory/algorithm to use for this assembly
+          pattern: ^(SALE_OFFER_UPSERT)$
+        cip:
+          type: string
+          description: 'CIP of the product to upsert'
+      required:
+        - type
+        - cip
 
     OfferPlanificationFactory:
-      allOf:
-        - $ref: '#/components/schemas/Factory'
-        - type: object
-          properties:
-            cip:
-              type: string
-              description: 'CIP of the product to upsert'
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of the factory/algorithm to use for this assembly
+          pattern: ^(OFFER_PLANIFICATION)$
+        cip:
+          type: string
+          description: 'CIP of the product to upsert'
+      required:
+        - type
+        - cip
 
     StatusEnum:
       type: string
