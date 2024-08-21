@@ -423,67 +423,60 @@ components:
       required:
         - type
 
+    Product:
+      type: object
+      properties:
+        cip:
+          type: string
+        name:
+          type: string
+        dci:
+          type: string
+        laboratory:
+          type: string
+        weight:
+          type: number
+        productType:
+          type: string
+        vat:
+          type: string
+        unitPrice:
+          type: number
+        status:
+          type: string
+
+    Distribution:
+      type: object
+      properties:
+        soldBy:
+          type: integer
+        maximalQuantity:
+          type: integer
+        freeUnits:
+          type: integer
+        discountedPrice:
+          type: number
+
     ProductUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
-        - type: object
-          properties:
-            cip:
-              type: string
-            unitPrice:
-              type: number
-            name:
-              type: string
-            dci:
-              type: string
-            laboratory:
-              type: string
-            weight:
-              type: number
-            productType:
-              type: string
-            vat:
-              type: string
-            status:
-              type: string
+        - $ref: '#/components/schemas/Product'
 
     SaleOfferUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            productCip:
-              type: string
-            productName:
-              type: string
-            productDci:
-              type: string
-            productLaboratoryName:
-              type: string
-            productWeight:
-              type: number
-            productType:
-              type: string
-            productVat:
-              type: string
-            productUnitPrice:
-              type: number
+            product:
+              $ref: '#/components/schemas/Product'
+            distribution:
+              $ref: '#/components/schemas/Distribution'
             reference:
               type: string
             lapsingDate:
               type: string
             distributionType:
               type: string
-            batch:
-              type: string
-            soldBy:
-              type: integer
-            maximalQuantity:
-              type: integer
-            remainingQuantity:
-              type: integer
-            discountedPrice:
-              type: number
             ownerId:
               type: integer
             status:
@@ -494,42 +487,18 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            productCip:
-              type: string
-            productName:
-              type: string
-            productDci:
-              type: string
-            productLaboratoryName:
-              type: string
-            productWeight:
-              type: number
-            productType:
-              type: string
-            productVat:
-              type: string
-            productUnitPrice:
-              type: number
-            productStatus:
-              type: string
+            product:
+              $ref: '#/components/schemas/Product'
+            distribution:
+              $ref: '#/components/schemas/Distribution'
             rank:
               type: integer
             description:
               type: string
             distributionType:
               type: string
-            soldBy:
-              type: integer
-            maximalQuantity:
-              type: integer
             remainingQuantity:
               type: integer
-            freeUnits:
-              type: integer
-            unitPrice:
-              type: number
-            discountedPrice:
-              type: number
             ownerId:
               type: integer
             status:
