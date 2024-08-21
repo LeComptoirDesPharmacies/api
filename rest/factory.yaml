@@ -341,7 +341,7 @@ components:
         status:
           $ref: '#/components/schemas/StatusEnum'
         factoryType:
-          $ref: '#/components/schemas/FactoryTypeEnum'
+          $ref: '#/components/schemas/FactoryType'
         owner:
           $ref: '#/components/schemas/UserLink'
         totalSteps:
@@ -412,21 +412,8 @@ components:
           PRODUCT_UPSERT: '#/components/schemas/ProductUpsertFactory'
           SALE_OFFER_UPSERT: '#/components/schemas/SaleOfferUpsertFactory'
           OFFER_PLANIFICATION: '#/components/schemas/OfferPlanificationFactory'
-      example:
-        type: PRODUCT_UPSERT
-        cip: '1234567890123'
 
-    FactoryTypeEnum:
-      type: string
-      enum:
-        - PRODUCT_UPSERT
-        - SALE_OFFER_UPSERT
-        - OFFER_PLANIFICATION
-      description: Type of the factory/algorithm to use for this assembly
-      required:
-        - type
-
-    Factory:
+    FactoryType:
       type: object
       properties:
         type:
@@ -438,38 +425,115 @@ components:
 
     ProductUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/Factory'
+        - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
             cip:
               type: string
-              description: 'CIP of the product to upsert'
-          required:
-            - cip
+            unitPrice:
+              type: number
+            name:
+              type: string
+            dci:
+              type: string
+            laboratory:
+              type: string
+            weight:
+              type: number
+            productType:
+              type: string
+            vat:
+              type: string
+            status:
+              type: string
 
     SaleOfferUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/Factory'
+        - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
+            productCip:
+              type: string
+            productName:
+              type: string
+            productDci:
+              type: string
+            productLaboratoryName:
+              type: string
+            productWeight:
+              type: number
+            productType:
+              type: string
+            productVat:
+              type: string
+            productUnitPrice:
+              type: number
             reference:
               type: string
-              description: 'Ref'
-          required:
-            - reference
+            lapsingDate:
+              type: string
+            distributionType:
+              type: string
+            batch:
+              type: string
+            soldBy:
+              type: integer
+            maximalQuantity:
+              type: integer
+            remainingQuantity:
+              type: integer
+            discountedPrice:
+              type: number
+            ownerId:
+              type: integer
+            status:
+              type: string
 
     OfferPlanificationFactory:
       allOf:
-        - $ref: '#/components/schemas/Factory'
+        - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            stock:
-              type: integer
-            price:
+            productCip:
+              type: string
+            productName:
+              type: string
+            productDci:
+              type: string
+            productLaboratoryName:
+              type: string
+            productWeight:
               type: number
-          required:
-            - stock
-            - price
+            productType:
+              type: string
+            productVat:
+              type: string
+            productUnitPrice:
+              type: number
+            productStatus:
+              type: string
+            rank:
+              type: integer
+            description:
+              type: string
+            distributionType:
+              type: string
+            soldBy:
+              type: integer
+            maximalQuantity:
+              type: integer
+            remainingQuantity:
+              type: integer
+            freeUnits:
+              type: integer
+            unitPrice:
+              type: number
+            discountedPrice:
+              type: number
+            ownerId:
+              type: integer
+            status:
+              type: string
 
     StatusEnum:
       type: string
