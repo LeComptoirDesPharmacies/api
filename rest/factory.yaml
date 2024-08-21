@@ -426,17 +426,12 @@ components:
     ProductUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
-        - $ref: '#/components/schemas/Product'
 
     SaleOfferUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
             reference:
               type: string
             lapsingDate:
@@ -453,10 +448,6 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
             rank:
               type: integer
             description:
