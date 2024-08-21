@@ -423,40 +423,6 @@ components:
       required:
         - type
 
-    Product:
-      type: object
-      properties:
-        cip:
-          type: string
-        name:
-          type: string
-        dci:
-          type: string
-        laboratory:
-          type: string
-        weight:
-          type: number
-        productType:
-          type: string
-        vat:
-          type: string
-        unitPrice:
-          type: number
-        status:
-          type: string
-
-    Distribution:
-      type: object
-      properties:
-        soldBy:
-          type: integer
-        maximalQuantity:
-          type: integer
-        freeUnits:
-          type: integer
-        discountedPrice:
-          type: number
-
     ProductUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
@@ -516,6 +482,40 @@ components:
         - POSTPROCESSING_FAILED
         - DONE
       description: Status of the assembly
+
+    Product:
+      type: object
+      properties:
+        cip:
+          type: string
+        name:
+          type: string
+        dci:
+          type: string
+        laboratory:
+          type: string
+        weight:
+          type: number
+        productType:
+          type: string
+        vat:
+          type: string
+        unitPrice:
+          type: number
+        status:
+          type: string
+
+    Distribution:
+      type: object
+      properties:
+        soldBy:
+          type: integer
+        maximalQuantity:
+          type: integer
+        freeUnits:
+          type: integer
+        discountedPrice:
+          type: number
 
   securitySchemes:
     bearerAuth:
