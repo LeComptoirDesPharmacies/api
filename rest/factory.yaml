@@ -423,57 +423,6 @@ components:
       required:
         - type
 
-    ProductUpsertFactory:
-      allOf:
-        - $ref: '#/components/schemas/FactoryType'
-
-    SaleOfferUpsertFactory:
-      allOf:
-        - $ref: '#/components/schemas/FactoryType'
-        - type: object
-          properties:
-            reference:
-              type: string
-            lapsingDate:
-              type: string
-            distributionType:
-              type: string
-            ownerId:
-              type: integer
-            status:
-              type: string
-
-    OfferPlanificationFactory:
-      allOf:
-        - $ref: '#/components/schemas/FactoryType'
-        - type: object
-          properties:
-            rank:
-              type: integer
-            description:
-              type: string
-            distributionType:
-              type: string
-            remainingQuantity:
-              type: integer
-            ownerId:
-              type: integer
-            status:
-              type: string
-
-    StatusEnum:
-      type: string
-      enum:
-        - PENDING
-        - PREPROCESSING
-        - PROCESSING
-        - POSTPROCESSING
-        - PREPROCESSING_FAILED
-        - PROCESSING_FAILED
-        - POSTPROCESSING_FAILED
-        - DONE
-      description: Status of the assembly
-
     Product:
       type: object
       properties:
@@ -501,12 +450,77 @@ components:
       properties:
         soldBy:
           type: integer
+          format: int32
         maximalQuantity:
           type: integer
+          format: int32
         freeUnits:
           type: integer
+          format: int32
         discountedPrice:
           type: number
+
+    ProductUpsertFactory:
+      allOf:
+        - $ref: '#/components/schemas/FactoryType'
+        - $ref: '#/components/schemas/Product'
+
+    SaleOfferUpsertFactory:
+      allOf:
+        - $ref: '#/components/schemas/FactoryType'
+        - type: object
+          properties:
+            product:
+              $ref: '#/components/schemas/Product'
+            distribution:
+              $ref: '#/components/schemas/Distribution'
+            reference:
+              type: string
+            lapsingDate:
+              type: string
+            distributionType:
+              type: string
+            ownerId:
+              type: integer
+              format: int64
+            status:
+              type: string
+
+    OfferPlanificationFactory:
+      allOf:
+        - $ref: '#/components/schemas/FactoryType'
+        - type: object
+          properties:
+            product:
+              $ref: '#/components/schemas/Product'
+            distribution:
+              $ref: '#/components/schemas/Distribution'
+            rank:
+              type: integer
+            description:
+              type: string
+            distributionType:
+              type: string
+            remainingQuantity:
+              type: integer
+            ownerId:
+              type: integer
+              format: int64
+            status:
+              type: string
+
+    StatusEnum:
+      type: string
+      enum:
+        - PENDING
+        - PREPROCESSING
+        - PROCESSING
+        - POSTPROCESSING
+        - PREPROCESSING_FAILED
+        - PROCESSING_FAILED
+        - POSTPROCESSING_FAILED
+        - DONE
+      description: Status of the assembly
 
   securitySchemes:
     bearerAuth:
