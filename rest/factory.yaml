@@ -21,7 +21,6 @@ tags:
     description: 'Manage assembly'
 
 paths:
-
   /assemblies:
     get:
       tags:
@@ -30,8 +29,8 @@ paths:
       description: ''
       operationId: 'getAssemblies'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -153,8 +152,8 @@ paths:
       description: ''
       operationId: 'createAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -191,8 +190,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -218,8 +217,8 @@ paths:
       description: 'Delete assembly'
       operationId: 'deleteAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -243,8 +242,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyOutput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -280,8 +279,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyInput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -307,7 +306,6 @@ paths:
         404:
           description: 'Assembly not found'
 
-
 components:
   parameters:
     AssemblyIdParameter:
@@ -320,7 +318,6 @@ components:
         format: uuid
 
   schemas:
-
     PaginatedAssemblies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -461,11 +458,13 @@ components:
           type: number
 
     ProductUpsertFactory:
+      x-discriminator-value: 'PRODUCT_UPSERT'
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - $ref: '#/components/schemas/Product'
 
     SaleOfferUpsertFactory:
+      x-discriminator-value: 'SALE_OFFER_UPSERT'
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
@@ -487,6 +486,7 @@ components:
               type: string
 
     OfferPlanificationFactory:
+      x-discriminator-value: 'OFFER_PLANIFICATION'
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
