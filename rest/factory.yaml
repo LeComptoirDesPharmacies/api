@@ -464,6 +464,8 @@ components:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - $ref: '#/components/schemas/Product'
+      required:
+        - type
 
     SaleOfferUpsertFactory:
       allOf:
@@ -485,6 +487,8 @@ components:
               format: int64
             status:
               type: string
+      required:
+        - type
 
     OfferPlanificationFactory:
       allOf:
@@ -508,6 +512,8 @@ components:
               format: int64
             status:
               type: string
+      required:
+        - type
 
     StatusEnum:
       type: string
