@@ -21,7 +21,6 @@ tags:
     description: 'Manage assembly'
 
 paths:
-
   /assemblies:
     get:
       tags:
@@ -30,8 +29,8 @@ paths:
       description: ''
       operationId: 'getAssemblies'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -153,8 +152,8 @@ paths:
       description: ''
       operationId: 'createAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -191,8 +190,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -218,8 +217,8 @@ paths:
       description: 'Delete assembly'
       operationId: 'deleteAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -243,8 +242,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyOutput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -280,8 +279,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyInput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -307,7 +306,6 @@ paths:
         404:
           description: 'Assembly not found'
 
-
 components:
   parameters:
     AssemblyIdParameter:
@@ -320,7 +318,6 @@ components:
         format: uuid
 
   schemas:
-
     PaginatedAssemblies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -423,9 +420,28 @@ components:
       required:
         - type
 
-    Product:
+    Distribution:
       type: object
       properties:
+        soldBy:
+          type: integer
+          format: int32
+        maximalQuantity:
+          type: integer
+          format: int32
+        freeUnits:
+          type: integer
+          format: int32
+        discountedPrice:
+          type: number
+
+    ProductUpsertFactory:
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of the factory/algorithm to use for this assembly
+          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
         cip:
           type: string
         name:
@@ -445,69 +461,49 @@ components:
         status:
           type: string
 
-    Distribution:
+    SaleOfferUpsertFactory:
       type: object
       properties:
-        soldBy:
+        type:
+          type: string
+          description: Type of the factory/algorithm to use for this assembly
+          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
+        distribution:
+          $ref: '#/components/schemas/Distribution'
+        reference:
+          type: string
+        lapsingDate:
+          type: string
+        distributionType:
+          type: string
+        ownerId:
           type: integer
-          format: int32
-        maximalQuantity:
-          type: integer
-          format: int32
-        freeUnits:
-          type: integer
-          format: int32
-        discountedPrice:
-          type: number
-
-    ProductUpsertFactory:
-      allOf:
-        - $ref: '#/components/schemas/FactoryType'
-        - $ref: '#/components/schemas/Product'
-
-    SaleOfferUpsertFactory:
-      allOf:
-        - $ref: '#/components/schemas/FactoryType'
-        - type: object
-          properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
-            reference:
-              type: string
-            lapsingDate:
-              type: string
-            distributionType:
-              type: string
-            ownerId:
-              type: integer
-              format: int64
-            status:
-              type: string
+          format: int64
+        status:
+          type: string
 
     OfferPlanificationFactory:
-      allOf:
-        - $ref: '#/components/schemas/FactoryType'
-        - type: object
-          properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
-            rank:
-              type: integer
-            description:
-              type: string
-            distributionType:
-              type: string
-            remainingQuantity:
-              type: integer
-            ownerId:
-              type: integer
-              format: int64
-            status:
-              type: string
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of the factory/algorithm to use for this assembly
+          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
+        distribution:
+          $ref: '#/components/schemas/Distribution'
+        rank:
+          type: integer
+        description:
+          type: string
+        distributionType:
+          type: string
+        remainingQuantity:
+          type: integer
+        ownerId:
+          type: integer
+          format: int64
+        status:
+          type: string
 
     StatusEnum:
       type: string
