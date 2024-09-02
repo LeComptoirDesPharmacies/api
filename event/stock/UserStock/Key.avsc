@@ -1,7 +1,7 @@
 {
     "namespace": "stock",
     "type": "record",
-    "name": "StockKey",
+    "name": "UserStockKey",
     "fields": [
         {
             "name": "userId",
@@ -19,5 +19,5 @@
             ],
             "default": null
         }
-    ],
+    ]
 }
