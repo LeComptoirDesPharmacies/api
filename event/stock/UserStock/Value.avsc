@@ -42,20 +42,24 @@
         },
         {
             "name": "owner",
-            "type": {
-                "name": "OwnerLink",
-                "type": "record",
-                "fields": [
-                    {
-                        "name": "id",
-                        "type": [
-                            "null",
-                            "long"
-                        ],
-                        "default": null
-                    }
-                ]
-            }
+            "type": [
+                "null",
+                {
+                    "name": "OwnerLink",
+                    "type": "record",
+                    "fields": [
+                        {
+                            "name": "id",
+                            "type": [
+                                "null",
+                                "long"
+                            ],
+                            "default": null
+                        }
+                    ]
+                }
+            ],
+            "default": null
         },
         {
             "name": "forecast",
