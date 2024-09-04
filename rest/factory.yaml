@@ -463,7 +463,10 @@ components:
     ProductUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
-        - $ref: '#/components/schemas/Product'
+        - type: object
+          properties:
+            product:
+              $ref: '#/components/schemas/Product'
       required:
         - type
 
