@@ -1,5 +1,5 @@
 {
-    "namespace": "stock",
+    "namespace": "storage",
     "type": "record",
     "name": "StockKey",
     "fields": [
