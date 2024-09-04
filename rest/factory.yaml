@@ -465,8 +465,13 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
+            records:
+              type: array
+              items:
+                type: object
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
       required:
         - type
 
@@ -475,21 +480,26 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
-            reference:
-              type: string
-            lapsingDate:
-              type: string
-            distributionType:
-              type: string
-            ownerId:
-              type: integer
-              format: int64
-            status:
-              type: string
+            records:
+              type: array
+              items:
+                type: object
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
+                  distribution:
+                    $ref: '#/components/schemas/Distribution'
+                  reference:
+                    type: string
+                  lapsingDate:
+                    type: string
+                  distributionType:
+                    type: string
+                  ownerId:
+                    type: integer
+                    format: int64
+                  status:
+                    type: string
       required:
         - type
 
@@ -498,23 +508,28 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
-            rank:
-              type: integer
-            description:
-              type: string
-            distributionType:
-              type: string
-            remainingQuantity:
-              type: integer
-            ownerId:
-              type: integer
-              format: int64
-            status:
-              type: string
+            records:
+              type: array
+              items:
+                type: object
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
+                  distribution:
+                    $ref: '#/components/schemas/Distribution'
+                  rank:
+                    type: integer
+                  description:
+                    type: string
+                  distributionType:
+                    type: string
+                  remainingQuantity:
+                    type: integer
+                  ownerId:
+                    type: integer
+                    format: int64
+                  status:
+                    type: string
       required:
         - type
 
