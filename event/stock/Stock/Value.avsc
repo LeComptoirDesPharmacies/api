@@ -65,7 +65,7 @@
             "name": "forecast",
             "type": [
                 "null",
-                "int"
+                "double"
             ],
             "default": null
         },
