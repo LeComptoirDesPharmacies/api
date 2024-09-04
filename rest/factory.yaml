@@ -365,6 +365,18 @@ components:
           type: string
           format: date-time
           description: Creation date of this assembly
+        journal:
+          type: object
+          properties:
+            startedAt:
+              type: string
+              format: date-time
+              description: Date when the status pass from PENDING to PREPROCESSING, PROCESSING or POSTPROCESSING
+            endedAt:
+              type: string
+              format: date-time
+              description: Date when the status pass to PREPROCESSING_FAILED, PROCESSING_FAILED or DONE
+
 
     AssemblyStatus:
       type: string
