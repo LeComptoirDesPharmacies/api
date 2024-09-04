@@ -1,10 +1,10 @@
 {
     "namespace": "stock",
     "type": "record",
-    "name": "UserStockKey",
+    "name": "StockKey",
     "fields": [
         {
-            "name": "userId",
+            "name": "ownerId",
             "type": [
                 "null",
                 "long"
