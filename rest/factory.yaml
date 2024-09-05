@@ -21,7 +21,6 @@ tags:
     description: 'Manage assembly'
 
 paths:
-
   /assemblies:
     get:
       tags:
@@ -30,8 +29,8 @@ paths:
       description: ''
       operationId: 'getAssemblies'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -153,8 +152,8 @@ paths:
       description: ''
       operationId: 'createAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -191,8 +190,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -218,8 +217,8 @@ paths:
       description: 'Delete assembly'
       operationId: 'deleteAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -243,8 +242,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyOutput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -280,8 +279,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyInput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -307,7 +306,6 @@ paths:
         404:
           description: 'Assembly not found'
 
-
 components:
   parameters:
     AssemblyIdParameter:
@@ -320,7 +318,6 @@ components:
         format: uuid
 
   schemas:
-
     PaginatedAssemblies:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -441,94 +438,106 @@ components:
     Product:
       type: object
       properties:
-        cip:
+        principalBarcode:
           type: string
         name:
           type: string
         dci:
           type: string
-        laboratory:
+          nullable: true
+        laboratoryName:
           type: string
-        weight:
+          description: 'Name of the laboratory'
+        unitWeight:
           type: number
-        productType:
+          minimum: 1
+          nullable: true
+          description: 'Weight of a single unit in grams'
+        typeId:
           type: string
-        vat:
+          nullable: true
+          description: 'Product Type Identifier'
+        vatId:
           type: string
+          nullable: true
+          description: 'VAT identifier'
         unitPrice:
           type: number
+          nullable: true
+          description: 'Public price of the product'
         status:
-          type: string
-
-    Distribution:
-      type: object
-      properties:
-        soldBy:
-          type: integer
-          format: int32
-        maximalQuantity:
-          type: integer
-          format: int32
-        freeUnits:
-          type: integer
-          format: int32
-        discountedPrice:
-          type: number
+          $ref: 'product.yaml#/components/schemas/ProductStatus'
 
     ProductUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
-        - $ref: '#/components/schemas/Product'
-      required:
-        - type
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                type: object
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
 
     SaleOfferUpsertFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
-            reference:
-              type: string
-            lapsingDate:
-              type: string
-            distributionType:
-              type: string
-            ownerId:
-              type: integer
-              format: int64
-            status:
-              type: string
-      required:
-        - type
+            clean:
+              type: boolean
+              default: false
+              description: If 'True', will remove all the sale offer of the user which are not concerned by this payload.
+            records:
+              type: array
+              items:
+                type: object
+                properties:
+                  reference:
+                    type: string
+                  product:
+                    $ref: '#/components/schemas/Product'
+                  distributionMode:
+                    $ref: 'sale-offer.yaml#/components/schemas/AnyDistributionMode'
+                  stock:
+                    $ref: 'sale-offer.yaml#/components/schemas/Stock'
+                  status:
+                    $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
+                  ownerId:
+                    type: integer
+                    format: int64
 
     OfferPlanificationFactory:
       allOf:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
-            product:
-              $ref: '#/components/schemas/Product'
-            distribution:
-              $ref: '#/components/schemas/Distribution'
-            rank:
-              type: integer
-            description:
-              type: string
-            distributionType:
-              type: string
-            remainingQuantity:
-              type: integer
-            ownerId:
-              type: integer
-              format: int64
-            status:
-              type: string
-      required:
-        - type
+            clean:
+              type: boolean
+              default: false
+              description: If 'True', will remove all the sale offer of the user which are not concerned by this payload.
+            records:
+              type: array
+              items:
+                type: object
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
+                  distributionMode:
+                    $ref: 'sale-offer.yaml#/components/schemas/AnyDistributionMode'
+                  stock:
+                    $ref: 'sale-offer.yaml#/components/schemas/Stock'
+                  status:
+                    $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
+                  rank:
+                    type: integer
+                  description:
+                    type: string
+                  ownerId:
+                    type: integer
+                    format: int64
 
     StatusEnum:
       type: string
