@@ -471,6 +471,10 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
+            clean:
+              type: boolean
+              default: false
+              description: If 'True', will remove all the sale offer of the user which are not concerned by this payload.
             records:
               type: array
               items:
@@ -495,6 +499,10 @@ components:
         - $ref: '#/components/schemas/FactoryType'
         - type: object
           properties:
+            clean:
+              type: boolean
+              default: false
+              description: If 'True', will remove all the sale offer of the user which are not concerned by this payload.
             records:
               type: array
               items:
