@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssemblyCreationParameters'
+              $ref: '#/components/schemas/AnyAssemblyCreationParameter'
       responses:
         200:
           description: 'successful operation'
@@ -376,18 +376,6 @@ components:
         - POSTPROCESSING_FAILED
         - DONE
 
-    AssemblyCreationParameters:
-      type: object
-      properties:
-        ownerId:
-          type: integer
-          format: int64
-        factory:
-          $ref: '#/components/schemas/AnyFactory'
-      required:
-        - ownerId
-        - factory
-
     UserLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -398,7 +386,7 @@ components:
               format: int64
               description: 'Id of the owner'
 
-    AnyFactory:
+    AnyAssemblyCreationParameter:
       oneOf:
         - $ref: '#/components/schemas/ProductUpsertFactory'
         - $ref: '#/components/schemas/SaleOfferUpsertFactory'
