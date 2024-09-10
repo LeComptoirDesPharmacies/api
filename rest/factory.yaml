@@ -362,6 +362,9 @@ components:
           type: string
           format: date-time
           description: Creation date of this assembly
+        journal:
+          $ref: '#/components/schemas/AssemblyJournal'
+
 
     AssemblyStatus:
       type: string
@@ -419,6 +422,18 @@ components:
           pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
       required:
         - type
+
+    AssemblyJournal:
+      type: object
+      properties:
+        startedAt:
+          type: string
+          format: date-time
+          description: Date when the status pass from PENDING to PREPROCESSING, PROCESSING or POSTPROCESSING
+        endedAt:
+          type: string
+          format: date-time
+          description: Date when the status pass to PREPROCESSING_FAILED, PROCESSING_FAILED or DONE
 
     Product:
       type: object
