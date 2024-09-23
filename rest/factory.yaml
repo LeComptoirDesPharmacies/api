@@ -465,10 +465,6 @@ components:
           type: number
           nullable: true
           description: 'Public price of the product'
-        productType:
-          type: string
-          nullable: true
-          description: 'Type of the product'
         status:
           $ref: 'product.yaml#/components/schemas/ProductStatus'
 
