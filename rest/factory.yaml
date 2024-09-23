@@ -404,6 +404,14 @@ components:
         - POSTPROCESSING_FAILED
         - DONE
 
+    FactoryType:
+      type: string
+      description: Type of the factory/algorithm to use for this assembly
+      enum:
+        - PRODUCT_UPSERT
+        - SALE_OFFER_UPSERT
+        - OFFER_PLANIFICATION
+
     AssemblyCreationParameters:
       type: object
       properties:
@@ -443,13 +451,11 @@ components:
           SALE_OFFER_UPSERT: '#/components/schemas/SaleOfferUpsertFactory'
           OFFER_PLANIFICATION: '#/components/schemas/OfferPlanificationFactory'
 
-    FactoryType:
+    Factory:
       type: object
       properties:
         type:
-          type: string
-          description: Type of the factory/algorithm to use for this assembly
-          pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
+          $ref: '#/components/schemas/FactoryType'
       required:
         - type
 
@@ -500,7 +506,7 @@ components:
 
     ProductUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryType'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             records:
@@ -513,7 +519,7 @@ components:
 
     SaleOfferUpsertFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryType'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             clean:
@@ -541,7 +547,7 @@ components:
 
     OfferPlanificationFactory:
       allOf:
-        - $ref: '#/components/schemas/FactoryType'
+        - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
             clean:
