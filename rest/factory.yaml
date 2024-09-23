@@ -39,14 +39,14 @@ paths:
           - TEST
       parameters:
         - in: query
-          name: 'alid[eq]'
+          name: 'id[eq]'
           description: 'Filter on assembly id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
             items:
               type: string
         - in: query
-          name: 'alid[neq]'
+          name: 'id[neq]'
           description: 'Filter on assembly id to exclude in the search (can be given multiple time which result in a AND condition)'
           schema:
             type: array
@@ -82,6 +82,27 @@ paths:
             type: array
             items:
               $ref: '#/components/schemas/AssemblyStatus'
+        - in: 'query'
+          name: 'ft[eq]'
+          description: 'Filter on factory type to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/FactoryType'
+        - in: 'query'
+          name: 'ft[neq]'
+          description: 'Filter on factory type to exclude from the search (can be given multiple time which result in a AND condition)'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/FactoryType'
+        - in: query
+          name: 'tags[co]'
+          description: 'Filter on tags contains this value'
+          schema:
+            type: array
+            items:
+              type: string
         - in: query
           name: 'cdate[gte]'
           description: 'Filter on creation date greater than (equals) to this date'
@@ -364,7 +385,11 @@ components:
           description: Creation date of this assembly
         journal:
           $ref: '#/components/schemas/AssemblyJournal'
-
+        tags:
+          type: array
+          description: 'Associated tags for this assembly'
+          items:
+            type: string
 
     AssemblyStatus:
       type: string
@@ -387,6 +412,11 @@ components:
           format: int64
         factory:
           $ref: '#/components/schemas/AnyFactory'
+        tags:
+          type: array
+          description: 'Associated tags for this product'
+          items:
+            type: string
       required:
         - ownerId
         - factory
