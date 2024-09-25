@@ -407,10 +407,7 @@ components:
     FactoryType:
       type: string
       description: Type of the factory/algorithm to use for this assembly
-      enum:
-        - PRODUCT_UPSERT
-        - SALE_OFFER_UPSERT
-        - OFFER_PLANIFICATION
+      pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$
 
     AssemblyCreationParameters:
       type: object
