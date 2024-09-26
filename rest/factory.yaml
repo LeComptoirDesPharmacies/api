@@ -275,16 +275,11 @@ paths:
         - $ref: '#/components/parameters/AssemblyIdParameter'
       responses:
         200:
-          description: 'successful operation'
-          headers:
-            Content-Disposition:
-              schema:
-                type: string
-                example: 'attachment; filename=myFile.json'
+          description: 'Successful operation'
           content:
             application/json:
               schema:
-                type: string
+                $ref: '#/components/schemas/AssemblyOutput'
         403:
           description: 'Access denied'
         404:
@@ -390,6 +385,26 @@ components:
           description: 'Associated tags for this assembly'
           items:
             type: string
+
+    AssemblyOutput:
+      type: array
+      items:
+        type: object
+        properties:
+          unit:
+            description: Free form object containing meaningful information to describe the processed unit
+            type: object
+          status:
+            description: Is the current unit succeeded or failed
+            type: string
+            enum: ['SUCCEEDED', 'FAILED']
+          statusComment:
+            description: Additional details about the succeeded or failed cause
+            type: string
+        required:
+          - unit
+          - status
+          - statusComment
 
     AssemblyStatus:
       type: string
