@@ -562,6 +562,13 @@ components:
         - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
+            name:
+              type: string
+              description: '
+                  Name of the offer planification.
+                  The created sale offers will be tag with this name.
+                  Only sale offers tagged with this name will be updated or deleted.
+                '
             clean:
               type: boolean
               default: false
@@ -586,6 +593,8 @@ components:
                   ownerId:
                     type: integer
                     format: int64
+          required:
+            - name
 
     StatusEnum:
       type: string
