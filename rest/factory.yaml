@@ -594,7 +594,7 @@ components:
                     type: integer
                     format: int64
           required:
-            - name
+            - offerName
 
     StatusEnum:
       type: string
