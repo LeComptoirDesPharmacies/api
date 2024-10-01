@@ -562,7 +562,7 @@ components:
         - $ref: '#/components/schemas/Factory'
         - type: object
           properties:
-            offer_name:
+            offerName:
               type: string
               description: '
                   Name of the offer planification.
