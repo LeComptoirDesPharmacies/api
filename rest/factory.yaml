@@ -538,6 +538,9 @@ components:
               type: boolean
               default: false
               description: If 'True', will remove all the sale offer of the user which are not concerned by this payload.
+            sellerId:
+              type: integer
+              format: int64
             records:
               type: array
               items:
@@ -553,9 +556,8 @@ components:
                     $ref: 'sale-offer.yaml#/components/schemas/Stock'
                   status:
                     $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
-                  ownerId:
-                    type: integer
-                    format: int64
+          required:
+            - sellerId
 
     OfferPlanificationFactory:
       allOf:
@@ -573,6 +575,9 @@ components:
               type: boolean
               default: false
               description: If 'True', will remove all the sale offer of the user which are not concerned by this payload.
+            sellerId:
+              type: integer
+              format: int64
             records:
               type: array
               items:
@@ -590,11 +595,9 @@ components:
                     type: integer
                   description:
                     type: string
-                  ownerId:
-                    type: integer
-                    format: int64
           required:
             - offerName
+            - sellerId
 
     StatusEnum:
       type: string
