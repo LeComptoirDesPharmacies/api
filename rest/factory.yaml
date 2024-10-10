@@ -279,9 +279,7 @@ paths:
           content:
             application/json:
               schema:
-                nullable: true
-                allOf:
-                  - $ref: '#/components/schemas/AssemblyOutput'
+                $ref: '#/components/schemas/AssemblyOutput'
         403:
           description: 'Access denied'
         404:
@@ -390,6 +388,7 @@ components:
 
     AssemblyOutput:
       type: array
+      nullable: true
       items:
         type: object
         properties:
@@ -568,11 +567,10 @@ components:
           properties:
             offerName:
               type: string
-              description: '
+              description: |
                 Name of the offer planification.
                 The created sale offers will be tag with this name.
                 Only sale offers tagged with this name will be updated or deleted.
-                '
             clean:
               type: boolean
               default: false
