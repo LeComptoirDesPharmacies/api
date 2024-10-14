@@ -70,6 +70,14 @@
             "default": null
         },
         {
+            "name": "salesForecast",
+            "type": [
+                "null",
+                "double"
+            ],
+            "default": null
+        },
+        {
             "name": "lastSaleDate",
             "type": [
                 "null",
