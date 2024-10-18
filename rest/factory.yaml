@@ -196,10 +196,13 @@ paths:
                 $ref: '#/components/schemas/Assembly'
         400:
           description: 'Bad Request'
-        409:
-          description: 'Assembly already exists'
         403:
           description: 'Access denied'
+        409:
+          description: 'Assembly already exists'
+        422:
+          description: 'Unprocessable Entity'
+
 
   /assemblies/{assemblyId}:
     get:
