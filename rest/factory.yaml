@@ -570,11 +570,12 @@ components:
           properties:
             offerName:
               type: string
-              description: '
+              description: |
                 Name of the offer planification.
                 The created sale offers will be tag with this name.
                 Only sale offers tagged with this name will be updated or deleted.
-                '
+                If name is "null", then it means "all offers" so every sale offers may be updated or deleted.
+              nullable: true
             clean:
               type: boolean
               default: false
