@@ -205,6 +205,13 @@ paths:
             Filter on stock remaining quantity that will be sold out soon
           schema:
             type: boolean
+        - in: 'query'
+          name: 'tags[co]'
+          description: 'Filter on tags contains this values'
+          schema:
+            type: array
+            items:
+              type: string
         - in: query
           name: orderBy
           description: "Order sale offers using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
