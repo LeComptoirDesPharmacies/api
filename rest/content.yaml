@@ -54,6 +54,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
       parameters:
         - $ref: "#/components/parameters/ContentSlugParameter"
       requestBody:

@@ -34,6 +34,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:
@@ -59,6 +60,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:
@@ -89,6 +91,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       parameters:
@@ -137,6 +140,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:
@@ -169,6 +173,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:
@@ -199,6 +204,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:
@@ -239,6 +245,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       requestBody:
@@ -301,6 +308,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:
@@ -341,6 +349,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       requestBody:
@@ -409,6 +418,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - TEST
       responses:

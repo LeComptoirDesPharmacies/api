@@ -34,6 +34,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - LABORATORY
           - SELLER_BUYER
           - TEST
@@ -162,6 +163,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
         capabilities:
           - PUB_READ
       requestBody:
@@ -207,6 +209,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - LABORATORY
           - SELLER_BUYER
           - TEST
@@ -243,6 +246,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
         capabilities:
           - PUB_READ
       parameters:
@@ -289,6 +293,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
         capabilities:
           - PUB_READ
       parameters:
@@ -326,6 +331,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
         capabilities:
           - PUB_READ
       parameters:

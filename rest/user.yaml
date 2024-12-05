@@ -59,6 +59,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -243,6 +244,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -270,6 +272,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -301,6 +304,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -338,6 +342,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -358,6 +363,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -389,6 +395,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -429,6 +436,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -451,6 +459,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -481,6 +490,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -510,6 +520,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST

@@ -31,6 +31,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SERVICE
       parameters:
         - in: "query"
           name: "q"
