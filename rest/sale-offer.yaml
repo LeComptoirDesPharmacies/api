@@ -34,7 +34,6 @@ paths:
         roles:
           - TEST
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
         capabilities:

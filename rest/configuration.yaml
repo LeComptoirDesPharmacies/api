@@ -55,7 +55,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       requestBody:
         description: 'Variable to create'
         required: true
@@ -110,7 +109,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/VariableIdParameter'
       responses:

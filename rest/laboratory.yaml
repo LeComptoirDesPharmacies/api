@@ -33,7 +33,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -98,7 +97,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -133,7 +131,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST

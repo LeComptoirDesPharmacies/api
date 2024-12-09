@@ -35,7 +35,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       responses:
         200:
           description: "successful operation"
@@ -83,7 +82,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
       - in: path
         name: taskId

@@ -76,6 +76,7 @@ components:
             * `CODE019` - Unable to generate session from disposableToken for admin users
             * `CODE020` - ETag do not match
             * `CODE021` - Missing informations for Offisante subscription
+            * `CODE022` - Disabled feature
           enum:
             - CODE000
             - CODE001
@@ -99,6 +100,7 @@ components:
             - CODE019
             - CODE020
             - CODE021
+            - CODE022
         message:
           type: string
           description: >
@@ -125,6 +127,7 @@ components:
             * `MESSAGE019` - Unable to generate session from disposableToken for admin users
             * `MESSAGE020` - ETag do not match
             * `MESSAGE021` - Missing informations for Offisante subscription
+            * `MESSAGE022` - Disabled feature
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -148,6 +151,7 @@ components:
             - 'Unable to generate session from disposableToken for admin users'
             - 'ETag do not match'
             - 'Missing informations for Offisante subscription'
+            - 'Disabled feature'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -171,6 +175,7 @@ components:
             - MESSAGE019
             - MESSAGE020
             - MESSAGE021
+            - MESSAGE022
       required:
         - code
         - message

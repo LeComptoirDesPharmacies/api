@@ -36,7 +36,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -73,7 +72,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -120,7 +118,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -192,7 +189,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
           - TEST
@@ -241,7 +237,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - in: 'query'
           name: 'id[eq]'
@@ -311,7 +306,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/NotificationTypeIdParameter'
       responses:
@@ -340,7 +334,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/NotificationTypeIdParameter'
       requestBody:
@@ -378,7 +371,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/NotificationTypeIdParameter'
       requestBody:
@@ -412,7 +404,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/NotificationTypeIdParameter'
         - $ref: '#/components/parameters/NotificationTypeAttachmentIdParameter'

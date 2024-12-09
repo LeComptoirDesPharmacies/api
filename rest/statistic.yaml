@@ -34,7 +34,6 @@ paths:
         roles:
           - TEST
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
         capabilities:
@@ -109,7 +108,6 @@ paths:
         roles:
           - TEST
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
         capabilities:
@@ -153,7 +151,6 @@ paths:
         roles:
           - TEST
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
         capabilities:
@@ -212,7 +209,6 @@ paths:
         roles:
           - TEST
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
         capabilities:

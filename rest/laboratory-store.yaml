@@ -34,7 +34,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
           - SELLER_BUYER
           - TEST
@@ -118,7 +117,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       responses:
         200:
           description: 'successful operation'
@@ -147,7 +145,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
           - SELLER_BUYER
           - TEST
@@ -177,7 +174,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
       parameters:
         - $ref: '#/components/parameters/LaboratoryStoreIdParameter'
@@ -211,7 +207,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -254,7 +249,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -286,7 +280,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -329,7 +322,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - LABORATORY
         capabilities:
           - LABORATORY_READ

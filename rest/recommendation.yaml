@@ -32,7 +32,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
@@ -97,7 +96,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS
@@ -181,7 +179,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - TEST
           - HOLLIDAYS

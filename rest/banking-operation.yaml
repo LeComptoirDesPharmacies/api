@@ -205,7 +205,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/LevyIdParameter'
       requestBody:
@@ -239,7 +238,6 @@ paths:
         roles:
           - TEST
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
       parameters:
@@ -295,7 +293,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/OrderPaymentReference'
       requestBody:
@@ -330,7 +327,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - $ref: '#/components/parameters/OrderPaymentReference'
       requestBody:

@@ -43,7 +43,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       responses:
         200:
           description: 'successful operation'

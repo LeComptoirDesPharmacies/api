@@ -44,7 +44,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
         capabilities:
           - CAN_BUY
@@ -109,7 +108,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
         capabilities:
           - CAN_BUY
@@ -166,7 +164,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
       parameters:
         - in: path
           name: 'orderReference'
@@ -220,7 +217,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
           - LABORATORY
       parameters:
@@ -275,7 +271,6 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
-          - SERVICE
           - SELLER_BUYER
       parameters:
         - $ref: '#/components/parameters/OrderReferenceParameter'
