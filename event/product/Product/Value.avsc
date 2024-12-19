@@ -117,7 +117,7 @@
       "default": null
     },
     {
-      "name": "isRestricted",
+      "name": "restricted",
       "type": [
         "null",
         "boolean"
