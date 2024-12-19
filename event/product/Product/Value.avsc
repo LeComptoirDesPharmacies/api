@@ -117,6 +117,27 @@
       "default": null
     },
     {
+      "name": "type",
+      "type": [
+        "null",
+        {
+          "name": "ProductType",
+          "type": "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
       "name": "restricted",
       "type": [
         "null",
