@@ -21,6 +21,77 @@ tags:
     description: 'Manage user inventory'
 
 paths:
+  /inventories:
+    get:
+      tags:
+        - 'SearchInventory'
+      summary: 'Get all inventories'
+      operationId: 'getInventories'
+      security:
+          - bearerAuth: []
+          - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_READ
+      parameters:
+        - in: query
+          name: 'id[eq]'
+          description: 'Inventory id, match user id'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Inventory'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
+  /inventories/{inventoryId}:
+    get:
+      tags:
+          - 'SearchInventory'
+      summary: 'Get inventory by id'
+      operationId: 'getInventory'
+      security:
+          - bearerAuth: []
+          - apiKeyAuth: []
+      x-restrict:
+          roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+          capabilities:
+          - PHARMAIDE_READ
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Inventory'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Inventory not found'
+
   /inventories/me/active-products:
     get:
       tags:
@@ -846,6 +917,30 @@ components:
         format: int64
 
   schemas:
+    Inventory:
+        type: object
+        properties:
+          id:
+            type: integer
+            format: int64
+            description: 'Inventory id, match user id'
+          availableStockProductCount:
+            type: integer
+            description: 'Number of products with stock available in Offisante'
+          activeProducts:
+            $ref: 'common.yaml#/components/schemas/HttpLink'
+          overstockProducts:
+            $ref: 'common.yaml#/components/schemas/HttpLink'
+          misalignedProducts:
+            $ref: 'common.yaml#/components/schemas/HttpLink'
+          journal:
+            type: object
+            properties:
+              lastStockSyncDate:
+                type: string
+                format: date-time
+                description: 'Last synchronization date of stock'
+
     PaginatedActiveProducts:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -886,8 +981,7 @@ components:
       type: object
       properties:
         synchronized:
-          type: boolean
-          description: 'Product synchronization is enabled or not'
+          $ref: '#/components/schemas/SynchronizedStatus'
 
     OverstockProductUpdateParameters:
       type: object
@@ -910,8 +1004,11 @@ components:
           format: int64
           description: 'Quantity of product currently in active sale offers'
         synchronized:
-          type: boolean
-          description: 'True if sale offers for this product are synchronized, false if not'
+          $ref: '#/components/schemas/SynchronizedStatus'
+        updatedAt:
+          type: string
+          format: date-time
+          description: 'Date of last update of the product'
 
     OverstockProduct:
       type: object
@@ -943,6 +1040,10 @@ components:
         isUnsold:
           type: boolean
           description: True if the product has not been sold by the pharmacist within a year.
+        updatedAt:
+          type: string
+          format: date-time
+          description: 'Date of last update of the product'
       required:
         - product
         - details
@@ -967,6 +1068,10 @@ components:
         currentStock:
           type: integer
           description: 'Quantity of product currently available in user stock'
+        updatedAt:
+          type: string
+          format: date-time
+          description: 'Date of last update of the product'
 
     Statistics:
       type: object
@@ -1039,6 +1144,14 @@ components:
             name:
               type: string
               description: 'Name of the product'
+
+    SynchronizedStatus:
+      type: string
+      description: 'Synchronization state of the product'
+      enum:
+        - UP_AND_DOWN
+        - DOWN
+        - NONE
 
   securitySchemes:
     bearerAuth:
