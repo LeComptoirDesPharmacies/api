@@ -115,6 +115,23 @@
         "string"
       ],
       "default": null
+    },
+    {
+      "name": "type",
+      "type": [
+        "null",
+        "TypeValue"
+      ],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "restricted",
+      "type": [
+        "null",
+        "boolean"
+      ],
+      "default": null
     }
   ]
 }
