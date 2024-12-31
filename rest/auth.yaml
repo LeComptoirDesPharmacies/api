@@ -57,6 +57,7 @@ paths:
             Precondition failed with values :
              - CODE005
              - CODE019
+             - CODE022
           content:
             application/json:
               schema:
