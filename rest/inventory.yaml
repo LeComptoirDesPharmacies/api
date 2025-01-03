@@ -52,9 +52,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Inventory'
+                $ref: '#/components/schemas/PaginatedInventories'
         401:
           description: 'Unhauthorized (no pharmaide access)'
         403:
@@ -868,42 +866,6 @@ paths:
         403:
           description: 'Access denied'
 
-    patch:
-      tags:
-        - 'ManageInventory'
-      description: |
-        Allow to update synchroneity of an inventory.
-        For example to force resynchronize of a source, you can send source synchronizationScheduled to 'True'.
-        If you want to restart synchronization from the beginning of human life, you can send souyrce lastSynchronizationDate to '0'
-      summary: 'Modify synchroneity state of a user'
-      operationId: 'updateInventorySynchroneity'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-        - $ref: '#/components/parameters/InventoryIdParameter'
-      requestBody:
-        description: 'Modifications to apply to selected inventory synchroneity'
-        required: true
-        content:
-          application/merge-patch+json:
-            schema:
-              $ref: '#/components/schemas/Synchroneity'
-      responses:
-        200:
-          description: 'Success'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Synchroneity'
-        403:
-          description: 'Access denied'
 
 components:
   parameters:
@@ -917,6 +879,18 @@ components:
         format: int64
 
   schemas:
+    PaginatedInventories:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/Inventory'
+          required:
+            - records
+
     Inventory:
         type: object
         properties:
@@ -980,8 +954,8 @@ components:
     ActiveProductUpdateParameters:
       type: object
       properties:
-        synchronized:
-          $ref: '#/components/schemas/SynchronizedStatus'
+        synchronizationMode:
+          $ref: '#/components/schemas/SynchronizationMode'
 
     OverstockProductUpdateParameters:
       type: object
@@ -1003,8 +977,8 @@ components:
           type: integer
           format: int64
           description: 'Quantity of product currently in active sale offers'
-        synchronized:
-          $ref: '#/components/schemas/SynchronizedStatus'
+        synchronizationMode:
+          $ref: '#/components/schemas/SynchronizationMode'
         updatedAt:
           type: string
           format: date-time
@@ -1127,9 +1101,6 @@ components:
           format: date-time
           nullable: true
           description: Last successful synchronization date for this source
-        synchronizationScheduled:
-          type: boolean
-          description: If true, the source will be synrchonized ASAP
 
     ProductLink:
       allOf:
@@ -1145,7 +1116,7 @@ components:
               type: string
               description: 'Name of the product'
 
-    SynchronizedStatus:
+    SynchronizationMode:
       type: string
       description: 'Synchronization state of the product'
       enum:
