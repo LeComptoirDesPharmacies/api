@@ -78,6 +78,14 @@
             "default": null
         },
         {
+            "name": "opportunity",
+            "type": [
+                "null",
+                "double"
+            ],
+            "default": null
+        },
+        {
             "name": "lastSaleDate",
             "type": [
                 "null",
