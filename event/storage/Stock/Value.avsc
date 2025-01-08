@@ -41,6 +41,14 @@
             "default": null
         },
         {
+            "name": "understockQuantity",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
             "name": "owner",
             "type": [
                 "null",
