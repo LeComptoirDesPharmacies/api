@@ -751,6 +751,117 @@ paths:
         404:
           description: 'User or product not found'
 
+
+  /inventories/me/understock:
+    get:
+      tags:
+        - 'SearchInventory'
+      summary: 'Get products that the pharmacian should buy'
+      operationId: 'getCurrentInventoryUnderstockProducts'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UNDERSTOCK
+      parameters:
+        - in: query
+          name: 'orderBy'
+          schema:
+            default: 'CURRENT_UNDERSTOCK:ASC'
+            type: string
+            enum:
+              [
+                'CURRENT_UNDERSTOCK:ASC',
+                'CURRENT_UNDERSTOCK:DESC',
+              ]
+        - in: query
+          name: 'p'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: 'pp'
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 50
+      responses:
+        200:
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUnderstockProducts'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        401:
+          description: 'Unhauthorized (no pharmaide understock access)'
+        403:
+          description: 'Access denied'
+
+  /inventories/{inventoryId}/understock:
+    get:
+      tags:
+        - 'SearchInventory'
+      summary: 'Get products that the pharmacian should buy'
+      operationId: 'getInventoryUnderstockProducts'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+        capabilities:
+          - PHARMAIDE_UNDERSTOCK
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          name: 'orderBy'
+          schema:
+            default: 'CURRENT_UNDERSTOCK:ASC'
+            type: string
+            enum:
+              [
+                'CURRENT_UNDERSTOCK:ASC',
+                'CURRENT_UNDERSTOCK:DESC',
+              ]
+        - in: query
+          name: 'p'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: 'pp'
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 50
+      responses:
+        200:
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUnderstockProducts'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied (no pharmaide access)'
+
+
   /inventories/me/statistics:
     get:
       tags:
@@ -907,6 +1018,8 @@ components:
             $ref: 'common.yaml#/components/schemas/HttpLink'
           misalignedProducts:
             $ref: 'common.yaml#/components/schemas/HttpLink'
+          understockProducts:
+            $ref: 'common.yaml#/components/schemas/HttpLink'
           journal:
             type: object
             properties:
@@ -948,6 +1061,18 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/MisalignedProduct'
+          required:
+            - records
+
+    PaginatedUnderstockProducts:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/UnderstockProduct'
           required:
             - records
 
@@ -1046,6 +1171,18 @@ components:
           type: string
           format: date-time
           description: 'Date of last update of the product'
+
+    UnderstockProduct:
+      type: object
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductLink'
+        currentStock:
+          type: integer
+          description: 'Quantity of product currently available in user stock'
+        currentUnderstock:
+          type: integer
+          description: 'Stock the user should buy'
 
     Statistics:
       type: object
