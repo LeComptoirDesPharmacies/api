@@ -46,6 +46,19 @@ paths:
             items:
               type: integer
               format: int64
+        - in: query
+          name: p
+          description: 'Page number'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: 'Number of products per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
       responses:
         200:
           description: 'successful operation'
