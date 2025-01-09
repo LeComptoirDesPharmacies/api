@@ -92,6 +92,14 @@
                 "string"
             ],
             "default": null
+        },
+        {
+            "name": "updatedAt",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
         }
     ]
 }
