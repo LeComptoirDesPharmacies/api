@@ -86,7 +86,7 @@
             "default": null
         },
         {
-            "name": "opportunity",
+            "name": "overstockValue",
             "type": [
                 "null",
                 "double"
