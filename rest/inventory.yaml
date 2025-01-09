@@ -805,68 +805,6 @@ paths:
         404:
           description: 'Inventory not found'
 
-  /inventories/me/synchroneity:
-    get:
-      tags:
-        - 'SearchInventory'
-      description: |
-        Allow to retrieve informations about synchronization between the inventory and its sources.
-        Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
-        Note : 'synchroneity' is not mispelled !
-      summary: 'Get synchronization state of inventory'
-      operationId: 'getCurrentInventorySynchroneity'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-        capabilities:
-          - PHARMAIDE_READ
-      responses:
-        200:
-          description: 'Success'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Synchroneity'
-        403:
-          description: 'Access denied'
-
-  /inventories/{inventoryId}/synchroneity:
-    get:
-      tags:
-        - 'SearchInventory'
-      description: |
-        Allow to retrieve informations about synchronization between the inventory and its sources.
-        Theses informations (such as last successful synchronization) can be used to monitor the freshness of data computed.
-        Note : 'synchroneity' is not mispelled !
-      summary: 'Get synchronization state of inventory'
-      operationId: 'getInventorySynchroneity'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-        - $ref: '#/components/parameters/InventoryIdParameter'
-      responses:
-        200:
-          description: 'Success'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Synchroneity'
-        403:
-          description: 'Access denied'
-
-
 components:
   parameters:
     InventoryIdParameter:
@@ -1080,27 +1018,6 @@ components:
         opportunity:
           type: number
           description: 'Total potential income by taking out of stock'
-
-    Synchroneity:
-      type: object
-      properties:
-        offisante:
-          type: object
-          properties:
-            stock:
-              $ref: '#/components/schemas/SynchroneitySource'
-            overstock:
-              $ref: '#/components/schemas/SynchroneitySource'
-
-    SynchroneitySource:
-      type: object
-      description: This object contain informations about synchronization between our data and the source.
-      properties:
-        lastSynchronizationDate:
-          type: string
-          format: date-time
-          nullable: true
-          description: Last successful synchronization date for this source
 
     ProductLink:
       allOf:
