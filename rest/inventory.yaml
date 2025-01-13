@@ -775,7 +775,8 @@ paths:
           schema:
             type: array
             items:
-              type: string
+              type: integer
+              format: int64
         - in: query
           name: 'orderBy'
           schema:
@@ -837,7 +838,8 @@ paths:
           schema:
             type: array
             items:
-              type: string
+              type: integer
+              format: int64
         - in: query
           name: 'orderBy'
           schema:
