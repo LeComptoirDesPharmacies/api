@@ -41,6 +41,14 @@
             "default": null
         },
         {
+            "name": "understockQuantity",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
             "name": "owner",
             "type": [
                 "null",
@@ -78,7 +86,7 @@
             "default": null
         },
         {
-            "name": "opportunity",
+            "name": "overstockValue",
             "type": [
                 "null",
                 "double"
