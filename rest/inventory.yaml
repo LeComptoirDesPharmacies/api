@@ -770,6 +770,13 @@ paths:
           - PHARMAIDE_UNDERSTOCK
       parameters:
         - in: query
+          name: 'productId[eq]'
+          description: 'Filter on product id to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
           name: 'orderBy'
           schema:
             default: 'CURRENT_UNDERSTOCK:ASC'
@@ -824,6 +831,13 @@ paths:
           - PHARMAIDE_UNDERSTOCK
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          name: 'productId[eq]'
+          description: 'Filter on product id to include in the search (can be given multiple time which result in a OR condition)'
+          schema:
+            type: array
+            items:
+              type: string
         - in: query
           name: 'orderBy'
           schema:
