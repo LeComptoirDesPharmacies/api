@@ -86,7 +86,7 @@
             "default": null
         },
         {
-            "name": "opportunity",
+            "name": "overstockValue",
             "type": [
                 "null",
                 "double"
@@ -95,6 +95,14 @@
         },
         {
             "name": "lastSaleDate",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "updatedAt",
             "type": [
                 "null",
                 "string"
