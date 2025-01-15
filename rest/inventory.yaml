@@ -219,6 +219,7 @@ paths:
         404:
           description: 'User or product not found'
 
+
   /inventories/{inventoryId}/active-products:
     get:
       tags:
