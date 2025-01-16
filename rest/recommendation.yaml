@@ -145,14 +145,6 @@ paths:
             type: integer
             minimum: 0
             default: 0
-        - in: 'query'
-          name: 'pp'
-          description: 'Number of recommendation per page'
-          schema:
-            type: integer
-            maximum: 30
-            minimum: 0
-            default: 30
       responses:
         200:
           description: 'Product recommendation list found'
