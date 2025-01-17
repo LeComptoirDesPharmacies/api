@@ -138,6 +138,19 @@ paths:
                   'CREATED_AT:desc',
                 ]
             default: ['CREATED_AT:desc', 'RELEVANCE:desc']
+        - in: 'query'
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: 'query'
+          name: 'pp'
+          description: 'Number of recommendation per page'
+          schema:
+            type: integer
+            minimum: 0
       responses:
         200:
           description: 'Product recommendation list found'
