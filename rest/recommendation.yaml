@@ -335,11 +335,12 @@ components:
 
     ProductRecommendationType:
       type: string
-      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY']
+      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY', 'BUYING_UNDERSTOCK']
       description: |
         - BUYING_HISTORY : Based on user buying history
         - BUYING_SIMILARITY : Based on similarity with other user purchases
         - SELLING_SIMILARITY : Based on similarity with other user sales
+        - BUYING_UNDERSTOCK : Based on the needs of products to be bought by a user
 
     ProductLink:
       allOf:
