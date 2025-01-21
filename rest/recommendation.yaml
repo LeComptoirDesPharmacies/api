@@ -295,6 +295,8 @@ components:
         product:
           allOf:
             - $ref: '#/components/schemas/ProductLink'
+        type:
+          $ref: '#/components/schemas/ProductRecommendationType'
         score:
           nullable: true
           type: number
