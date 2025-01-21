@@ -119,10 +119,12 @@ paths:
             type: boolean
         - in: 'query'
           name: 'type[eq]'
-          description: 'Type of the recommendation'
+          description: 'Types of the recommendation'
           required: true
           schema:
-            $ref: '#/components/schemas/ProductRecommendationType'
+            type: array
+            items:
+              $ref: '#/components/schemas/ProductRecommendationType'
         - in: 'query'
           name: 'orderBy'
           description: 'Sort by'
@@ -136,6 +138,8 @@ paths:
                   'RELEVANCE:desc',
                   'CREATED_AT:asc',
                   'CREATED_AT:desc',
+                  'TYPE:asc',
+                  'TYPE:desc'
                 ]
             default: ['CREATED_AT:desc', 'RELEVANCE:desc']
         - in: 'query'
