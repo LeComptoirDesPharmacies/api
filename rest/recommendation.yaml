@@ -124,7 +124,7 @@ paths:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/ProductRecommendationType'
+              type: string
         - in: 'query'
           name: 'orderBy'
           description: 'Sort by'
