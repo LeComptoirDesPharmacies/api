@@ -211,14 +211,6 @@ paths:
             items:
               type: integer
               format: int64
-        - in: query
-          required: true
-          name: syncMode[eq]
-          description: 'Patch only active products matching given synchronization modes'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/SynchronizationMode'
       requestBody:
         description: 'Information about product update'
         required: true
