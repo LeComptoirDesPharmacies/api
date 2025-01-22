@@ -118,19 +118,13 @@ paths:
           schema:
             type: boolean
         - in: 'query'
-          name: 'type'
+          name: 'type[eq]'
           description: 'Types of the recommendation'
           required: true
           schema:
             type: array
             items:
-              type: string
-              enum: [
-                'BUYING_HISTORY',
-                'SELLING_SIMILARITY',
-                'BUYING_SIMILARITY',
-                'BUYING_UNDERSTOCK'
-              ]
+              $ref: '#/components/schemas/ProductRecommendationType'
         - in: 'query'
           name: 'orderBy'
           description: 'Sort by'
