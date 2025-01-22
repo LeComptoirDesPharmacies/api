@@ -132,6 +132,13 @@ paths:
             items:
               type: integer
               format: int64
+        - in: query
+          name: syncMode[eq]
+          description: 'Synchronization modes to search on'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
         - in: 'query'
           name: 'pt[eq]'
           description: 'Product type to search on'
