@@ -41,6 +41,14 @@
             "default": null
         },
         {
+            "name": "understockQuantity",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
             "name": "owner",
             "type": [
                 "null",
@@ -78,7 +86,23 @@
             "default": null
         },
         {
+            "name": "overstockValue",
+            "type": [
+                "null",
+                "double"
+            ],
+            "default": null
+        },
+        {
             "name": "lastSaleDate",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "updatedAt",
             "type": [
                 "null",
                 "string"
