@@ -517,7 +517,6 @@ components:
         position:
           type: integer
 
-
     SubscriptionPlanFeatureId:
       description: 'Id of the subscription plan feature. It is a machine name'
       type: string
