@@ -965,9 +965,11 @@ components:
           description: 'Details about overstock (in French)'
         currentStock:
           type: integer
+          format: int64
           description: 'Quantity of product currently available in user stock'
         currentOverstock:
           type: integer
+          format: int64
           description: 'Stock the user should take out of stock'
         opportunity:
           type: number
@@ -1009,9 +1011,11 @@ components:
           description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
+          format: int64
           description: 'Quantity of product currently in active sale offers'
         currentStock:
           type: integer
+          format: int64
           description: 'Quantity of product currently available in user stock'
         updatedAt:
           type: string
