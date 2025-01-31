@@ -800,6 +800,17 @@ paths:
           - TEST
         capabilities:
           - PHARMAIDE_READ
+        parameters:
+          - in: query
+            name: 'overstockBl[eq]'
+            description: 'Get overstock blacklisted products or not'
+            schema:
+              type: boolean
+          - in: query
+            name: 'overstockForecast[gte]'
+            description: 'Overstock forecast is Greater than or equal (null value is considered as infinite)'
+            schema:
+              type: integer
       responses:
         200:
           description: 'Success'
@@ -826,6 +837,16 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          name: 'overstockBl[eq]'
+          description: 'Get overstock blacklisted products or not'
+          schema:
+            type: boolean
+        - in: query
+          name: 'overstockForecast[gte]'
+          description: 'Overstock forecast is Greater than or equal (null value is considered as infinite)'
+          schema:
+            type: integer
       responses:
         200:
           description: 'Success'
