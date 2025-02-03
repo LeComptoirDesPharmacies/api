@@ -946,7 +946,7 @@ components:
           description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
-          format: int64
+          format: int32
           description: 'Quantity of product currently in active sale offers'
         synchronizationMode:
           $ref: '#/components/schemas/SynchronizationMode'
@@ -1009,9 +1009,11 @@ components:
           description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
+          format: int32
           description: 'Quantity of product currently in active sale offers'
         currentStock:
           type: integer
+          format: int32
           description: 'Quantity of product currently available in user stock'
         updatedAt:
           type: string
