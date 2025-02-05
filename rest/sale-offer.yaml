@@ -780,6 +780,8 @@ components:
         quantity:
           type: integer
           description: Number of item per batch
+          # Limit quantity for a sale offer (to avoid to overflow int32 values when we sum quantities for a user)
+          maximum: 99999
         unitPrice:
           type: number
           description: The unit price as a decimal.
@@ -923,6 +925,8 @@ components:
           type: integer
           description: Number of element in the quantity
           nullable: true
+          # Limit quantity for a sale offer (to avoid to overflow int32 values when we sum quantities for a user)
+          maximum: 99999
         lapsingDate:
           type: string
           format: date
@@ -1013,6 +1017,8 @@ components:
               type: integer
               format: int
               nullable: true
+              # Limit quantity for a sale offer (to avoid to overflow int32 values when we sum quantities for a user)
+              maximum: 99999
 
     SaleOfferStatus:
       type: string

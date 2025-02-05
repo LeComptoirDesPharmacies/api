@@ -927,6 +927,17 @@ paths:
           - TEST
         capabilities:
           - PHARMAIDE_READ
+      parameters:
+        - in: query
+          name: 'overstockBl[eq]'
+          description: 'Get overstock blacklisted products or not'
+          schema:
+            type: boolean
+        - in: query
+          name: 'overstockForecast[gte]'
+          description: 'Overstock forecast is Greater than or equal (null value is considered as infinite)'
+          schema:
+            type: integer
       responses:
         200:
           description: 'Success'
@@ -953,6 +964,16 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          name: 'overstockBl[eq]'
+          description: 'Get overstock blacklisted products or not'
+          schema:
+            type: boolean
+        - in: query
+          name: 'overstockForecast[gte]'
+          description: 'Overstock forecast is Greater than or equal (null value is considered as infinite)'
+          schema:
+            type: integer
       responses:
         200:
           description: 'Success'
@@ -1087,7 +1108,7 @@ components:
           description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
-          format: int64
+          format: int32
           description: 'Quantity of product currently in active sale offers'
         synchronizationMode:
           $ref: '#/components/schemas/SynchronizationMode'
@@ -1150,9 +1171,11 @@ components:
           description: 'Number of sale offer that are active with this product'
         activeStock:
           type: integer
+          format: int32
           description: 'Quantity of product currently in active sale offers'
         currentStock:
           type: integer
+          format: int32
           description: 'Quantity of product currently available in user stock'
         updatedAt:
           type: string
