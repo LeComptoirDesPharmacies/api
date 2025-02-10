@@ -1,0 +1,15 @@
+{
+  "namespace": "subscription",
+  "type": "record",
+  "name": "SubscriptionKey",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    }
+  ]
+}

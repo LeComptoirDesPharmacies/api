@@ -1,0 +1,73 @@
+{
+  "namespace": "subscription",
+  "type": "record",
+  "name": "SubscriptionValue",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "subscriber",
+      "type": [
+        "null",
+        {
+          "name": "SubscriberLink",
+          "type": "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "plan",
+      "type": [
+        "null",
+        {
+          "name": "PlanLink",
+          "type": "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "validFrom",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "validTo",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}

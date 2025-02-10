@@ -1,0 +1,15 @@
+{
+  "namespace": "subscription",
+  "type": "record",
+  "name": "PlanKey",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}
