@@ -595,6 +595,8 @@ components:
                     $ref: 'sale-offer.yaml#/components/schemas/AnyDistributionMode'
                   stock:
                     $ref: 'sale-offer.yaml#/components/schemas/Stock'
+                  status:
+                    $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
                   rank:
                     type: integer
                   description:
