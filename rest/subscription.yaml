@@ -169,14 +169,18 @@ paths:
           name: 's[eq]'
           description: 'Filter on subscriber id equal to this id'
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: 'query'
           name: 'id[eq]'
           description: 'Filter on subscription id equal to this id'
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: 'query'
           name: 'isTrial[eq]'
           description: 'Filter on subscription is in Trial or not'
@@ -236,7 +240,7 @@ paths:
           required: true
           schema:
             type: integer
-            maximum: 50
+            maximum: 5000
             minimum: 0
       responses:
         200:
