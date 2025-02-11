@@ -211,6 +211,13 @@ paths:
             type: string
             format: date
         - in: 'query'
+          name: 'p[eq]'
+          description: 'Subscription plan equal to this id'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SubscriptionPlanId'
+        - in: 'query'
           name: 'orderBy'
           description: Sort by
           schema:
