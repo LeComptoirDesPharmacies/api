@@ -193,8 +193,8 @@ paths:
             type: string
             format: date
         - in: 'query'
-          name: 'validFrom[gte]'
-          description: 'Subscription date Greater than or equal'
+          name: 'validFrom[gt]'
+          description: 'Subscription date Greater than'
           schema:
             type: string
             format: date
@@ -205,8 +205,8 @@ paths:
             type: string
             format: date
         - in: 'query'
-          name: 'validTo[gte]'
-          description: 'Subscription date Greater than or equal (null value is considered as the last possible date)'
+          name: 'validTo[gt]'
+          description: 'Subscription date Greater than (null value is considered as the last possible date)'
           schema:
             type: string
             format: date
@@ -566,9 +566,11 @@ components:
         billingPrice:
           type: number
         validFrom:
+          description: 'Date since when the subscription is active. Ex : 12-02-2025 means that subscription is active from this date (INCLUDED)'
           type: string
           format: date
         validTo:
+          description: 'Date until when the subscription is active. Ex : 12-02-2025 means that subscription is active until this date (EXCLUDED)'
           type: string
           format: date
           nullable: true
