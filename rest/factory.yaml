@@ -601,6 +601,8 @@ components:
                     description: Rank of this ad. Only useful for laboratories ad yet
                   description:
                     type: string
+                    nullable: true
+                    description: Description of the sale offer
           required:
             - offerName
             - sellerId
