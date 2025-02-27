@@ -1,6 +1,6 @@
 {
   "name": "@lcdp/api",
-  "version": "1.10.5",
+  "version": "1.10.6",
   "description": "LCDP APIs",
   "keywords": [
     "openapi",
