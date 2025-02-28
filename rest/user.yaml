@@ -2180,6 +2180,8 @@ components:
         newPassword:
           type: string
           description: New password to apply on the user
+          minLength: 8
+          maxLength: 255
       required:
         - newPassword
     Address:
@@ -2630,6 +2632,8 @@ components:
         newPassword:
           description: User new password
           type: string
+          minLength: 8
+          maxLength: 255
     SomeonePasswordUpdateParameters:
       description: Field to update user password
       type: object
@@ -2637,6 +2641,8 @@ components:
         newPassword:
           description: User new password
           type: string
+          minLength: 8
+          maxLength: 255
     UserForbiddenSellerLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
