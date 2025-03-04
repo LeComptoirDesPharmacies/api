@@ -465,6 +465,8 @@ paths:
       responses:
         '204':
           description: successful operation
+        '400':
+          description: Password does not comply with the rules
         '403':
           description: Old password is not matching current one
         '404':
@@ -492,6 +494,8 @@ paths:
       responses:
         '204':
           description: successful operation
+        '400':
+          description: Password does not comply with the rules
         '404':
           description: User not found
   /users/me/holiday-mode-enabled:
@@ -1572,6 +1576,8 @@ paths:
       responses:
         '204':
           description: successful operation
+        '400':
+          description: Password does not comply with the rules
         '404':
           description: Password Reset not found
   '/users/{userId}/favorite-laboratory-stores':
