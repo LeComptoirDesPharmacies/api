@@ -785,7 +785,7 @@ paths:
           description: 'User or product not found'
 
 
-  /inventories/me/understock:
+  /inventories/me/understock-products:
     get:
       tags:
         - 'SearchInventory'
@@ -849,7 +849,7 @@ paths:
         403:
           description: 'Access denied'
 
-  /inventories/{inventoryId}/understock:
+  /inventories/{inventoryId}/understock-products:
     get:
       tags:
         - 'SearchInventory'
