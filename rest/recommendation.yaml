@@ -34,7 +34,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
+          - LABORATORY
       parameters:
         - in: 'query'
           name: 'pId[eq]'
@@ -98,7 +98,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
       parameters:
         - in: 'query'
           name: 'userId[eq]'
@@ -183,7 +182,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
       parameters:
         - in: 'query'
           name: 'userId[eq]'
