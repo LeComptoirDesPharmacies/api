@@ -800,7 +800,7 @@ paths:
           - SELLER_BUYER
           - TEST
         capabilities:
-          - PHARMAIDE_UNDERSTOCK
+          - PHARMAIDE_BUY
       parameters:
         - in: query
           name: 'productId[eq]'
@@ -862,7 +862,7 @@ paths:
         roles:
           - ADMINISTRATOR
         capabilities:
-          - PHARMAIDE_UNDERSTOCK
+          - PHARMAIDE_BUY
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
