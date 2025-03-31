@@ -189,12 +189,20 @@ components:
           type: string
           description: 'Mangopay unique identifier linked to this mandate'
         status:
-          type: string
-          description: 'Mandate status'
-          enum: ['CREATED', 'SUBMITTED', 'ACTIVE', 'EXPIRED', 'FAILED']
+          $ref: '#/components/schemas/MandateStatus'
         url:
           description: 'Url to the mandate'
           type: string
+
+    MandateStatus:
+      type: string
+      description: Mandate status values
+      enum:
+        - CREATED
+        - SUBMITTED
+        - ACTIVE
+        - EXPIRED
+        - FAILED
 
   securitySchemes:
     bearerAuth:
