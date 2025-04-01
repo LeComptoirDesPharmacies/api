@@ -2269,7 +2269,7 @@ components:
         kycLevel:
           $ref: '#/components/schemas/KycLevel'
         mandateStatus:
-          $ref: 'mandate.yaml#/components/schemas/MandateStatus'
+          $ref: 'common.yaml#/components/schemas/MandateStatus'
         comment:
           type: string
         company:
