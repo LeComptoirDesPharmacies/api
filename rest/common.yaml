@@ -238,10 +238,12 @@ components:
           description: Current page requested. Start at 0.
           type: integer
           minimum: 0
+          nullable: true
         perPage:
           description: Number of item per page. 0 means that you only required metdata.
           type: integer
           minimum: 0
+          nullable: true
         totalVisible:
           description: Total number of item visible by the client in the request
           type: integer
