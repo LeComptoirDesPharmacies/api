@@ -1903,7 +1903,6 @@ components:
         - billingAddress
         - shipments
         - maxShipment
-        - maxShippingDate
         - maxParcelPerShipment
         - prices
         - items

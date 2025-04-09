@@ -239,7 +239,7 @@ components:
           type: integer
           minimum: 0
         perPage:
-          description: Number of item per page. 0 means that you only required metdata.
+          description: Number of item per page. 0 means that you only required metadata.
           type: integer
           minimum: 0
         totalVisible:
