@@ -1577,7 +1577,7 @@ paths:
         '204':
           description: successful operation
         '400':
-          description: Password does not comply with the rules
+          description: New password invalid or token not provided
         '404':
           description: Password Reset not found
   '/users/{userId}/favorite-laboratory-stores':

@@ -34,7 +34,7 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
+          - LABORATORY
       parameters:
         - in: 'query'
           name: 'pId[eq]'
@@ -98,7 +98,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
       parameters:
         - in: 'query'
           name: 'userId[eq]'
@@ -119,10 +118,12 @@ paths:
             type: boolean
         - in: 'query'
           name: 'type[eq]'
-          description: 'Type of the recommendation'
+          description: 'Types of the recommendation'
           required: true
           schema:
-            $ref: '#/components/schemas/ProductRecommendationType'
+            type: array
+            items:
+              $ref: '#/components/schemas/ProductRecommendationType'
         - in: 'query'
           name: 'orderBy'
           description: 'Sort by'
@@ -136,8 +137,10 @@ paths:
                   'RELEVANCE:desc',
                   'CREATED_AT:asc',
                   'CREATED_AT:desc',
+                  'TYPE:asc',
+                  'TYPE:desc'
                 ]
-            default: ['CREATED_AT:desc', 'RELEVANCE:desc']
+            default: ['TYPE:desc', 'CREATED_AT:desc', 'RELEVANCE:desc']
         - in: 'query'
           name: 'p'
           description: 'Page number to search for (start at 0)'
@@ -150,9 +153,7 @@ paths:
           description: 'Number of recommendation per page'
           schema:
             type: integer
-            maximum: 30
             minimum: 0
-            default: 30
       responses:
         200:
           description: 'Product recommendation list found'
@@ -181,7 +182,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          - HOLLIDAYS
       parameters:
         - in: 'query'
           name: 'userId[eq]'
@@ -293,6 +293,8 @@ components:
         product:
           allOf:
             - $ref: '#/components/schemas/ProductLink'
+        type:
+          $ref: '#/components/schemas/ProductRecommendationType'
         score:
           nullable: true
           type: number
@@ -350,11 +352,12 @@ components:
 
     ProductRecommendationType:
       type: string
-      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY']
+      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY', 'BUYING_UNDERSTOCK']
       description: |
         - BUYING_HISTORY : Based on user buying history
         - BUYING_SIMILARITY : Based on similarity with other user purchases
         - SELLING_SIMILARITY : Based on similarity with other user sales
+        - BUYING_UNDERSTOCK : Based on the needs of products to be bought by a user
 
     ProductLink:
       allOf:

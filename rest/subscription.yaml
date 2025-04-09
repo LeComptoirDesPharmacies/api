@@ -531,7 +531,7 @@ components:
     SubscriptionPlanFeatureId:
       description: 'Id of the subscription plan feature. It is a machine name'
       type: string
-      enum: ['UPDATE', 'BUY', 'SELL']
+      enum: ['UPDATE', 'BUY', 'SELL', 'UNDERSTOCK']
 
     SubscriptionPlanFeature:
       type: object
