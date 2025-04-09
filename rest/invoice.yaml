@@ -661,7 +661,6 @@ components:
       required:
         - reference
         - order
-        - sellerCreditIncludingTaxes
         - buyerDebitIncludingTaxes
         - invoices
 
