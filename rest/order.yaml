@@ -1102,7 +1102,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OrderItem'
+                  $ref: '#/components/schemas/OrderAddedItem'
         403:
           description: 'Access denied'
         404:
@@ -2053,6 +2053,10 @@ components:
         updatedAt:
           type: 'string'
           format: 'date-time'
+
+    OrderAddedItem:
+      allOf:
+        - $ref: '#/components/schemas/OrderItem'
 
     OrderItemsOperation:
       type: string
