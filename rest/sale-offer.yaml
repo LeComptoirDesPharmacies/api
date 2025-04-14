@@ -224,8 +224,8 @@ paths:
                 - 'PRODUCT_NAME:desc'
                 - 'PRODUCT_BARCODES_PRINCIPAL:asc'
                 - 'PRODUCT_BARCODES_PRINCIPAL:desc'
-                - 'DISCOUNTED_PRICE:asc'
-                - 'DISCOUNTED_PRICE:desc'
+                - 'MINIMAL_UNIT_PRICE:asc'
+                - 'MINIMAL_UNIT_PRICE:desc'
                 - 'STOCK_LAPSING_DATE:asc'
                 - 'STOCK_LAPSING_DATE:desc'
                 - 'BEST_REBATE:asc'
@@ -717,6 +717,7 @@ components:
           $ref: '#/components/schemas/AnyIdentifiedDistributionMode'
         minimalUnitPrice:
           type: number
+          nullable: true
           description: The minimal unit price for this sale offer.
         bestRebate:
           type: integer
@@ -762,7 +763,6 @@ components:
         - product
         - description
         - distributionMode
-        - minimalUnitPrice
         - bestRebate
         - soldOutSoon
         - owner
