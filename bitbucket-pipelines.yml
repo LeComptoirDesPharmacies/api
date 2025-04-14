@@ -105,11 +105,6 @@ pipelines:
         - step:
             name: Build & Deploy the LCDP API to NPM
             script:
-              - npm config get registry
-#              - npm whoami
-              - cat ~/.npmrc
-              - npm --version
-              - node --version
               # build and deploy npm
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
