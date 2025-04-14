@@ -1102,7 +1102,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OrderItem'
+                  $ref: '#/components/schemas/OrderAddedItem'
         403:
           description: 'Access denied'
         404:
@@ -1151,7 +1151,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OrderItem'
+                  $ref: '#/components/schemas/OrderRemovedItem'
         403:
           description: 'Access denied'
         404:
@@ -1191,7 +1191,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderItem'
+                $ref: '#/components/schemas/OrderRemovedItem'
         400:
           description: 'Bad Request'
         403:
@@ -1263,7 +1263,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OrderItem'
+                  $ref: '#/components/schemas/OrderRefundedItem'
         403:
           description: 'Access denied'
         404:
@@ -1298,7 +1298,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderItem'
+                $ref: '#/components/schemas/OrderRefundedItem'
         400:
           description: 'Bad Request'
         403:
@@ -1341,7 +1341,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OrderItem'
+                $ref: '#/components/schemas/OrderRefundedItem'
         400:
           description: 'Bad Request'
         403:
@@ -2053,6 +2053,18 @@ components:
         updatedAt:
           type: 'string'
           format: 'date-time'
+
+    OrderAddedItem:
+      allOf:
+        - $ref: '#/components/schemas/OrderItem'
+
+    OrderRemovedItem:
+      allOf:
+        - $ref: '#/components/schemas/OrderItem'
+
+    OrderRefundedItem:
+      allOf:
+        - $ref: '#/components/schemas/OrderItem'
 
     OrderItemsOperation:
       type: string

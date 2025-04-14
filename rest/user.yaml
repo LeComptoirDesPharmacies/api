@@ -1298,6 +1298,8 @@ paths:
                 $ref: '#/components/schemas/Transport'
         '403':
           description: Access denied
+        '404':
+          description: Transport not found
   '/users/{userId}/transport':
     get:
       tags:
@@ -1327,7 +1329,7 @@ paths:
         '403':
           description: Access denied
         '404':
-          description: User not found
+          description: User or transport not found
     put:
       tags:
         - manageUserTransport
