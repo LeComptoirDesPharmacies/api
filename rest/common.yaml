@@ -235,11 +235,11 @@ components:
       type: object
       properties:
         page:
-          description: Current page requested. Start at 0.
+          description: Current page requested. Start at 0. May not be present if user do not request specific page.
           type: integer
           minimum: 0
         perPage:
-          description: Number of item per page. 0 means that you only required metadata.
+          description: Number of item per page. 0 means that you only required metadata. May not be present if user do not request specific perPage.
           type: integer
           minimum: 0
         totalVisible:
