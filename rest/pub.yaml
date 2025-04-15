@@ -715,6 +715,7 @@ components:
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
       required:
+        - id
         - active
         - versions
 
