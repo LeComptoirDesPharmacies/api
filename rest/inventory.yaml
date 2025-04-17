@@ -1244,7 +1244,11 @@ components:
 
     SynchronizationMode:
       type: string
-      description: 'Synchronization state of the product'
+      description: | 
+        Synchronization state of the product
+          * UP_AND_DOWN: Updates listings both upwards and downwards
+          * DOWN: Updates listings downwards only, and only for active listings
+          * NONE: If the listings were created in UP_AND_DOWN mode, they will be deleted. Otherwise, listings remain unchanged.
       enum:
         - UP_AND_DOWN
         - DOWN
