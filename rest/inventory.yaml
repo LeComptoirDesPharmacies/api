@@ -1246,9 +1246,13 @@ components:
       type: string
       description: | 
         Synchronization state of the product
-          * UP_AND_DOWN: Updates listings both upwards and downwards
-          * DOWN: Updates listings downwards only, and only for active listings
-          * NONE: If the listings were created in UP_AND_DOWN mode, they will be deleted. Otherwise, listings remain unchanged.
+          * UP_AND_DOWN: Automatic creation/update and deletion of sale offers according to your available stock.
+            Note : Will create its own offer, meaning if you already have a sale offer on a product, it will create a duplicate.
+            Note 2 : Setting 'NONE' to a productId with SynchronizationMode 'UP_AND_DOWN' will delete the associated sale offers.
+          * DOWN: Automatic update of existing sale offers according to your available stock.
+            Note : Will only update sale offer if there is only one sale offer active on a given product.
+            Note 2 : Setting 'NONE' to a productId with SynchronizationMode 'DOWN' will not archive the existing sale offers.
+          * NONE: Do not synchronize productId according to available stock.
       enum:
         - UP_AND_DOWN
         - DOWN
