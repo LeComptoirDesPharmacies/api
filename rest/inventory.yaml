@@ -204,14 +204,6 @@ paths:
             items:
               type: integer
               format: int64
-        - in: query
-          required: true
-          name: syncMode[eq]
-          description: 'Patch only active products matching given synchronization modes'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/SynchronizationMode'
       requestBody:
         description: 'Information about product update'
         required: true
@@ -328,14 +320,6 @@ paths:
             items:
               type: integer
               format: int64
-        - in: query
-          required: true
-          name: syncMode[eq]
-          description: 'Patch only active products matching given synchronization modes'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/SynchronizationMode'
       requestBody:
         description: 'Information about product update'
         required: true
@@ -986,6 +970,154 @@ paths:
         404:
           description: 'Inventory not found'
 
+  /inventories/me/synchronizations/{productId}:
+    put:
+      tags:
+        - 'ManageInventorySynchronization'
+      summary: 'Change synchronization mode on products for current user'
+      operationId: 'changeCurrentInventorySynchronizationMode'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - in: query
+          required: true
+          name: syncMode[eq]
+          description: 'Patch product synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+      responses:
+        200:
+          description: 'successful operation'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Product not found'
+
+  /inventories/{inventoryId}/synchronizations/{productId}:
+    put:
+      tags:
+        - 'ManageInventorySynchronization'
+      summary: 'Change synchronization mode on products for a user'
+      operationId: 'changeUserInventorySynchronizationMode'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+        - $ref: '#/components/parameters/ProductIdParameter'
+        - in: query
+          required: true
+          name: syncMode[eq]
+          description: 'Patch only product synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+      responses:
+        200:
+          description: 'successful operation'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'User or product not found'
+
+  /inventories/me/synchronizations/products:
+    put:
+      tags:
+        - 'ManageInventorySynchronization'
+      summary: 'Replace the list of product synchronizations for the current user'
+      operationId: 'replaceCurrentProductSynchronizations'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+      requestBody:
+        description: 'A JSON array containing the complete list of product synchronizations for the current user.
+    This list will fully replace any existing product synchronizations'
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProductSynchronization'
+      responses:
+        200:
+          description: 'successful operation'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
+
+  /inventories/{inventoryId}/synchronizations/products:
+    put:
+      tags:
+        - 'ManageInventorySynchronization'
+      summary: 'Replace the list of product synchronizations for a user'
+      operationId: 'replaceUserProductSynchronizations'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+      requestBody:
+        description: 'A JSON array containing the complete list of product synchronizations for the user.
+    This list will fully replace any existing product synchronizations'
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProductSynchronization'
+      responses:
+        200:
+          description: 'successful operation'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'User not found'
+
+
 components:
   parameters:
     InventoryIdParameter:
@@ -997,7 +1129,17 @@ components:
         type: integer
         format: int64
 
+    ProductIdParameter:
+      in: 'path'
+      name: 'productId'
+      description: 'Product id'
+      required: true
+      schema:
+        type: integer
+        format: int64
+
   schemas:
+
     PaginatedInventories:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -1249,6 +1391,25 @@ components:
         - UP_AND_DOWN
         - DOWN
         - NONE
+
+    ProductSynchronization:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+        buffer:
+          $ref: '#/components/schemas/BufferStrategy'
+        saleOfferInfos:
+          description: Sale offer infos for this product synchronization
+          type: object
+
+    BufferStrategy:
+      type: string
+      description: Buffer strategy
+      enum:
+        - FIXED
+        - SALES_FORECAST
 
   securitySchemes:
     bearerAuth:
