@@ -180,47 +180,6 @@ paths:
           description: 'Unhauthorized (no pharmaide access)'
         403:
           description: 'Access denied'
-    patch:
-      tags:
-        - 'ManageInventory'
-      summary: 'Allows to enable / disable automatic update on products for current user'
-      operationId: 'updateCurrentInventoryActiveProducts'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - TEST
-        capabilities:
-          - PHARMAIDE_UPDATE
-      parameters:
-        - in: query
-          name: p[eq]
-          description: 'Patch only active products matching given ids'
-          schema:
-            type: array
-            items:
-              type: integer
-              format: int64
-      requestBody:
-        description: 'Information about product update'
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ActiveProductUpdateParameters'
-      responses:
-        200:
-          description: 'successful operation'
-        401:
-          description: 'Unhauthorized (no pharmaide access)'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'User or product not found'
-
 
   /inventories/{inventoryId}/active-products:
     get:
@@ -293,43 +252,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedActiveProducts'
-        403:
-          description: 'Access denied (no pharmaide access)'
-        404:
-          description: 'User or product not found'
-    patch:
-      tags:
-        - 'ManageInventory'
-      summary: 'Allows to enable / disable automatic update on products for an inventory'
-      operationId: 'updateInventoryActiveProducts'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-        capabilities:
-          - PHARMAIDE_UPDATE
-      parameters:
-        - $ref: '#/components/parameters/InventoryIdParameter'
-        - in: query
-          name: p[eq]
-          description: 'Patch only active products matching given ids'
-          schema:
-            type: array
-            items:
-              type: integer
-              format: int64
-      requestBody:
-        description: 'Information about product update'
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ActiveProductUpdateParameters'
-      responses:
-        200:
-          description: 'successful operation'
         403:
           description: 'Access denied (no pharmaide access)'
         404:
@@ -768,7 +690,6 @@ paths:
         404:
           description: 'User or product not found'
 
-
   /inventories/me/understock-products:
     get:
       tags:
@@ -894,7 +815,6 @@ paths:
         403:
           description: 'Access denied (no pharmaide access)'
 
-
   /inventories/me/statistics:
     get:
       tags:
@@ -988,14 +908,13 @@ paths:
           - PHARMAIDE_UPDATE
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
-        - in: query
-          required: true
-          name: syncMode[eq]
-          description: 'Patch product synchronization modes'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/SynchronizationMode'
+      requestBody:
+        description: 'A JSON containing the product synchronizations for the current user.'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductSynchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1025,14 +944,13 @@ paths:
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
         - $ref: '#/components/parameters/ProductIdParameter'
-        - in: query
-          required: true
-          name: syncMode[eq]
-          description: 'Patch only product synchronization modes'
-          schema:
-            type: array
-            items:
-              $ref: '#/components/schemas/SynchronizationMode'
+      requestBody:
+        description: 'A JSON containing the product synchronizations for the current user.'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductSynchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1070,7 +988,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/ProductSynchronization'
+                $ref: '#/components/schemas/IdentifiedProductSynchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1106,7 +1024,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/ProductSynchronization'
+                $ref: '#/components/schemas/IdentifiedProductSynchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1395,14 +1313,28 @@ components:
     ProductSynchronization:
       type: object
       properties:
-        productId:
-          type: integer
-          format: int64
         buffer:
           $ref: '#/components/schemas/BufferStrategy'
         saleOfferInfos:
           description: Sale offer infos for this product synchronization
           type: object
+        synchronizationMode:
+          $ref: '#/components/schemas/SynchronizationMode'
+      required:
+        - buffer
+        - saleOfferInfos
+        - synchronizationMode
+
+    IdentifiedProductSynchronization:
+      allOf:
+        - $ref: '#/components/schemas/ProductSynchronization'
+        - type: object
+          properties:
+            productId:
+              type: integer
+              format: int64
+          required:
+            - productId
 
     BufferStrategy:
       type: string
