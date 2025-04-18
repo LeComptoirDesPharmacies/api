@@ -895,7 +895,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Change synchronization mode on products for current user'
-      operationId: 'changeCurrentInventorySynchronizationMode'
+      operationId: 'replaceCurrentProductSynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -930,7 +930,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Change synchronization mode on products for a user'
-      operationId: 'changeUserInventorySynchronizationMode'
+      operationId: 'replaceUserProductSynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -966,7 +966,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Replace the list of product synchronizations for the current user'
-      operationId: 'replaceCurrentProductSynchronizations'
+      operationId: 'replaceCurrentProductsSynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1002,7 +1002,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Replace the list of product synchronizations for a user'
-      operationId: 'replaceUserProductSynchronizations'
+      operationId: 'replaceUserProductsSynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
