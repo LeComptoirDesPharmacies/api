@@ -1305,6 +1305,7 @@ components:
     SynchronizationMode:
       type: string
       description: 'Synchronization state of the product'
+      nullable: true
       enum:
         - UP_AND_DOWN
         - DOWN
@@ -1318,6 +1319,7 @@ components:
         saleOfferInfos:
           description: Sale offer infos for this product synchronization
           type: object
+          nullable: true
         synchronizationMode:
           $ref: '#/components/schemas/SynchronizationMode'
       required:
@@ -1339,6 +1341,7 @@ components:
     BufferStrategy:
       type: string
       description: Buffer strategy
+      nullable: true
       enum:
         - FIXED
         - SALES_FORECAST
