@@ -1903,7 +1903,6 @@ components:
         - billingAddress
         - shipments
         - maxShipment
-        - maxShippingDate
         - maxParcelPerShipment
         - prices
         - items
@@ -2182,8 +2181,7 @@ components:
               type: string
               description: User lastname
             phone:
-              type: string
-              description: User phone number
+              $ref: 'common.yaml#/components/schemas/Phone'
             email:
               $ref: 'common.yaml#/components/schemas/Email'
             nickname:

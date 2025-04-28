@@ -649,11 +649,13 @@ components:
         buyer:
           $ref: '#/components/schemas/UserLink'
         sellerCreditIncludingTaxes:
+          nullable: true
           type: number
-          description: 'Seller credit including taxes'
+          description: 'Seller credit including taxes. Null if no invoices in the tally yet.'
         buyerDebitIncludingTaxes:
+          nullable: true
           type: number
-          description: 'Buyer credit including taxes'
+          description: 'Buyer credit including taxes. Null if no invoices in the tally yet.'
         invoices:
           type: array
           items:
@@ -680,8 +682,10 @@ components:
         description:
           type: string
         chargeDate:
+          nullable: true
           type: string
           format: date
+          description: "Date of the charge for this bill. Null if the bill have not been charged yet."
         totalExcludingTaxes:
           type: number
         totalIncludingTaxes:

@@ -705,17 +705,12 @@ components:
     Image:
       type: object
       properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Image identifier'
         active:
           type: boolean
           description: 'Image is active'
         versions:
           $ref: 'common.yaml#/components/schemas/ImageVersions'
       required:
-        - id
         - active
         - versions
 

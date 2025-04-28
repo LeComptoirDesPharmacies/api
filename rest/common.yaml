@@ -235,11 +235,11 @@ components:
       type: object
       properties:
         page:
-          description: Current page requested. Start at 0.
+          description: Current page requested. Start at 0. May not be present if user do not request specific page.
           type: integer
           minimum: 0
         perPage:
-          description: Number of item per page. 0 means that you only required metdata.
+          description: Number of item per page. 0 means that you only required metadata. May not be present if user do not request specific perPage.
           type: integer
           minimum: 0
         totalVisible:
@@ -251,8 +251,6 @@ components:
           type: integer
           minimum: 0
       required:
-        - page
-        - perPage
         - totalVisible
         - totalFound
 
@@ -279,8 +277,12 @@ components:
     Email:
       type: string
       format: email
-      pattern: ^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$
       description: An email in conformity with pattern
+
+    Phone:
+      type: string
+      format: phone
+      pattern: '^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$'
 
     DataProvider:
       type: string
