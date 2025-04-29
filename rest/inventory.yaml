@@ -1317,22 +1317,17 @@ components:
       properties:
         unitPrice:
           type: number
-          nullable: true
         soldBy:
           type: integer
           format: int32
-          nullable: true
         minimalQuantity:
           type: integer
           format: int32
-          nullable: true
         lapsingDate:
           type: string
           format: date-time
-          nullable: true
         batch:
           type: string
-          nullable: true
 
     ProductSynchronization:
       type: object
