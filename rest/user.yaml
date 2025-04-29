@@ -465,6 +465,8 @@ paths:
       responses:
         '204':
           description: successful operation
+        '400':
+          description: Password does not comply with the rules
         '403':
           description: Old password is not matching current one
         '404':
@@ -492,6 +494,8 @@ paths:
       responses:
         '204':
           description: successful operation
+        '400':
+          description: Password does not comply with the rules
         '404':
           description: User not found
   /users/me/holiday-mode-enabled:
@@ -1294,6 +1298,8 @@ paths:
                 $ref: '#/components/schemas/Transport'
         '403':
           description: Access denied
+        '404':
+          description: Transport not found
   '/users/{userId}/transport':
     get:
       tags:
@@ -1323,7 +1329,7 @@ paths:
         '403':
           description: Access denied
         '404':
-          description: User not found
+          description: User or transport not found
     put:
       tags:
         - manageUserTransport
@@ -2088,8 +2094,7 @@ components:
         email:
           $ref: 'common.yaml#/components/schemas/Email'
         phone:
-          type: string
-          pattern: '^(?:(?:\+)33|0)[1-9](?:\d{2}){4}$'
+          $ref: 'common.yaml#/components/schemas/Phone'
         password:
           type: string
         company:
@@ -2128,8 +2133,7 @@ components:
           maxLength: 64
           description: User nickname
         phone:
-          type: string
-          description: User phone number
+          $ref: 'common.yaml#/components/schemas/Phone'
         fax:
           type: string
           nullable: true
@@ -2182,6 +2186,8 @@ components:
         newPassword:
           type: string
           description: New password to apply on the user
+          minLength: 8
+          maxLength: 255
       required:
         - newPassword
     Address:
@@ -2245,7 +2251,7 @@ components:
         email:
           $ref: 'common.yaml#/components/schemas/Email'
         phone:
-          type: string
+          $ref: 'common.yaml#/components/schemas/Phone'
         fax:
           type: string
           nullable: true
@@ -2632,6 +2638,8 @@ components:
         newPassword:
           description: User new password
           type: string
+          minLength: 8
+          maxLength: 255
     SomeonePasswordUpdateParameters:
       description: Field to update user password
       type: object
@@ -2639,6 +2647,8 @@ components:
         newPassword:
           description: User new password
           type: string
+          minLength: 8
+          maxLength: 255
     UserForbiddenSellerLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
