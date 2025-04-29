@@ -1311,7 +1311,7 @@ components:
         - DOWN
         - NONE
 
-    AnyProductSynchronization:
+    ProductSynchronization:
       type: object
       properties:
         buffer:
@@ -1327,13 +1327,10 @@ components:
         - saleOfferInfos
         - synchronizationMode
 
-    ProductSynchronization:
-      allOf:
-        - $ref: '#/components/schemas/AnyProductSynchronization'
 
     IdentifiedProductSynchronization:
       allOf:
-        - $ref: '#/components/schemas/AnyProductSynchronization'
+        - $ref: '#/components/schemas/ProductSynchronization'
         - type: object
           properties:
             productId:
