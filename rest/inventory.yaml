@@ -1311,15 +1311,35 @@ components:
         - DOWN
         - NONE
 
+    SaleOfferInfos:
+      type: object
+      properties:
+        unitPrice:
+          type: number
+          nullable: true
+        soldBy:
+          type: integer
+          format: int32
+          nullable: true
+        minimalQuantity:
+          type: integer
+          format: int32
+          nullable: true
+        lapsingDate:
+          type: string
+          format: date-time
+          nullable: true
+        batch:
+          type: string
+          nullable: true
+
     ProductSynchronization:
       type: object
       properties:
         buffer:
           $ref: '#/components/schemas/BufferStrategy'
         saleOfferInfos:
-          description: Sale offer infos for this product synchronization
-          type: object
-          nullable: true
+          $ref: '#/components/schemas/SaleOfferInfos'
         synchronizationMode:
           $ref: '#/components/schemas/SynchronizationMode'
       required:
