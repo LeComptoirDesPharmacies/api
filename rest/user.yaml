@@ -303,6 +303,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/WithScaParameter'
       requestBody:
         description: Partial information to update
         required: true
@@ -313,6 +314,9 @@ paths:
       responses:
         '200':
           description: successful operation
+          headers:
+            X-Sca-Header:
+              $ref: '#/components/headers/ScaUriParameter'
           content:
             application/json:
               schema:
@@ -1450,7 +1454,7 @@ paths:
           - WAITING
           - LABORATORY
       parameters:
-        - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         '204':
           description: Notification type deleted from user restricted notification types
@@ -1527,7 +1531,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         '204':
           description: Notification type deleted from user restricted notification types
@@ -2014,6 +2018,12 @@ paths:
         '404':
           description: Rule not found
 components:
+  headers:
+    ScaUriParameter:
+      required: false
+      description: URI to redirect the user for enrollment
+      schema:
+        type: string
   parameters:
     DocumentTypeParameter:
       in: path
@@ -2067,6 +2077,14 @@ components:
       schema:
         type: integer
         format: int64
+    WithScaParameter:
+      in: 'header'
+      name: X-With-Sca
+      required: false
+      description: If true, call the enrollment route
+      schema:
+        type: boolean
+        default: false
   schemas:
     UserFavoriteLaboratoryStoreCreationParameter:
       type: object
@@ -2342,6 +2360,8 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserStatisticLink'
+        scaEnrollmentStatus:
+          $ref: '#/components/schemas/ScaEnrollmentStatus'
       required:
         - id
         - role
@@ -2837,6 +2857,15 @@ components:
             deliveryDelay:
               type: number
               description: 'Average delay of delivery for sales'
+
+    ScaEnrollmentStatus:
+      type: string
+      description: Status of the SCA enrollment
+      enum:
+        - NOT_REQUIRED
+        - REQUIRED
+        - PENDING
+        - ACTIVE
 
   securitySchemes:
     bearerAuth:
