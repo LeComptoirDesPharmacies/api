@@ -1143,12 +1143,6 @@ components:
           required:
             - records
 
-    ActiveProductUpdateParameters:
-      type: object
-      properties:
-        synchronizationMode:
-          $ref: '#/components/schemas/SynchronizationMode'
-
     OverstockProductUpdateParameters:
       type: object
       properties:
