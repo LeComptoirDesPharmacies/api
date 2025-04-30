@@ -977,8 +977,6 @@ paths:
           - TEST
         capabilities:
           - PHARMAIDE_UPDATE
-      parameters:
-        - $ref: '#/components/parameters/InventoryIdParameter'
       requestBody:
         description: 'A JSON array containing the complete list of product synchronizations for the current user.
     This list will fully replace any existing product synchronizations'
