@@ -962,6 +962,46 @@ paths:
           description: 'User or product not found'
 
   /inventories/me/synchronizations/products:
+    patch:
+      tags:
+        - 'ManageInventorySynchronization'
+      summary: | 
+        Replace synchronization for each product matched by syncMode:
+        If syncMode is not defined, so replace all product synchronization
+      operationId: 'replaceCurrentAllProductSynchronization'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: query
+          required: false
+          name: syncMode[eq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+      requestBody:
+        description: 'A JSON containing the product synchronization for the current user.'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductSynchronization'
+      responses:
+        200:
+          description: 'successful operation'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
     put:
       tags:
         - 'ManageInventorySynchronization'
@@ -996,6 +1036,47 @@ paths:
           description: 'Access denied'
 
   /inventories/{inventoryId}/synchronizations/products:
+    patch:
+      tags:
+        - 'ManageInventorySynchronization'
+      summary: |
+        Replace synchronization for each product matched by syncMode:
+        If syncMode is not defined, so replace all product synchronization
+      operationId: 'replaceUserAllProductSynchronization'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          required: false
+          name: syncMode[eq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+      requestBody:
+        description: 'A JSON containing the product synchronization for the current user.'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductSynchronization'
+      responses:
+        200:
+          description: 'successful operation'
+        401:
+          description: 'Unhauthorized (no pharmaide access)'
+        403:
+          description: 'Access denied'
     put:
       tags:
         - 'ManageInventorySynchronization'
