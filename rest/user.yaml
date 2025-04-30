@@ -315,7 +315,7 @@ paths:
         '200':
           description: successful operation
           headers:
-            X-Sca-Header:
+            X-Sca-Uri:
               $ref: '#/components/headers/ScaUriParameter'
           content:
             application/json:
@@ -398,6 +398,8 @@ paths:
           - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      parameters:
+        - $ref: '#/components/parameters/WithScaParameter'
       requestBody:
         description: Partial information to update
         required: true
@@ -408,6 +410,9 @@ paths:
       responses:
         '200':
           description: successful operation
+          headers:
+            X-Sca-Uri:
+              $ref: '#/components/headers/ScaUriParameter'
           content:
             application/json:
               schema:
