@@ -2173,6 +2173,11 @@ components:
           type: boolean
         journal:
           $ref: '#/components/schemas/UserJournal'
+        mangopayCategory:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/MangopayCategory'
+
     PasswordResetCreationParameters:
       type: object
       properties:
@@ -2396,6 +2401,17 @@ components:
         - MALE
         - FEMALE
       description: Do you need me to draw you a picture?
+
+    MangopayCategory:
+      type: string
+      enum:
+        - PAYER
+        - OWNER
+      description: |
+        The category of the user:
+          - PAYER – User who can only make pay-ins to their wallets and transfers to other wallets.
+          - OWNER – User who can also receive transfers to their wallets. Owners are able to request KYC verification, which if successful gives them the KYCLevel of REGULAR and the ability to request payouts.
+
     UserSocialNetwork:
       type: object
       properties:
