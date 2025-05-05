@@ -316,7 +316,7 @@ paths:
           description: successful operation
           headers:
             X-Sca-Uri:
-              $ref: '#/components/headers/ScaUriParameter'
+              $ref: 'common.yaml#/components/headers/ScaUriParameter'
           content:
             application/json:
               schema:
@@ -412,7 +412,7 @@ paths:
           description: successful operation
           headers:
             X-Sca-Uri:
-              $ref: '#/components/headers/ScaUriParameter'
+              $ref: 'common.yaml#/components/headers/ScaUriParameter'
           content:
             application/json:
               schema:
@@ -2023,12 +2023,6 @@ paths:
         '404':
           description: Rule not found
 components:
-  headers:
-    ScaUriParameter:
-      required: false
-      description: URI to redirect the user for enrollment
-      schema:
-        type: string
   parameters:
     DocumentTypeParameter:
       in: path
@@ -2086,7 +2080,7 @@ components:
       in: 'header'
       name: X-With-Sca
       required: false
-      description: If true, call the enrollment route
+      description: If true, force SCA enrollment for this operation. Note that forcing SCA enrollment shall not always result in return of "X-Sca-Uri response" header
       schema:
         type: boolean
         default: false
@@ -2865,7 +2859,12 @@ components:
 
     ScaEnrollmentStatus:
       type: string
-      description: Status of the SCA enrollment
+      description: |
+        Status of the SCA enrollment
+        - NOT_REQUIRED: Strong customer authentication is not necessary for this user account
+        - REQUIRED: Strong customer authentication is mandatory but has not yet been set up. Account access is restricted.
+        - PENDING: The strong authentication enrollment process has been initiated but is not yet complete. The user account remains limited until the process is completed.
+        - ACTIVE: Strong customer authentication is fully configured and functional.
       enum:
         - NOT_REQUIRED
         - REQUIRED
