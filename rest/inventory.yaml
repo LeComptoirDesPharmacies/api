@@ -895,7 +895,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Change synchronization mode on products for current user'
-      operationId: 'replaceCurrentProductSynchronization'
+      operationId: 'createOrUpdateCurrentInventorySynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -907,7 +907,7 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/SynchronizationIdParameter'
       requestBody:
         description: 'A JSON containing the product synchronizations for the current user.'
         required: true
@@ -930,7 +930,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Change synchronization mode on products for a user'
-      operationId: 'replaceUserProductSynchronization'
+      operationId: 'createOrUpdateInventorySynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -943,7 +943,7 @@ paths:
           - PHARMAIDE_UPDATE
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
-        - $ref: '#/components/parameters/ProductIdParameter'
+        - $ref: '#/components/parameters/SynchronizationIdParameter'
       requestBody:
         description: 'A JSON containing the product synchronizations for the current user.'
         required: true
@@ -961,14 +961,14 @@ paths:
         404:
           description: 'User or product not found'
 
-  /inventories/me/synchronizations/products:
+  /inventories/me/synchronizations:
     patch:
       tags:
         - 'ManageInventorySynchronization'
       summary: | 
         Replace synchronization for each product matched by syncMode:
         If syncMode is not defined, so replace all product synchronization
-      operationId: 'replaceCurrentAllProductSynchronization'
+      operationId: 'updateCurrentInventorySynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1006,7 +1006,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Replace the list of product synchronizations for the current user'
-      operationId: 'replaceCurrentProductsSynchronization'
+      operationId: 'createOrUpdateCurrentInventorySynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1035,14 +1035,14 @@ paths:
         403:
           description: 'Access denied'
 
-  /inventories/{inventoryId}/synchronizations/products:
+  /inventories/{inventoryId}/synchronizations:
     patch:
       tags:
         - 'ManageInventorySynchronization'
       summary: |
         Replace synchronization for each product matched by syncMode:
         If syncMode is not defined, so replace all product synchronization
-      operationId: 'replaceUserAllProductSynchronization'
+      operationId: 'updateInventorySynchronization'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1081,7 +1081,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Replace the list of product synchronizations for a user'
-      operationId: 'replaceUserProductsSynchronization'
+      operationId: 'createOrUpdateInventorySynchronizations'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1126,10 +1126,10 @@ components:
         type: integer
         format: int64
 
-    ProductIdParameter:
+    SynchronizationIdParameter:
       in: 'path'
-      name: 'productId'
-      description: 'Product id'
+      name: 'synchronizationId'
+      description: 'Synchronization id'
       required: true
       schema:
         type: integer
@@ -1385,7 +1385,6 @@ components:
             Note : Will only update sale offer if there is only one sale offer active on a given product.
             Note 2 : Setting 'NONE' to a productId with SynchronizationMode 'DOWN' will not archive the existing sale offers.
           * NONE: Do not synchronize productId according to available stock.
-      nullable: true
       enum:
         - UP_AND_DOWN
         - DOWN
