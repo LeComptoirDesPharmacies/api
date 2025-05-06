@@ -316,7 +316,7 @@ paths:
           description: successful operation
           headers:
             X-Sca-Uri:
-              $ref: 'common.yaml#/components/headers/ScaUriParameter'
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -412,7 +412,7 @@ paths:
           description: successful operation
           headers:
             X-Sca-Uri:
-              $ref: 'common.yaml#/components/headers/ScaUriParameter'
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -2080,7 +2080,7 @@ components:
       in: 'header'
       name: X-With-Sca
       required: false
-      description: If true, force SCA enrollment for this operation. Note that forcing SCA enrollment shall not always result in return of "X-Sca-Uri response" header
+      description: If true, force SCA enrollment for this operation. Note that forcing SCA enrollment shall not always result in return of "X-Sca-Uri" response header
       schema:
         type: boolean
         default: false

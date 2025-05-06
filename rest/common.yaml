@@ -28,11 +28,14 @@ components:
       required: false
       schema:
         type: string
-    ScaUriParameter:
+    XScaUri:
       required: false
-      description: URI to redirect the user for enrollment
+      description: | 
+        URI to redirect the user to for SCA enrollment.
+        You should add a query parameter 'returnUrl' with UTF-8 encoded URL where user should be redirected after SCA enrollment.
       schema:
         type: string
+        format: uri
 
   parameters:
     IfMatch:
