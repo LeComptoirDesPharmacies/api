@@ -1006,7 +1006,7 @@ paths:
       tags:
         - 'ManageInventorySynchronization'
       summary: 'Replace the list of product synchronizations for the current user'
-      operationId: 'createOrUpdateCurrentInventorySynchronization'
+      operationId: 'createOrUpdateCurrentInventorySynchronizations'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
