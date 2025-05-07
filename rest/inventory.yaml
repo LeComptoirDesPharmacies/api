@@ -890,7 +890,7 @@ paths:
         404:
           description: 'Inventory not found'
 
-  /inventories/me/synchronizations/{productId}:
+  /inventories/me/synchronizations/{synchronizationId}:
     put:
       tags:
         - 'ManageInventorySynchronization'
@@ -914,7 +914,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductSynchronization'
+              $ref: '#/components/schemas/Synchronization'
       responses:
         200:
           description: 'successful operation'
@@ -925,7 +925,7 @@ paths:
         404:
           description: 'Product not found'
 
-  /inventories/{inventoryId}/synchronizations/{productId}:
+  /inventories/{inventoryId}/synchronizations/{synchronizationId}:
     put:
       tags:
         - 'ManageInventorySynchronization'
@@ -950,7 +950,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductSynchronization'
+              $ref: '#/components/schemas/Synchronization'
       responses:
         200:
           description: 'successful operation'
@@ -994,7 +994,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductSynchronization'
+              $ref: '#/components/schemas/Synchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1026,7 +1026,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/IdentifiedProductSynchronization'
+                $ref: '#/components/schemas/IdentifiedSynchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1069,7 +1069,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductSynchronization'
+              $ref: '#/components/schemas/Synchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1103,7 +1103,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/IdentifiedProductSynchronization'
+                $ref: '#/components/schemas/IdentifiedSynchronization'
       responses:
         200:
           description: 'successful operation'
@@ -1380,19 +1380,43 @@ components:
         Synchronization state of the product
           * UP_AND_DOWN: Automatic creation/update and deletion of sale offers according to your available stock.
             Note : Will create its own offer, meaning if you already have a sale offer on a product, it will create a duplicate.
-            Note 2 : Setting 'NONE' to a productId with SynchronizationMode 'UP_AND_DOWN' will delete the associated sale offers.
+            Note 2 : Setting 'NONE' to a synchronizationId with mode 'UP_AND_DOWN' will delete the associated sale offers.
           * DOWN: Automatic update of existing sale offers according to your available stock.
             Note : Will only update sale offer if there is only one sale offer active on a given product.
-            Note 2 : Setting 'NONE' to a productId with SynchronizationMode 'DOWN' will not archive the existing sale offers.
-          * NONE: Do not synchronize productId according to available stock.
+            Note 2 : Setting 'NONE' to a synchronizationId with mode 'DOWN' will not archive the existing sale offers.
+          * NONE: Do not synchronize synchronizationId according to available stock.
       enum:
         - UP_AND_DOWN
         - DOWN
         - NONE
 
-    SaleOfferInfos:
+
+    Synchronization:
+      type: object
+      description: |
+        Object that describe the way products should be synchronized.
+        Note : 'proposal' should only be given when mode is 'UP_AND_DOWN'
+      properties:
+        buffer:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/AnyBuffer'
+        proposal:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/SynchronizationProposal'
+        mode:
+          $ref: '#/components/schemas/SynchronizationMode'
+      required:
+        - buffer
+        - proposal
+        - mode
+
+    SynchronizationProposal:
       type: object
       nullable: true
+      description: |
+        Data to use when a sale offer should be created because user stock is too high
       properties:
         unitPrice:
           type: number
@@ -1405,42 +1429,72 @@ components:
         lapsingDate:
           type: string
           format: date-time
+          nullable: true
         batch:
           type: string
-
-    ProductSynchronization:
-      type: object
-      properties:
-        buffer:
-          $ref: '#/components/schemas/BufferStrategy'
-        saleOfferInfos:
-          $ref: '#/components/schemas/SaleOfferInfos'
-        synchronizationMode:
-          $ref: '#/components/schemas/SynchronizationMode'
+          nullable: true
       required:
-        - buffer
-        - saleOfferInfos
-        - synchronizationMode
+        - unitPrice
+        - soldBy
+        - minimalQuantity
+        - lapsingDate
+        - batch
 
 
-    IdentifiedProductSynchronization:
+    IdentifiedSynchronization:
       allOf:
-        - $ref: '#/components/schemas/ProductSynchronization'
+        - $ref: '#/components/schemas/Synchronization'
         - type: object
           properties:
-            productId:
+            id:
+              description: Id of the synchronization, linked to the product id associated with this synchronization
               type: integer
               format: int64
           required:
-            - productId
+            - id
 
-    BufferStrategy:
-      type: string
-      description: Buffer strategy
-      nullable: true
-      enum:
-        - FIXED
-        - SALES_FORECAST
+    AnyBuffer:
+      oneOf:
+        - $ref: '#/components/schemas/FixedBuffer'
+        - $ref: '#/components/schemas/SalesForecastBuffer'
+      discriminator:
+        propertyName: strategy
+        mapping:
+          FIXED: '#/components/schemas/FixedBuffer'
+          SALES_FORECAST: '#/components/schemas/SalesForecastBuffer'
+
+    Buffer:
+      type: object
+      description: |
+        Buffer to apply on current inventory stock when synchronizing user stock with his offer.
+        For example, if buffer is raw 10 units and stock is 15 units, the final offer on platform should be 5 units
+      properties:
+        strategy:
+          type: string
+          description: Buffer strategy
+          enum:
+            - FIXED
+            - SALES_FORECAST
+      required:
+        - strategy
+
+
+    FixedBuffer:
+      allOf:
+        - $ref: '#/components/schemas/Buffer'
+        - type: object
+          properties:
+            quantity:
+              type: integer
+              format: int64
+
+    SalesForecastBuffer:
+      allOf:
+        - $ref: '#/components/schemas/Buffer'
+        - type: object
+          properties:
+            coefficient:
+              type: number
 
   securitySchemes:
     bearerAuth:
