@@ -968,7 +968,7 @@ paths:
       summary: | 
         Replace synchronization for each product matched by syncMode:
         If syncMode is not defined, so replace all product synchronization
-      operationId: 'updateCurrentInventorySynchronization'
+      operationId: 'updateCurrentInventorySynchronizations'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1042,7 +1042,7 @@ paths:
       summary: |
         Replace synchronization for each product matched by syncMode:
         If syncMode is not defined, so replace all product synchronization
-      operationId: 'updateInventorySynchronization'
+      operationId: 'updateInventorySynchronizations'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
