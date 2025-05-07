@@ -1472,9 +1472,7 @@ components:
         strategy:
           type: string
           description: Buffer strategy
-          enum:
-            - FIXED
-            - SALES_FORECAST
+          pattern: ^(FIXED|SALES_FORECAST)$
       required:
         - strategy
 
