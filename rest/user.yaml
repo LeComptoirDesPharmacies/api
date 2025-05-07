@@ -303,6 +303,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/WithScaParameter'
       requestBody:
         description: Partial information to update
         required: true
@@ -313,6 +314,9 @@ paths:
       responses:
         '200':
           description: successful operation
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -394,6 +398,8 @@ paths:
           - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      parameters:
+        - $ref: '#/components/parameters/WithScaParameter'
       requestBody:
         description: Partial information to update
         required: true
@@ -404,6 +410,9 @@ paths:
       responses:
         '200':
           description: successful operation
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -1450,7 +1459,7 @@ paths:
           - WAITING
           - LABORATORY
       parameters:
-        - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         '204':
           description: Notification type deleted from user restricted notification types
@@ -1527,7 +1536,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         '204':
           description: Notification type deleted from user restricted notification types
@@ -2067,6 +2076,14 @@ components:
       schema:
         type: integer
         format: int64
+    WithScaParameter:
+      in: 'header'
+      name: X-With-Sca
+      required: false
+      description: If true, force SCA enrollment for this operation. Note that forcing SCA enrollment shall not always result in return of "X-Sca-Uri" response header
+      schema:
+        type: boolean
+        default: false
   schemas:
     UserFavoriteLaboratoryStoreCreationParameter:
       type: object
@@ -2342,6 +2359,8 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserStatisticLink'
+        scaEnrollmentStatus:
+          $ref: '#/components/schemas/ScaEnrollmentStatus'
       required:
         - id
         - role
@@ -2837,6 +2856,20 @@ components:
             deliveryDelay:
               type: number
               description: 'Average delay of delivery for sales'
+
+    ScaEnrollmentStatus:
+      type: string
+      description: |
+        Status of the SCA enrollment
+        - NOT_REQUIRED: Strong customer authentication is not necessary for this user account
+        - REQUIRED: Strong customer authentication is mandatory but has not yet been set up. Account access is restricted.
+        - PENDING: The strong authentication enrollment process has been initiated but is not yet complete. The user account remains limited until the process is completed.
+        - ACTIVE: Strong customer authentication is fully configured and functional.
+      enum:
+        - NOT_REQUIRED
+        - REQUIRED
+        - PENDING
+        - ACTIVE
 
   securitySchemes:
     bearerAuth:
