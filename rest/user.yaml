@@ -2619,6 +2619,13 @@ components:
             id:
               type: string
               description: Id of the bank account
+            status:
+              type: string
+              enum:
+                - PENDING
+                - ACTIVE
+                - DEACTIVATED
+                - CANCELED
     UserWallets:
       description: Every wallets linked to this user
       type: object
