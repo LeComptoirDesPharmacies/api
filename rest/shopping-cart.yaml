@@ -574,6 +574,7 @@ components:
               description: 'Name of the product'
             shortName:
               type: string
+              nullable: true
               description: 'Shorted name of the product'
             storageType:
               nullable: true
