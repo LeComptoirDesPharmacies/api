@@ -991,7 +991,7 @@ paths:
               format: int64
         - in: query
           required: false
-          name: syncMode[eq]
+          name: mode[eq]
           description: 'Patch only active products matching given synchronization modes'
           schema:
             type: array
