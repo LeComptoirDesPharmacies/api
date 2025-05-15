@@ -982,6 +982,15 @@ paths:
       parameters:
         - in: query
           required: false
+          name: id[eq]
+          description: 'List of affected product IDs'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          required: false
           name: syncMode[eq]
           description: 'Patch only active products matching given synchronization modes'
           schema:
