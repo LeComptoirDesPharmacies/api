@@ -1054,10 +1054,18 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
-        - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
           required: false
-          name: syncMode[eq]
+          name: id[eq]
+          description: 'List of affected product IDs'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          required: false
+          name: mode[eq]
           description: 'Patch only active products matching given synchronization modes'
           schema:
             type: array
