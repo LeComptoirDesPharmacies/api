@@ -1054,6 +1054,7 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
           required: false
           name: id[eq]
