@@ -174,7 +174,7 @@ components:
           type: string
           format: date
         birthplace:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/Birthplace'
       required:
         - firstname
         - lastname
@@ -182,6 +182,17 @@ components:
         - nationality
         - birthday
         - birthplace
+
+    Birthplace:
+      type: object
+      properties:
+        city:
+          type: string
+        country:
+          $ref: '#/components/schemas/Country'
+      required:
+        - city
+        - country
 
     Address:
       type: object
