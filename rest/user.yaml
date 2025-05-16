@@ -886,7 +886,9 @@ paths:
       tags:
         - manageUserDocument
       summary: Upload document associated to current user
-      description: ''
+      description: |
+        Restrictions:
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in ('NOT_REQUIRED', 'ACTIVE')
       operationId: createOrUpdateCurrentUserDocument
       security:
         - bearerAuth: []
@@ -1006,7 +1008,9 @@ paths:
       tags:
         - manageUserDocument
       summary: Upload document associated to given user
-      description: ''
+      description: |
+        Restrictions :
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in ('NOT_REQUIRED', 'ACTIVE')
       operationId: createOrUpdateUserDocument
       security:
         - bearerAuth: []
@@ -1152,10 +1156,11 @@ paths:
         - manageUserDocument
       summary: Update document status
       description: |
-        Restriction :
-          Available status for document type :
+        Restrictions :
+          - Available status for document type :
             - GMP -> VALIDATED / VALIDATION_ASKED
             - Other -> All status
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in ('NOT_REQUIRED', 'ACTIVE')
       operationId: updateUserDocumentStatus
       security:
         - bearerAuth: []

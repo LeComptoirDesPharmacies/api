@@ -67,6 +67,7 @@ paths:
         # All :
          - Ubo declaration can be created/updated only if status is in ('CREATED', 'INCOMPLETE', 'VALIDATED', 'REFUSED')
          - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangopayId should be in the request (+ potential new ones).
+         - User 'scaEnrollmentStatus' should be in ('NOT_REQUIRED', 'ACTIVE')
         # Non-Admin :
          - You can only put on ubo declaration id mapping your user id
       operationId: 'createOrUpdateUboDeclaration'
