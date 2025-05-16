@@ -1176,7 +1176,6 @@ paths:
           - Available status for document type :
             - GMP -> VALIDATED / VALIDATION_ASKED
             - Other -> All status
-          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in ('NOT_REQUIRED', 'ACTIVE')
       operationId: updateUserDocumentStatus
       security:
         - bearerAuth: []
@@ -1207,14 +1206,6 @@ paths:
           description: Access denied
         '404':
           description: Document not found
-        '412':
-          description: |
-            Precondition failed with values :
-             - CODE023
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
   /users/me/forbidden-sellers:
     get:
       tags:
