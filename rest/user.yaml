@@ -929,6 +929,14 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User not found
+        '412':
+          description: |
+            Precondition failed with values :
+             - CODE023
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         '413':
           description: Document too large maximum allowed is 7 MB
         '415':
@@ -1047,6 +1055,14 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User not found
+        '412':
+          description: |
+            Precondition failed with values :
+             - CODE023
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         '413':
           description: Document too large maximum allowed is 7 MB
         '415':
@@ -1191,6 +1207,14 @@ paths:
           description: Access denied
         '404':
           description: Document not found
+        '412':
+          description: |
+            Precondition failed with values :
+             - CODE023
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
   /users/me/forbidden-sellers:
     get:
       tags:
