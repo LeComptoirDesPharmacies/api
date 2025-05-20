@@ -964,7 +964,7 @@ paths:
   /inventories/me/synchronizations:
     get:
       tags:
-        - 'SearchIventorySynchronization'
+        - 'SearchInventory'
       summary: |
         Get synchronizations of the current user
       operationId: 'getCurrentInventorySynchronizations'
@@ -1082,7 +1082,7 @@ paths:
   /inventories/{inventoryId}/synchronizations:
     get:
       tags:
-        - 'SearchIventorySynchronization'
+        - 'SearchInventory'
       summary: |
         Get synchronizations of the current user
       operationId: 'getInventorySynchronizations'
