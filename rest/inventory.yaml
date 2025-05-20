@@ -988,15 +988,26 @@ paths:
             items:
               type: integer
               format: int64
+        - in: query
+          name: p
+          description: 'Page number'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: 'Number of products per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
       responses:
         200:
           description: 'successful operation'
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/IdentifiedSynchronization'
+                $ref: '#/components/schemas/PaginatedIdentifiedSynchronization'
     patch:
       tags:
         - 'ManageInventorySynchronization'
@@ -1107,15 +1118,26 @@ paths:
             items:
               type: integer
               format: int64
+        - in: query
+          name: p
+          description: 'Page number'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: 'Number of products per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
       responses:
         200:
           description: 'successful operation'
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/IdentifiedSynchronization'
+                $ref: '#/components/schemas/PaginatedIdentifiedSynchronization'
     patch:
       tags:
         - 'ManageInventorySynchronization'
@@ -1527,6 +1549,18 @@ components:
         - lapsingDate
         - batch
 
+
+    PaginatedIdentifiedSynchronization:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/IdentifiedSynchronization'
+          required:
+            - records
 
     IdentifiedSynchronization:
       allOf:
