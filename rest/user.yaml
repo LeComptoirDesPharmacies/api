@@ -767,6 +767,9 @@ paths:
       responses:
         '201':
           description: Return created bank account
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -809,6 +812,9 @@ paths:
       responses:
         '201':
           description: Return created bank account
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -2639,6 +2645,13 @@ components:
             id:
               type: string
               description: Id of the bank account
+            status:
+              type: string
+              enum:
+                - PENDING
+                - ACTIVE
+                - DEACTIVATED
+                - CANCELED
     UserWallets:
       description: Every wallets linked to this user
       type: object
