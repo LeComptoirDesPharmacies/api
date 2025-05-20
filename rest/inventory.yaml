@@ -962,6 +962,41 @@ paths:
           description: 'User or product not found'
 
   /inventories/me/synchronizations:
+    get:
+      tags:
+        - 'SearchIventorySynchronization'
+      summary: |
+        Get synchronizations of the current user
+      operationId: 'getCurrentInventorySynchronizations'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: query
+          required: false
+          name: id[eq]
+          description: 'List of affected product IDs'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdentifiedSynchronization'
     patch:
       tags:
         - 'ManageInventorySynchronization'
@@ -1045,6 +1080,42 @@ paths:
           description: 'Access denied'
 
   /inventories/{inventoryId}/synchronizations:
+    get:
+      tags:
+        - 'SearchIventorySynchronization'
+      summary: |
+        Get synchronizations of the current user
+      operationId: 'getInventorySynchronizations'
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          required: false
+          name: id[eq]
+          description: 'List of affected product IDs'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdentifiedSynchronization'
     patch:
       tags:
         - 'ManageInventorySynchronization'
@@ -1260,8 +1331,6 @@ components:
           type: integer
           format: int32
           description: 'Quantity of product currently in active sale offers'
-        synchronizationMode:
-          $ref: '#/components/schemas/SynchronizationMode'
         updatedAt:
           type: string
           format: date-time
