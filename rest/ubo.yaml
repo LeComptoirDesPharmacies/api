@@ -67,6 +67,7 @@ paths:
         # All :
          - Ubo declaration can be created/updated only if status is in ('CREATED', 'INCOMPLETE', 'VALIDATED', 'REFUSED')
          - If status is in ('CREATED', 'INCOMPLETE'), all existing ubos mangopayId should be in the request (+ potential new ones).
+         - User 'scaEnrollmentStatus' should be in ('NOT_REQUIRED', 'ACTIVE')
         # Non-Admin :
          - You can only put on ubo declaration id mapping your user id
       operationId: 'createOrUpdateUboDeclaration'
@@ -117,6 +118,7 @@ paths:
           description: |
             Precondition failed with values :
              - CODE009
+             - CODE023
           content:
             application/json:
               schema:
@@ -174,7 +176,7 @@ components:
           type: string
           format: date
         birthplace:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/Birthplace'
       required:
         - firstname
         - lastname
@@ -182,6 +184,17 @@ components:
         - nationality
         - birthday
         - birthplace
+
+    Birthplace:
+      type: object
+      properties:
+        city:
+          type: string
+        country:
+          $ref: '#/components/schemas/Country'
+      required:
+        - city
+        - country
 
     Address:
       type: object

@@ -534,7 +534,6 @@ components:
               $ref: 'sale-offer.yaml#/components/schemas/Stock'
             bestRebate:
               type: integer
-              minimum: 0
               maximum: 100
               description: 'Best Rebate for this sale offer'
             distributionMode:
@@ -574,6 +573,7 @@ components:
               description: 'Name of the product'
             shortName:
               type: string
+              nullable: true
               description: 'Shorted name of the product'
             storageType:
               nullable: true

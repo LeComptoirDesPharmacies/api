@@ -23,11 +23,9 @@
       "name": "lastSaleDate",
       "type": [
           "null",
-          {
-            "type": "long",
-            "logicalType": "timestamp-millis"
-          }
+          "string"
         ],
+        "doc": "Last sale date of this sale offer (RFC 3339, section 5.6)",
         "default": null
     },
     {
