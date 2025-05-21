@@ -997,6 +997,14 @@ paths:
             items:
               $ref: '#/components/schemas/SynchronizationMode'
         - in: query
+          required: false
+          name: mode[neq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
           name: p
           description: 'Page number'
           schema:
@@ -1046,6 +1054,14 @@ paths:
         - in: query
           required: false
           name: mode[eq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          required: false
+          name: mode[neq]
           description: 'Patch only active products matching given synchronization modes'
           schema:
             type: array
@@ -1135,6 +1151,14 @@ paths:
             items:
               $ref: '#/components/schemas/SynchronizationMode'
         - in: query
+          required: false
+          name: mode[neq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
           name: p
           description: 'Page number'
           schema:
@@ -1185,6 +1209,14 @@ paths:
         - in: query
           required: false
           name: mode[eq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          required: false
+          name: mode[neq]
           description: 'Patch only active products matching given synchronization modes'
           schema:
             type: array
