@@ -991,7 +991,7 @@ paths:
         - in: query
           required: false
           name: mode[eq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations matching given modes'
           schema:
             type: array
             items:
@@ -999,7 +999,7 @@ paths:
         - in: query
           required: false
           name: mode[neq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations not matching given modes'
           schema:
             type: array
             items:
@@ -1054,7 +1054,7 @@ paths:
         - in: query
           required: false
           name: mode[eq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations matching given modes'
           schema:
             type: array
             items:
@@ -1062,7 +1062,7 @@ paths:
         - in: query
           required: false
           name: mode[neq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations not matching given modes'
           schema:
             type: array
             items:
@@ -1145,7 +1145,7 @@ paths:
         - in: query
           required: false
           name: mode[eq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations matching given modes'
           schema:
             type: array
             items:
@@ -1153,7 +1153,7 @@ paths:
         - in: query
           required: false
           name: mode[neq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations not matching given modes'
           schema:
             type: array
             items:
@@ -1209,7 +1209,7 @@ paths:
         - in: query
           required: false
           name: mode[eq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations matching given modes'
           schema:
             type: array
             items:
@@ -1217,7 +1217,7 @@ paths:
         - in: query
           required: false
           name: mode[neq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations not matching given modes'
           schema:
             type: array
             items:
