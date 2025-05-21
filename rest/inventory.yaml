@@ -989,6 +989,14 @@ paths:
               type: integer
               format: int64
         - in: query
+          required: false
+          name: mode[eq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
           name: p
           description: 'Page number'
           schema:
@@ -1118,6 +1126,14 @@ paths:
             items:
               type: integer
               format: int64
+        - in: query
+          required: false
+          name: mode[eq]
+          description: 'Patch only active products matching given synchronization modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
         - in: query
           name: p
           description: 'Page number'
