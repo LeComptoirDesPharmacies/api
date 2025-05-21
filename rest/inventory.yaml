@@ -19,7 +19,10 @@ tags:
     description: 'Search in inventory with different criteria'
   - name: 'ManageInventory'
     description: 'Manage user inventory'
-
+  - name: 'SearchInventorySynchronization'
+    description: 'Search user inventory synchronizations'
+  - name: 'ManageInventorySynchronization'
+    description: 'Manage user inventory synchronizations'
 paths:
   /inventories:
     get:
@@ -964,7 +967,7 @@ paths:
   /inventories/me/synchronizations:
     get:
       tags:
-        - 'SearchInventory'
+        - 'SearchInventorySynchronization'
       summary: |
         Get synchronizations of the current user
       operationId: 'getCurrentInventorySynchronizations'
@@ -1117,7 +1120,7 @@ paths:
   /inventories/{inventoryId}/synchronizations:
     get:
       tags:
-        - 'SearchInventory'
+        - 'SearchInventorySynchronization'
       summary: |
         Get synchronizations of the current user
       operationId: 'getInventorySynchronizations'
