@@ -2856,6 +2856,12 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
+        scaGracePeriod:
+          type: string
+          format: date-time
+          description: |
+            Deadline indicating that the user with the ACTIVE status on Mangopay (ScaEnrollmentStatus) pre-SCA is not required to enroll.
+            If this user starts the enrollment, this date is removed.
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.
