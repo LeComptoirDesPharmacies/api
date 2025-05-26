@@ -208,6 +208,7 @@ components:
           pattern: ^[0-9]{5,5}$
         region:
           type: string
+          nullable: true
         country:
           $ref: '#/components/schemas/Country'
       required:
