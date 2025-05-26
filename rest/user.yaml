@@ -2593,10 +2593,6 @@ components:
     UserBankAccountCreationParameters:
       type: object
       properties:
-        bic:
-          type: string
-          pattern: '^[a-zA-Z]{6}\w{2}(\w{3})?$'
-          description: bic
         iban:
           type: string
           pattern: '^[a-zA-Z]{2}\d{2}\s*(\w{4}\s*){2,7}\w{1,4}\s*$'
