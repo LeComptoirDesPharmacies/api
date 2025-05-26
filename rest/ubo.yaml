@@ -214,7 +214,6 @@ components:
         - street
         - city
         - zipcode
-        - region
         - country
 
     Country:
