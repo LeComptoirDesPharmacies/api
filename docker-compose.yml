@@ -15,7 +15,6 @@ services:
       URLS: "[{url: \"/rest/auth.yaml\", name: \"auth\"},
               {url: \"/rest/banking-operation.yaml\", name: \"banking-operation\"},
               {url: \"/rest/catalog.yaml\", name: \"catalog\"},
-              {url: \"/rest/challenge.yaml\", name: \"challenge\"},
               {url: \"/rest/configuration.yaml\", name: \"configuration\"},
               {url: \"/rest/content.yaml\", name: \"content\"},
               {url: \"/rest/factory.yaml\", name: \"factory\"},

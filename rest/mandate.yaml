@@ -63,7 +63,7 @@ paths:
           - TEST
       requestBody:
         required: true
-        description: 'Request mandate creation with challenge'
+        description: 'Request mandate creation'
         content:
           application/json:
             schema:
@@ -74,7 +74,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Mandate'
+                $ref: '#/components/schemas/CreatedMandate'
         400:
           description: 'Bad Request'
         403:
@@ -107,76 +107,25 @@ paths:
         403:
           description: 'Access denied'
 
-  /mandate-challenges:
-    post:
-      summary: |
-        Create mandate challenge for a given client bank account
-        The user should be redirect at the url receive in response of this request.
-        Then call createCurrentUserMandate to create user mandate
-      tags:
-        - manageMandates
-      operationId: createMandateChallenge
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-          - TEST
-      requestBody:
-        required: true
-        description: 'Create a mandate challenge for a specific client bank account'
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MandateChallengeCreationParameters'
-      responses:
-        201:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MandateChallenge'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-        503:
-          description: 'Service unavailable'
-
 components:
   schemas:
     MandateCreationParameters:
       type: object
       properties:
-        challengeId:
-          description: 'Challenge unique identifier'
-          type: string
         mangopayId:
           description: 'Mangopay mandate identifier linked to this mandate'
           type: string
+      required:
+        - mangopayId
 
-    MandateChallengeCreationParameters:
+    CreatedMandate:
       type: object
       properties:
-        mangopayBankAccountId:
+        url:
+          description: 'Redirecting url to the mandate'
           type: string
-          description: 'Mangopay bank account id'
       required:
-        - mangopayBankAccountId
-
-    MandateChallenge:
-      allOf:
-        - $ref: 'challenge.yaml#/components/schemas/Challenge'
-        - type: 'object'
-          properties:
-            url:
-              type: string
-              description: 'Redirecting url to the mandate'
-          required:
-            - url
+        - url
 
     Mandate:
       type: object
