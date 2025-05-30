@@ -19,7 +19,10 @@ tags:
     description: 'Search in inventory with different criteria'
   - name: 'ManageInventory'
     description: 'Manage user inventory'
-
+  - name: 'SearchInventorySynchronization'
+    description: 'Search user inventory synchronizations'
+  - name: 'ManageInventorySynchronization'
+    description: 'Manage user inventory synchronizations'
 paths:
   /inventories:
     get:
@@ -962,6 +965,68 @@ paths:
           description: 'User or product not found'
 
   /inventories/me/synchronizations:
+    get:
+      tags:
+        - 'SearchInventorySynchronization'
+      summary: |
+        Get synchronizations of the current user
+      operationId: 'getCurrentInventorySynchronizations'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - in: query
+          required: false
+          name: id[eq]
+          description: 'List of affected product IDs'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          required: false
+          name: mode[eq]
+          description: 'Only synchronizations matching given modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          required: false
+          name: mode[neq]
+          description: 'Only synchronizations not matching given modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          name: p
+          description: 'Page number'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: 'Number of products per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIdentifiedSynchronization'
     patch:
       tags:
         - 'ManageInventorySynchronization'
@@ -992,7 +1057,15 @@ paths:
         - in: query
           required: false
           name: mode[eq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations matching given modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          required: false
+          name: mode[neq]
+          description: 'Only synchronizations not matching given modes'
           schema:
             type: array
             items:
@@ -1045,6 +1118,69 @@ paths:
           description: 'Access denied'
 
   /inventories/{inventoryId}/synchronizations:
+    get:
+      tags:
+        - 'SearchInventorySynchronization'
+      summary: |
+        Get synchronizations of the current user
+      operationId: 'getInventorySynchronizations'
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - TEST
+        capabilities:
+          - PHARMAIDE_UPDATE
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+        - in: query
+          required: false
+          name: id[eq]
+          description: 'List of affected product IDs'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          required: false
+          name: mode[eq]
+          description: 'Only synchronizations matching given modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          required: false
+          name: mode[neq]
+          description: 'Only synchronizations not matching given modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          name: p
+          description: 'Page number'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: 'Number of products per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
+      responses:
+        200:
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIdentifiedSynchronization'
     patch:
       tags:
         - 'ManageInventorySynchronization'
@@ -1076,7 +1212,15 @@ paths:
         - in: query
           required: false
           name: mode[eq]
-          description: 'Patch only active products matching given synchronization modes'
+          description: 'Only synchronizations matching given modes'
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/SynchronizationMode'
+        - in: query
+          required: false
+          name: mode[neq]
+          description: 'Only synchronizations not matching given modes'
           schema:
             type: array
             items:
@@ -1260,8 +1404,6 @@ components:
           type: integer
           format: int32
           description: 'Quantity of product currently in active sale offers'
-        synchronizationMode:
-          $ref: '#/components/schemas/SynchronizationMode'
         updatedAt:
           type: string
           format: date-time
@@ -1458,6 +1600,18 @@ components:
         - lapsingDate
         - batch
 
+
+    PaginatedIdentifiedSynchronization:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/IdentifiedSynchronization'
+          required:
+            - records
 
     IdentifiedSynchronization:
       allOf:
