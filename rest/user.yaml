@@ -2177,6 +2177,8 @@ components:
           description: User nickname
         phone:
           $ref: 'common.yaml#/components/schemas/Phone'
+        role:
+          $ref: '#/components/schemas/UserRole'
         fax:
           type: string
           nullable: true
