@@ -711,7 +711,7 @@ paths:
           - PHARMAIDE_BUY
       parameters:
         - in: query
-          name: 'productId[eq]'
+          name: 'pId[eq]'
           description: 'Filter on product id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
@@ -774,7 +774,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
-          name: 'productId[eq]'
+          name: 'pId[eq]'
           description: 'Filter on product id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
