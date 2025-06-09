@@ -31,8 +31,6 @@ tags:
     description: Manage users social networks
   - name: manageUserBankAccount
     description: Manage user bank account
-  - name: manageUserRole
-    description: Manage users role
   - name: managePassword
     description: Manage user password
   - name: searchUserTransport
@@ -1270,43 +1268,6 @@ paths:
                   $ref: '#/components/schemas/UserForbiddenSellerLink'
         '403':
           description: Access denied
-  '/users/{userId}/role':
-    put:
-      tags:
-        - manageUserRole
-      summary: Update user role
-      description: |
-        Preconditions :
-         - User with userId should be from role 'ADMINISTRATOR'
-      operationId: updateUserRole
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      requestBody:
-        required: true
-        description: New status
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserRole'
-      responses:
-        '200':
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
-        '403':
-          description: Fields modification forbidden
-        '404':
-          description: Not found
-        '412':
-          description: Precondition failed
   /users/me/transport:
     get:
       tags:
@@ -2177,6 +2138,8 @@ components:
           description: User nickname
         phone:
           $ref: 'common.yaml#/components/schemas/Phone'
+        role:
+          $ref: '#/components/schemas/UserRole'
         fax:
           type: string
           nullable: true
