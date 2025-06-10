@@ -2067,7 +2067,9 @@ components:
       in: 'header'
       name: X-With-Sca
       required: false
-      description: If true, force SCA enrollment for this operation. Note that forcing SCA enrollment shall not always result in return of "X-Sca-Uri" response header
+      description: |
+        If endpoint support this header, it means that SCA validation URI will not be returned until this header is set to 'true'.
+        You should pass this header value to 'true' only when the caller is able to validate the SCA and so to process 'X-Sca-Uri' header.
       schema:
         type: boolean
         default: false
@@ -2226,7 +2228,7 @@ components:
       type: object
       description: |
         Fields :
-          - bankAccount can be null if the user do not have any bank account yet
+          - bankAccount : can be null if the user do not have any bank account yet
       properties:
         id:
           type: integer
@@ -2868,10 +2870,10 @@ components:
       type: string
       description: |
         Status of the SCA enrollment
-        - UNKNOWN: Strong customer authentication status is unknown.
-        - REQUIRED: Strong customer authentication is mandatory but has not yet been set up. Account access is restricted.
-        - PENDING: The strong authentication enrollment process has been initiated but is not yet complete. The user account remains limited until the process is completed.
-        - ACTIVE: Strong customer authentication is fully configured and functional.
+          - UNKNOWN: Strong customer authentication status is unknown.
+          - REQUIRED: Strong customer authentication is mandatory but has not yet been set up. Account access is restricted.
+          - PENDING: The strong authentication enrollment process has been initiated but is not yet complete. The user account remains limited until the process is completed.
+          - ACTIVE: Strong customer authentication is fully configured and functional.
       enum:
         - UNKNOWN
         - REQUIRED
