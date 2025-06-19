@@ -363,6 +363,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - LABORATORY
+          - SELLER_BUYER
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
       requestBody:
