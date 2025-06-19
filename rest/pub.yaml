@@ -186,14 +186,6 @@ paths:
           description: 'Access denied'
         404:
           description: 'Location not found'
-        412:
-          description: |
-            Precondition failed with values :
-             - CODE006
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
   /pubs/{pubId}:
     get:
       tags:
@@ -273,6 +265,7 @@ paths:
           description: |
             Precondition failed with values :
              - CODE006
+             - CODE023
           content:
             application/json:
               schema:
@@ -504,16 +497,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         location:
           $ref: '#/components/schemas/PubLocationEnum'
-        active:
-          type: boolean
-          description: Value is 'True' if pub is activated, 'False' if not
-        schedule:
-          $ref: '#/components/schemas/PubSchedule'
       required:
         - name
         - target
         - location
-        - active
 
     PubUpdateParameters:
       type: object
