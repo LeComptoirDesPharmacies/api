@@ -1299,7 +1299,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SynchronizationMode'
+              $ref: '#/components/schemas/OfferRefreshSynchronizationMode'
       responses:
         204:
           description: 'No content'
