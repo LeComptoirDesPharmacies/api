@@ -1288,6 +1288,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
       requestBody:
         description: |
           Synchronization mode.
