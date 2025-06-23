@@ -1290,21 +1290,9 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
-      requestBody:
-        description: |
-          Synchronization mode.
-          **Note:** The value `NONE` is not allowed for this operation.
-          If `NONE` is provided, the request will be rejected with a 400 Bad Request.
-              required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/OfferRefreshSynchronizationMode'
       responses:
         204:
           description: 'No content'
-        400:
-          description: 'Bad request'
         403:
           description: 'Access denied'
 
