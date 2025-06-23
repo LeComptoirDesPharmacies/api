@@ -1281,7 +1281,7 @@ paths:
       tags:
         - 'ManageOfferSynchronization'
       summary: 'Refresh offer synchronization'
-      operationId: 'offerRefresh'
+      operationId: 'offerRefreshSynchronization'
       security:
         - bearerAuth: [ ]
         - apiKeyAuth: [ ]
