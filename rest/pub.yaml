@@ -265,7 +265,7 @@ paths:
           description: |
             Precondition failed with values :
              - CODE006
-             - CODE023
+             - CODE024
           content:
             application/json:
               schema:

@@ -77,7 +77,7 @@ components:
             * `CODE020` - ETag do not match
             * `CODE021` - Missing informations for Offisante subscription
             * `CODE022` - Disabled feature
-            * `CODE023` - Image missing
+            * `CODE024` - Image missing
           enum:
             - CODE000
             - CODE001
@@ -102,7 +102,7 @@ components:
             - CODE020
             - CODE021
             - CODE022
-            - CODE023
+            - CODE024
         message:
           type: string
           description: >
