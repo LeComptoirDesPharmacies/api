@@ -1279,8 +1279,8 @@ paths:
   /inventories/{inventoryId}/offer-refreshes:
     post:
       tags:
-        - 'ManageInventorySynchronization'
-      summary: 'Refresh inventory offer'
+        - 'ManageOfferSynchronization'
+      summary: 'Refresh offer synchronization'
       operationId: 'offerRefresh'
       security:
         - bearerAuth: [ ]
