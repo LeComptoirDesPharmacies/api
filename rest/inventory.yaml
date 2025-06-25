@@ -1280,8 +1280,8 @@ paths:
     post:
       tags:
         - 'ManageOfferSynchronization'
-      summary: 'Refresh offer synchronization'
-      operationId: 'offerRefreshSynchronization'
+      summary: 'Create inventory offer refresh'
+      operationId: 'createInventoryOfferRefresh'
       security:
         - bearerAuth: [ ]
         - apiKeyAuth: [ ]
@@ -1644,12 +1644,6 @@ components:
               format: int64
           required:
             - id
-
-    OfferRefreshSynchronizationMode:
-      type: object
-      properties:
-        mode:
-          $ref: '#/components/schemas/SynchronizationMode'
 
     AnyBuffer:
       oneOf:
