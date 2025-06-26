@@ -32,7 +32,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       requestBody:
         required: true
         content:

@@ -45,7 +45,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
       responses:
@@ -85,7 +84,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
         - $ref: '#/components/parameters/WithSyncParameter'
@@ -135,7 +133,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: query
           name: 'q'
@@ -287,7 +284,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/WithSyncParameter'
       requestBody:
@@ -334,7 +330,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/ProductIdParameter'
       responses:
@@ -451,7 +446,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       responses:
         200:
           description: "Product's types found"
@@ -478,7 +472,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/TypeIdParameter'
       responses:
@@ -507,7 +500,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       responses:
         200:
           description: "Product's types found"
@@ -534,7 +526,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/SecondaryTypeIdParameter'
       responses:

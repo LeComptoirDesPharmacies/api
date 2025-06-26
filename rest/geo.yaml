@@ -31,7 +31,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
       parameters:
         - in: query

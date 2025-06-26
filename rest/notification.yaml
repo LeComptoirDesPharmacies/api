@@ -38,7 +38,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'path'
           name: 'notificationId'
@@ -74,7 +73,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'path'
           name: 'notificationId'
@@ -120,7 +118,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'query'
           name: 'type[eq]'
@@ -191,7 +188,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'query'
           name: 'type[eq]'

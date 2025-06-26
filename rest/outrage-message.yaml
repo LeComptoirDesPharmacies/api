@@ -34,7 +34,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'query'
           name: 'active[eq]'
@@ -131,7 +130,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/OutrageMessageIdParameter'
       responses:

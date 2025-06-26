@@ -35,7 +35,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       requestBody:
         required: true
         description: 'Form data'

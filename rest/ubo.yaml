@@ -36,7 +36,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
       parameters:
         - in: path
@@ -77,7 +76,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
       parameters:
         - in: path
