@@ -86,6 +86,7 @@ components:
             * `CODE021` - Missing informations for Offisante subscription
             * `CODE022` - Disabled feature
             * `CODE023` - Invalid Sca Enrollment status
+            * `CODE024` - Image missing
           enum:
             - CODE000
             - CODE001
@@ -111,6 +112,7 @@ components:
             - CODE021
             - CODE022
             - CODE023
+            - CODE024
         message:
           type: string
           description: >
@@ -139,6 +141,7 @@ components:
             * `MESSAGE021` - Missing informations for Offisante subscription
             * `MESSAGE022` - Disabled feature
             * `MESSAGE023` - Invalid Sca Enrollment status
+            * `MESSAGE024` - Image missing
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -164,6 +167,7 @@ components:
             - 'Missing informations for Offisante subscription'
             - 'Disabled feature'
             - 'Invalid Sca Enrollment status'
+            - 'Image missing'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -189,6 +193,7 @@ components:
             - MESSAGE021
             - MESSAGE022
             - MESSAGE023
+            - MESSAGE024
       required:
         - code
         - message

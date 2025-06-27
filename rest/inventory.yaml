@@ -31,8 +31,8 @@ paths:
       summary: 'Get all inventories'
       operationId: 'getInventories'
       security:
-          - bearerAuth: []
-          - apiKeyAuth: []
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -76,18 +76,18 @@ paths:
   /inventories/{inventoryId}:
     get:
       tags:
-          - 'SearchInventory'
+        - 'SearchInventory'
       summary: 'Get inventory by id'
       operationId: 'getInventory'
       security:
-          - bearerAuth: []
-          - apiKeyAuth: []
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
-          roles:
+        roles:
           - ADMINISTRATOR
           - SELLER_BUYER
           - TEST
-          capabilities:
+        capabilities:
           - PHARMAIDE_READ
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
@@ -711,7 +711,7 @@ paths:
           - PHARMAIDE_BUY
       parameters:
         - in: query
-          name: 'productId[eq]'
+          name: 'pId[eq]'
           description: 'Filter on product id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
@@ -723,11 +723,7 @@ paths:
           schema:
             default: 'CURRENT_UNDERSTOCK:ASC'
             type: string
-            enum:
-              [
-                'CURRENT_UNDERSTOCK:ASC',
-                'CURRENT_UNDERSTOCK:DESC',
-              ]
+            enum: ['CURRENT_UNDERSTOCK:ASC', 'CURRENT_UNDERSTOCK:DESC']
         - in: query
           name: 'p'
           schema:
@@ -774,7 +770,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
         - in: query
-          name: 'productId[eq]'
+          name: 'pId[eq]'
           description: 'Filter on product id to include in the search (can be given multiple time which result in a OR condition)'
           schema:
             type: array
@@ -786,11 +782,7 @@ paths:
           schema:
             default: 'CURRENT_UNDERSTOCK:ASC'
             type: string
-            enum:
-              [
-                'CURRENT_UNDERSTOCK:ASC',
-                'CURRENT_UNDERSTOCK:DESC',
-              ]
+            enum: ['CURRENT_UNDERSTOCK:ASC', 'CURRENT_UNDERSTOCK:DESC']
         - in: query
           name: 'p'
           schema:
@@ -1030,7 +1022,7 @@ paths:
     patch:
       tags:
         - 'ManageInventorySynchronization'
-      summary: | 
+      summary: |
         Replace synchronization for each product matched by syncMode:
         If syncMode is not defined, so replace all product synchronization
       operationId: 'updateCurrentInventorySynchronizations'
@@ -1100,8 +1092,9 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       requestBody:
-        description: 'A JSON array containing the complete list of product synchronizations for the current user.
-    This list will fully replace any existing product synchronizations'
+        description: |
+          A JSON array containing the complete list of product synchronizations for the current user.
+          This list will fully replace any existing product synchronizations
         required: true
         content:
           application/json:
@@ -1125,8 +1118,8 @@ paths:
         Get synchronizations of the current user
       operationId: 'getInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1257,8 +1250,9 @@ paths:
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
       requestBody:
-        description: 'A JSON array containing the complete list of product synchronizations for the user.
-    This list will fully replace any existing product synchronizations'
+        description: |
+          A JSON array containing the complete list of product synchronizations for the user.
+          This list will fully replace any existing product synchronizations
         required: true
         content:
           application/json:
@@ -1276,6 +1270,25 @@ paths:
         404:
           description: 'User not found'
 
+  /inventories/{inventoryId}/offer-refreshes:
+    post:
+      tags:
+        - 'ManageOfferSynchronization'
+      summary: 'Create inventory offer refresh'
+      operationId: 'createInventoryOfferRefresh'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/InventoryIdParameter'
+      responses:
+        204:
+          description: 'No content'
+        403:
+          description: 'Access denied'
 
 components:
   parameters:
@@ -1311,30 +1324,30 @@ components:
             - records
 
     Inventory:
-        type: object
-        properties:
-          id:
-            type: integer
-            format: int64
-            description: 'Inventory id, match user id'
-          availableStockProductCount:
-            type: integer
-            description: 'Number of products with stock available in Offisante'
-          activeProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          overstockProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          misalignedProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          understockProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          journal:
-            type: object
-            properties:
-              lastStockSyncDate:
-                type: string
-                format: date-time
-                description: 'Last synchronization date of stock'
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Inventory id, match user id'
+        availableStockProductCount:
+          type: integer
+          description: 'Number of products with stock available in Offisante'
+        activeProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        overstockProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        misalignedProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        understockProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        journal:
+          type: object
+          properties:
+            lastStockSyncDate:
+              type: string
+              format: date-time
+              description: 'Last synchronization date of stock'
 
     PaginatedActiveProducts:
       allOf:
@@ -1536,7 +1549,7 @@ components:
 
     SynchronizationMode:
       type: string
-      description: | 
+      description: |
         Synchronization state of the product
           * UP_AND_DOWN: Automatic creation/update and deletion of sale offers according to your available stock.
             Note : Will create its own offer, meaning if you already have a sale offer on a product, it will create a duplicate.
@@ -1549,7 +1562,6 @@ components:
         - UP_AND_DOWN
         - DOWN
         - NONE
-
 
     Synchronization:
       type: object
@@ -1600,7 +1612,6 @@ components:
         - lapsingDate
         - batch
 
-
     PaginatedIdentifiedSynchronization:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -1647,7 +1658,6 @@ components:
           pattern: ^(FIXED|SALES_FORECAST)$
       required:
         - strategy
-
 
     FixedBuffer:
       allOf:
