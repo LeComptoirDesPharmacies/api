@@ -31,8 +31,8 @@ paths:
       summary: 'Get all inventories'
       operationId: 'getInventories'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -80,8 +80,8 @@ paths:
       summary: 'Get inventory by id'
       operationId: 'getInventory'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -112,8 +112,8 @@ paths:
       summary: 'Search products with params for current user'
       operationId: 'getCurrentInventoryActiveProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -191,8 +191,8 @@ paths:
       summary: 'Search products with params for an inventory'
       operationId: 'getInventoryActiveProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -267,8 +267,8 @@ paths:
       summary: 'Get products that the pharmacian should destock'
       operationId: 'getCurrentInventoryOverstockProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -373,8 +373,8 @@ paths:
       summary: 'Add product to black list'
       operationId: 'updateCurrentInventoryOverstockProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -413,8 +413,8 @@ paths:
       summary: 'Get products that the pharmacian should destock'
       operationId: 'getInventoryOverstockProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -516,8 +516,8 @@ paths:
       summary: 'Add product to black list'
       operationId: 'updateInventoryOverstockProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -553,8 +553,8 @@ paths:
       summary: "Get product's where an action is required"
       operationId: 'getCurrentInventoryMisalignedProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -628,8 +628,8 @@ paths:
       summary: "Get product's where an action is required"
       operationId: 'getInventoryMisalignedProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -700,8 +700,8 @@ paths:
       summary: 'Get products that the pharmacian should buy'
       operationId: 'getCurrentInventoryUnderstockProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -723,11 +723,7 @@ paths:
           schema:
             default: 'CURRENT_UNDERSTOCK:ASC'
             type: string
-            enum:
-              [
-                'CURRENT_UNDERSTOCK:ASC',
-                'CURRENT_UNDERSTOCK:DESC',
-              ]
+            enum: ['CURRENT_UNDERSTOCK:ASC', 'CURRENT_UNDERSTOCK:DESC']
         - in: query
           name: 'p'
           schema:
@@ -764,8 +760,8 @@ paths:
       summary: 'Get products that the pharmacian should buy'
       operationId: 'getInventoryUnderstockProducts'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -786,11 +782,7 @@ paths:
           schema:
             default: 'CURRENT_UNDERSTOCK:ASC'
             type: string
-            enum:
-              [
-                'CURRENT_UNDERSTOCK:ASC',
-                'CURRENT_UNDERSTOCK:DESC',
-              ]
+            enum: ['CURRENT_UNDERSTOCK:ASC', 'CURRENT_UNDERSTOCK:DESC']
         - in: query
           name: 'p'
           schema:
@@ -825,8 +817,8 @@ paths:
       summary: 'Get advices statistics'
       operationId: 'getCurrentInventoryStatistics'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -862,8 +854,8 @@ paths:
       summary: 'Get advices statistics'
       operationId: 'getInventoryStatistics'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -900,8 +892,8 @@ paths:
       summary: 'Change synchronization mode on products for current user'
       operationId: 'createOrUpdateCurrentInventorySynchronization'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -935,8 +927,8 @@ paths:
       summary: 'Change synchronization mode on products for a user'
       operationId: 'createOrUpdateInventorySynchronization'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -972,8 +964,8 @@ paths:
         Get synchronizations of the current user
       operationId: 'getCurrentInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1035,8 +1027,8 @@ paths:
         If syncMode is not defined, so replace all product synchronization
       operationId: 'updateCurrentInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1090,8 +1082,8 @@ paths:
       summary: 'Replace the list of product synchronizations for the current user'
       operationId: 'createOrUpdateCurrentInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1100,8 +1092,9 @@ paths:
         capabilities:
           - PHARMAIDE_UPDATE
       requestBody:
-        description: 'A JSON array containing the complete list of product synchronizations for the current user.
-    This list will fully replace any existing product synchronizations'
+        description: |
+          A JSON array containing the complete list of product synchronizations for the current user.
+          This list will fully replace any existing product synchronizations
         required: true
         content:
           application/json:
@@ -1125,8 +1118,8 @@ paths:
         Get synchronizations of the current user
       operationId: 'getInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1189,8 +1182,8 @@ paths:
         If syncMode is not defined, so replace all product synchronization
       operationId: 'updateInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1245,8 +1238,8 @@ paths:
       summary: 'Replace the list of product synchronizations for a user'
       operationId: 'createOrUpdateInventorySynchronizations'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1257,8 +1250,9 @@ paths:
       parameters:
         - $ref: '#/components/parameters/InventoryIdParameter'
       requestBody:
-        description: 'A JSON array containing the complete list of product synchronizations for the user.
-    This list will fully replace any existing product synchronizations'
+        description: |
+          A JSON array containing the complete list of product synchronizations for the user.
+          This list will fully replace any existing product synchronizations
         required: true
         content:
           application/json:
@@ -1283,8 +1277,8 @@ paths:
       summary: 'Create inventory offer refresh'
       operationId: 'createInventoryOfferRefresh'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -1317,7 +1311,6 @@ components:
         format: int64
 
   schemas:
-
     PaginatedInventories:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -1331,30 +1324,30 @@ components:
             - records
 
     Inventory:
-        type: object
-        properties:
-          id:
-            type: integer
-            format: int64
-            description: 'Inventory id, match user id'
-          availableStockProductCount:
-            type: integer
-            description: 'Number of products with stock available in Offisante'
-          activeProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          overstockProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          misalignedProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          understockProducts:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
-          journal:
-            type: object
-            properties:
-              lastStockSyncDate:
-                type: string
-                format: date-time
-                description: 'Last synchronization date of stock'
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 'Inventory id, match user id'
+        availableStockProductCount:
+          type: integer
+          description: 'Number of products with stock available in Offisante'
+        activeProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        overstockProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        misalignedProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        understockProducts:
+          $ref: 'common.yaml#/components/schemas/HttpLink'
+        journal:
+          type: object
+          properties:
+            lastStockSyncDate:
+              type: string
+              format: date-time
+              description: 'Last synchronization date of stock'
 
     PaginatedActiveProducts:
       allOf:
@@ -1556,7 +1549,7 @@ components:
 
     SynchronizationMode:
       type: string
-      description: | 
+      description: |
         Synchronization state of the product
           * UP_AND_DOWN: Automatic creation/update and deletion of sale offers according to your available stock.
             Note : Will create its own offer, meaning if you already have a sale offer on a product, it will create a duplicate.
@@ -1569,7 +1562,6 @@ components:
         - UP_AND_DOWN
         - DOWN
         - NONE
-
 
     Synchronization:
       type: object
@@ -1620,7 +1612,6 @@ components:
         - lapsingDate
         - batch
 
-
     PaginatedIdentifiedSynchronization:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
@@ -1667,7 +1658,6 @@ components:
           pattern: ^(FIXED|SALES_FORECAST)$
       required:
         - strategy
-
 
     FixedBuffer:
       allOf:

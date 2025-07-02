@@ -31,8 +31,6 @@ tags:
     description: Manage users social networks
   - name: manageUserBankAccount
     description: Manage user bank account
-  - name: manageUserRole
-    description: Manage users role
   - name: managePassword
     description: Manage user password
   - name: searchUserTransport
@@ -303,6 +301,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/WithScaParameter'
       requestBody:
         description: Partial information to update
         required: true
@@ -313,6 +312,9 @@ paths:
       responses:
         '200':
           description: successful operation
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -394,6 +396,8 @@ paths:
           - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
+      parameters:
+        - $ref: '#/components/parameters/WithScaParameter'
       requestBody:
         description: Partial information to update
         required: true
@@ -404,6 +408,9 @@ paths:
       responses:
         '200':
           description: successful operation
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -758,6 +765,9 @@ paths:
       responses:
         '201':
           description: Return created bank account
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -800,6 +810,9 @@ paths:
       responses:
         '201':
           description: Return created bank account
+          headers:
+            X-Sca-Uri:
+              $ref: 'common.yaml#/components/headers/XScaUri'
           content:
             application/json:
               schema:
@@ -877,7 +890,9 @@ paths:
       tags:
         - manageUserDocument
       summary: Upload document associated to current user
-      description: ''
+      description: |
+        Restrictions:
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in 'ACTIVE'
       operationId: createOrUpdateCurrentUserDocument
       security:
         - bearerAuth: []
@@ -918,6 +933,14 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User not found
+        '412':
+          description: |
+            Precondition failed with values :
+             - CODE023
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         '413':
           description: Document too large maximum allowed is 7 MB
         '415':
@@ -997,7 +1020,9 @@ paths:
       tags:
         - manageUserDocument
       summary: Upload document associated to given user
-      description: ''
+      description: |
+        Restrictions :
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in 'ACTIVE'
       operationId: createOrUpdateUserDocument
       security:
         - bearerAuth: []
@@ -1034,6 +1059,14 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User not found
+        '412':
+          description: |
+            Precondition failed with values :
+             - CODE023
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         '413':
           description: Document too large maximum allowed is 7 MB
         '415':
@@ -1143,8 +1176,8 @@ paths:
         - manageUserDocument
       summary: Update document status
       description: |
-        Restriction :
-          Available status for document type :
+        Restrictions :
+          - Available status for document type :
             - GMP -> VALIDATED / VALIDATION_ASKED
             - Other -> All status
       operationId: updateUserDocumentStatus
@@ -1235,43 +1268,6 @@ paths:
                   $ref: '#/components/schemas/UserForbiddenSellerLink'
         '403':
           description: Access denied
-  '/users/{userId}/role':
-    put:
-      tags:
-        - manageUserRole
-      summary: Update user role
-      description: |
-        Preconditions :
-         - User with userId should be from role 'ADMINISTRATOR'
-      operationId: updateUserRole
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      requestBody:
-        required: true
-        description: New status
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserRole'
-      responses:
-        '200':
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserRole'
-        '403':
-          description: Fields modification forbidden
-        '404':
-          description: Not found
-        '412':
-          description: Precondition failed
   /users/me/transport:
     get:
       tags:
@@ -1450,7 +1446,7 @@ paths:
           - WAITING
           - LABORATORY
       parameters:
-        - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         '204':
           description: Notification type deleted from user restricted notification types
@@ -1527,7 +1523,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: notification.yaml#/components/parameters/NotificationTypeIdParameter
+        - $ref: 'notification.yaml#/components/parameters/NotificationTypeIdParameter'
       responses:
         '204':
           description: Notification type deleted from user restricted notification types
@@ -2067,6 +2063,16 @@ components:
       schema:
         type: integer
         format: int64
+    WithScaParameter:
+      in: 'header'
+      name: X-With-Sca
+      required: false
+      description: |
+        If endpoint support this header, it means that SCA validation URI will not be returned until this header is set to 'true'.
+        You should pass this header value to 'true' only when the caller is able to validate the SCA and so to process 'X-Sca-Uri' header.
+      schema:
+        type: boolean
+        default: false
   schemas:
     UserFavoriteLaboratoryStoreCreationParameter:
       type: object
@@ -2134,6 +2140,8 @@ components:
           description: User nickname
         phone:
           $ref: 'common.yaml#/components/schemas/Phone'
+        role:
+          $ref: '#/components/schemas/UserRole'
         fax:
           type: string
           nullable: true
@@ -2172,7 +2180,16 @@ components:
           description: 'False if user is not Synced with MangoPay, True if synced'
           type: boolean
         journal:
-          $ref: '#/components/schemas/UserJournal'
+          $ref: '#/components/schemas/UserJournalUpdateParameters'
+
+    UserJournalUpdateParameters:
+      description: User journal update parameters
+      properties:
+        archivedSaleOfferPageViewAt:
+          type: string
+          format: date-time
+          description: 'Date of the updated status (RFC 3339, section 5.6)'
+
     PasswordResetCreationParameters:
       type: object
       properties:
@@ -2211,7 +2228,7 @@ components:
       type: object
       description: |
         Fields :
-          - bankAccount can be null if the user do not have any bank account yet
+          - bankAccount : can be null if the user do not have any bank account yet
       properties:
         id:
           type: integer
@@ -2342,6 +2359,8 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserStatisticLink'
+        scaEnrollmentStatus:
+          $ref: '#/components/schemas/ScaEnrollmentStatus'
       required:
         - id
         - role
@@ -2539,10 +2558,6 @@ components:
     UserBankAccountCreationParameters:
       type: object
       properties:
-        bic:
-          type: string
-          pattern: '^[a-zA-Z]{6}\w{2}(\w{3})?$'
-          description: bic
         iban:
           type: string
           pattern: '^[a-zA-Z]{2}\d{2}\s*(\w{4}\s*){2,7}\w{1,4}\s*$'
@@ -2600,6 +2615,13 @@ components:
             id:
               type: string
               description: Id of the bank account
+            status:
+              type: string
+              enum:
+                - PENDING
+                - ACTIVE
+                - DEACTIVATED
+                - CANCELED
     UserWallets:
       description: Every wallets linked to this user
       type: object
@@ -2804,6 +2826,12 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
+        scaGracePeriod:
+          type: string
+          format: date-time
+          description: |
+            Deadline indicating that the user with the ACTIVE status on Mangopay (ScaEnrollmentStatus) pre-SCA is not required to enroll.
+            If this user starts the enrollment, this date is removed.
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.
@@ -2837,6 +2865,20 @@ components:
             deliveryDelay:
               type: number
               description: 'Average delay of delivery for sales'
+
+    ScaEnrollmentStatus:
+      type: string
+      description: |
+        Status of the SCA enrollment
+          - UNKNOWN: Strong customer authentication status is unknown.
+          - REQUIRED: Strong customer authentication is mandatory but has not yet been set up. Account access is restricted.
+          - PENDING: The strong authentication enrollment process has been initiated but is not yet complete. The user account remains limited until the process is completed.
+          - ACTIVE: Strong customer authentication is fully configured and functional.
+      enum:
+        - UNKNOWN
+        - REQUIRED
+        - PENDING
+        - ACTIVE
 
   securitySchemes:
     bearerAuth:
