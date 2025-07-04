@@ -2,7 +2,7 @@ openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
   - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://www.lcdp.local/api/v1'
+  - url: 'http://www.lcdp.localhost/api/v1'
   - url: 'http://localhost:7076/api/v1'
 info:
   description: 'This is the REST API of LCDP product recommendation'
@@ -138,7 +138,7 @@ paths:
                   'CREATED_AT:asc',
                   'CREATED_AT:desc',
                   'TYPE:asc',
-                  'TYPE:desc'
+                  'TYPE:desc',
                 ]
             default: ['TYPE:desc', 'CREATED_AT:desc', 'RELEVANCE:desc']
         - in: 'query'
@@ -352,7 +352,13 @@ components:
 
     ProductRecommendationType:
       type: string
-      enum: ['BUYING_HISTORY', 'SELLING_SIMILARITY', 'BUYING_SIMILARITY', 'BUYING_UNDERSTOCK']
+      enum:
+        [
+          'BUYING_HISTORY',
+          'SELLING_SIMILARITY',
+          'BUYING_SIMILARITY',
+          'BUYING_UNDERSTOCK',
+        ]
       description: |
         - BUYING_HISTORY : Based on user buying history
         - BUYING_SIMILARITY : Based on similarity with other user purchases

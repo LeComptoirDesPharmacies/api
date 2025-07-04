@@ -1,34 +1,34 @@
-openapi: "3.0.0"
+openapi: '3.0.0'
 servers:
   - url: 'https://www.lcdp.ovh/api/v1'
-  - url: "https://www.lecomptoirdespharmacies.fr/api/v1"
-  - url: "http://www.lcdp.local/api/v1"
-  - url: "http://localhost:7072/api/v1"
+  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'http://www.lcdp.localhost/api/v1'
+  - url: 'http://localhost:7072/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  description: 'This is the REST API of LCDP products'
+  version: '1.0.0'
+  title: 'lcdp-monolith-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
   contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+    email: 'contact@lecomptoirdespharmacies.fr'
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-- name: "searchServant"
-  description: "Search Servant"
-- name: "manageServant"
-  description: "Manage Servant"
-- name: "manageTask"
-  description: "Manage Task"
+  - name: 'searchServant'
+    description: 'Search Servant'
+  - name: 'manageServant'
+    description: 'Manage Servant'
+  - name: 'manageTask'
+    description: 'Manage Task'
 paths:
   /servants:
     get:
       tags:
-      - "searchServant"
-      summary: "Search servants"
-      description: ""
-      operationId: "getServants"
+        - 'searchServant'
+      summary: 'Search servants'
+      description: ''
+      operationId: 'getServants'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -37,45 +37,45 @@ paths:
           - ADMINISTRATOR
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Servants"
+                $ref: '#/components/schemas/Servants'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /servants/salaries:
     post:
       tags:
-      - "manageServant"
-      summary: "Pay a servant"
-      description: ""
-      operationId: "receiveSalary"
+        - 'manageServant'
+      summary: 'Pay a servant'
+      description: ''
+      operationId: 'receiveSalary'
       responses:
         200:
-          description: "successful operation"
+          description: 'successful operation'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
           content:
             application/json:
               schema:
-                $ref: "common.yaml#/components/schemas/RestError"
+                $ref: 'common.yaml#/components/schemas/RestError'
         403:
-          description: "Access denied"
+          description: 'Access denied'
 
   /tasks/{taskId}/occurrences:
     post:
       tags:
-      - "manageTask"
-      summary: "Ask for creation of new taskId occurrence"
-      operationId: "createTaskOccurrence"
+        - 'manageTask'
+      summary: 'Ask for creation of new taskId occurrence'
+      operationId: 'createTaskOccurrence'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -83,30 +83,29 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-      - in: path
-        name: taskId
-        required: true
-        description: The id of the task to execute.
-        schema:
-          type: string
-          format: uuid
+        - in: path
+          name: taskId
+          required: true
+          description: The id of the task to execute.
+          schema:
+            type: string
+            format: uuid
       responses:
         201:
-          description: "Additional occurrence added"
+          description: 'Additional occurrence added'
         400:
-          description: "Bad Request"
+          description: 'Bad Request'
         403:
-          description: "Access denied"
+          description: 'Access denied'
         404:
-          description: "Task not found"
-
+          description: 'Task not found'
 
 components:
   schemas:
     Servants:
       type: array
       items:
-        $ref: "#/components/schemas/Servant"
+        $ref: '#/components/schemas/Servant'
 
     Servant:
       type: object
@@ -114,7 +113,7 @@ components:
         id:
           type: string
           format: uuid
-          description: "Unique identifier for this servant"
+          description: 'Unique identifier for this servant'
         birthDate:
           type: string
           format: date-time
@@ -128,7 +127,7 @@ components:
           format: date-time
           description: Date of last received salary
         tasks:
-          $ref: "#/components/schemas/Tasks"
+          $ref: '#/components/schemas/Tasks'
       required:
         - id
         - lastSalary
@@ -137,15 +136,15 @@ components:
     Tasks:
       type: array
       items:
-        $ref: "#/components/schemas/Task"
+        $ref: '#/components/schemas/Task'
 
     Task:
-      type: "object"
+      type: 'object'
       properties:
         id:
           type: string
           format: uuid
-          description: "Id of the task"
+          description: 'Id of the task'
         lastSuccessfulDate:
           type: string
           format: 'date-time'
