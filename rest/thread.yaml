@@ -253,14 +253,14 @@ components:
             lastname:
               type: string
               description: User lastname
-            email:
+            avatar:
               type: string
-              description: User email
+              description: User avatar
           required:
             - id
             - firstname
             - lastname
-            - email
+            - avatar
 
     ThreadLink:
       allOf:
