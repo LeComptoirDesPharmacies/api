@@ -253,14 +253,16 @@ components:
             lastname:
               type: string
               description: User lastname
+            nickname:
+              type: string
+              description: User nickname
             avatar:
               type: string
               description: User avatar
               format: uri
           required:
             - id
-            - firstname
-            - lastname
+            - nickname
             - avatar
 
     ThreadLink:
