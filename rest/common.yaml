@@ -87,7 +87,7 @@ components:
             * `CODE022` - Disabled feature
             * `CODE023` - Invalid Sca Enrollment status
             * `CODE024` - Image missing
-            * `CODE025` - Invalid InternationalBankTransfer AccountNumber
+            * `CODE025` - Invalid International Bank Account Number
           enum:
             - CODE000
             - CODE001
@@ -144,7 +144,7 @@ components:
             * `MESSAGE022` - Disabled feature
             * `MESSAGE023` - Invalid Sca Enrollment status
             * `MESSAGE024` - Image missing
-            * `MESSAGE024` - Invalid InternationalBankTransfer AccountNumber
+            * `MESSAGE024` - Invalid International Bank Account Number
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -171,7 +171,7 @@ components:
             - 'Disabled feature'
             - 'Invalid Sca Enrollment status'
             - 'Image missing'
-            - 'Invalid InternationalBankTransfer AccountNumber'
+            - 'Invalid International Bank Account Number'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
