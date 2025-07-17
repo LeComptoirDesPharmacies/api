@@ -236,7 +236,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY

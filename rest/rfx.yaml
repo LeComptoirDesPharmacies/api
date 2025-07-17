@@ -62,7 +62,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
       requestBody:
@@ -99,7 +98,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
       parameters:
@@ -182,7 +180,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
       requestBody:

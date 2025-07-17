@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
         capabilities:
           - LABORATORY_READ
       parameters:
@@ -147,7 +146,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
         capabilities:
           - LABORATORY_READ
       parameters:
