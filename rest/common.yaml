@@ -28,6 +28,14 @@ components:
       required: false
       schema:
         type: string
+    XScaUri:
+      required: false
+      description: |
+        URI to redirect the user to for SCA enrollment.
+        You should add a query parameter 'returnUrl' with UTF-8 encoded URL where user should be redirected after SCA enrollment.
+      schema:
+        type: string
+        format: uri
 
   parameters:
     IfMatch:
@@ -77,7 +85,9 @@ components:
             * `CODE020` - ETag do not match
             * `CODE021` - Missing informations for Offisante subscription
             * `CODE022` - Disabled feature
+            * `CODE023` - Invalid Sca Enrollment status
             * `CODE024` - Image missing
+            * `CODE025` - Invalid International Bank Account Number
           enum:
             - CODE000
             - CODE001
@@ -102,7 +112,9 @@ components:
             - CODE020
             - CODE021
             - CODE022
+            - CODE023
             - CODE024
+            - CODE025
         message:
           type: string
           description: >
@@ -130,7 +142,9 @@ components:
             * `MESSAGE020` - ETag do not match
             * `MESSAGE021` - Missing informations for Offisante subscription
             * `MESSAGE022` - Disabled feature
+            * `MESSAGE023` - Invalid Sca Enrollment status
             * `MESSAGE024` - Image missing
+            * `MESSAGE024` - Invalid International Bank Account Number
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -155,7 +169,9 @@ components:
             - 'ETag do not match'
             - 'Missing informations for Offisante subscription'
             - 'Disabled feature'
+            - 'Invalid Sca Enrollment status'
             - 'Image missing'
+            - 'Invalid International Bank Account Number'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -180,7 +196,9 @@ components:
             - MESSAGE020
             - MESSAGE021
             - MESSAGE022
+            - MESSAGE023
             - MESSAGE024
+            - MESSAGE025
       required:
         - code
         - message

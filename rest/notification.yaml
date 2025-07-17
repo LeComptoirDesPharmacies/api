@@ -567,6 +567,7 @@ components:
         - CLIENT_BADGE_RECEIVED
         - CLIENT_BADGE_LOST
         - CLIENT_BADGE_INCENTIVE
+        - CLIENT_ENROLLMENT_REQUIRED
 
     NotificationUpdateParameters:
       type: object

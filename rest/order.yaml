@@ -76,6 +76,7 @@ paths:
           description: |
             Precondition failed with values :
              - CODE008
+             - CODE023
           content:
             application/json:
               schema:
