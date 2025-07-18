@@ -37,7 +37,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_READ
       parameters:
@@ -86,7 +85,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_READ
       parameters:
@@ -118,7 +116,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -273,7 +270,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_SELL
       parameters:
@@ -379,7 +375,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_SELL
       parameters:
@@ -559,7 +554,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -706,7 +700,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_BUY
       parameters:
@@ -823,7 +816,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_READ
       parameters:
@@ -898,7 +890,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -933,7 +924,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -970,7 +960,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -1033,7 +1022,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -1088,7 +1076,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       requestBody:
@@ -1124,7 +1111,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -1188,7 +1174,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:
@@ -1244,7 +1229,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PHARMAIDE_UPDATE
       parameters:

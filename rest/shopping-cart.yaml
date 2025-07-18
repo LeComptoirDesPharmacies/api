@@ -35,7 +35,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         200:
           description: 'Cart retrieved successfully'
@@ -60,7 +59,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         200:
           description: 'Cart created successfully'
@@ -90,7 +88,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: query
           name: orderBy
@@ -138,7 +135,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         200:
           description: 'Sub cart retrieved successfully'
@@ -170,7 +166,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         204:
           description: 'Sub cart deleted successfully'
@@ -200,7 +195,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         200:
           description: 'Sub cart lines retrived successfully'
@@ -240,7 +234,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       requestBody:
         required: true
         description: 'Sale offer shopped by the client'
@@ -302,7 +295,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         200:
           description: 'Cart line updated successfully'
@@ -342,7 +334,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       requestBody:
         required: true
         description: 'Line to update by the client'
@@ -410,7 +401,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         204:
           description: 'Cart lines deleted successfully'

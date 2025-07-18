@@ -38,7 +38,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'path'
           name: 'notificationId'
@@ -74,7 +73,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'path'
           name: 'notificationId'
@@ -120,7 +118,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'query'
           name: 'type[eq]'
@@ -191,7 +188,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'query'
           name: 'type[eq]'
@@ -566,7 +562,6 @@ components:
         - ORDER_VALIDATED_SELLER
         - PHARMAIDE_FIRST_SUBSCRIPTION
         - PHARMAIDE_SB_TEST_EXPIRATION
-        - PHARMAIDE_TEST_TEST_EXPIRATION
         - REQUEST_FOR_ORDER_INVOICE
         - CLIENT_BADGE_RECEIVED
         - CLIENT_BADGE_LOST

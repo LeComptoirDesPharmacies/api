@@ -43,7 +43,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: 'query'
           name: 'ref[eq]'
@@ -147,7 +146,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: path
           name: orderTallyReference
@@ -201,7 +199,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/InvoiceTypeParameter'
         - in: 'query'
@@ -329,7 +326,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/InvoiceTypeParameter'
         - $ref: '#/components/parameters/ReferenceParameter'
@@ -415,7 +411,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       requestBody:
         description: 'Invoice summary creation parameters'
         required: true

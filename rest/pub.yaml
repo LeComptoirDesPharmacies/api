@@ -36,7 +36,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PUB_READ
       parameters:
@@ -201,7 +200,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PUB_READ
       parameters:
@@ -440,7 +438,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
         capabilities:
           - PUB_READ
       parameters:

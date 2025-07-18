@@ -33,7 +33,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
       parameters:
         - in: 'query'
@@ -97,7 +96,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: 'query'
           name: 'userId[eq]'
@@ -181,7 +179,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: 'query'
           name: 'userId[eq]'

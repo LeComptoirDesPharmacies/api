@@ -32,7 +32,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -495,7 +494,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -579,7 +577,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
         capabilities:
           - PHARMDESTOCK_READ
           - LABORATORY_READ

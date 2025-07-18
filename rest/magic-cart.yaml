@@ -35,7 +35,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
         capabilities:
           - MAGIC_CART_READ
       parameters: []

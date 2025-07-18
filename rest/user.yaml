@@ -59,7 +59,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: query
           name: q
@@ -243,7 +242,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       responses:
         '200':
           description: Features found
@@ -270,7 +268,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -362,7 +359,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -393,7 +389,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -438,7 +433,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -460,7 +454,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -523,7 +516,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
@@ -637,7 +629,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
       responses:
         '200':
           description: successful operation
@@ -690,7 +681,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -716,7 +706,6 @@ paths:
           - ADMINISTRATOR
           - LABORATORY
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       requestBody:
@@ -755,7 +744,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       requestBody:
         required: true
         content:
@@ -846,7 +834,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -902,7 +889,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -959,7 +945,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
@@ -1001,7 +986,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
       responses:
@@ -1085,7 +1069,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -1123,7 +1106,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -1152,7 +1134,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
@@ -1224,7 +1205,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -1254,7 +1234,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
@@ -1281,7 +1260,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1309,7 +1287,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1382,7 +1359,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1409,7 +1385,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1441,7 +1416,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
@@ -1591,7 +1565,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1620,7 +1593,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1659,7 +1631,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1690,7 +1661,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1717,7 +1687,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -1754,7 +1723,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
           - LABORATORY
         capabilities:
           - LABORATORY_READ
@@ -2542,7 +2510,6 @@ components:
       enum:
         - SUBSCRIPTION_IN_PROGRESS
         - WAITING
-        - TEST
         - SELLER_BUYER
         - ARCHIVED
         - BLOCKED

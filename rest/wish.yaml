@@ -35,7 +35,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: 'query'
           name: 'totalQuantity[gt]'
@@ -110,7 +109,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: 'query'
           name: 'o[eq]'
@@ -242,7 +240,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       requestBody:
         description: 'Wish line to create'
         required: true
@@ -275,7 +272,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/WishIdParameter'
       responses:
@@ -301,7 +297,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/WishIdParameter'
       requestBody:
@@ -336,7 +331,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/WishIdParameter'
       responses:

@@ -127,7 +127,6 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - TEST
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
@@ -162,7 +161,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - in: query
           name: 'q'
@@ -271,7 +269,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       requestBody:
         required: true
         content:
@@ -313,7 +310,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/ApiKeyIdParameter'
       responses:
@@ -344,7 +340,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - TEST
       parameters:
         - $ref: '#/components/parameters/ApiKeyIdParameter'
       responses:

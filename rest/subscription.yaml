@@ -39,7 +39,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       responses:
         200:
           description: 'Success'
@@ -65,7 +64,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/SubscriptionPlanIdParameter'
       responses:
@@ -124,7 +122,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: 'query'
           name: 'active[eq]'
@@ -163,7 +160,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - in: 'query'
           name: 's[eq]'
@@ -290,7 +286,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       requestBody:
         description: 'Informations about new subscription'
         required: true
@@ -371,7 +366,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/SubscriptionIdParameter'
       requestBody:
@@ -410,7 +404,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - TEST
       parameters:
         - $ref: '#/components/parameters/SubscriptionIdParameter'
       responses:
