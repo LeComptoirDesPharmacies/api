@@ -46,10 +46,20 @@ paths:
       responses:
         201:
           description: 'Session created'
+          headers:
+            Set-Cookie:
+              description: 'Secure HTTP-only cookies containing access and refresh tokens'
+              schema:
+                type: array
+                items:
+                  type: string
+              example:
+                - 'accessToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600'
+                - 'refreshToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Session'
+                $ref: '#/components/schemas/SessionResponse'
         400:
           description: 'Bad request'
         403:
@@ -466,6 +476,21 @@ components:
         - accessToken
         - refreshToken
         - expiredIn
+
+    SessionResponse:
+      type: object
+      properties:
+        expiredIn:
+          type: integer
+          format: int64
+          description: 'Expiration of access token in seconds'
+        message:
+          type: string
+          description: 'Authentication successful message'
+          example: 'Authentication successful. Tokens set in secure cookies.'
+      required:
+        - expiredIn
+        - message
 
     AnyUser:
       oneOf:
