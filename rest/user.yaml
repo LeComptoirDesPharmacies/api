@@ -1907,7 +1907,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: 'product.yaml#/components/schemas/ProductStorageType'
+                  $ref: '#/components/schemas/StorageTypeLink'
         '403':
           description: Access denied
     post:
@@ -1937,7 +1937,7 @@ paths:
           description: Access denied
         '409':
           description: This storage type already exist in user storage types
-  '/users/{userId}/restricted-storage-types/{storageType}':
+  '/users/{userId}/restricted-storage-types/{storageTypeId}':
     delete:
       tags:
         - manageUserRestriction
@@ -1951,11 +1951,7 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
-        - name: storageType
-          in: path
-          required: true
-          schema:
-            $ref: 'product.yaml#/components/schemas/ProductStorageType'
+        - $ref: '#/components/parameters/StorageTypeIdParameter'
       responses:
         '204':
           description: Storage type deleted from user restricted storage types
@@ -2099,6 +2095,13 @@ components:
       name: productTypeId
       required: true
       description: Product type Id
+      schema:
+        type: string
+    StorageTypeIdParameter:
+      in: path
+      name: storageTypeId
+      required: true
+      description: Storage type Id
       schema:
         type: string
     RuleIdParameter:
@@ -2854,12 +2857,21 @@ components:
           description: Product type id
       required:
         - productTypeId
+    StorageTypeLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
     UserRestrictedStorageTypeCreationParameter:
       type: object
       properties:
-        storageType:
-          allOf:
-            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
+        storageTypeId:
+          type: string
+          description: Storage type id
       required:
         - storageType
     NotificationTypeLink:
