@@ -1885,6 +1885,58 @@ paths:
           description: Access denied
         '404':
           description: Not found
+  '/users/{userId}/restricted-storage-types':
+    get:
+      tags:
+        - searchUserRestriction
+      summary: Get user restricted storage product types
+      operationId: getUserRestrictedStorageProductTypes
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'product.yaml#/components/schemas/ProductStorageType'
+        '403':
+          description: Access denied
+    post:
+      tags:
+        - manageUserRestriction
+      summary: Add this storage type in restricted user storage product types
+      operationId: createUserRestrictedStorageType
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        description: ''
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRestrictedStorageTypeCreationParameter'
+      responses:
+        '204':
+          description: Storage type added to user restricted storage types
+        '403':
+          description: Access denied
+        '409':
+          description: This storage type already exist in user storage types
   '/users/{userId}/rules':
     get:
       tags:
@@ -2776,6 +2828,14 @@ components:
           description: Product type id
       required:
         - productTypeId
+    UserRestrictedStorageTypeCreationParameter:
+      type: object
+      properties:
+        storageType:
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
+      required:
+        - storageType
     NotificationTypeLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
