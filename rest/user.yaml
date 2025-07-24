@@ -1937,6 +1937,32 @@ paths:
           description: Access denied
         '409':
           description: This storage type already exist in user storage types
+  '/users/{userId}/restricted-storage-types/{storageType}':
+    delete:
+      tags:
+        - manageUserRestriction
+      summary: Delete this storage type from restricted user storage types
+      operationId: deleteUserRestrictedStorageType
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - name: storageType
+          in: path
+          required: true
+          schema:
+            $ref: 'product.yaml#/components/schemas/ProductStorageType'
+      responses:
+        '204':
+          description: Storage type deleted from user restricted storage types
+        '403':
+          description: Access denied
+        '404':
+          description: Not found
   '/users/{userId}/rules':
     get:
       tags:
