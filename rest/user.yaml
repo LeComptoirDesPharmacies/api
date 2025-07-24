@@ -1890,7 +1890,7 @@ paths:
       tags:
         - searchUserRestriction
       summary: Get user restricted storage product types
-      operationId: getUserRestrictedStorageProductTypes
+      operationId: getUserRestrictedStorageTypes
       security:
         - bearerAuth: []
         - apiKeyAuth: []
