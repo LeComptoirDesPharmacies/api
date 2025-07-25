@@ -253,6 +253,31 @@ paths:
                   $ref: '#/components/schemas/UserFeature'
         '403':
           description: Access denied
+  /users/storage-types:
+    get:
+      tags:
+        - searchUserStorageType
+      summary: Get storage types relatives to an user
+      operationId: getUserStorageTypes
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      responses:
+        '200':
+          description: Storage types found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserStorageType'
+        '403':
+          description: Access denied
   '/users/{userId}':
     get:
       tags:
@@ -1948,7 +1973,7 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - ADMINISTRATOR
+          - ADMINISTRATORf
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/StorageTypeIdParameter'
@@ -2857,6 +2882,15 @@ components:
           description: Product type id
       required:
         - productTypeId
+    UserStorageType:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Id of the storage type (machine name)
+        name:
+          type: string
+          description: Readable name for display
     StorageTypeLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
