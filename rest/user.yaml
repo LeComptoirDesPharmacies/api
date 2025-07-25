@@ -1910,6 +1910,31 @@ paths:
           description: Access denied
         '404':
           description: Not found
+  '/users/me/restricted-storage-types':
+    get:
+      tags:
+        - searchUserRestriction
+      summary: Get user restricted storage product types
+      operationId: getCurrentUserRestrictedStorageTypes
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StorageTypeLink'
+        '403':
+          description: Access denied
   '/users/{userId}/restricted-storage-types':
     get:
       tags:
@@ -1922,6 +1947,8 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
