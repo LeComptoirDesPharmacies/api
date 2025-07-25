@@ -1973,7 +1973,7 @@ paths:
         - apiKeyAuth: []
       x-restrict:
         roles:
-          - ADMINISTRATORf
+          - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/StorageTypeIdParameter'
