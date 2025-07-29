@@ -67,7 +67,7 @@ paths:
             type: string
             format: date-time
         - in: query
-          name: 'scheduledDeactivationDate[gte]'
+          name: 'scheduleDeactivationDate[gte]'
           description: 'Schedule deactivation date time after this date. RFC 3339, section 5.6'
           schema:
             type: string
