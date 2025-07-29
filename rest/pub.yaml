@@ -56,37 +56,43 @@ paths:
             type: 'boolean'
         - in: query
           name: 'scheduleActivationDate[gte]'
-          description: 'Filter pubs whose scheduled period overlaps with the search interval starting from this date. RFC 3339, section 5.6'
+          description: 'Schedule activation date time after this date. RFC 3339, section 5.6'
           schema:
             type: string
             format: date-time
         - in: query
           name: 'scheduleActivationDate[lte]'
-          description: 'Filter pubs whose scheduled period overlaps with the search interval ending at this date. RFC 3339, section 5.6'
+          description: 'Schedule activation date time before this date. RFC 3339, section 5.6'
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: 'scheduledDeactivationDate[gte]'
+          description: 'Schedule deactivation date time after this date. RFC 3339, section 5.6'
           schema:
             type: string
             format: date-time
         - in: query
           name: 'timecardActivationDate[gte]'
-          description: 'Filter pubs whose activation period overlaps with the search interval starting from this date. RFC 3339, section 5.6'
+          description: 'Timecard activation date time after this date. RFC 3339, section 5.6'
           schema:
             type: string
             format: date-time
         - in: query
           name: 'timecardActivationDate[lte]'
-          description: 'Filter pubs whose activation period overlaps with the search interval ending at this date. RFC 3339, section 5.6'
+          description: 'Timecard activation date time before this date. RFC 3339, section 5.6'
           schema:
             type: string
             format: date-time
         - in: query
-          name: 'createdDate[gte]'
-          description: 'Filter pubs created from this date onwards. RFC 3339, section 5.6'
+          name: 'createdAt[gte]'
+          description: 'createdAt date time after this date. RFC 3339, section 5.6'
           schema:
             type: string
             format: date-time
         - in: query
-          name: 'createdDate[lte]'
-          description: 'Filter pubs created up to and including this date. RFC 3339, section 5.6'
+          name: 'createdAt[lte]'
+          description: 'createdAt date time before this date. RFC 3339, section 5.6'
           schema:
             type: string
             format: date-time
