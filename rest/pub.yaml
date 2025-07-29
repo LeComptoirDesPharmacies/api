@@ -85,6 +85,12 @@ paths:
             type: string
             format: date-time
         - in: query
+          name: 'timecardDeactivationDate[gte]'
+          description: 'Timecard deactivation date time after this date. RFC 3339, section 5.6'
+          schema:
+            type: string
+            format: date-time
+        - in: query
           name: 'createdAt[gte]'
           description: 'createdAt date time after this date. RFC 3339, section 5.6'
           schema:
