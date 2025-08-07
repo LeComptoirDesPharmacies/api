@@ -2263,6 +2263,7 @@ components:
             $ref: 'common.yaml#/components/schemas/Email'
         paymentDelay:
           type: integer
+          minimum: 1
           nullable: true
           description: Payment delay in days
         company:
@@ -2416,6 +2417,7 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         paymentDelay:
           type: integer
+          minimum: 1
           nullable: true
           description: Payment delay in days
         favoriteLaboratoryStores:
