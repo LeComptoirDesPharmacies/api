@@ -253,31 +253,6 @@ paths:
                   $ref: '#/components/schemas/UserFeature'
         '403':
           description: Access denied
-  /users/storage-types:
-    get:
-      tags:
-        - searchUserStorageType
-      summary: Get storage types relatives to an user
-      operationId: getUserStorageTypes
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      responses:
-        '200':
-          description: Storage types found
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/UserStorageType'
-        '403':
-          description: Access denied
   '/users/{userId}':
     get:
       tags:
@@ -1910,12 +1885,12 @@ paths:
           description: Access denied
         '404':
           description: Not found
-  '/users/me/restricted-storage-types':
+  '/users/me/restricted-product-storage-types':
     get:
       tags:
         - searchUserRestriction
-      summary: Get user restricted storage product types
-      operationId: getCurrentUserRestrictedStorageTypes
+      summary: Get user restricted product storage types
+      operationId: getCurrentUserRestrictedProductStorageTypes
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1932,15 +1907,15 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/StorageTypeLink'
+                  $ref: '#/components/schemas/ProductStorageTypeLink'
         '403':
           description: Access denied
-  '/users/{userId}/restricted-storage-types':
+  '/users/{userId}/restricted-product-storage-types':
     get:
       tags:
         - searchUserRestriction
-      summary: Get user restricted storage product types
-      operationId: getUserRestrictedStorageTypes
+      summary: Get user restricted product storage types
+      operationId: getUserRestrictedProductStorageTypes
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1959,14 +1934,14 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/StorageTypeLink'
+                  $ref: '#/components/schemas/ProductStorageTypeLink'
         '403':
           description: Access denied
     post:
       tags:
         - manageUserRestriction
-      summary: Add this storage type in restricted user storage product types
-      operationId: createUserRestrictedStorageType
+      summary: Add this product storage type in restricted user product storage types
+      operationId: createUserRestrictedProductStorageType
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -1981,20 +1956,20 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserRestrictedStorageTypeCreationParameter'
+              $ref: '#/components/schemas/UserRestrictedProductStorageTypeCreationParameter'
       responses:
         '204':
-          description: Storage type added to user restricted storage types
+          description: Product storage type added to user restricted product storage types
         '403':
           description: Access denied
         '409':
-          description: This storage type already exist in user storage types
-  '/users/{userId}/restricted-storage-types/{storageTypeId}':
+          description: This product storage type already exist in user product storage types
+  '/users/{userId}/restricted-product-storage-types/{productStorageTypeId}':
     delete:
       tags:
         - manageUserRestriction
-      summary: Delete this storage type from restricted user storage types
-      operationId: deleteUserRestrictedStorageType
+      summary: Delete this product storage type from restricted user product storage types
+      operationId: deleteUserRestrictedProductStorageType
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -2003,10 +1978,10 @@ paths:
           - ADMINISTRATOR
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: '#/components/parameters/StorageTypeIdParameter'
+        - $ref: 'product.yaml#/components/parameters/ProductStorageTypeIdParameter'
       responses:
         '204':
-          description: Storage type deleted from user restricted storage types
+          description: Product storage type deleted from user restricted product storage types
         '403':
           description: Access denied
         '404':
@@ -2147,13 +2122,6 @@ components:
       name: productTypeId
       required: true
       description: Product type Id
-      schema:
-        type: string
-    StorageTypeIdParameter:
-      in: path
-      name: storageTypeId
-      required: true
-      description: Storage type Id
       schema:
         type: string
     RuleIdParameter:
@@ -2911,16 +2879,7 @@ components:
           description: Product type id
       required:
         - productTypeId
-    UserStorageType:
-      type: object
-      properties:
-        id:
-          type: string
-          description: Id of the storage type (machine name)
-        name:
-          type: string
-          description: Readable name for display
-    StorageTypeLink:
+    ProductStorageTypeLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
@@ -2929,14 +2888,14 @@ components:
               type: string
             name:
               type: string
-    UserRestrictedStorageTypeCreationParameter:
+    UserRestrictedProductStorageTypeCreationParameter:
       type: object
       properties:
-        storageTypeId:
+        productStorageTypeId:
           type: string
-          description: Storage type id
+          description: Product storage type id
       required:
-        - storageType
+        - productStorageTypeId
     NotificationTypeLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
