@@ -2137,7 +2137,6 @@ components:
           'DELIVERY_ONGOING',
           'WAITING_FOR_VALIDATION',
           'LITIGATION',
-          'LITIGATION_RESOLVED',
           'CANCELED',
           'ARCHIVED',
           'INVALIDATED',
