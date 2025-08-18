@@ -592,7 +592,7 @@ paths:
         403:
           description: Access denied
         404:
-          description: Product storage types not found
+          description: Product storage type not found
 
   /products/{productId}/proscriptions:
     get:
