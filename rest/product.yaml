@@ -1301,7 +1301,7 @@ components:
         narcoticPrescription:
           type: boolean
           nullable: true
-        storageType:
+        storageTypeId:
           type: string
           nullable: true
           description: 'Product Storage Type Identifier'
