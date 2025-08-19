@@ -1302,9 +1302,9 @@ components:
           type: boolean
           nullable: true
         storageType:
+          type: string
           nullable: true
-          allOf:
-            - $ref: '#/components/schemas/ProductStorageType'
+          description: 'Product Storage Type Identifier'
         marketStatus:
           nullable: true
           allOf:
