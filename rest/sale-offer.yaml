@@ -782,6 +782,8 @@ components:
         unitPrice:
           type: number
           description: The unit price as a decimal.
+          minimum: 0.01
+          maximum: 999999.99
         freeUnits:
           type: integer
           description: Number of free units per batch
@@ -908,6 +910,8 @@ components:
             unitPrice:
               type: number
               description: The unit price as a decimal.
+              minimum: 0.01
+              maximum: 999999.99
             soldBy:
               type: integer
               minimum: 1
