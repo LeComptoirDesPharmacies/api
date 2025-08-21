@@ -1885,107 +1885,6 @@ paths:
           description: Access denied
         '404':
           description: Not found
-  '/users/me/restricted-product-storage-types':
-    get:
-      tags:
-        - searchUserRestriction
-      summary: Get user restricted product storage types
-      operationId: getCurrentUserRestrictedProductStorageTypes
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ProductStorageTypeLink'
-        '403':
-          description: Access denied
-  '/users/{userId}/restricted-product-storage-types':
-    get:
-      tags:
-        - searchUserRestriction
-      summary: Get user restricted product storage types
-      operationId: getUserRestrictedProductStorageTypes
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ProductStorageTypeLink'
-        '403':
-          description: Access denied
-    post:
-      tags:
-        - manageUserRestriction
-      summary: Add this product storage type in restricted user product storage types
-      operationId: createUserRestrictedProductStorageType
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      requestBody:
-        description: ''
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserRestrictedProductStorageTypeCreationParameter'
-      responses:
-        '204':
-          description: Product storage type added to user restricted product storage types
-        '403':
-          description: Access denied
-        '409':
-          description: This product storage type already exist in user product storage types
-  '/users/{userId}/restricted-product-storage-types/{productStorageTypeId}':
-    delete:
-      tags:
-        - manageUserRestriction
-      summary: Delete this product storage type from restricted user product storage types
-      operationId: deleteUserRestrictedProductStorageType
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: 'product.yaml#/components/parameters/ProductStorageTypeIdParameter'
-      responses:
-        '204':
-          description: Product storage type deleted from user restricted product storage types
-        '403':
-          description: Access denied
-        '404':
-          description: Not found
   '/users/{userId}/rules':
     get:
       tags:
@@ -2241,6 +2140,10 @@ components:
           description: 'True if user have pickup enabled, false if not'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        restrictedProductStorageTypes:
+          type: array
+          items:
+            $ref: 'product.yaml#/components/schemas/ProductStorageType'
         tags:
           description: Labels of the client
           type: array
@@ -2402,7 +2305,9 @@ components:
         restrictedProductTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductStorageTypes:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          type: array
+          items:
+            $ref: 'product.yaml#/components/schemas/ProductStorageType'
         restrictedNotificationTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         customCommissions:
@@ -2881,23 +2786,6 @@ components:
           description: Product type id
       required:
         - productTypeId
-    ProductStorageTypeLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-    UserRestrictedProductStorageTypeCreationParameter:
-      type: object
-      properties:
-        productStorageTypeId:
-          type: string
-          description: Product storage type id
-      required:
-        - productStorageTypeId
     NotificationTypeLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'

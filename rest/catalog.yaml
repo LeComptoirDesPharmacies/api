@@ -287,9 +287,9 @@ components:
           allOf:
             - $ref: '#/components/schemas/VatLink'
         storageType:
-          type: string
           nullable: true
-          description: 'Product Storage Type identifier'
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
         journal:
           $ref: '#/components/schemas/ProductInsightJournal'
       required:
@@ -370,9 +370,9 @@ components:
           nullable: true
           description: 'VAT identifier'
         storageType:
-          type: string
           nullable: true
-          description: 'Product Storage Type identifier'
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductStorageType'
       required:
         - signatures
 

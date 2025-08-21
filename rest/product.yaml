@@ -566,34 +566,6 @@ paths:
         '403':
           description: Access denied
 
-  /products/storage-types/{productStorageTypeId}:
-    get:
-      tags:
-        - SearchProductMetadata
-      summary: Get product storage type
-      operationId: getProductStorageType
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/ProductStorageTypeIdParameter'
-      responses:
-        200:
-          description: Product storage type found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProductStorageType'
-        403:
-          description: Access denied
-        404:
-          description: Product storage type not found
-
   /products/{productId}/proscriptions:
     get:
       tags:
@@ -757,14 +729,6 @@ components:
       name: 'secondaryTypeId'
       required: true
       description: Product secondary type identifier
-      schema:
-        type: string
-
-    ProductStorageTypeIdParameter:
-      in: 'path'
-      name: 'productStorageTypeId'
-      required: true
-      description: Product storage type identifier
       schema:
         type: string
 
@@ -1209,19 +1173,13 @@ components:
       required:
         - lastSyncedDate
 
-    ProductStorageType:
-      type: object
-      properties:
-        id:
-          type: string
-          description: Id of the storage type (machine name)
-        name:
-          type: string
-          description: Readable name for display
-
     ########################
     # Enums
     ########################
+
+    ProductStorageType:
+      type: string
+      enum: ['FREE', 'FRIDGE', 'FREEZER', 'FRESH']
 
     ProductStatus:
       type: string
@@ -1301,10 +1259,10 @@ components:
         narcoticPrescription:
           type: boolean
           nullable: true
-        storageTypeId:
-          type: string
+        storageType:
           nullable: true
-          description: 'Product Storage Type Identifier'
+          allOf:
+            - $ref: '#/components/schemas/ProductStorageType'
         marketStatus:
           nullable: true
           allOf:
