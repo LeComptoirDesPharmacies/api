@@ -540,32 +540,6 @@ paths:
         404:
           description: 'Secondary Type not found'
 
-  /products/storage-types:
-    get:
-      tags:
-        - SearchProductMetadata
-      summary: Get storage types relatives to a product
-      operationId: getProductStorageTypes
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      responses:
-        '200':
-          description: Product storage types found
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ProductStorageType'
-        '403':
-          description: Access denied
-
   /products/{productId}/proscriptions:
     get:
       tags:
