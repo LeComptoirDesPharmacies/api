@@ -2143,7 +2143,7 @@ components:
         restrictedProductStorageTypes:
           type: array
           items:
-            $ref: 'product.yaml#/components/schemas/ProductStorageType'
+            $ref: '#/components/schemas/RestrictedProductStorageType'
         tags:
           description: Labels of the client
           type: array
