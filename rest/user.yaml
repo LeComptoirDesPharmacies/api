@@ -2823,9 +2823,12 @@ components:
               type: integer
               format: int32
               description: 'Number of sales'
-            salesErrorRate:
+            longTermSalesErrorRate:
               type: number
-              description: 'Rate of sales that have at least one removed or refunded item'
+              description: 'Rate of sales that have at least one removed or refunded item (for long term period)'
+            shortTermSalesErrorRate:
+              type: number
+              description: 'Rate of sales that have at least one removed or refunded item (for short term period)'
             salesCanceledRate:
               type: number
               description: 'Rate of sales that have been canceled, ignoring cancellation issued by the buyer without any reason'
