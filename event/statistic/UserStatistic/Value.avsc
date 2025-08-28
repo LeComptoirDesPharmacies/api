@@ -40,7 +40,15 @@
       "default": null
     },
     {
-      "name": "salesErrorRate",
+      "name": "longTermSalesErrorRate",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    },
+    {
+      "name": "shortTermSalesErrorRate",
       "type": [
         "null",
         "double"
