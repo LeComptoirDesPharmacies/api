@@ -32,60 +32,84 @@
       "default": null
     },
     {
-      "name": "numberOfSales",
+      "name": "longTermQoS",
       "type": [
-        "null",
-        "int"
+        "null", {
+          "name": "LongTermQoS",
+          "type" : "record",
+          "fields": [
+            {
+              "name": "numberOfSales",
+              "type": [
+                "null",
+                "int"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesErrorRate",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesCanceledRate",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesLitigationRate",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesResponsivenessDelay",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "deliveryDelay",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            }
+          ]
+        }
       ],
       "default": null
     },
     {
-      "name": "longTermSalesErrorRate",
+      "name": "longTermQoS",
       "type": [
         "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "shortTermSalesErrorRate",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "salesCanceledRate",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "salesLitigationRate",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "salesResponsivenessDelay",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "deliveryDelay",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
+        {
+          "name": "LongTermQoS",
+          "type": "record",
+          "fields": [
+            {
+              "name": "salesErrorRate",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
