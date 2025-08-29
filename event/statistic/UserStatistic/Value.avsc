@@ -53,8 +53,6 @@
     },
     {
       "name": "longTermQoS",
-      // Alias so historical data maps to the new field during schema resolution.
-      "aliases": ["salesErrorRate"],
       "type": [
         "null", {
           "name": "LongTermQoS",
@@ -70,6 +68,8 @@
             },
             {
               "name": "salesErrorRate",
+              // Alias so historical data maps to the new field during schema resolution.
+              "aliases": ["salesErrorRate"],
               "type": [
                 "null",
                 "double"
