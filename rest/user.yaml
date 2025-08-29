@@ -2822,6 +2822,7 @@ components:
             longTermQoS:
               type: object
               description: 'Long-term quality of service statistics'
+              nullable: true
               properties:
                 numberOfSales:
                   type: integer
@@ -2845,6 +2846,7 @@ components:
             shortTermQoS:
               type: object
               description: 'Short-term quality of service statistics'
+              nullable: true
               properties:
                 salesErrorRate:
                   type: number
