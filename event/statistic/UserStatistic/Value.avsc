@@ -60,6 +60,8 @@
           "fields": [
             {
               "name": "numberOfSales",
+              // Alias so historical data maps to the new field during schema resolution.
+              "aliases": ["numberOfSales"],
               "type": [
                 "null",
                 "int"
@@ -68,7 +70,6 @@
             },
             {
               "name": "salesErrorRate",
-              // Alias so historical data maps to the new field during schema resolution.
               "aliases": ["salesErrorRate"],
               "type": [
                 "null",
@@ -78,6 +79,7 @@
             },
             {
               "name": "salesCanceledRate",
+              "aliases": ["salesCanceledRate"],
               "type": [
                 "null",
                 "double"
@@ -86,6 +88,7 @@
             },
             {
               "name": "salesLitigationRate",
+              "aliases": ["salesLitigationRate"],
               "type": [
                 "null",
                 "double"
@@ -94,6 +97,7 @@
             },
             {
               "name": "salesResponsivenessDelay",
+              "aliases": ["salesResponsivenessDelay"],
               "type": [
                 "null",
                 "double"
@@ -102,6 +106,7 @@
             },
             {
               "name": "deliveryDelay",
+              "aliases": ["deliveryDelay"],
               "type": [
                 "null",
                 "double"
