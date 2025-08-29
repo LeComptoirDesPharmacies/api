@@ -60,7 +60,6 @@
           "fields": [
             {
               "name": "numberOfSales",
-              // Alias so historical data maps to the new field during schema resolution.
               "aliases": ["numberOfSales"],
               "type": [
                 "null",
