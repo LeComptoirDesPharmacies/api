@@ -32,7 +32,29 @@
       "default": null
     },
     {
+      "name": "shortTermQoS",
+      "type": [
+        "null",
+        {
+          "name": "ShortTermQoS",
+          "type": "record",
+          "fields": [
+            {
+              "name": "salesErrorRate",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "longTermQoS",
+      // Alias so historical data maps to the new field during schema resolution.
+      "aliases": ["salesErrorRate"],
       "type": [
         "null", {
           "name": "LongTermQoS",
@@ -90,26 +112,6 @@
         }
       ],
       "default": null
-    },
-    {
-      "name": "longTermQoS",
-      "type": [
-        "null",
-        {
-          "name": "LongTermQoS",
-          "type": "record",
-          "fields": [
-            {
-              "name": "salesErrorRate",
-              "type": [
-                "null",
-                "double"
-              ],
-              "default": null
-            }
-          ]
-        }
-      ]
     }
   ]
 }
