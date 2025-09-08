@@ -88,11 +88,18 @@
           "type": "record",
           "fields": [
             {
-              "name": "salesErrorRate",
-              "type": [
-                "null",
-                "double"
-              ],
+              "name": "numberOfSales",
+              "type": ["null", "int"],
+              "default": null
+            },
+            {
+              "name": "numberOfSalesWithModification",
+              "type": ["null", "int"],
+              "default": null
+            },
+            {
+              "name": "salesModificationRate",
+              "type": ["null", "double"],
               "default": null
             }
           ]

@@ -2846,9 +2846,24 @@ components:
               type: object
               description: 'Short-term quality of service statistics'
               properties:
-                salesErrorRate:
+                numberOfSales:
+                  type: integer
+                  format: int32
+                  nullable: true
+                  minimum: 0
+                  description: 'Number of sales'
+                numberOfSalesWithModification:
+                  type: integer
+                  format: int32
+                  nullable: true
+                  minimum: 0
+                  description: 'Number of sales with modification'
+                salesModificationRate:
                   type: number
-                  description: 'Rate of sales that have at least one removed or refunded item'
+                  nullable: true
+                  minimum: 0
+                  maximum: 1
+                  description: 'Rate of sales that have been modified'
 
     ScaEnrollmentStatus:
       type: string
