@@ -2140,6 +2140,10 @@ components:
           description: 'True if user have pickup enabled, false if not'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        restrictedProductStorageTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestrictedProductStorageType'
         tags:
           description: Labels of the client
           type: array
@@ -2300,6 +2304,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        restrictedProductStorageTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestrictedProductStorageType'
         restrictedNotificationTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         customCommissions:
@@ -2792,6 +2800,15 @@ components:
           $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
       required:
         - notificationTypeId
+    RestrictedProductStorageType:
+      type: object
+      properties:
+        actions:
+          type: array
+          items:
+            enum: ['BUY', 'SELL']
+        target:
+          $ref: 'product.yaml#/components/schemas/ProductStorageType'
     UserJournal:
       description: User journal
       properties:
