@@ -2205,6 +2205,8 @@ components:
           description: Id of the user
         mangopayTarget:
           $ref: '#/components/schemas/UserMangopayTarget'
+        chargebeeTarget:
+          $ref: '#/components/schemas/UserChargebeeTarget'
         role:
           $ref: '#/components/schemas/UserRole'
         haveUnpaid:
@@ -2383,6 +2385,14 @@ components:
             id:
               type: string
               description: Id on mangopay service
+    UserChargebeeTarget:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: Id on chargebee service
     Gender:
       type: string
       enum:
