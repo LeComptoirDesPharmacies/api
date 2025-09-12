@@ -295,7 +295,7 @@ components:
     UserStatistic:
       type: object
       description: |
-        All these statistics are computed based on a sampling taking the last [Variable] 'user.statistics.sampling_days' days
+        All these statistics are computed based on a sampling taking the last [Variable] 'user.statistics.long_term_sampling_days' days
       properties:
         id:
           type: string
