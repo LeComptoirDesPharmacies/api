@@ -333,12 +333,12 @@ components:
               type: number
               nullable: true
               minimum: 0
-              description: 'Average delay of responsiveness for sales (delay between order created by buyer and accepted/modified/canceled by seller or administrator)'
+              description: 'Average delay (in days) of responsiveness for sales (delay between order created by buyer and accepted/modified/canceled by seller or administrator)'
             deliveryDelay:
               type: number
               nullable: true
               minimum: 0
-              description: 'Average delay of delivery for sales'
+              description: 'Average delay (in days) of delivery for sales'
         shortTermQoS:
           type: object
           properties:
