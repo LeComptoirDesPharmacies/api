@@ -38,18 +38,38 @@ paths:
                 - event_type
                 - id
               properties:
+                api_version:
+                  type: string
+                  description: 'API version (e.g., v2)'
                 event_type:
                   type: string
                   description: 'Event type (e.g., subscription_created, customer_updated)'
                 id:
                   type: string
                   description: 'Unique event identifier'
+                object:
+                  type: string
+                  description: 'Object type (e.g., event)'
                 occurred_at:
                   type: integer
                   description: 'Event timestamp (epoch seconds)'
+                source:
+                  type: string
+                  description: 'Event source (e.g., admin_console, api)'
+                user:
+                  type: string
+                  description: 'User who triggered the event'
+                webhook_status:
+                  type: string
+                  description: 'Webhook status (e.g., scheduled)'
                 content:
                   type: object
                   description: 'Event-specific content containing customer, subscription, etc.'
+                webhooks:
+                  type: array
+                  description: 'List of webhooks'
+                  items:
+                    type: object
       responses:
         200:
           description: 'Chargebee hook'
