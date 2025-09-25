@@ -32,50 +32,96 @@
       "default": null
     },
     {
-      "name": "numberOfSales",
+      "name": "shortTermQoS",
       "type": [
         "null",
-        "int"
+        {
+          "name": "ShortTermQoS",
+          "type": "record",
+          "fields": [
+            {
+              "name": "numberOfSales",
+              "type": ["null", "int"],
+              "default": null
+            },
+            {
+              "name": "numberOfSalesWithModification",
+              "type": ["null", "int"],
+              "default": null
+            },
+            {
+              "name": "salesModificationRate",
+              "type": ["null", "double"],
+              "default": null
+            }
+          ]
+        }
       ],
       "default": null
     },
     {
-      "name": "salesErrorRate",
+      "name": "longTermQoS",
       "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "salesCanceledRate",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "salesLitigationRate",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "salesResponsivenessDelay",
-      "type": [
-        "null",
-        "double"
-      ],
-      "default": null
-    },
-    {
-      "name": "deliveryDelay",
-      "type": [
-        "null",
-        "double"
+        "null", {
+          "name": "LongTermQoS",
+          "type" : "record",
+          "fields": [
+            {
+              "name": "numberOfSales",
+              "aliases": ["numberOfSales"],
+              "type": [
+                "null",
+                "int"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesErrorRate",
+              "aliases": ["salesErrorRate"],
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesCanceledRate",
+              "aliases": ["salesCanceledRate"],
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesLitigationRate",
+              "aliases": ["salesLitigationRate"],
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "salesResponsivenessDelay",
+              "aliases": ["salesResponsivenessDelay"],
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "deliveryDelay",
+              "aliases": ["deliveryDelay"],
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            }
+          ]
+        }
       ],
       "default": null
     }

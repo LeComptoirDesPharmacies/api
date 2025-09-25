@@ -2140,6 +2140,10 @@ components:
           description: 'True if user have pickup enabled, false if not'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        restrictedProductStorageTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestrictedProductStorageType'
         tags:
           description: Labels of the client
           type: array
@@ -2302,6 +2306,10 @@ components:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        restrictedProductStorageTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestrictedProductStorageType'
         restrictedNotificationTypes:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         customCommissions:
@@ -2802,6 +2810,15 @@ components:
           $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
       required:
         - notificationTypeId
+    RestrictedProductStorageType:
+      type: object
+      properties:
+        actions:
+          type: array
+          items:
+            enum: ['BUY', 'SELL']
+        target:
+          $ref: 'product.yaml#/components/schemas/ProductStorageType'
     UserJournal:
       description: User journal
       properties:
@@ -2827,27 +2844,53 @@ components:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
         - type: object
           description: |
-            All these statistics are computed based on a sampling taking the last [Variable] 'user.statistics.sampling_days' days
+            All these statistics are computed based on a sampling taking the last [Variable] 'user.statistics.long_term_sampling_days' days
           properties:
-            numberOfSales:
-              type: integer
-              format: int32
-              description: 'Number of sales'
-            salesErrorRate:
-              type: number
-              description: 'Rate of sales that have at least one removed or refunded item'
-            salesCanceledRate:
-              type: number
-              description: 'Rate of sales that have been canceled, ignoring cancellation issued by the buyer without any reason'
-            salesLitigationRate:
-              type: number
-              description: 'Rate of sales that are associated to a litigation'
-            salesResponsivenessDelay:
-              type: number
-              description: 'Average delay of responsiveness for sales (delay between order created by buyer and accepted/modified/canceled by seller or administrator)'
-            deliveryDelay:
-              type: number
-              description: 'Average delay of delivery for sales'
+            longTermQoS:
+              type: object
+              description: 'Long-term quality of service statistics'
+              properties:
+                numberOfSales:
+                  type: integer
+                  format: int32
+                  description: 'Number of sales'
+                salesErrorRate:
+                  type: number
+                  description: 'Rate of sales that have at least one removed or refunded item'
+                salesCanceledRate:
+                  type: number
+                  description: 'Rate of sales that have been canceled, ignoring cancellation issued by the buyer without any reason'
+                salesLitigationRate:
+                  type: number
+                  description: 'Rate of sales that are associated to a litigation'
+                salesResponsivenessDelay:
+                  type: number
+                  description: 'Average delay (in days) of responsiveness for sales (delay between order created by buyer and accepted/modified/canceled by seller or administrator)'
+                deliveryDelay:
+                  type: number
+                  description: 'Average delay (in days) of delivery for sales'
+            shortTermQoS:
+              type: object
+              description: 'Short-term quality of service statistics'
+              properties:
+                numberOfSales:
+                  type: integer
+                  format: int32
+                  nullable: true
+                  minimum: 0
+                  description: 'Number of sales'
+                numberOfSalesWithModification:
+                  type: integer
+                  format: int32
+                  nullable: true
+                  minimum: 0
+                  description: 'Number of sales with modification'
+                salesModificationRate:
+                  type: number
+                  nullable: true
+                  minimum: 0
+                  maximum: 1
+                  description: 'Rate of sales that have been modified'
 
     ScaEnrollmentStatus:
       type: string

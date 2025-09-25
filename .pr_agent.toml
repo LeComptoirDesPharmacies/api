@@ -1,0 +1,115 @@
+[config]
+enable_custom_labels = true
+response_language = "fr-FR"
+
+[bitbucket_app]
+# Relancer les outils à chaque push sur la PR
+handle_push_trigger = true
+push_commands = [
+    "/describe --pr_description.final_update_message=false",
+    "/review",
+    "/improve --pr_code_suggestions.commitable_code_suggestions=true",
+]
+
+[pr_reviewer]
+# Réponses en français spécialisées pour OpenAPI et Apache Avro
+extra_instructions = """Vous êtes un expert en révision de spécifications OpenAPI 3.0.0 et de schémas Apache Avro. Analysez les modifications fournies et fournissez des commentaires constructifs en français.
+
+Pour les fichiers OpenAPI (.yaml/.yml/.json) :
+- La conformité aux spécifications OpenAPI 3.0.0
+- La cohérence des schémas et des définitions de modèles
+- La validation des types de données et des contraintes (format, minimum, maximum, pattern, etc.)
+- La complétude des définitions de paths, operations et responses
+- La sécurité : schémas d'authentification, validation des paramètres
+- Les bonnes pratiques REST : codes de statut HTTP appropriés, nommage des endpoints
+- La documentation : descriptions claires, exemples pertinents
+- La réutilisabilité des composants (components, $ref)
+- La gestion des erreurs et des réponses d'erreur standardisées
+- La versioning de l'API (si applicable)
+- L'utilisation appropriée des tags pour l'organisation
+
+Pour les schémas Avro (.avsc) :
+- La conformité aux spécifications Apache Avro
+- La cohérence des types de données (record, enum, array, map, union, etc.)
+- La validation des noms de champs et de namespace (conventions de nommage)
+- La compatibilité des évolutions de schéma (forward/backward compatibility)
+- La gestion des valeurs par défaut appropriées
+- La documentation des champs (doc, aliases)
+- La validation des contraintes logiques (required fields, unions nullables)
+- L'optimisation de la sérialisation (ordre des champs, types appropriés)
+- La cohérence entre les schémas d'événements liés
+
+Vérifiez également la syntaxe JSON/YAML et signalez toute incohérence dans la structure."""
+
+[pr_code_suggestions]
+# Réponses en français spécialisées pour OpenAPI et Apache Avro
+extra_instructions = """Vous êtes un expert en amélioration de spécifications OpenAPI 3.0.0 et de schémas Apache Avro. Proposez des améliorations spécifiques et actionnables en français.
+
+Pour les fichiers OpenAPI :
+- L'optimisation de la structure des schémas avec une meilleure réutilisation des composants
+- L'amélioration de la lisibilité avec des descriptions plus claires et des exemples
+- La standardisation des réponses d'erreur et des modèles de données
+- L'application des bonnes pratiques OpenAPI (nullable, required, additionalProperties, etc.)
+- L'ajout de contraintes de validation appropriées (format, pattern, enum, etc.)
+- L'amélioration de la documentation avec des descriptions détaillées
+- L'optimisation de la sécurité avec des schémas d'authentification robustes
+- La simplification des définitions complexes
+- L'ajout d'exemples concrets pour les requêtes et réponses
+- La cohérence dans le nommage et la structure des endpoints
+- L'utilisation appropriée des références ($ref) pour éviter la duplication
+
+Pour les schémas Avro :
+- L'optimisation des types de données pour une sérialisation efficace
+- L'amélioration de la compatibilité des évolutions de schéma
+- L'ajout de documentation claire pour tous les champs (doc, aliases)
+- La standardisation des conventions de nommage (namespace, champs)
+- L'optimisation de l'ordre des champs dans les records
+- L'amélioration de la gestion des unions et des valeurs nullables
+- L'ajout de valeurs par défaut appropriées pour la rétrocompatibilité
+- La simplification des structures complexes (nested records)
+- La cohérence entre les schémas d'événements d'un même domaine
+- L'utilisation appropriée des types logiques (timestamp, uuid, etc.)
+
+Fournissez des exemples JSON/YAML concrets et expliquez le bénéfice de chaque suggestion en termes de maintenabilité, performance et conformité aux standards."""
+
+# Forcer l'auto-review par l'auteur de la PR (par défaut: false)
+demand_code_suggestions_self_review = true
+
+# Plier automatiquement les suggestions après auto-review (par défaut: false)
+fold_suggestions_on_self_review = true
+
+[pr_description]
+# Instructions spécifiques pour les descriptions de PR OpenAPI et Avro
+extra_instructions = """Lors de la génération de la description de la PR, mettez l'accent sur :
+
+Pour les modifications OpenAPI :
+- Les endpoints ajoutés, modifiés ou supprimés
+- Les changements de schémas et leur impact sur la compatibilité
+- Les modifications de sécurité
+- Les améliorations de documentation
+- Les corrections de conformité OpenAPI 3.0.0
+- L'impact sur les versions existantes de l'API
+
+Pour les modifications de schémas Avro :
+- Les nouveaux événements ou modifications d'événements existants
+- Les changements de structure des schémas et leur impact sur la compatibilité
+- Les évolutions de version des schémas (forward/backward compatibility)
+- Les améliorations de documentation des événements
+- L'impact sur les producteurs et consommateurs d'événements
+- Les modifications de namespace ou de nommage"""
+
+# Configuration personnalisée pour les projets OpenAPI et Avro
+[custom]
+# Extensions de fichiers à analyser spécifiquement
+openapi_file_extensions = [".yaml"]
+avro_file_extensions = [".avsc"]
+
+# Patterns de fichiers OpenAPI courants
+openapi_file_patterns = [
+    "**/rest/**/*.yaml"
+]
+
+# Patterns de fichiers Avro (schémas d'événements)
+avro_file_patterns = [
+    "**/event/**/*.avsc"
+]
