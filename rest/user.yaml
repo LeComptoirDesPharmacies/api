@@ -2215,6 +2215,8 @@ components:
           $ref: '#/components/schemas/UserRole'
         entitlements:
           type: array
+          items:
+            type: string
         haveUnpaid:
           type: boolean
           description: 'True if the user have unpaid invoice'
