@@ -31,6 +31,7 @@ services:
               {url: \"/rest/magic-cart.yaml\", name: \"magic-cart\"},
               {url: \"/rest/mandate.yaml\", name: \"mandate\"},
               {url: \"/rest/mangopay-hook.yaml\", name: \"mangopay-hook\"},
+              {url: \"/rest/chargebee-hook.yaml\", name: \"chargebee-hook\"},
               {url: \"/rest/message.yaml\", name: \"message\"},
               {url: \"/rest/notification.yaml\", name: \"notification\"},
               {url: \"/rest/order.yaml\", name: \"order\"},
