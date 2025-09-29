@@ -51,6 +51,56 @@ paths:
         403:
           description: 'Access denied'
 
+  /subscriptions/me/plans:
+    get:
+      tags:
+        - 'SearchSubscriptionPlan'
+      summary: 'Get current user subscription plan'
+      operationId: 'getCurrentUserSubscriptionPlan'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      responses:
+        200:
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlans'
+        403:
+          description: 'Access denied'
+
+  /subscriptions/{userId}/plans:
+    get:
+      tags:
+        - 'SearchSubscriptionPlan'
+      summary: 'Get user subscription plan'
+      operationId: 'getUserSubscriptionPlan'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - $ref: 'user.yaml#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlans'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'User not found'
+
   /subscriptions/plans/{subscriptionPlanId}:
     get:
       tags:
@@ -482,6 +532,18 @@ components:
       description: 'Id of the subscription plan. It is a machine name'
       type: string
       enum: ['BLUE', 'ORANGE', 'RED']
+
+    SubscriptionPlans:
+      type: array
+      items:
+        type: object
+        properties:
+          family:
+            type: string
+          name:
+            type: string
+          status:
+            type: string
 
     SubscriptionPlan:
       type: object
