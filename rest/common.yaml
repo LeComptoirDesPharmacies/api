@@ -299,6 +299,7 @@ components:
 
     Email:
       type: string
+      maxLength: 70
       format: email
       description: An email in conformity with pattern
 
