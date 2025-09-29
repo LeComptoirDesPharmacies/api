@@ -21,6 +21,8 @@ tags:
     description: 'Client request for information about laboratory'
   - name: 'ManageRfoi'
     description: 'Client request for order invoice'
+  - name: 'ManageRff'
+    description: 'Client request for feature'
 paths:
   /rfis:
     post:
@@ -251,6 +253,39 @@ paths:
         409:
           description: 'A non processed request already exist for this order'
 
+  /rffs:
+    post:
+      tags:
+        - 'ManageRff'
+      summary: 'Create request for feature'
+      operationId: 'createRff'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      requestBody:
+        description: 'Fields to use for rff creation'
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RffCreationParameters'
+      responses:
+        204:
+          description: 'Message sent to LCDP'
+        400:
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        404:
+          description: 'User not found'
+
 components:
   schemas:
     RfoCreationParameters:
@@ -344,6 +379,19 @@ components:
           type: string
           format: date-time
           description: Last update date of this request (ie date of processing)
+
+    RffCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+        featureName:
+          type: string
+          description: Name of the feature the user is interested in
+      required:
+        - userId
+        - featureName
 
     UserLink:
       allOf:
