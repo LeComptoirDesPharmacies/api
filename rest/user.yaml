@@ -2542,12 +2542,12 @@ components:
         SET : Offisante know this resource but not yet its stock
         NOT_SET : Offisante do not know this resource
         IN_PROGRESS : Offisante is going to know this resource in the future
-        RUN : Offisante know this resource and its stock
+        SYNCHRONIZED : Offisante know this resource and its stock
       enum:
         - SET
         - NOT_SET
         - IN_PROGRESS
-        - RUN
+        - SYNCHRONIZED
     UserBankAccountCreationParameters:
       type: object
       properties:
