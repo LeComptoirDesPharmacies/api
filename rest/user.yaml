@@ -2213,6 +2213,10 @@ components:
           $ref: '#/components/schemas/UserChargebeeTarget'
         role:
           $ref: '#/components/schemas/UserRole'
+        capabilities:
+          type: object
+          additionalProperties:
+            type: string
         haveUnpaid:
           type: boolean
           description: 'True if the user have unpaid invoice'
