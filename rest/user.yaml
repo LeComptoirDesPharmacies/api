@@ -2213,7 +2213,7 @@ components:
           $ref: '#/components/schemas/UserChargebeeTarget'
         role:
           $ref: '#/components/schemas/UserRole'
-        entitlements:
+        capabilities:
           type: object
           additionalProperties:
             type: string
