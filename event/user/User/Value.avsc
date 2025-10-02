@@ -44,17 +44,6 @@
       "default": null
     },
     {
-      "name": "entitlements",
-      "type": [
-        "null",
-        {
-            "type": "map",
-            "values": "string"
-        }
-      ],
-      "default": null
-    },
-    {
       "name": "company",
       "type": [
         "null",
