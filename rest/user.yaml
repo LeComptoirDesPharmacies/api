@@ -2543,13 +2543,15 @@ components:
       type: string
       description: |
         Status of company in our system against Offisante system.
-        SET : Offisante know this resource and
+        SET : Offisante know this resource but not yet its stock
         NOT_SET : Offisante do not know this resource
         IN_PROGRESS : Offisante is going to know this resource in the future
+        ACTIVE : Offisante know this resource and its stock
       enum:
         - SET
         - NOT_SET
         - IN_PROGRESS
+        - ACTIVE
     UserBankAccountCreationParameters:
       type: object
       properties:
