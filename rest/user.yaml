@@ -2470,6 +2470,7 @@ components:
           nullable: true
         intercommunityVat:
           type: string
+          maxLength: 20
           nullable: true
           description: Company VAT number
         vatEnabled:
