@@ -31,6 +31,7 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
+          - LABORATORY
       parameters:
         - in: 'query'
           name: 'ownerId[eq]'
