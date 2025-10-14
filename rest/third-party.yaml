@@ -76,6 +76,9 @@ components:
           enum:
             - BADGES_PHARMACY_STATISTICS_DASHBOARD
             - BADGES_LABORATORY_STATISTICS_DASHBOARD
+            - SUBSCRIPTIONS_PHARMAIDE_USER_PRICING_PAGE
+            - SUBSCRIPTIONS_LOGISTIC_USER_PRICING_PAGE
+            - SUBSCRIPTIONS_USER_PORTAL
       required:
         - userId
         - slug
