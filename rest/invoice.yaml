@@ -188,7 +188,6 @@ paths:
         Allow to get invoices.
         Currently, invoiceType supported values :
           - SERVICE
-          - SUBSCRIPTION
           - EXTERNAL
       operationId: 'getInvoices'
       security:
@@ -596,7 +595,6 @@ components:
           'COMMISSION_SELLER',
           'COMMISSION_CREDIT_NOTE_BUYER',
           'COMMISSION_CREDIT_NOTE_SELLER',
-          'SUBSCRIPTION',
           'SERVICE',
           'ORDER_BUYER',
           'ORDER_SELLER',
