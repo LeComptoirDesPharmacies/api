@@ -62,7 +62,9 @@ components:
     Subscription:
       type: object
       properties:
-        family:
+        familyId:
+          type: string
+        familyName:
           type: string
         name:
           type: string
