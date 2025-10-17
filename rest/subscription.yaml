@@ -94,7 +94,7 @@ components:
           - PAUSED: The subscription is paused. The subscription will not renew while in this state.
           - CANCELLED: The subscription has been canceled and is no longer in service.
           - TRANSFERRED: The subscription has been transferred to another business entity within the organization.
-          - _UNKNOWN: Indicates unexpected value for this enum. You can get this when there is a java-client version incompatibility. We suggest you to upgrade to the latest version
+          - _UNKNOWN: Indicates unexpected value for this enum.
       enum:
         - FUTURE
         - IN_TRIAL
