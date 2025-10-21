@@ -82,6 +82,12 @@ components:
         trialEnd:
           type: string
           format: date-time
+      required:
+        - familyId
+        - familyName
+        - name
+        - status
+        - startedAt
 
     SubscriptionStatus:
       type: string
