@@ -2452,6 +2452,7 @@ components:
         cip:
           type: string
           nullable: true
+          pattern: ^[0-9]*$
         address:
           nullable: true
           allOf:
