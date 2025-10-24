@@ -76,6 +76,9 @@ components:
         nextBillingAt:
           type: string
           format: date-time
+        currentTermEnd:
+          type: string
+          format: date-time
         trialStart:
           type: string
           format: date-time
