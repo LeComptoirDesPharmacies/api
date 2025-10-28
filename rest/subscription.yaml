@@ -70,9 +70,15 @@ components:
           type: string
         status:
           $ref: '#/components/schemas/SubscriptionStatus'
+        startDate:
+          type: string
+          format: date-time
+          description: Date of the scheduled start, only present if subscription status is FUTURE
         startedAt:
           type: string
           format: date-time
+          nullable: true
+          description: Will be null if subscription is in the future
         nextBillingAt:
           type: string
           format: date-time
