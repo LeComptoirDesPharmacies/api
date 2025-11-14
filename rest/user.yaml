@@ -1751,6 +1751,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
@@ -1823,6 +1824,7 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
       parameters:
         - $ref: '#/components/parameters/UserIdParameter'
       responses:
