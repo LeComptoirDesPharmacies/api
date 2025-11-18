@@ -2549,11 +2549,13 @@ components:
         NOT_SET : Offisante do not know this resource
         IN_PROGRESS : Offisante is going to know this resource in the future
         ACTIVE : Offisante know this resource and its stock
+        UNSET : Offisante no longer knows of this resource
       enum:
         - SET
         - NOT_SET
         - IN_PROGRESS
         - ACTIVE
+        - UNSET
     UserBankAccountCreationParameters:
       type: object
       properties:
