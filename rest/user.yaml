@@ -2325,6 +2325,11 @@ components:
         isMangopaySynced:
           description: 'False if user is not Synced with MangoPay, True if synced'
           type: boolean
+        mangopayConsents:
+          type: object
+          properties:
+            executePayments:
+              $ref: '#/components/schemas/ConsentStatus'
         updatedAt:
           type: string
           format: date-time
@@ -2541,6 +2546,18 @@ components:
         - BLOCKED
         - ADMINISTRATOR
         - LABORATORY
+
+    ConsentStatus:
+      type: string
+      description: |
+        UNAVAILABLE : Can not be managed, nothing to do
+        AVAILABLE : Can be modified through proxy consent
+        ERROR : Something bad occured about this consent
+      enum:
+        - UNAVAILABLE
+        - AVAILABLE
+        - ERROR
+
     OffisanteStatus:
       type: string
       description: |
