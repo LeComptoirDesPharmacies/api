@@ -1700,7 +1700,7 @@ components:
               description: 'User nickname of the seller associated to this order'
             cause:
               type: string
-              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
+              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER', 'RESTRICTED_FEATURE']
               description: 'Warning cause'
           required:
             - sellerNickname
