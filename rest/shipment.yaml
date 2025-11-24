@@ -365,7 +365,7 @@ components:
 
     ShipmentParcelStatus:
       type: string
-      enum: ['WAITING_FOR_SENDING', 'DELIVERY_ON_GOING', 'DELIVERED']
+      enum: ['WAITING_FOR_SENDING', 'DELIVERY_ON_GOING', 'DELIVERED', 'EXPIRED']
       description: 'Delivery status for a shipment parcel'
 
     DeliveryStatus:
