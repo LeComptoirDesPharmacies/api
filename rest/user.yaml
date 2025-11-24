@@ -2334,7 +2334,7 @@ components:
             errors:
               type: array
               items:
-                type: '#/components/schemas/MangopayConsent'
+                $ref: '#/components/schemas/MangopayConsent'
         updatedAt:
           type: string
           format: date-time
