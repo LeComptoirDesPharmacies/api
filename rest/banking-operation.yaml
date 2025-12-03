@@ -94,12 +94,12 @@ paths:
             items:
               $ref: '#/components/schemas/TransactionStatus'
         - in: query
-          name: st[eq]
-          description: Search by levy status equal
+          name: manualCheck[eq]
+          description: Search by levy manual check equal
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/LevyStatus'
+              $ref: '#/components/schemas/ManualCheckEnum'
         - in: query
           name: orderBy
           description: Sort by
@@ -115,8 +115,8 @@ paths:
                 'FEES:desc',
                 'TAG:asc',
                 'TAG:desc',
-                'STATUS:asc',
-                'STATUS:desc',
+                'MANUAL_CHECK:asc',
+                'MANUAL_CHECK:desc',
                 'PAYIN_STATUS:asc',
                 'PAYIN_STATUS:desc',
                 'TRANSFER_STATUS:asc',
@@ -405,8 +405,8 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Transaction'
-        status:
-          $ref: '#/components/schemas/LevyStatus'
+        manualCheck:
+          $ref: '#/components/schemas/ManualCheckEnum'
         comment:
           type: string
           nullable: true
@@ -432,9 +432,9 @@ components:
         - fees
         - debitedFunds
 
-    LevyStatus:
+    ManualCheckEnum:
       type: string
-      description: Levy status values
+      description: DONE if operator have done manual processing of the levy, NOT_DONE if not
       enum:
         - DONE
         - NOT_DONE
@@ -442,8 +442,8 @@ components:
     LevyUpdateParameters:
       type: object
       properties:
-        status:
-          $ref: '#/components/schemas/LevyStatus'
+        manualCheck:
+          $ref: '#/components/schemas/ManualCheckEnum'
         comment:
           type: string
           nullable: true
@@ -464,8 +464,8 @@ components:
         tag:
           type: string
           description: Associated tag
-        status:
-          $ref: '#/components/schemas/LevyStatus'
+        manualCheck:
+          $ref: '#/components/schemas/ManualCheckEnum'
         comment:
           type: string
           nullable: true
@@ -474,7 +474,7 @@ components:
         - debitedFunds
         - fees
         - tag
-        - status
+        - manualCheck
 
     UserLink:
       allOf:
