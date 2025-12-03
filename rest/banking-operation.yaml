@@ -117,8 +117,10 @@ paths:
                 'TAG:desc',
                 'STATUS:asc',
                 'STATUS:desc',
-                'PAYMENT_STATUS:asc',
-                'PAYMENT_STATUS:desc',
+                'PAYIN_STATUS:asc',
+                'PAYIN_STATUS:desc',
+                'TRANSFER_STATUS:asc',
+                'TRANSFER_STATUS:desc',
                 'CREATED_AT:asc',
                 'CREATED_AT:desc',
               ]
