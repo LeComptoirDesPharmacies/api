@@ -79,6 +79,7 @@ components:
             - SUBSCRIPTIONS_PHARMAIDE_USER_PRICING_PAGE
             - SUBSCRIPTIONS_LOGISTIC_USER_PRICING_PAGE
             - SUBSCRIPTIONS_USER_PORTAL
+            - PAYMENT_SERVICE_PROVIDERS_PROXY_CONSENT_PAGE
       required:
         - userId
         - slug
