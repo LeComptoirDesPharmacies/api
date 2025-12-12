@@ -112,7 +112,12 @@ pipelines:
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
               - aikido-pnpm version patch --force
-              - aikido-pnpm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER} --force
+              - echo "=== DEBUG: Version after patch ===" && cat package.json | grep '"version"'
+              - echo "=== DEBUG: Building version string ===" && echo "Branch=${BITBUCKET_BRANCH#*/}, Build=${BITBUCKET_BUILD_NUMBER}"
+              - export NEW_VERSION=`awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - echo "=== DEBUG: Setting version to ${NEW_VERSION} ==="
+              - aikido-pnpm version --no-git-tag-version ${NEW_VERSION} --force
+              - echo "=== DEBUG: Final version ===" && cat package.json | grep '"version"'
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
               - aikido-pnpm publish
