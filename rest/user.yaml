@@ -26,7 +26,7 @@ tags:
   - name: manageUserDocument
     description: Manage users documents
   - name: searchUserSocialNetworks
-    description: Retrieve users social networksf
+    description: Retrieve users social networks
   - name: manageUserSocialNetworks
     description: Manage users social networks
   - name: manageUserBankAccount
