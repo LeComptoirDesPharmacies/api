@@ -26,7 +26,7 @@ tags:
   - name: manageUserDocument
     description: Manage users documents
   - name: searchUserSocialNetworks
-    description: Retrieve users social networks
+    description: Retrieve users social networksf
   - name: manageUserSocialNetworks
     description: Manage users social networks
   - name: manageUserBankAccount
@@ -2096,6 +2096,9 @@ components:
           description: Date of birth
         email:
           $ref: 'common.yaml#/components/schemas/Email'
+        haveUnpaid:
+          type: boolean
+          description: 'True if the user have unpaid invoice'
         nickname:
           type: string
           maxLength: 64
