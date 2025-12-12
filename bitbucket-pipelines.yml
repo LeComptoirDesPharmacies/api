@@ -111,7 +111,7 @@ pipelines:
               - trap 'rm -f .npmrc' EXIT
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
-              - aikido-pnpm version patch
+              - aikido-pnpm version patch --force
               - aikido-pnpm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
