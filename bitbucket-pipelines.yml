@@ -70,7 +70,7 @@ pipelines:
               - aikido-pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG} --force
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
-              - aikido-pnpm publish --no-git-checks
+              - aikido-pnpm publish --tag latest --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -116,7 +116,7 @@ pipelines:
               - aikido-pnpm version --no-git-tag-version ${NEW_VERSION} --force
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
-              - aikido-pnpm publish --no-git-checks
+              - aikido-pnpm publish --tag dev --no-git-checks
             artifacts:
               - versions/*
         - step:
