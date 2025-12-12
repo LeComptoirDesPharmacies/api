@@ -2096,6 +2096,9 @@ components:
           description: Date of birth
         email:
           $ref: 'common.yaml#/components/schemas/Email'
+        haveUnpaid:
+          type: boolean
+          description: 'True if the user have unpaid invoice'
         nickname:
           type: string
           maxLength: 64
@@ -2319,6 +2322,16 @@ components:
         isMangopaySynced:
           description: 'False if user is not Synced with MangoPay, True if synced'
           type: boolean
+        mangopayConsent:
+          type: object
+          properties:
+            available:
+              description: 'Can user manage its mangopay consent'
+              type: boolean
+            errors:
+              type: array
+              items:
+                $ref: '#/components/schemas/MangopayConsent'
         updatedAt:
           type: string
           format: date-time
@@ -2535,6 +2548,14 @@ components:
         - BLOCKED
         - ADMINISTRATOR
         - LABORATORY
+
+    MangopayConsent:
+      type: string
+      description: |
+        PAYMENTS : Being able to create transfer on behalf of the user
+      enum:
+        - PAYMENTS
+
     OffisanteStatus:
       type: string
       description: |

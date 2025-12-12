@@ -1,5 +1,5 @@
 image:
-  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk17-node-awscli:latest
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:latest
   aws:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
@@ -8,8 +8,9 @@ definitions:
   services:
     docker:
       memory: 1024
+  caches:
+    pnpm: .pnpm-store
   steps:
-
     - step: &prepare-versions
         name: Prepare versions folder
         script:
@@ -64,11 +65,12 @@ pipelines:
             name: Build & Deploy the LCDP API to NPM
             script:
               # build and deploy npm
+              - trap 'rm -f .npmrc' EXIT
               - create-npmrc
-              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - aikido-pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG} --force
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
-              - npm install --only=dev
-              - npm publish
+              - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
+              - aikido-pnpm publish --tag latest --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -106,13 +108,15 @@ pipelines:
             name: Build & Deploy the LCDP API to NPM
             script:
               # build and deploy npm
+              - trap 'rm -f .npmrc' EXIT
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
-              - npm version patch
-              - npm version --no-git-tag-version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - aikido-pnpm version patch --force
+              - export NEW_VERSION=`jq -r '.version' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
+              - aikido-pnpm version --no-git-tag-version ${NEW_VERSION} --force
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
-              - npm install --only=dev
-              - npm publish
+              - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
+              - aikido-pnpm publish --tag dev --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -138,6 +142,8 @@ pipelines:
     perform-release:
       - step:
           name: Update NPM versions
+          caches:
+            - pnpm
           script:
             # Discover new version
             - NEW_VERSION=${BITBUCKET_BRANCH#release/}
@@ -146,7 +152,7 @@ pipelines:
             - git remote set-url origin ${BITBUCKET_GIT_SSH_ORIGIN}
             - git fetch origin
             # Update all NPM versions
-            - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${NEW_VERSION}
+            - aikido-pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${NEW_VERSION} --force
             # Commit change of version
             - git add .
             - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION}"
