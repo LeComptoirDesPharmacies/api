@@ -66,6 +66,7 @@ pipelines:
             script:
               # build and deploy npm
               - trap 'rm -f .npmrc' EXIT
+              - export NPM_TOKEN=$NPM_TOKEN_WRITE
               - create-npmrc
               - aikido-pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG} --force
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
@@ -109,6 +110,7 @@ pipelines:
             script:
               # build and deploy npm
               - trap 'rm -f .npmrc' EXIT
+              - export NPM_TOKEN=$NPM_TOKEN_WRITE
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
               - aikido-pnpm version patch --force
