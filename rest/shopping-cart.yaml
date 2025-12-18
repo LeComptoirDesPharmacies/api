@@ -28,7 +28,7 @@ paths:
       tags:
         - 'ManageCart'
       summary: 'Get current cart'
-      operationId: 'getCurrentCart'
+      operationId: 'getCart'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -137,7 +137,7 @@ paths:
       tags:
         - 'ManageCartSubCart'
       summary: 'Get user cart split by SubCart'
-      operationId: 'getCurrentCartSubCarts'
+      operationId: 'getCartSubCarts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -217,7 +217,7 @@ paths:
       tags:
         - 'ManageCartSubCart'
       summary: 'Get user sub cart for a specific SubCart'
-      operationId: 'getCurrentCartSubCart'
+      operationId: 'getCartSubCart'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
         - name: subCartId
@@ -339,7 +339,7 @@ paths:
       tags:
         - 'ManageCartSubCartLine'
       summary: 'Get all cart lines for a SubCart'
-      operationId: 'getCurrentCartSubCartLines'
+      operationId: 'getCartSubCartLines'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
         - name: subCartId
@@ -528,7 +528,7 @@ paths:
       tags:
         - 'ManageCartSubCartLine'
       summary: 'Get user cart line'
-      operationId: 'getCurrentCartSubCartLine'
+      operationId: 'getCartSubCartLine'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
         - name: subCartId
