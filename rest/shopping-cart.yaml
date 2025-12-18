@@ -54,7 +54,7 @@ paths:
       tags:
         - 'ManageCart'
       summary: 'Create current cart if get cart return object not found'
-      operationId: 'createCurrentCart'
+      operationId: 'createCart'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
