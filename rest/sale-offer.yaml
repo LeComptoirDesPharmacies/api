@@ -1154,7 +1154,7 @@ components:
           'PRODUCT_PROSCRIPTION',
           'OWNER_SELLING_CAPABILITY',
           'PRODUCT_STATUS',
-          'QUANTITY_DECREASED_BY_SELLER',
+          'ORDER_ITEM_QUANTITY_REDUCED',
           'OTHER',
         ]
       description: 'Reason of the status change or current status.'
