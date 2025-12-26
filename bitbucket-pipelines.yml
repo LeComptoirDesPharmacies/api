@@ -9,7 +9,7 @@ definitions:
     docker:
       memory: 1024
   caches:
-    pnpm: .pnpm-store
+    pnpm: /opt/.pnpm-store
   steps:
     - step: &prepare-versions
         name: Prepare versions folder
