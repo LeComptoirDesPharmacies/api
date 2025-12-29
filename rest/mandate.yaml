@@ -171,8 +171,12 @@ components:
             url:
               type: string
               description: 'Redirecting url to the mandate'
+            mangopayId:
+              type: string
+              description: 'Mangopay mandate identifier'
           required:
             - url
+            - mangopayId
 
     Mandate:
       type: object
