@@ -235,7 +235,7 @@ paths:
         503:
           description: 'Service unavailable'
 
-  /users/{userId}/mandate-challenges:
+  /mandate-challenges/{userId}:
     post:
       summary: |
         Create mandate challenge for a given user and client bank account
