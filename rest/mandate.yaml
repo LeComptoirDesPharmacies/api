@@ -18,6 +18,99 @@ tags:
   - name: manageMandates
     description: Manage mandates
 paths:
+  /mandates/{userId}:
+    get:
+      summary: 'Get mandate identified by user id'
+      tags:
+        - manageMandates
+      operationId: getUserMandate
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mandate'
+        404:
+          description: 'Mandate not found'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+
+    post:
+      summary: 'Create mandate for a specific user'
+      tags:
+        - manageMandates
+      operationId: createUserMandate
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        required: true
+        description: 'Request mandate creation with challenge'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MandateCreationParameters'
+      responses:
+        201:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mandate'
+        400:
+          description: 'Bad Request'
+        403:
+          description: 'Access denied'
+        409:
+          description: 'Mandate already exist'
+        503:
+          description: 'Service unavailable'
+
+    delete:
+      summary: 'Delete mandate for a specific user'
+      tags:
+        - manageMandates
+      operationId: deleteUserMandate
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        204:
+          description: Successful operation
+        400:
+          description: 'Bad Request'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+
   /mandates/me:
     get:
       summary: 'Get mandate identified by current user'
@@ -142,7 +235,59 @@ paths:
         503:
           description: 'Service unavailable'
 
+  /users/{userId}/mandate-challenges:
+    post:
+      summary: |
+        Create mandate challenge for a given user and client bank account
+        The user should be redirect at the url receive in response of this request.
+        Then call createUserMandate to create user mandate
+      tags:
+        - manageMandates
+      operationId: createUserMandateChallenge
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        required: true
+        description: 'Create a mandate challenge for a specific client bank account'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MandateChallengeCreationParameters'
+      responses:
+        201:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MandateChallenge'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'User not found'
+        503:
+          description: 'Service unavailable'
+
 components:
+  parameters:
+    UserIdParameter:
+      in: path
+      name: userId
+      description: 'User unique identifier'
+      required: true
+      schema:
+        type: integer
+        format: int64
+
   schemas:
     MandateCreationParameters:
       type: object
