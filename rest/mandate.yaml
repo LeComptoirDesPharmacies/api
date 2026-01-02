@@ -138,41 +138,6 @@ paths:
         403:
           description: 'Access denied'
 
-    post:
-      summary: 'Create mandate identified by current user'
-      tags:
-        - manageMandates
-      operationId: createCurrentMandate
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-      requestBody:
-        required: true
-        description: 'Request mandate creation with challenge'
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MandateCreationParameters'
-      responses:
-        201:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Mandate'
-        400:
-          description: 'Bad Request'
-        403:
-          description: 'Access denied'
-        409:
-          description: 'Mandate already exist'
-        503:
-          description: 'Service unavailable'
     delete:
       summary: 'Delete mandate for current user'
       tags:
