@@ -18,6 +18,43 @@ tags:
   - name: manageMandates
     description: Manage mandates
 paths:
+  /mandates:
+    post:
+      summary: 'Create mandate for a specific user'
+      tags:
+        - manageMandates
+      operationId: createMandate
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+      requestBody:
+        required: true
+        description: 'Request mandate creation with challenge'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MandateCreationParameters'
+      responses:
+        201:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mandate'
+        400:
+          description: 'Bad Request'
+        403:
+          description: 'Access denied'
+        409:
+          description: 'Mandate already exist'
+        503:
+          description: 'Service unavailable'
+
   /mandates/{mandateId}:
     get:
       summary: 'Get mandate identified by mandate id'
@@ -48,49 +85,11 @@ paths:
         403:
           description: 'Access denied'
 
-    post:
-      summary: 'Create mandate for a specific user'
-      tags:
-        - manageMandates
-      operationId: createUserMandate
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - LABORATORY
-          - SELLER_BUYER
-      parameters:
-        - $ref: '#/components/parameters/MandateIdParameter'
-      requestBody:
-        required: true
-        description: 'Request mandate creation with challenge'
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MandateCreationParameters'
-      responses:
-        201:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Mandate'
-        400:
-          description: 'Bad Request'
-        403:
-          description: 'Access denied'
-        409:
-          description: 'Mandate already exist'
-        503:
-          description: 'Service unavailable'
-
     delete:
       summary: 'Delete mandate for a specific user'
       tags:
         - manageMandates
-      operationId: deleteUserMandate
+      operationId: deleteMandate
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -143,7 +142,7 @@ paths:
       summary: 'Create mandate identified by current user'
       tags:
         - manageMandates
-      operationId: createCurrentUserMandate
+      operationId: createCurrentMandate
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -178,7 +177,7 @@ paths:
       summary: 'Delete mandate for current user'
       tags:
         - manageMandates
-      operationId: deleteCurrentUserMandate
+      operationId: deleteCurrentMandate
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -200,9 +199,9 @@ paths:
   /mandate-challenges:
     post:
       summary: |
-        Create mandate challenge for a given client bank account
+        Create mandate challenge for a given user and client bank account
         The user should be redirect at the url receive in response of this request.
-        Then call createCurrentUserMandate to create user mandate
+        Then call createMandate to create user mandate
       tags:
         - manageMandates
       operationId: createMandateChallenge
@@ -214,46 +213,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-      requestBody:
-        required: true
-        description: 'Create a mandate challenge for a specific client bank account'
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MandateChallengeCreationParameters'
-      responses:
-        201:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MandateChallenge'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-        503:
-          description: 'Service unavailable'
-
-  /mandate-challenges/{mandateChallengeId}:
-    post:
-      summary: |
-        Create mandate challenge for a given user and client bank account
-        The user should be redirect at the url receive in response of this request.
-        Then call createUserMandate to create user mandate
-      tags:
-        - manageMandates
-      operationId: createUserMandateChallenge
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/MandateChallengeIdParameter'
       requestBody:
         required: true
         description: 'Create a mandate challenge for a specific client bank account'
@@ -301,6 +260,10 @@ components:
     MandateCreationParameters:
       type: object
       properties:
+        userId:
+          description: 'User id for which the link url will be generated'
+          type: integer
+          format: int64
         challengeId:
           description: 'Challenge unique identifier'
           type: string
