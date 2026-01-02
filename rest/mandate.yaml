@@ -18,12 +18,12 @@ tags:
   - name: manageMandates
     description: Manage mandates
 paths:
-  /mandates/{userId}:
+  /mandates/{mandateId}:
     get:
-      summary: 'Get mandate identified by user id'
+      summary: 'Get mandate identified by mandate id'
       tags:
         - manageMandates
-      operationId: getUserMandate
+      operationId: getMandate
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -33,7 +33,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/MandateIdParameter'
       responses:
         200:
           description: successful operation
@@ -62,7 +62,7 @@ paths:
           - LABORATORY
           - SELLER_BUYER
       parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/MandateIdParameter'
       requestBody:
         required: true
         description: 'Request mandate creation with challenge'
@@ -100,7 +100,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/MandateIdParameter'
       responses:
         204:
           description: Successful operation
@@ -116,7 +116,7 @@ paths:
       summary: 'Get mandate identified by current user'
       tags:
         - manageMandates
-      operationId: getCurrentUserMandate
+      operationId: getCurrentMandate
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -235,7 +235,7 @@ paths:
         503:
           description: 'Service unavailable'
 
-  /mandate-challenges/{userId}:
+  /mandate-challenges/{mandateChallengeId}:
     post:
       summary: |
         Create mandate challenge for a given user and client bank account
@@ -253,7 +253,7 @@ paths:
           - SELLER_BUYER
           - LABORATORY
       parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/MandateChallengeIdParameter'
       requestBody:
         required: true
         description: 'Create a mandate challenge for a specific client bank account'
@@ -279,10 +279,19 @@ paths:
 
 components:
   parameters:
-    UserIdParameter:
+    MandateIdParameter:
       in: path
-      name: userId
-      description: 'User unique identifier'
+      name: mandateId
+      description: 'Mandate id, match user id'
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+    MandateChallengeIdParameter:
+      in: path
+      name: mandateChallengeId
+      description: 'Mandate challenge id, match user id'
       required: true
       schema:
         type: integer
@@ -316,12 +325,8 @@ components:
             url:
               type: string
               description: 'Redirecting url to the mandate'
-            mangopayId:
-              type: string
-              description: 'Mangopay mandate identifier'
           required:
             - url
-            - mangopayId
 
     Mandate:
       type: object
