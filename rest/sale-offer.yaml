@@ -1114,17 +1114,11 @@ components:
       type: object
       description: Journal of the sale offer
       properties:
-        statusUpdatedBy:
-          type: integer
-          format: int64
-          nullable: true
-          description: Id of the user that modified status
         statusUpdatedAt:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
       required:
-        - statusUpdatedBy
         - statusUpdatedAt
 
     SaleOfferStatisticLink:
@@ -1160,8 +1154,6 @@ components:
           'PRODUCT_PROSCRIPTION',
           'OWNER_SELLING_CAPABILITY',
           'PRODUCT_STATUS',
-          'ORDER_COUNTERPROPOSAL',
-          'ORDER_CANCELLED',
           'OTHER',
         ]
       description: 'Reason of the status change or current status.'

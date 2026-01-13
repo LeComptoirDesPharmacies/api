@@ -768,10 +768,8 @@ components:
           $ref: '#/components/schemas/Barcodes'
         name:
           type: string
-          maxLength: 255
         shortName:
           type: string
-          maxLength: 255
           nullable: true
         dci:
           type: string
@@ -895,21 +893,17 @@ components:
       properties:
         cip:
           type: string
-          maxLength: 255
           nullable: true
         cip13:
           type: string
-          maxLength: 255
           nullable: true
         eans:
           type: array
           items:
             type: string
-            maxLength: 255
           nullable: true
         principal:
           type: string
-          maxLength: 255
           description: |
             The principal is the referent barcode (for display, invoices, ...)
 
@@ -1198,10 +1192,8 @@ components:
           $ref: '#/components/schemas/Barcodes'
         name:
           type: string
-          maxLength: 255
         shortName:
           type: string
-          maxLength: 255
           nullable: true
         dci:
           type: string
