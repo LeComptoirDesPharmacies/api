@@ -18,15 +18,42 @@ tags:
   - name: manageMandates
     description: Manage mandates
 paths:
-  /mandates:
-    post:
-      summary: 'Create mandate for a specific user'
+  /mandates/me:
+    get:
+      summary: 'Get mandate identified by current user'
       tags:
         - manageMandates
-      operationId: createMandate
+      operationId: getCurrentUserMandate
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mandate'
+        404:
+          description: 'Mandate not found'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+
+    post:
+      summary: 'Create mandate identified by current user'
+      tags:
+        - manageMandates
+      operationId: createCurrentUserMandate
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -54,95 +81,11 @@ paths:
           description: 'Mandate already exist'
         503:
           description: 'Service unavailable'
-
-  /mandates/{mandateId}:
-    get:
-      summary: 'Get mandate identified by mandate id'
-      tags:
-        - manageMandates
-      operationId: getMandate
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/MandateIdParameter'
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Mandate'
-        404:
-          description: 'Mandate not found'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-
-    delete:
-      summary: 'Delete mandate for a specific user'
-      tags:
-        - manageMandates
-      operationId: deleteMandate
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/MandateIdParameter'
-      responses:
-        204:
-          description: Successful operation
-        400:
-          description: 'Bad Request'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-
-  /mandates/me:
-    get:
-      summary: 'Get mandate identified by current user'
-      tags:
-        - manageMandates
-      operationId: getCurrentMandate
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      responses:
-        200:
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Mandate'
-        404:
-          description: 'Mandate not found'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-
     delete:
       summary: 'Delete mandate for current user'
       tags:
         - manageMandates
-      operationId: deleteCurrentMandate
+      operationId: deleteCurrentUserMandate
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -164,9 +107,9 @@ paths:
   /mandate-challenges:
     post:
       summary: |
-        Create mandate challenge for a given user and client bank account
+        Create mandate challenge for a given client bank account
         The user should be redirect at the url receive in response of this request.
-        Then call createMandate to create user mandate
+        Then call createCurrentUserMandate to create user mandate
       tags:
         - manageMandates
       operationId: createMandateChallenge
@@ -196,39 +139,14 @@ paths:
           description: 'Unauthorized'
         403:
           description: 'Access denied'
-        404:
-          description: 'User not found'
         503:
           description: 'Service unavailable'
 
 components:
-  parameters:
-    MandateIdParameter:
-      in: path
-      name: mandateId
-      description: 'Mandate id, match user id'
-      required: true
-      schema:
-        type: integer
-        format: int64
-
-    MandateChallengeIdParameter:
-      in: path
-      name: mandateChallengeId
-      description: 'Mandate challenge id, match user id'
-      required: true
-      schema:
-        type: integer
-        format: int64
-
   schemas:
     MandateCreationParameters:
       type: object
       properties:
-        userId:
-          description: 'User id for which the link url will be generated'
-          type: integer
-          format: int64
         challengeId:
           description: 'Challenge unique identifier'
           type: string
