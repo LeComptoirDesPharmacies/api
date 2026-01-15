@@ -128,7 +128,14 @@ paths:
             format: int64
         - in: query
           name: 'tags[co]'
-          description: Filter on tags contains this values
+          description: Filter on tags containing those values
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: 'tags[nco]'
+          description: Filter on tags not containing those values
           schema:
             type: array
             items:
