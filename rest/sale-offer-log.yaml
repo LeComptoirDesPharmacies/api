@@ -134,12 +134,21 @@ components:
         - $ref: 'common.yaml#/components/schemas/Log'
         - type: object
           properties:
+            updatedBy:
+              type: integer
+              format: int64
+              nullable: true
+              description: Id of the user that updated status
+            reason:
+              $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatusReason'
             type:
               type: string
               pattern: '^(STATUS)$'
             saleOffer:
               $ref: '#/components/schemas/SaleOfferLink'
           required:
+            - updatedBy
+            - reason
             - saleOffer
             - type
 
