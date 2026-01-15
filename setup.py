@@ -1,6 +1,6 @@
+import glob
 import os
 import re
-import glob
 import shutil
 from distutils.dir_util import copy_tree
 from setuptools import setup
@@ -24,7 +24,7 @@ class CustomBuild(build_py):
     copy_tree("event", event_package)
 
 setup(
-  name="lcdp-api",
+  name="lcdp_api",
   version_config={
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
