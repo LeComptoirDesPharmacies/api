@@ -25,8 +25,8 @@ paths:
         - manageMandates
       operationId: createMandate
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -235,6 +235,10 @@ components:
         mangopayId:
           description: 'Mangopay mandate identifier linked to this mandate'
           type: string
+      required:
+        - userId
+        - challengeId
+        - mangopayId
 
     MandateChallengeCreationParameters:
       type: object
