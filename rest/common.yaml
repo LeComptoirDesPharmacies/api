@@ -88,6 +88,7 @@ components:
             * `CODE023` - Invalid Sca Enrollment status
             * `CODE024` - Image missing
             * `CODE025` - Invalid International Bank Account Number
+            * `CODE026` - SubCart not found in cart
           enum:
             - CODE000
             - CODE001
@@ -115,6 +116,7 @@ components:
             - CODE023
             - CODE024
             - CODE025
+            - CODE026
         message:
           type: string
           description: >
@@ -145,6 +147,7 @@ components:
             * `MESSAGE023` - Invalid Sca Enrollment status
             * `MESSAGE024` - Image missing
             * `MESSAGE024` - Invalid International Bank Account Number
+            * `MESSAGE026` - SubCart not found in cart
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -172,6 +175,7 @@ components:
             - 'Invalid Sca Enrollment status'
             - 'Image missing'
             - 'Invalid International Bank Account Number'
+            - 'SubCart not found in cart'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -199,6 +203,7 @@ components:
             - MESSAGE023
             - MESSAGE024
             - MESSAGE025
+            - MESSAGE026
       required:
         - code
         - message
