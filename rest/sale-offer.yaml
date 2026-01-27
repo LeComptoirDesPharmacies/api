@@ -921,6 +921,7 @@ components:
             - soldBy
     Stock:
       type: object
+      description: The stock object must be fully provided (no field may be null) when the caller type is “PHARMACY”.
       properties:
         remainingQuantity:
           type: integer
@@ -935,7 +936,7 @@ components:
           nullable: true
         batch:
           type: string
-          description: Name of this stock batch
+          description: Name of this stock batch (Mandatory for pharmacies, Batch should be auhtorized by ANSM/DGCCRF)
           nullable: true
     Images:
       type: object
