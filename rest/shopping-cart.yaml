@@ -846,7 +846,7 @@ components:
         subCarts:
           type: array
           items:
-            $ref: 'common.yaml#/components/schemas/HttpLink'
+            $ref: '#/components/schemas/CartSubCart'
 
     CartSubCart:
       type: object
@@ -886,7 +886,9 @@ components:
           type: integer
           format: int32
         lines:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          type: array
+          items:
+            $ref: '#/components/schemas/CartSubCartLine'
         totalBuyerCommissionExcludingTaxes:
           type: number
           description: 'Total buyer commission for this sub cart'
