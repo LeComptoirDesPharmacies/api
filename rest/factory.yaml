@@ -484,7 +484,10 @@ components:
 
     Product:
       type: object
-      description: Only admin accounts may edit Product fields. Non-admin users are restricted to setting the principalBarcode field only.
+      description: |
+        Restrictions :
+          Edition of the product fields is only permitted by 'ADMINISTRATOR' accounts.
+          Non-admin users are restricted to set 'principalBarcode' field only.
       properties:
         principalBarcode:
           type: string
@@ -518,6 +521,9 @@ components:
           $ref: 'product.yaml#/components/schemas/ProductStatus'
 
     ProductUpsertFactory:
+      description: |
+        For any informations about restrictions and conditions, please visit description of endpoints :
+         - [POST /products](?urls.primaryName=product#/ManageProduct/createProduct)
       allOf:
         - $ref: '#/components/schemas/Factory'
         - type: object
@@ -531,6 +537,10 @@ components:
                     $ref: '#/components/schemas/Product'
 
     SaleOfferUpsertFactory:
+      description: |
+        For any informations about restrictions and conditions, please visit description of endpoints :
+         - [POST /sale-offers](?urls.primaryName=sale-offer#/manageSaleOffer/createSaleOffer)
+         - [POST /products](?urls.primaryName=product#/ManageProduct/createProduct)
       allOf:
         - $ref: '#/components/schemas/Factory'
         - type: object
@@ -561,6 +571,10 @@ components:
             - sellerId
 
     OfferPlanificationFactory:
+      description: |
+        For any informations about restrictions and conditions, please visit description of endpoints :
+         - [POST /sale-offers](?urls.primaryName=sale-offer#/manageSaleOffer/createSaleOffer)
+         - [POST /products](?urls.primaryName=product#/ManageProduct/createProduct)
       allOf:
         - $ref: '#/components/schemas/Factory'
         - type: object
