@@ -2057,9 +2057,11 @@ components:
       properties:
         firstname:
           type: string
+          maxLength: 100
           description: User firstname
         lastname:
           type: string
+          maxLength: 100
           description: User lastname
         birthdate:
           type: string
@@ -2092,9 +2094,11 @@ components:
             - $ref: '#/components/schemas/Gender'
         firstname:
           type: string
+          maxLength: 100
           description: User firstname
         lastname:
           type: string
+          maxLength: 100
           description: User lastname
         birthdate:
           type: string
@@ -2189,12 +2193,15 @@ components:
       properties:
         name:
           type: string
+          maxLength: 255
           nullable: true
         street:
           type: string
+          maxLength: 255
           nullable: true
         city:
           type: string
+          maxLength: 80
           nullable: true
         zipCode:
           type: string
@@ -2239,9 +2246,11 @@ components:
             - $ref: '#/components/schemas/Gender'
         firstname:
           type: string
+          maxLength: 100
           description: User firstname
         lastname:
           type: string
+          maxLength: 100
           description: User lastname
         birthdate:
           type: string
@@ -2456,13 +2465,16 @@ components:
       properties:
         commercialName:
           type: string
+          maxLength: 255
           nullable: true
         legalName:
           type: string
+          maxLength: 255
           nullable: true
         siret:
           type: string
           nullable: true
+          pattern: ^\d{14}$
         cip:
           type: string
           nullable: true
@@ -2487,6 +2499,7 @@ components:
           type: string
           maxLength: 20
           nullable: true
+          pattern: ^FR\d{11}$
           description: Company VAT number
         vatEnabled:
           type: boolean
