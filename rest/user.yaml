@@ -2474,7 +2474,6 @@ components:
         siret:
           type: string
           nullable: true
-          pattern: ^\d{14}$
         cip:
           type: string
           nullable: true
