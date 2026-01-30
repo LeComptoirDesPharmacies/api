@@ -2499,7 +2499,6 @@ components:
           type: string
           maxLength: 20
           nullable: true
-          pattern: ^FR\d{11}$
           description: Company VAT number
         vatEnabled:
           type: boolean
