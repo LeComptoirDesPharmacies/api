@@ -419,6 +419,13 @@ paths:
             type: array
             items:
               type: string
+        - in: query
+          name: 'tags[co]'
+          description: Filter on tags contains this values
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
