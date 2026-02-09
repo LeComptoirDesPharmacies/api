@@ -164,8 +164,10 @@ components:
           type: string
         firstname:
           type: string
+          maxLength: 100
         lastname:
           type: string
+          maxLength: 100
         address:
           $ref: '#/components/schemas/Address'
         nationality:
@@ -188,6 +190,7 @@ components:
       properties:
         city:
           type: string
+          maxLength: 255
         country:
           $ref: '#/components/schemas/Country'
       required:
@@ -199,15 +202,19 @@ components:
       properties:
         street:
           type: string
+          maxLength: 255
         street2:
           type: string
+          maxLength: 255
         city:
           type: string
+          maxLength: 80
         zipcode:
           type: string
           pattern: ^[0-9]{5,5}$
         region:
           type: string
+          maxLength: 50
           nullable: true
         country:
           $ref: '#/components/schemas/Country'
