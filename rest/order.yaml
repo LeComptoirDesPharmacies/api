@@ -15,8 +15,8 @@ info:
     name: 'Apache 2.0'
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: 'manageMetaOrder'
-    description: 'Manage Meta-Order'
+  - name: 'manageForeorder'
+    description: 'Manage Foreorder'
   - name: 'searchOrder'
     description: 'Search Order'
   - name: 'manageOrder'
@@ -30,14 +30,15 @@ tags:
   - name: 'searchFreeCarriageCoupon'
     description: 'Search Free Carriage Coupon'
 paths:
-  /meta-orders:
+  /foreorders:
     post:
       tags:
-        - 'manageMetaOrder'
-      summary: Create a new meta-order
+        - 'manageForeorder'
+      summary: Create foreorders
       description: |
-        Create a new meta-order. A meta-order represent a group of orders created at the same time.
-      operationId: 'createMetaOrder'
+        Create foreorders from a given source.
+        A foreorder represents a pre-order state before it becomes an actual order.
+      operationId: 'createForeorders'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -54,14 +55,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MetaOrderCreationParameters'
+              $ref: '#/components/schemas/ForeorderCreationParameters'
       responses:
         201:
           description: 'Successful operation.'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MetaOrderWithWarnings'
+                $ref: '#/components/schemas/ForeorderCreationResponse'
         400:
           description: 'Bad Request'
           content:
@@ -73,86 +74,11 @@ paths:
         403:
           description: 'Access denied'
         412:
-          description: |
-            Precondition failed with values :
-             - CODE008
-             - CODE023
-             - CODE026
+          description: 'Precondition failed'
           content:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
-        422:
-          description: 'No meta order can be created due to multiple warnings'
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AnyMetaOrderWarning'
-
-  /meta-orders/{metaOrderId}/validated:
-    put:
-      tags:
-        - 'manageMetaOrder'
-      summary: Set meta-order validated flag
-      description: |
-        Set the validated flag for meta-order identified by metaOrderId.
-        # You can not :
-          - Set flag with value true if already true
-          - Set flag with value false if already true
-        Preconditions for TRUE :
-          - Buyer have accepted the CGV
-      operationId: 'setMetaOrderValidated'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-        capabilities:
-          - CAN_BUY
-          - PHARMDESTOCK_READ
-          - LABORATORY_READ
-      parameters:
-        - in: path
-          name: 'metaOrderId'
-          description: |
-            Id of the meta-order
-          required: true
-          schema:
-            type: integer
-            format: int64
-            description: Meta-Order identifier
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: boolean
-              description: 'New validated flag value'
-      responses:
-        200:
-          description: 'successful operation'
-        400:
-          description: 'Bad Request'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-        412:
-          description: |
-            Precondition failed with values :
-             - CODE003
-             - CODE009
-             - CODE014
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
-        501:
-          description: 'Not implemented'
 
   /orders/{orderReference}/anomalies:
     patch:
@@ -807,34 +733,33 @@ paths:
     post:
       tags:
         - 'manageOrder'
-      summary: Create a new order
+      summary: Create orders
       description: |
-        Create a new order.
-        *IMPORTANT NOTE :
-        As for the moment, this route can only create order from another one (clone).
-        In order to create new order from shopping cart, please use "meta-order" creation.
+        Create orders from a given source.
+        Source can be "foreorder" to create orders from foreorders, or "order" to clone existing orders.
       operationId: 'createOrder'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
-
       x-restrict:
         roles:
           - ADMINISTRATOR
-      parameters:
-        - in: 'query'
-          name: 'from'
-          description: 'Reference of the order to clone from'
-          required: true
-          schema:
-            type: string
+          - SELLER_BUYER
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreationParameters'
       responses:
         201:
           description: 'successful operation'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
         400:
           description: 'Bad Request'
         401:
@@ -1633,171 +1558,21 @@ components:
           required:
             - records
 
-    MetaOrderWithWarnings:
-      type: object
-      properties:
-        metaOrder:
-          $ref: '#/components/schemas/MetaOrder'
-        warnings:
-          type: array
-          items:
-            $ref: '#/components/schemas/AnyMetaOrderWarning'
-
-    MetaOrder:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: 'Unique identifier for this meta-order'
-        validated:
-          type: boolean
-          description: 'True if this meta-order was validated. False if not'
-        prices:
-          $ref: '#/components/schemas/MetaOrderPrices'
-        shippingAddress:
-          $ref: 'user.yaml#/components/schemas/Address'
-        billingAddress:
-          $ref: 'user.yaml#/components/schemas/Address'
-        orders:
-          type: array
-          items:
-            $ref: '#/components/schemas/Order'
-      required:
-        - id
-        - validated
-        - prices
-        - shippingAddress
-        - billingAddress
-        - orders
-
-    AnyMetaOrderWarning:
-      oneOf:
-        - $ref: '#/components/schemas/OrderWarning'
-        - $ref: '#/components/schemas/OrderItemWarning'
-      discriminator:
-        propertyName: type
-        mapping:
-          ORDER: '#/components/schemas/OrderWarning'
-          ORDER_ITEM: '#/components/schemas/OrderItemWarning'
-
-    MetaOrderWarning:
-      type: object
-      properties:
-        type:
-          type: string
-          description: 'What type of warning is it'
-          pattern: '^(ORDER|ORDER_ITEM)$'
-      required:
-        - type
-
-    OrderWarning:
-      allOf:
-        - $ref: '#/components/schemas/MetaOrderWarning'
-        - type: object
-          properties:
-            sellerNickname:
-              type: string
-              description: 'User nickname of the seller associated to this order'
-            cause:
-              type: string
-              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
-              description: 'Warning cause'
-          required:
-            - sellerNickname
-            - cause
-
-    OrderItemWarning:
-      allOf:
-        - $ref: '#/components/schemas/MetaOrderWarning'
-        - type: object
-          properties:
-            orderId:
-              type: integer
-              format: int64
-              description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
-            productName:
-              type: string
-              description: 'Name of the product associated to this line'
-            requestedQuantity:
-              type: integer
-              description: 'Number of items requested by the user'
-            finalQuantity:
-              type: integer
-              description: 'Number of items finally selected for this line'
-            cause:
-              type: string
-              enum:
-                [
-                  'EMPTY_QUANTITY',
-                  'BAD_QUANTITY',
-                  'MAX_QUANTITY',
-                  'OUTDATED_AD',
-                  'RESTRICTED_PRODUCT',
-                ]
-              description: 'Warning cause'
-          required:
-            - productName
-            - requestedQuantity
-            - finalQuantity
-            - cause
-
-    MetaOrderPrices:
-      type: object
-      properties:
-        totalItemsExcludingTaxes:
-          type: number
-          description: 'Total items price excluding taxes for this meta-order'
-        totalItemsTaxes:
-          type: number
-          description: 'Total items V.A.T amount for this meta-order'
-        totalItemsIncludingTaxes:
-          type: number
-          description: 'Total items price including taxes for this meta-order'
-        totalShippingFeesIncludingTaxes:
-          type: number
-          description: 'Total shipping feeds including taxes for this meta-order'
-        totalShippingFeesExcludingTaxes:
-          type: number
-          description: 'Total shipping feeds excluding taxes for this meta-order'
-        totalBuyerCommissionIncludingTaxes:
-          type: number
-          description: 'Total buyer commission including taxes for this meta-order'
-        totalBuyerCommissionExcludingTaxes:
-          type: number
-          description: 'Total buyer commission excluding taxes for this meta-order'
-        totalSellerCommissionIncludingTaxes:
-          type: number
-          description: 'Total buyer commission including taxes for this meta-order'
-        totalSellerCommissionExcludingTaxes:
-          type: number
-          description: 'Total buyer commission excluding taxes for this meta-order'
-      required:
-        - totalItemsExcludingTaxes
-        - totalItemsTaxes
-        - totalItemsIncludingTaxes
-        - totalShippingFeesIncludingTaxes
-        - totalShippingFeesExcludingTaxes
-        - totalBuyerCommissionIncludingTaxes
-        - totalBuyerCommissionExcludingTaxes
-        - totalSellerCommissionIncludingTaxes
-        - totalSellerCommissionExcludingTaxes
-
-    Order:
+    Foreorder:
       type: object
       description: |
-        One order contain all items that a buyer request to one seller.
-        If shipping address is empty, use billing address as shipping address
-        * Important note : 
-          Only administrator and the user who modified the status can see the 'statusComment' field
+        A foreorder represents a pre-order state before it becomes an actual order.
+        It contains all order properties except the status field.
       properties:
         reference:
           type: string
           description: 'Unique identifier for this order'
         type:
           $ref: '#/components/schemas/OrderType'
-        status:
-          $ref: '#/components/schemas/OrderStatus'
+        channel:
+          type: string
+          nullable: true
+          description: 'Channel identifier'
         statusReason:
           $ref: '#/components/schemas/OrderStatusReason'
         statusComment:
@@ -1885,7 +1660,6 @@ components:
       required:
         - reference
         - type
-        - status
         - statusReason
         - accepted
         - paused
@@ -1913,6 +1687,16 @@ components:
         - tags
         - journal
         - eTag
+
+    Order:
+      allOf:
+        - $ref: '#/components/schemas/Foreorder'
+        - type: object
+          properties:
+            status:
+              $ref: '#/components/schemas/OrderStatus'
+          required:
+            - status
 
     OrderType:
       type: string
@@ -2230,30 +2014,125 @@ components:
       type: string
       enum: ['UNKNOWN', 'FREE', 'FRIDGE', 'FRESH']
 
-    MetaOrderCreationParameters:
+    ForeorderCreationParameters:
       type: object
       properties:
-        cartId:
-          type: integer
-          format: int64
-          description: 'Cart from which to create the meta-order'
-        subCartParameters:
+        source:
+          type: string
+          enum: ['cart', 'offers']
+          description: 'Source from which to create foreorders'
+        ids:
           type: array
           items:
-            $ref: '#/components/schemas/MetaOrderCreationSubCartParameters'
+            type: integer
+            format: int64
+          description: 'List of source entity ids'
       required:
-        - cartId
-        - subCartParameters
+        - source
+        - ids
 
-    MetaOrderCreationSubCartParameters:
+    ForeorderCreationResponse:
       type: object
       properties:
-        subCartId:
-          type: integer
-          format: int64
-          description: 'Id of the associated sub cart'
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnyForeorderWarning'
+        foreorders:
+          type: array
+          items:
+            $ref: '#/components/schemas/Foreorder'
       required:
-        - subCartId
+        - warnings
+        - foreorders
+
+    AnyForeorderWarning:
+      oneOf:
+        - $ref: '#/components/schemas/OrderWarning'
+        - $ref: '#/components/schemas/OrderItemWarning'
+      discriminator:
+        propertyName: type
+        mapping:
+          ORDER: '#/components/schemas/OrderWarning'
+          ORDER_ITEM: '#/components/schemas/OrderItemWarning'
+
+    ForeorderWarning:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'What type of warning is it'
+          pattern: '^(ORDER|ORDER_ITEM)$'
+      required:
+        - type
+
+    OrderWarning:
+      allOf:
+        - $ref: '#/components/schemas/ForeorderWarning'
+        - type: object
+          properties:
+            sellerNickname:
+              type: string
+              description: 'User nickname of the seller associated to this order'
+            cause:
+              type: string
+              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
+              description: 'Warning cause'
+          required:
+            - sellerNickname
+            - cause
+
+    OrderItemWarning:
+      allOf:
+        - $ref: '#/components/schemas/ForeorderWarning'
+        - type: object
+          properties:
+            orderId:
+              type: integer
+              format: int64
+              description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
+            productName:
+              type: string
+              description: 'Name of the product associated to this line'
+            requestedQuantity:
+              type: integer
+              description: 'Number of items requested by the user'
+            finalQuantity:
+              type: integer
+              description: 'Number of items finally selected for this line'
+            cause:
+              type: string
+              enum:
+                [
+                  'EMPTY_QUANTITY',
+                  'BAD_QUANTITY',
+                  'MAX_QUANTITY',
+                  'OUTDATED_AD',
+                  'RESTRICTED_PRODUCT',
+                ]
+              description: 'Warning cause'
+          required:
+            - productName
+            - requestedQuantity
+            - finalQuantity
+            - cause
+
+    OrderCreationParameters:
+      type: object
+      properties:
+        source:
+          type: string
+          enum: ['foreorder', 'order', 'offers']
+          description: 'Source from which to create orders. Use "foreorder" to create orders from foreorders, or "order" to clone existing orders.'
+        ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: 'List of source entity ids'
+      required:
+        - source
+        - ids
 
     AnomaliesUpdateParameters:
       allOf:
