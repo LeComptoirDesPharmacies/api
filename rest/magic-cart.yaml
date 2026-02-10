@@ -162,10 +162,10 @@ components:
         optimal:
           description: 'True if the solution is optimal. False if solution could have been better with more time.'
           type: boolean
-        sellerProposals:
+        shoppedOffers:
           type: array
           items:
-            $ref: '#/components/schemas/SellerProposal'
+            $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
 
     ExpressOrderCreationParameters:
       title: ExpressOrderCreationParameters
