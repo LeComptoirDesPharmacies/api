@@ -2060,15 +2060,15 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          ORDER: '#/components/schemas/ForeorderWarning'
-          ORDER_ITEM: '#/components/schemas/ForeorderItemWarning'
+          foreorder: '#/components/schemas/ForeorderWarning'
+          foreorder_item: '#/components/schemas/ForeorderItemWarning'
 
     ForeorderWarningBase:
       type: object
       properties:
         type:
           type: string
-          enum: ['ORDER', 'ORDER_ITEM']
+          pattern: '^(foreorder|foreorder_item)$'
           description: 'What type of warning is it'
         sellerNickname:
           type: string
