@@ -15,25 +15,25 @@ info:
     name: 'Apache 2.0'
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: 'manageForeorder'
+  - name: 'ManageForeorder'
     description: 'Manage Foreorder'
-  - name: 'searchOrder'
+  - name: 'SearchOrder'
     description: 'Search Order'
-  - name: 'manageOrder'
+  - name: 'ManageOrder'
     description: 'Manage Order'
-  - name: 'manageOrderItem'
+  - name: 'ManageOrderItem'
     description: 'Manage Order Item'
-  - name: 'searchOrderItem'
+  - name: 'SearchOrderItem'
     description: 'search Order Item'
-  - name: 'manageFreeCarriageCoupon'
+  - name: 'ManageFreeCarriageCoupon'
     description: 'Manage Free Carriage Coupon'
-  - name: 'searchFreeCarriageCoupon'
+  - name: 'SearchFreeCarriageCoupon'
     description: 'Search Free Carriage Coupon'
 paths:
   /foreorders:
     post:
       tags:
-        - 'manageForeorder'
+        - 'ManageForeorder'
       summary: Create foreorders
       description: |
         Create foreorders from a given source.
@@ -74,7 +74,14 @@ paths:
         403:
           description: 'Access denied'
         412:
-          description: 'Precondition failed'
+          description: |
+            Precondition failed with values :
+              - CODE003
+              - CODE008
+              - CODE009
+              - CODE014
+              - CODE023
+              - CODE026
           content:
             application/json:
               schema:
@@ -83,7 +90,7 @@ paths:
   /orders/{orderReference}/anomalies:
     patch:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: Update anomaly flag
       operationId: 'updateOrderAnomalies'
       security:
@@ -123,7 +130,7 @@ paths:
   /orders/{orderReference}/accepted:
     put:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: Set order accepted flag
       description: |
         Set the accepted flag for order identified by OrderId.
@@ -182,7 +189,7 @@ paths:
   /orders/{orderReference}/delivery-confirmed:
     put:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: Set order deliveryConfirmed flag
       description: |
         Set the deliveryConfirmed flag for order identified by OrderId.
@@ -284,7 +291,7 @@ paths:
   /orders/{orderReference}/paused:
     put:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: Set order paused flag
       description: |
         Set the paused flag for order identified by orderReference.
@@ -328,7 +335,7 @@ paths:
   /orders/{orderReference}/reservations:
     get:
       tags:
-        - 'searchOrder'
+        - 'SearchOrder'
       summary: Get reservations for an order
       description: |
         Preconditions :
@@ -368,7 +375,7 @@ paths:
   /orders/{orderReference}/reservations/{reservationId}:
     patch:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: Update order reservations
       description: |
         # Preconditions :
@@ -430,7 +437,7 @@ paths:
   /orders/{orderReference}:
     get:
       tags:
-        - 'searchOrder'
+        - 'SearchOrder'
       summary: 'Get one order'
       description: ''
       operationId: 'getOrder'
@@ -476,7 +483,7 @@ paths:
           description: 'Mime type not acceptable'
     patch:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: 'Update an order'
       description: |
         # Preconditions :
@@ -538,7 +545,7 @@ paths:
   /orders:
     get:
       tags:
-        - 'searchOrder'
+        - 'SearchOrder'
       summary: 'Search orders'
       description: ''
       operationId: 'getOrders'
@@ -732,7 +739,7 @@ paths:
           description: 'Mime type not acceptable'
     post:
       tags:
-        - 'manageOrder'
+        - 'ManageOrder'
       summary: Create orders
       description: |
         Create orders from a given source.
@@ -750,7 +757,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OrderCreationParameters'
+              $ref: '#/components/schemas/AnyOrderCreationParameters'
       responses:
         201:
           description: 'successful operation'
@@ -770,7 +777,7 @@ paths:
   /orders/{orderReference}/delivery-voucher:
     get:
       tags:
-        - 'searchOrder'
+        - 'SearchOrder'
       summary: 'Get delivery voucher of order identified by orderReference'
       description: |
         # Preconditions :
@@ -810,7 +817,7 @@ paths:
   /orders/{orderReference}/items:
     get:
       tags:
-        - 'searchOrderItem'
+        - 'SearchOrderItem'
       summary: 'Get items for order identified by orderReference'
       description: ''
       operationId: 'getOrderItems'
@@ -861,7 +868,7 @@ paths:
           description: 'Order not found'
     post:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Add item to order identified by orderReference'
       description: |
         Preconditions :
@@ -905,7 +912,7 @@ paths:
   /orders/{orderReference}/items/{orderItemId}:
     patch:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Update order item'
       description: |
         Important note :
@@ -955,7 +962,7 @@ paths:
           description: 'Precondition failed'
     delete:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Delete order item'
       description: |
         Preconditions :
@@ -990,7 +997,7 @@ paths:
   /orders/{orderReference}/added-items:
     get:
       tags:
-        - 'searchOrderItem'
+        - 'SearchOrderItem'
       summary: 'Get added items for order identified by orderReference'
       description: ''
       operationId: 'getOrderAddedItems'
@@ -1035,7 +1042,7 @@ paths:
   /orders/{orderReference}/removed-items:
     get:
       tags:
-        - 'searchOrderItem'
+        - 'SearchOrderItem'
       summary: 'Get removed items for order identified by orderReference'
       description: |
         # Preconditions : 
@@ -1083,7 +1090,7 @@ paths:
   /orders/{orderReference}/removed-items/{removedItemId}:
     patch:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Update removed item removedItemId for order identified by orderReference'
       description: |
         Restictions :
@@ -1127,7 +1134,7 @@ paths:
           description: 'Precondition failed'
     delete:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Delete removed item removedItemId for order identified by orderReference'
       operationId: 'deleteOrderRemovedItem'
       description: 'Allow to delete a removed item'
@@ -1151,7 +1158,7 @@ paths:
   /orders/{orderReference}/refunded-items:
     get:
       tags:
-        - 'searchOrderItem'
+        - 'SearchOrderItem'
       summary: 'Get refunded items for order identified by orderReference'
       description: ''
       operationId: 'getOrderRefundedItems'
@@ -1193,7 +1200,7 @@ paths:
           description: 'Order not found'
     post:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Create refunded item for order identified by orderReference'
       description: |
         Restrictions :
@@ -1236,7 +1243,7 @@ paths:
   /orders/{orderReference}/refunded-items/{refundedItemId}:
     put:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Update refunded item refundedItemId for order identified by orderReference'
       description: |
         Restrictions :
@@ -1277,7 +1284,7 @@ paths:
           description: 'Precondition failed'
     delete:
       tags:
-        - 'manageOrderItem'
+        - 'ManageOrderItem'
       summary: 'Delete refunded item refundedItemId for order identified by orderReference'
       operationId: 'deleteOrderRefundedItem'
       description: 'Allow to delete a refunded item'
@@ -1301,7 +1308,7 @@ paths:
   /orders/{orderReference}/available-items-operations:
     get:
       tags:
-        - 'searchOrderItem'
+        - 'SearchOrderItem'
       summary: 'Get available operations on order items'
       description: |
         This is a convenient endpoint to get available operations on order items.
@@ -1333,7 +1340,7 @@ paths:
   /free-carriage-coupons:
     post:
       tags:
-        - 'manageFreeCarriageCoupon'
+        - 'ManageFreeCarriageCoupon'
       summary: 'Create free carriage coupons'
       description: |
         This endpoint allow you to create one or multiple coupons in one API call
@@ -1370,7 +1377,7 @@ paths:
 
     get:
       tags:
-        - 'searchFreeCarriageCoupon'
+        - 'SearchFreeCarriageCoupon'
       summary: 'Get free carriage coupons'
       description: |
         This endpoint allow you to retrieve the free carriage coupons of the system
@@ -2048,46 +2055,46 @@ components:
 
     AnyForeorderWarning:
       oneOf:
-        - $ref: '#/components/schemas/OrderWarning'
-        - $ref: '#/components/schemas/OrderItemWarning'
+        - $ref: '#/components/schemas/ForeorderWarning'
+        - $ref: '#/components/schemas/ForeorderItemWarning'
       discriminator:
         propertyName: type
         mapping:
-          ORDER: '#/components/schemas/OrderWarning'
-          ORDER_ITEM: '#/components/schemas/OrderItemWarning'
+          ORDER: '#/components/schemas/ForeorderWarning'
+          ORDER_ITEM: '#/components/schemas/ForeorderItemWarning'
 
-    ForeorderWarning:
+    ForeorderWarningBase:
       type: object
       properties:
         type:
           type: string
+          enum: ['ORDER', 'ORDER_ITEM']
           description: 'What type of warning is it'
-          pattern: '^(ORDER|ORDER_ITEM)$'
+        sellerNickname:
+          type: string
+          description: 'User nickname of the seller associated to this order'
       required:
         - type
+        - sellerNickname
 
-    OrderWarning:
+    ForeorderWarning:
       allOf:
-        - $ref: '#/components/schemas/ForeorderWarning'
+        - $ref: '#/components/schemas/ForeorderWarningBase'
         - type: object
           properties:
-            sellerNickname:
-              type: string
-              description: 'User nickname of the seller associated to this order'
             cause:
               type: string
               enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
               description: 'Warning cause'
           required:
-            - sellerNickname
             - cause
 
-    OrderItemWarning:
+    ForeorderItemWarning:
       allOf:
-        - $ref: '#/components/schemas/ForeorderWarning'
+        - $ref: '#/components/schemas/ForeorderWarningBase'
         - type: object
           properties:
-            orderId:
+            foreorderId:
               type: integer
               format: int64
               description: 'Id of the order linked to this warning. Note : Could be absent if all lines from a subcart were ignored.'
@@ -2117,13 +2124,26 @@ components:
             - finalQuantity
             - cause
 
+    AnyOrderCreationParameters:
+      # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
+      # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
+      # Et le serveur devra implémenter la validation des champs
+      oneOf:
+        - $ref: '#/components/schemas/ForeorderOrderCreationParameters'
+        - $ref: '#/components/schemas/CloneOrderCreationParameters'
+      discriminator:
+        propertyName: source
+        mapping:
+          foreorder: '#/components/schemas/ForeorderOrderCreationParameters'
+          order: '#/components/schemas/CloneOrderCreationParameters'
+
     OrderCreationParameters:
       type: object
       properties:
         source:
           type: string
-          enum: ['foreorder', 'order', 'offers']
-          description: 'Source from which to create orders. Use "foreorder" to create orders from foreorders, or "order" to clone existing orders.'
+          description: 'Source from which to create orders.'
+          pattern: '^(foreorder|order)$'
         ids:
           type: array
           items:
@@ -2133,6 +2153,14 @@ components:
       required:
         - source
         - ids
+
+    ForeorderOrderCreationParameters:
+      allOf:
+        - $ref: '#/components/schemas/OrderCreationParameters'
+
+    CloneOrderCreationParameters:
+      allOf:
+        - $ref: '#/components/schemas/OrderCreationParameters'
 
     AnomaliesUpdateParameters:
       allOf:
