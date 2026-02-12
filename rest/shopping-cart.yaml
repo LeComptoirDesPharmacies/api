@@ -19,6 +19,8 @@ tags:
     description: 'Manage cart'
   - name: 'ManageCartLine'
     description: 'Manage cart lines'
+  - name: 'SearchCart'
+    description: 'Search cart'
 paths:
   /carts:
     post:
@@ -62,7 +64,7 @@ paths:
 
     get:
       tags:
-        - 'ManageCart'
+        - 'SearchCart'
       summary: 'Search carts'
       description: |
         Search and retrieve carts with filtering, sorting and pagination.
@@ -79,13 +81,17 @@ paths:
           name: 'o[eq]'
           description: 'Filter on owner id'
           schema:
-            type: integer
-            format: int64
+            type: array
+            items:
+              type: integer
+              format: int64
         - in: query
           name: 'channel[eq]'
           description: 'Filter on channel'
           schema:
-            type: string
+            type: array
+            items:
+              type: string
         - in: query
           name: 'orderBy'
           description: "Order carts using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -364,22 +370,6 @@ components:
           items:
             $ref: '#/components/schemas/CartWarning'
 
-    Cart:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        channel:
-          type: string
-          description: 'Channel identifier'
-        lines:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
-      required:
-        - id
-        - channel
-        - lines
-
     CartWarning:
       type: object
       properties:
@@ -440,7 +430,7 @@ components:
         records:
           type: array
           items:
-            $ref: '#/components/schemas/CartRecord'
+            $ref: '#/components/schemas/Cart'
       required:
         - metadata
         - summary
@@ -456,12 +446,16 @@ components:
       required:
         - lineCount
 
-    CartRecord:
+    Cart:
       type: object
       properties:
         id:
           type: integer
           format: int64
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update date of this cart
         channel:
           type: string
           description: 'Channel identifier'
@@ -489,8 +483,13 @@ components:
             - totalShippingFeesExcludingTaxes
             - freeCarriageThreshold
             - deliveryDelay
+        seller:
+          $ref: '#/components/schemas/SellerLink'
         lines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
+        totalBuyerCommissionExcludingTaxes:
+          type: number
+          description: 'Total buyer commission for this sub cart'
         totalExcludingTaxes:
           type: number
           description: 'Total price excluding taxes'
@@ -499,10 +498,12 @@ components:
           description: 'Total price including taxes'
       required:
         - id
+        - updatedAt
         - channel
         - owner
         - transport
         - lines
+        - totalBuyerCommissionExcludingTaxes
         - totalExcludingTaxes
         - totalIncludingTaxes
 
@@ -568,6 +569,22 @@ components:
               $ref: 'sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode'
           required:
             - reference
+
+    SellerLink:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/HttpLink'
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: 'Unique identifier of the seller'
+            nickname:
+              type: string
+              maxLength: 64
+              description: 'User nickname'
+            role:
+              $ref: 'user.yaml#/components/schemas/UserRole'
 
     ProductLink:
       allOf:
