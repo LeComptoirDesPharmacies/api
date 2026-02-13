@@ -375,7 +375,7 @@ components:
       properties:
         type:
           type: string
-          enum: ['QuantityExceeded']
+          enum: ['QUANTITY_EXCEEDED']
           description: 'Type of warning'
         cartId:
           type: integer
