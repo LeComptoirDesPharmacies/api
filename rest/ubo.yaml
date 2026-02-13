@@ -211,7 +211,9 @@ components:
           maxLength: 80
         zipcode:
           type: string
-          pattern: ^[0-9]{5,5}$
+          pattern: '^[a-zA-Z0-9\- ]{1,255}$'
+          description: The postal code of the address. Can contain alphanumeric characters, dashes, and spaces.
+          example: 'SW1A 1AA-B'
         region:
           type: string
           maxLength: 50
