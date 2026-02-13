@@ -208,7 +208,8 @@ components:
           maxLength: 255
         city:
           type: string
-          maxLength: 80
+          maxLength: 255
+          example: 'Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu'
         zipcode:
           type: string
           pattern: '^[a-zA-Z0-9\- ]{1,255}$'
