@@ -76,12 +76,8 @@ paths:
         412:
           description: |
             Precondition failed with values :
-              - CODE003
               - CODE008
-              - CODE009
-              - CODE014
               - CODE023
-              - CODE026
           content:
             application/json:
               schema:
@@ -773,6 +769,13 @@ paths:
           description: 'Unauthorized'
         403:
           description: 'Access denied'
+        404:
+          description: 'Not found'
+        412:
+          description: |
+            Precondition failed with values :
+             - CODE003
+             - CODE014
 
   /orders/{orderReference}/delivery-voucher:
     get:
