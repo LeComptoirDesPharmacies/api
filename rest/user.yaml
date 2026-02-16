@@ -2515,6 +2515,9 @@ components:
           type: string
           nullable: true
           description: "Anything that can categorize a company. ie. pharmacies are splitted in categories by letter 'A', 'B', ..."
+        offisanteEnabled:
+          type: boolean
+          nullable: false
         offisanteStatus:
           $ref: '#/components/schemas/OffisanteStatus'
     UserDelegatedServices:
