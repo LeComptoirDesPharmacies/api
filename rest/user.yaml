@@ -2578,15 +2578,17 @@ components:
       type: string
       description: |
         Status of company in our system against Offisante system
-        SET : Offisante know this resource but not yet its stock
-        NOT_SET : Offisante do not know this resource
-        IN_PROGRESS : Offisante is going to know this resource in the future
-        ACTIVE : Offisante know this resource and its stock
-        UNSET : Offisante no longer knows about this resource
+          - NOT_SET : No integration request with Offisante yet
+          - READY : All informations have been given by the user, we are ready to request eSignature from Offisante
+          - IN_PROGRESS : Offisante is currently doing contract or installing application on user environment
+          - SET : Offisante is completely setup on user environment but no stocks available yet
+          - ACTIVE : Offisante is completely setup on user environment and stocks are available
+          - UNSET : Offisante lost connection to the user environment
       enum:
-        - SET
         - NOT_SET
+        - READY
         - IN_PROGRESS
+        - SET
         - ACTIVE
         - UNSET
     UserBankAccountCreationParameters:
