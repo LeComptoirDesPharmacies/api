@@ -52,6 +52,43 @@ paths:
         404:
           description: 'User not found'
 
+  /subscriptions/{subscriptionId}/addons:
+    post:
+      tags:
+        - 'ManageSubscriptions'
+      summary: 'Add subscription addon'
+      operationId: 'getSubscriptions'
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - in: 'path'
+          name: 'subscriptionId'
+          description: Subscription to add addon
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: 'Modifications to apply'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddonCreationParameters'
+      responses:
+        201:
+          description: 'Success'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'User not found'
+
+
 components:
   schemas:
     Subscriptions:
@@ -62,6 +99,8 @@ components:
     Subscription:
       type: object
       properties:
+        id:
+          type: string
         familyId:
           type: string
         familyName:
@@ -119,6 +158,10 @@ components:
         - CANCELLED
         - TRANSFERRED
         - _UNKNOWN
+
+    AddonCreationParameters:
+      type: object
+      properties: []
 
   securitySchemes:
     bearerAuth:
