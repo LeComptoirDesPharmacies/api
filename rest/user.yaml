@@ -2491,7 +2491,7 @@ components:
         finess:
           type: string
           nullable: true
-        managementSoftware:
+        managementSystem:
           type: string
           nullable: true
         intercommunityVat:
@@ -2515,9 +2515,11 @@ components:
           type: string
           nullable: true
           description: "Anything that can categorize a company. ie. pharmacies are splitted in categories by letter 'A', 'B', ..."
-        offisanteEnabled:
-          type: boolean
-          nullable: false
+        managementSystemExtractor:
+          type: string
+          enum:
+            - OFFISANTE
+          nullable: true
         offisanteStatus:
           $ref: '#/components/schemas/OffisanteStatus'
     UserDelegatedServices:

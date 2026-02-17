@@ -20,12 +20,12 @@ tags:
   - name: 'ManageLexicon'
     description: 'Manage business LCDP dictionary'
 paths:
-  /pharmacy-software:
+  /pharmacy-management-systems:
     get:
       tags:
         - 'SearchLexicon'
-      summary: 'List all available software'
-      operationId: 'getPharmacySoftware'
+      summary: 'List all available PMS'
+      operationId: 'getPharmacyManagementSystems'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -46,7 +46,7 @@ paths:
               schema:
                 type: 'array'
                 items:
-                  $ref: '#/components/schemas/PharmacySoftware'
+                  $ref: '#/components/schemas/PharmacyManagementSystem'
         400:
           description: 'Bad Request'
           content:
@@ -245,7 +245,7 @@ components:
     # Entities
     ########################
 
-    PharmacySoftware:
+    PharmacyManagementSystem:
       type: object
       properties:
         id:
