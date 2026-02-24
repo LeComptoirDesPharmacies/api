@@ -740,6 +740,7 @@ paths:
       description: |
         Create orders from a given source.
         Source can be "foreorder" to create orders from foreorders, or "order" to clone existing orders.
+        Important note : clone can only be done by ADMINISTRATOR
       operationId: 'createOrder'
       security:
         - bearerAuth: []
