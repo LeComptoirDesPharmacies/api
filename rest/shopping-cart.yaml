@@ -86,12 +86,27 @@ paths:
               type: integer
               format: int64
         - in: query
+          name: 's[eq]'
+          description: 'Filter on seller id'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
           name: 'channel[eq]'
           description: 'Filter on channel'
           schema:
             type: array
             items:
               type: string
+        - in: query
+          name: 'expand'
+          description: 'Expand nested resources inline. Use "lines" to include cart lines in the response.'
+          schema:
+            type: string
+            enum:
+              - 'lines'
         - in: query
           name: 'orderBy'
           description: "Order carts using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -132,6 +147,72 @@ paths:
         403:
           description: 'Access denied'
 
+  /carts/{cartId}:
+    get:
+      tags:
+        - 'ManageCart'
+      summary: 'Get a cart by ID'
+      description: |
+        Retrieve a single cart by its unique identifier.
+      operationId: 'getCart'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - $ref: '#/components/parameters/CartIdParameter'
+        - in: query
+          name: 'expand'
+          description: 'Expand nested resources inline. Use "lines" to include cart lines in the response.'
+          schema:
+            type: string
+            enum:
+              - 'lines'
+      responses:
+        200:
+          description: 'Cart retrieved successfully'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Cart not found'
+
+    delete:
+      tags:
+        - 'ManageCart'
+      summary: 'Delete a cart'
+      description: |
+        Delete a cart and all its lines.
+      operationId: 'deleteCart'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - $ref: '#/components/parameters/CartIdParameter'
+      responses:
+        204:
+          description: 'Cart deleted successfully'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Cart not found'
+        5XX:
+          description: 'Server error'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+
   /carts/{cartId}/lines:
     get:
       tags:
@@ -169,7 +250,7 @@ paths:
       summary: 'Create or update a cart line if its already exist'
       description: |
         If Sale Offer from 'offerReference' is a distribution type 'RANGE', then distributedRangeId should not be null.
-        In any case, 'quantity' field should be >= 0
+        In any case, 'quantity' field should be > 0
       operationId: 'createOrUpdateCartLine'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
@@ -485,6 +566,9 @@ components:
             - deliveryDelay
         seller:
           $ref: '#/components/schemas/SellerLink'
+        lineCount:
+          type: integer
+          description: 'Number of lines in this cart'
         lines:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         totalBuyerCommissionExcludingTaxes:
@@ -501,7 +585,9 @@ components:
         - updatedAt
         - channel
         - owner
+        - seller
         - transport
+        - lineCount
         - lines
         - totalBuyerCommissionExcludingTaxes
         - totalExcludingTaxes
@@ -643,7 +729,7 @@ components:
           default: null
         quantity:
           type: integer
-          minimum: 0
+          minimum: 1
           description: 'Quantity to add in the cart'
       required:
         - offerReference
