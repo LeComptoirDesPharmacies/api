@@ -68,6 +68,7 @@ paths:
       summary: 'Search carts'
       description: |
         Search and retrieve carts with filtering, sorting and pagination.
+        Note: Empty carts (carts with no lines) are automatically excluded from results.
       operationId: 'getCarts'
       security:
         - bearerAuth: []
@@ -100,13 +101,6 @@ paths:
             type: array
             items:
               type: string
-        - in: query
-          name: 'expand'
-          description: 'Expand nested resources inline. Use "lines" to include cart lines in the response.'
-          schema:
-            type: string
-            enum:
-              - 'lines'
         - in: query
           name: 'orderBy'
           description: "Order carts using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
@@ -164,13 +158,6 @@ paths:
           - SELLER_BUYER
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
-        - in: query
-          name: 'expand'
-          description: 'Expand nested resources inline. Use "lines" to include cart lines in the response.'
-          schema:
-            type: string
-            enum:
-              - 'lines'
       responses:
         200:
           description: 'Cart retrieved successfully'
@@ -249,7 +236,7 @@ paths:
         - 'ManageCartLine'
       summary: 'Create or update a cart line if its already exist'
       description: |
-        If Sale Offer from 'offerReference' is a distribution type 'RANGE', then distributedRangeId should not be null.
+        If Sale Offer from 'offerReference' is a distribution type 'RANGE', then distributionRangeId should not be null.
         In any case, 'quantity' field should be > 0
       operationId: 'createOrUpdateCartLine'
       parameters:
@@ -375,7 +362,9 @@ paths:
         - 'ManageCartLine'
       summary: 'Delete a cart line'
       description: |
-        Permit to delete a shopping cart line
+        Delete a shopping cart line.
+        Note: Deleting a cart line does not delete the parent cart, even if it's the last line.
+        The associated ad (sale offer) is not affected by this deletion.
       operationId: 'deleteCartLine'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
@@ -498,8 +487,10 @@ components:
       properties:
         cartLine:
           $ref: '#/components/schemas/CartLine'
-        warning:
-          $ref: '#/components/schemas/CartWarning'
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartWarning'
 
     PaginatedCarts:
       type: object
@@ -533,6 +524,10 @@ components:
         id:
           type: integer
           format: int64
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation date of this cart
         updatedAt:
           type: string
           format: date-time
@@ -582,6 +577,7 @@ components:
           description: 'Total price including taxes'
       required:
         - id
+        - createdAt
         - updatedAt
         - channel
         - owner
@@ -704,10 +700,10 @@ components:
     CartLineUpdateParameters:
       type: object
       properties:
-        distributedRangeId:
+        distributionRangeId:
           type: integer
           format: int64
-          description: 'Identifier of the distributed range to change in cart line'
+          description: 'Identifier of the distribution range to change in cart line'
           default: null
         quantity:
           type: integer
@@ -722,10 +718,10 @@ components:
         offerReference:
           type: string
           description: 'Reference of the sale offer'
-        distributedRangeId:
+        distributionRangeId:
           type: integer
           format: int64
-          description: 'Identifier of picked distributed range'
+          description: 'Identifier of picked distribution range'
           default: null
         quantity:
           type: integer
