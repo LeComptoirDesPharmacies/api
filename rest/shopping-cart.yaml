@@ -725,7 +725,7 @@ components:
           default: null
         quantity:
           type: integer
-          minimum: 1
+          minimum: 0
           description: 'Quantity to add in the cart'
       required:
         - offerReference
