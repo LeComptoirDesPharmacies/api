@@ -739,8 +739,13 @@ paths:
       summary: Create orders
       description: |
         Create orders from a given source.
-        Source can be "foreorder" to create orders from foreorders, or "order" to clone existing orders.
-        Important note : clone can only be done by ADMINISTRATOR
+        
+        Notes :
+         - foreorder : 
+           - "Source" field of "foreorder" will pass through
+         - order :
+           - Will clone existing orders
+           - Only usable by ADMINISTRATOR
       operationId: 'createOrder'
       security:
         - bearerAuth: []
@@ -1668,6 +1673,8 @@ components:
         eTag:
           type: string
           description: 'Version of the order. It is changed each time the order or items are updated'
+        source:
+          $ref: '#/components/schemas/AnySource'
       required:
         - reference
         - type
@@ -1698,6 +1705,7 @@ components:
         - tags
         - journal
         - eTag
+        - source
 
     Order:
       allOf:
@@ -2025,22 +2033,40 @@ components:
       type: string
       enum: ['UNKNOWN', 'FREE', 'FRIDGE', 'FRESH']
 
+    AnyForeorderCreationParameters:
+      # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
+      # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
+      # Et le serveur devra implémenter la validation des champs
+      oneOf:
+        - $ref: '#/components/schemas/CartForeorderCreationParameters'
+      discriminator:
+        propertyName: source
+        mapping:
+          cart: '#/components/schemas/CartForeorderCreationParameters'
+
     ForeorderCreationParameters:
       type: object
       properties:
         source:
           type: string
-          enum: ['cart', 'offers']
+          pattern: '^(cart)$'
           description: 'Source from which to create foreorders'
-        ids:
-          type: array
-          items:
-            type: integer
-            format: int64
-          description: 'List of source entity ids'
       required:
         - source
-        - ids
+
+    CartForeorderCreationParameters:
+      allOf:
+        - $ref: '#/components/schemas/ForeorderCreationParameters'
+        - type: object
+          properties:
+            ids:
+              type: array
+              items:
+                type: integer
+                format: int64
+              description: 'List of cart ids'
+          required:
+            - ids
 
     ForeorderCreationResponse:
       type: object
@@ -2148,23 +2174,40 @@ components:
           type: string
           description: 'Source from which to create orders.'
           pattern: '^(foreorder|order)$'
-        ids:
-          type: array
-          items:
-            type: integer
-            format: int64
-          description: 'List of source entity ids'
       required:
         - source
-        - ids
 
     ForeorderOrderCreationParameters:
       allOf:
         - $ref: '#/components/schemas/OrderCreationParameters'
+        - type: object
+          properties:
+            references:
+              type: array
+              items:
+                type: string
+              description: 'List of foreorder references'
+      required:
+        - references
+      example:
+        source: 'foreorder'
+        ids: ['260226121159411', '260226121159402']
 
     CloneOrderCreationParameters:
       allOf:
         - $ref: '#/components/schemas/OrderCreationParameters'
+        - type: object
+          properties:
+            references:
+              type: array
+              items:
+                type: string
+              description: 'List of order references'
+      required:
+        - references
+      example:
+        source: 'order'
+        ids: [ '260226121159411', '260226121159402']
 
     AnomaliesUpdateParameters:
       allOf:
@@ -2185,6 +2228,60 @@ components:
         delivery:
           type: boolean
           description: Error during delivery
+
+    AnySource:
+      # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
+      # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
+      # Et le serveur devra implémenter la validation des champs
+      oneOf:
+        - $ref: '#/components/schemas/CartSource'
+        - $ref: '#/components/schemas/OrderSource'
+      discriminator:
+        propertyName: source
+        mapping:
+          cart: '#/components/schemas/CartSource'
+          order: '#/components/schemas/OrderSource'
+
+    Source:
+      type: object
+      properties:
+        source:
+          type: string
+          pattern: '^(cart|order)$'
+          description: 'Source from which the object have been created'
+
+    CartSource:
+      allOf:
+        - $ref: '#/components/schemas/Source'
+        - type: object
+          properties:
+            ids:
+              type: array
+              items:
+                type: integer
+                format: int64
+              description: 'List of cart ids'
+      required:
+        - ids
+      example:
+        source: 'cart'
+        ids: [ 12, 15 ]
+
+    OrderSource:
+      allOf:
+        - $ref: '#/components/schemas/Source'
+        - type: object
+          properties:
+            references:
+              type: array
+              items:
+                type: string
+              description: 'List of order references'
+      required:
+        - references
+      example:
+        source: 'order'
+        ids: [ '260226121159411', '260226121159402' ]
 
     Reservation:
       type: object
