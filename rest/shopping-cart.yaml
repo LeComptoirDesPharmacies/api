@@ -62,6 +62,60 @@ paths:
         412:
           description: 'Precondition failed'
 
+    patch:
+      tags:
+        - 'ManageCart'
+      summary: 'Merge or replace carts'
+      description: |
+        Update the channel of multiple carts identified by their IDs.
+        Use the X-Channel-Conflict-Resolution header to specify merge or replace strategy.
+      operationId: 'patchCarts'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - in: query
+          name: 'id[eq]'
+          description: 'Filter on cart ids to patch'
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - $ref: '#/components/parameters/WithChannelConflictResolution'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartPatchParameters'
+      responses:
+        200:
+          description: 'Cart created or updated successfully'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartCreationResponse'
+        400:
+          description: 'Bad request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+        409:
+          description: 'Conflict: channel/seller conflict detected and X-Channel-Conflict-Resolution header not provided'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+
     get:
       tags:
         - 'SearchCart'
@@ -408,6 +462,16 @@ components:
         type: integer
         format: int64
 
+    WithChannelConflictResolution:
+      in: 'header'
+      name: X-Channel-Conflict-Resolution
+      required: false
+      description: 'Strategy to resolve channel/seller conflicts. If not provided and a conflict exists, returns 409.'
+      schema:
+        type: string
+        enum: ['merge', 'replace']
+        description: 'The strategy chosen for conflict resolution'
+
   schemas:
     CartCreationParameters:
       type: object
@@ -439,6 +503,15 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CartWarning'
+
+    CartPatchParameters:
+      type: object
+      properties:
+        channel:
+          type: string
+          description: 'Channel identifier (e.g. "express-order:uuid")'
+      required:
+        - channel
 
     CartWarning:
       type: object
