@@ -739,7 +739,7 @@ paths:
       summary: Create orders
       description: |
         Create orders from a given source.
-        
+
         Notes :
          - foreorder : 
            - "Source" field of "foreorder" will pass through
@@ -1585,10 +1585,6 @@ components:
           description: 'Unique identifier for this order'
         type:
           $ref: '#/components/schemas/OrderType'
-        channel:
-          type: string
-          nullable: true
-          description: 'Channel identifier'
         statusReason:
           $ref: '#/components/schemas/OrderStatusReason'
         statusComment:
@@ -2207,7 +2203,7 @@ components:
         - references
       example:
         source: 'order'
-        ids: [ '260226121159411', '260226121159402']
+        ids: ['260226121159411', '260226121159402']
 
     AnomaliesUpdateParameters:
       allOf:
@@ -2255,33 +2251,29 @@ components:
         - $ref: '#/components/schemas/Source'
         - type: object
           properties:
-            ids:
-              type: array
-              items:
-                type: integer
-                format: int64
-              description: 'List of cart ids'
+            id:
+              type: integer
+              format: int64
+              description: 'Source Cart id'
       required:
-        - ids
+        - id
       example:
         source: 'cart'
-        ids: [ 12, 15 ]
+        id: 12
 
     OrderSource:
       allOf:
         - $ref: '#/components/schemas/Source'
         - type: object
           properties:
-            references:
-              type: array
-              items:
-                type: string
-              description: 'List of order references'
+            reference:
+              type: string
+              description: 'Source order reference'
       required:
-        - references
+        - reference
       example:
         source: 'order'
-        ids: [ '260226121159411', '260226121159402' ]
+        reference: '260226121159411'
 
     Reservation:
       type: object
