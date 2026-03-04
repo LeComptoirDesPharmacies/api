@@ -145,7 +145,7 @@ paths:
   /carts/{cartId}:
     get:
       tags:
-        - 'ManageCart'
+        - 'SearchCart'
       summary: 'Get a cart by ID'
       description: |
         Retrieve a single cart by its unique identifier.
