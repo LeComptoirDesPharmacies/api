@@ -470,8 +470,6 @@ components:
       required:
         - type
         - offerReference
-        - requestedQuantity
-        - finalQuantity
 
     CartLinesResponse:
       type: object
