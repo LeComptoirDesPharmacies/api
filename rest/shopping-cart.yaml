@@ -69,7 +69,7 @@ paths:
       description: |
         Update the channel of multiple carts identified by their IDs.
         Use the X-Channel-Conflict-Resolution header to specify merge or replace strategy.
-      operationId: 'patchCarts'
+      operationId: 'updateCarts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -93,7 +93,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CartPatchParameters'
+              $ref: '#/components/schemas/CartUpdateParameters'
       responses:
         200:
           description: 'Cart created or updated successfully'
@@ -504,7 +504,7 @@ components:
           items:
             $ref: '#/components/schemas/CartWarning'
 
-    CartPatchParameters:
+    CartUpdateParameters:
       type: object
       properties:
         channel:
