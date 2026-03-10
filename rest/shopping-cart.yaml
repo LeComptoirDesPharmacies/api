@@ -125,7 +125,6 @@ paths:
           schema:
             type: integer
             minimum: 0
-            maximum: 50
       responses:
         200:
           description: 'Carts retrieved successfully'
@@ -708,7 +707,7 @@ components:
           default: null
         quantity:
           type: integer
-          minimum: 0
+          minimum: 1
           description: 'New quantity for the cart line'
       required:
         - quantity
@@ -726,7 +725,7 @@ components:
           default: null
         quantity:
           type: integer
-          minimum: 0
+          minimum: 1
           description: 'Quantity to add in the cart'
       required:
         - offerReference
