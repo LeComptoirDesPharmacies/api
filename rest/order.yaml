@@ -2191,6 +2191,18 @@ components:
                 legalName:
                   type: string
                   nullable: true
+                siret:
+                  type: string
+                  nullable: true
+                cip:
+                  type: string
+                  nullable: true
+                  pattern: ^[0-9]*$
+                intercommunityVat:
+                  type: string
+                  maxLength: 20
+                  nullable: true
+                  description: Company VAT number
           required:
             - id
             - nickname
