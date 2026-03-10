@@ -26,11 +26,12 @@ paths:
     post:
       tags:
         - 'ManageCart'
-      summary: 'Create a cart and add items'
+      summary: 'Create carts and add items'
       description: |
-        Create a new cart for the given owner with items from shopped offers.
-        The cart is associated with a channel.
-      operationId: 'createCart'
+        Create one or more carts for the given owner with items from shopped offers.
+        Each cart is associated with a channel and a seller. Multiple carts may be created
+        if the shopped offers belong to different sellers.
+      operationId: 'createCarts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -178,7 +179,6 @@ paths:
           schema:
             type: integer
             minimum: 0
-            maximum: 50
       responses:
         200:
           description: 'Carts retrieved successfully'
@@ -198,7 +198,7 @@ paths:
   /carts/{cartId}:
     get:
       tags:
-        - 'ManageCart'
+        - 'SearchCart'
       summary: 'Get a cart by ID'
       description: |
         Retrieve a single cart by its unique identifier.
@@ -288,11 +288,13 @@ paths:
     post:
       tags:
         - 'ManageCartLine'
-      summary: 'Create or update a cart line if its already exist'
+      summary: 'Create or update cart lines'
       description: |
+        Create or update one or more cart lines from the provided shopped offers.
+        If a line for the same offer already exists, it will be updated.
         If Sale Offer from 'offerReference' is a distribution type 'RANGE', then distributionRangeId should not be null.
         In any case, 'quantity' field should be > 0
-      operationId: 'createOrUpdateCartLine'
+      operationId: 'createOrUpdateCartLines'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
       security:
@@ -540,8 +542,6 @@ components:
       required:
         - type
         - offerReference
-        - requestedQuantity
-        - finalQuantity
 
     CartLinesResponse:
       type: object
@@ -780,7 +780,7 @@ components:
           default: null
         quantity:
           type: integer
-          minimum: 0
+          minimum: 1
           description: 'New quantity for the cart line'
       required:
         - quantity
@@ -798,7 +798,7 @@ components:
           default: null
         quantity:
           type: integer
-          minimum: 0
+          minimum: 1
           description: 'Quantity to add in the cart'
       required:
         - offerReference
