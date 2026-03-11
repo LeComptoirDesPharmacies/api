@@ -21,6 +21,8 @@ tags:
     description: 'Manage cart lines'
   - name: 'SearchCart'
     description: 'Search cart'
+  - name: 'SearchCartLine'
+    description: 'Search cart lines'
 paths:
   /carts:
     post:
@@ -203,7 +205,7 @@ paths:
   /carts/{cartId}/lines:
     get:
       tags:
-        - 'ManageCartLine'
+        - 'SearchCartLine'
       summary: 'Get all cart lines'
       operationId: 'getCartLines'
       parameters:
@@ -286,7 +288,7 @@ paths:
   /carts/{cartId}/lines/{lineId}:
     get:
       tags:
-        - 'ManageCartLine'
+        - 'SearchCartLine'
       summary: 'Get a cart line'
       operationId: 'getCartLine'
       parameters:
