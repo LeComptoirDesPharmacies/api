@@ -51,7 +51,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CartCreationResponse'
+                $ref: '#/components/schemas/CartsWithWarnings'
         400:
           description: 'Bad request'
           content:
@@ -265,7 +265,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CartLinesResponse'
+                $ref: '#/components/schemas/CartLinesWithWarnings'
         400:
           description: |
             Bad request failed with potential values :
@@ -339,7 +339,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CartLineResponse'
+                $ref: '#/components/schemas/CartLineWithWarnings'
         400:
           description: |
             Bad request failed with potential values :
@@ -430,7 +430,7 @@ components:
         - channel
         - shoppedOffers
 
-    CartCreationResponse:
+    CartsWithWarnings:
       type: object
       properties:
         carts:
@@ -470,7 +470,7 @@ components:
         - type
         - offerReference
 
-    CartLinesResponse:
+    CartLinesWithWarnings:
       type: object
       properties:
         cartLines:
@@ -482,7 +482,7 @@ components:
           items:
             $ref: '#/components/schemas/CartWarning'
 
-    CartLineResponse:
+    CartLineWithWarnings:
       type: object
       properties:
         cartLine:
