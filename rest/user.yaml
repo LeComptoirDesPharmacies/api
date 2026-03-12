@@ -2515,6 +2515,11 @@ components:
           type: string
           nullable: true
           description: "Anything that can categorize a company. ie. pharmacies are splitted in categories by letter 'A', 'B', ..."
+        businessDataProvider:
+          type: string
+          enum:
+            - OFFISANTE
+          nullable: true
         offisanteStatus:
           $ref: '#/components/schemas/OffisanteStatus'
     UserDelegatedServices:
