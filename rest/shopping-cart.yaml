@@ -68,10 +68,11 @@ paths:
     patch:
       tags:
         - 'ManageCart'
-      summary: 'Merge or replace carts'
+      summary: 'Update carts'
       description: |
-        Update the channel of multiple carts identified by their IDs.
-        Use the X-Channel-Conflict-Resolution header to specify merge or replace strategy.
+        Update multiple carts identified by their IDs.
+        Currently supports channel updates with optional conflict resolution (merge or replace strategy).
+        If no update parameters are provided, returns the carts unchanged.
       operationId: 'updateCarts'
       security:
         - bearerAuth: []
@@ -92,14 +93,14 @@ paths:
               format: int64
         - $ref: '#/components/parameters/WithChannelConflictResolution'
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/CartUpdateParameters'
       responses:
         200:
-          description: 'Cart created or updated successfully'
+          description: 'Carts retrieved or updated successfully'
           content:
             application/json:
               schema:
@@ -462,8 +463,6 @@ components:
         channel:
           type: string
           description: 'Channel identifier (e.g. "express-order:uuid")'
-      required:
-        - channel
 
     CartWarning:
       type: object
