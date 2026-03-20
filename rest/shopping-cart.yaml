@@ -519,6 +519,7 @@ components:
         - updatedAt
         - channel
         - owner
+        - transport
         - seller
         - lineCount
         - lines
