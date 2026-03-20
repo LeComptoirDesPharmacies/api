@@ -2203,7 +2203,6 @@ components:
               type: string
               enum:
                 [
-                  'EMPTY_QUANTITY',
                   'BAD_QUANTITY',
                   'MAX_QUANTITY',
                   'OUTDATED_AD',
