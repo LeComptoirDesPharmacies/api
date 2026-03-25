@@ -1163,11 +1163,6 @@ paths:
       tags:
         - manageUserDocument
       summary: Update document status
-      description: |
-        Restrictions :
-          - Available status for document type :
-            - GMP -> VALIDATED / VALIDATION_ASKED
-            - Other -> All status
       operationId: updateUserDocumentStatus
       security:
         - bearerAuth: []
@@ -1984,7 +1979,7 @@ components:
       in: path
       name: documentType
       required: true
-      description: Type of the document to upload (GMP = Good Manufacturing Practice)
+      description: Type of the document to upload
       schema:
         type: string
         enum:
@@ -1993,7 +1988,6 @@ components:
           - SHARE_HOLDER
           - STATUS
           - CGV
-          - GMP
     UserIdParameter:
       in: path
       name: userId
@@ -2633,10 +2627,6 @@ components:
             - UNDERAGE_PERSON
             - SPECIFIC_CASE
           description: 'If documentStatus is REFUSED, this field give the cause'
-        lapsingDate:
-          type: string
-          format: date
-          description: Is filed when document is an perishable document
     UserDocumentStatus:
       type: string
       enum:
