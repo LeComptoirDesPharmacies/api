@@ -135,7 +135,7 @@ paths:
         403:
           description: 'Access denied'
         404:
-          description: 'Order not found'
+          description: 'Foreorder not found'
 
   /orders/{orderReference}/anomalies:
     patch:
