@@ -1917,7 +1917,6 @@ components:
         - id
         - product
         - saleOffer
-        - distributionRangeId
         - quantity
         - multiplier
         - freeUnits
