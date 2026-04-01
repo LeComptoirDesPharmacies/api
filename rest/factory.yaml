@@ -29,8 +29,8 @@ paths:
       description: ''
       operationId: 'getAssemblies'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -172,8 +172,8 @@ paths:
       description: ''
       operationId: 'createAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -211,8 +211,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -237,8 +237,8 @@ paths:
       description: 'Delete assembly'
       operationId: 'deleteAssembly'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -262,8 +262,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyOutput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -295,8 +295,8 @@ paths:
          - You must be owner of the assembly (except role 'ADMINISTRATOR')
       operationId: 'getAssemblyInput'
       security:
-        - bearerAuth: [ ]
-        - apiKeyAuth: [ ]
+        - bearerAuth: []
+        - apiKeyAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -396,7 +396,7 @@ components:
           status:
             description: Is the current unit succeeded or failed
             type: string
-            enum: [ 'SUCCEEDED', 'FAILED' ]
+            enum: ['SUCCEEDED', 'FAILED']
           statusComment:
             description: Additional details about the succeeded or failed cause
             type: string
@@ -505,10 +505,10 @@ components:
           multipleOf: 0.01
           nullable: true
           description: 'Weight of a single unit in grams'
-        typeId:
-          type: string
+        type:
           nullable: true
-          description: 'Product Type Identifier'
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductType'
         vatId:
           type: string
           nullable: true
