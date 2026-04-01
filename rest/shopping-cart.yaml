@@ -33,7 +33,7 @@ paths:
         Create one or more carts for the given owner with items from shopped offers.
         Each cart is associated with a channel and a seller. Multiple carts may be created
         if the shopped offers belong to different sellers.
-      operationId: 'createCarts'
+      operationId: 'createOrUpdateCarts'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -48,8 +48,14 @@ paths:
             schema:
               $ref: '#/components/schemas/CartCreationParameters'
       responses:
-        200:
+        201:
           description: 'Cart created or updated successfully'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartsWithWarnings'
+        207:
+          description: 'Cart created or updated successfully with warnings'
           content:
             application/json:
               schema:
@@ -99,8 +105,14 @@ paths:
             schema:
               $ref: '#/components/schemas/CartUpdateParameters'
       responses:
-        200:
+        201:
           description: 'Carts retrieved or updated successfully'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartsWithWarnings'
+        207:
+          description: 'Carts retrieved or updated successfully with warnings'
           content:
             application/json:
               schema:
@@ -591,8 +603,8 @@ components:
         - updatedAt
         - channel
         - owner
-        - seller
         - transport
+        - seller
         - lineCount
         - lines
         - totalBuyerCommissionExcludingTaxes

@@ -128,6 +128,9 @@ components:
           type: array
           items:
             $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
+      required:
+        - optimal
+        - shoppedOffers
 
     ExpressOrderCreationParameters:
       title: ExpressOrderCreationParameters
