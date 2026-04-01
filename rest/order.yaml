@@ -1807,6 +1807,16 @@ components:
         totalSellerCommissionExcludingTaxes:
           type: number
           description: 'Total buyer commission excluding taxes for this order'
+      required:
+        - totalItemsExcludingTaxes
+        - totalItemsTaxes
+        - totalItemsIncludingTaxes
+        - totalShippingFeesExcludingTaxes
+        - totalShippingFeesIncludingTaxes
+        - totalBuyerCommissionExcludingTaxes
+        - totalBuyerCommissionIncludingTaxes
+        - totalSellerCommissionIncludingTaxes
+        - totalSellerCommissionExcludingTaxes
 
     OrderThreads:
       type: object
@@ -1903,6 +1913,17 @@ components:
         updatedAt:
           type: 'string'
           format: 'date-time'
+      required:
+        - id
+        - product
+        - saleOffer
+        - distributionRangeId
+        - quantity
+        - multiplier
+        - freeUnits
+        - prices
+        - createdAt
+        - updatedAt
 
     OrderAddedItem:
       allOf:
@@ -1943,6 +1964,12 @@ components:
         vatRate:
           type: number
           description: 'Vat rate for this order'
+      required: 
+        - discountedUnitPriceExcludingTaxes
+        - totalExcludingTaxes
+        - totalTaxes
+        - totalIncludingTaxes
+        - vatRate
 
     OrderItemUpdateParameters:
       type: object
@@ -2367,6 +2394,14 @@ components:
         released:
           type: integer
           description: 'Number of item re-inserted in the sale offer'
+      required:
+        - id
+        - product
+        - saleOffer
+        - limitedStock
+        - total
+        - claimed
+        - released
 
     ReservationUpdateParameters:
       type: object
