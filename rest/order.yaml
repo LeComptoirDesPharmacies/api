@@ -64,7 +64,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ForeorderCreationResponse'
+                $ref: '#/components/schemas/ForeorderWithWarnings'
+        207:
+          description: 'Successful operation with warnings.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForeorderWithWarnings'
         400:
           description: 'Bad Request'
           content:
@@ -2130,7 +2136,7 @@ components:
           required:
             - ids
 
-    ForeorderCreationResponse:
+    ForeorderWithWarnings:
       type: object
       properties:
         warnings:
