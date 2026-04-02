@@ -15,8 +15,6 @@ info:
     name: 'Apache 2.0'
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: 'SearchProductMetadata'
-    description: "Get product's types"
   - name: 'SearchProduct'
     description: 'The product reader'
   - name: 'ManageProduct'
