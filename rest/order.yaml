@@ -64,13 +64,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ForeorderWithWarnings'
+                $ref: '#/components/schemas/ForeordersWithWarnings'
         207:
           description: 'Successful operation with warnings.'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ForeorderWithWarnings'
+                $ref: '#/components/schemas/ForeordersWithWarnings'
         400:
           description: 'Bad Request'
           content:
@@ -90,6 +90,14 @@ paths:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
+        422:
+          description: 'Unprocessable Entity - Empty foreorder result'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AnyForeorderWarning'
 
   /foreorders/{orderReference}/items:
     get:
@@ -806,7 +814,7 @@ paths:
          - order :
            - Will clone existing orders
            - Only usable by ADMINISTRATOR
-      operationId: 'createOrder'
+      operationId: 'createOrders'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -2162,7 +2170,7 @@ components:
           required:
             - ids
 
-    ForeorderWithWarnings:
+    ForeordersWithWarnings:
       type: object
       properties:
         warnings:
