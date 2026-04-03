@@ -70,6 +70,41 @@ paths:
         403:
           description: 'Access denied'
 
+  /tasks/{taskId}/muted:
+    put:
+      tags:
+        - 'manageTask'
+      summary: 'Mute/Unmute a task'
+      operationId: 'updateTaskMuted'
+      security:
+        - bearerAuth: [ ]
+        - apiKeyAuth: [ ]
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - in: path
+          name: taskId
+          required: true
+          description: The id of the task to execute.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: boolean
+      responses:
+        200:
+          description: 'Task updated'
+        400:
+          description: 'Bad Request'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Task not found'
+
   /tasks/{taskId}/occurrences:
     post:
       tags:
@@ -148,8 +183,12 @@ components:
         lastSuccessfulDate:
           type: string
           format: 'date-time'
+        muted:
+          description: When 'true', the task will never run in periodic or manual occurence
+          type: boolean
       required:
         - name
+        - muted
 
   securitySchemes:
     bearerAuth:
