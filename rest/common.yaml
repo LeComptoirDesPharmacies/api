@@ -76,7 +76,7 @@ components:
             * `CODE011` - Empty User Address
             * `CODE012` - Empty User Legal Name
             * `CODE013` - Invalid quantities
-            * `CODE014` - Invalid Meta-Order
+            * `CODE014` - Invalid Foreorders
             * `CODE015` - Can not release quantity greater than claimed
             * `CODE016` - Can not release a negative quantity of items
             * `CODE017` - Batch is forbidden for sale
@@ -88,7 +88,6 @@ components:
             * `CODE023` - Invalid Sca Enrollment status
             * `CODE024` - Image missing
             * `CODE025` - Invalid International Bank Account Number
-            * `CODE026` - SubCart not found in cart
           enum:
             - CODE000
             - CODE001
@@ -116,7 +115,6 @@ components:
             - CODE023
             - CODE024
             - CODE025
-            - CODE026
         message:
           type: string
           description: >
@@ -135,7 +133,7 @@ components:
             * `MESSAGE011` - Empty User Address
             * `MESSAGE012` - Empty User Legal Name
             * `MESSAGE013` - Invalid quantities
-            * `MESSAGE014` - Invalid Meta-Order
+            * `MESSAGE014` - Invalid Foreorder
             * `MESSAGE015` - Can not release quantity greater than claimed
             * `MESSAGE016` - Can not release a negative quantity of items
             * `MESSAGE017` - Batch is forbidden for sale
@@ -146,8 +144,7 @@ components:
             * `MESSAGE022` - Disabled feature
             * `MESSAGE023` - Invalid Sca Enrollment status
             * `MESSAGE024` - Image missing
-            * `MESSAGE024` - Invalid International Bank Account Number
-            * `MESSAGE026` - SubCart not found in cart
+            * `MESSAGE025` - Invalid International Bank Account Number
           enum:
             - 'Using outdated resource'
             - 'Login failed'
@@ -163,7 +160,7 @@ components:
             - 'Empty User Address'
             - 'Empty User Legal Name'
             - 'Invalid quantities'
-            - 'Invalid Meta-Order'
+            - 'Invalid Foreorder'
             - 'Can not release quantity greater than claimed'
             - 'Can not release a negative quantity of items'
             - 'Batch is forbidden for sale'
@@ -175,7 +172,6 @@ components:
             - 'Invalid Sca Enrollment status'
             - 'Image missing'
             - 'Invalid International Bank Account Number'
-            - 'SubCart not found in cart'
           x-enum-varnames:
             - MESSAGE000
             - MESSAGE001
@@ -203,7 +199,6 @@ components:
             - MESSAGE023
             - MESSAGE024
             - MESSAGE025
-            - MESSAGE026
       required:
         - code
         - message
