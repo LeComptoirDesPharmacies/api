@@ -2256,6 +2256,12 @@ components:
         isMangopaySynced:
           description: 'False if user is not Synced with MangoPay, True if synced'
           type: boolean
+        mangopayUbo:
+          type: object
+          properties:
+            available: 
+              description: 'True if user can manage its UBO, False if not'
+              type: boolean
         mangopayConsent:
           type: object
           properties:
