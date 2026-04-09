@@ -494,7 +494,10 @@ components:
           type: integer
           format: int64
           description: 'Id of the distribution range concerned by the warning'
-        requestedQuantity:
+        initialQuantity:
+          type: integer
+          description: 'Quantity in the cart before the update'
+        targetQuantity:
           type: integer
           description: 'Quantity originally requested'
         finalQuantity:

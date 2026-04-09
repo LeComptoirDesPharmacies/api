@@ -2233,7 +2233,7 @@ components:
             productName:
               type: string
               description: 'Name of the product associated to this line'
-            requestedQuantity:
+            targetQuantity:
               type: integer
               description: 'Number of items requested by the user'
             finalQuantity:
@@ -2251,7 +2251,7 @@ components:
               description: 'Warning cause'
           required:
             - productName
-            - requestedQuantity
+            - targetQuantity
             - finalQuantity
             - cause
 
