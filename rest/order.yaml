@@ -848,6 +848,7 @@ paths:
         412:
           description: |
             Precondition failed with values :
+             - CODE000
              - CODE003
              - CODE014
 
