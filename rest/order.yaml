@@ -2217,7 +2217,7 @@ components:
           properties:
             cause:
               type: string
-              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER', 'EMPTY_CART']
+              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
               description: 'Warning cause'
           required:
             - cause
