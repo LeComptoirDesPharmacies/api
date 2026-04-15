@@ -40,9 +40,9 @@ tags:
   - name: manageUserFavoriteLaboratoryStore
     description: Manage user laboratory stores favorites
   - name: searchUserRestriction
-    description: Search in user restrictions (restricted features and restricted product types)
+    description: Search in user restrictions (restricted features)
   - name: manageUserRestriction
-    description: Manage in user restrictions (restricted features and restricted product types)
+    description: Manage in user restrictions (restricted features)
 paths:
   /users:
     get:
@@ -2259,7 +2259,7 @@ components:
         mangopayUbo:
           type: object
           properties:
-            available: 
+            available:
               description: 'True if user can manage its UBO, False if not'
               type: boolean
         mangopayConsent:
