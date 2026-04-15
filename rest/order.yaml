@@ -848,6 +848,7 @@ paths:
         412:
           description: |
             Precondition failed with values :
+             - CODE000
              - CODE003
              - CODE014
 
@@ -2216,7 +2217,7 @@ components:
           properties:
             cause:
               type: string
-              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER', 'EMPTY_CART']
+              enum: ['MINIMUM_PRICE', 'FORBIDDEN_SELLER']
               description: 'Warning cause'
           required:
             - cause
@@ -2233,7 +2234,7 @@ components:
             productName:
               type: string
               description: 'Name of the product associated to this line'
-            requestedQuantity:
+            targetQuantity:
               type: integer
               description: 'Number of items requested by the user'
             finalQuantity:
@@ -2251,7 +2252,7 @@ components:
               description: 'Warning cause'
           required:
             - productName
-            - requestedQuantity
+            - targetQuantity
             - finalQuantity
             - cause
 
