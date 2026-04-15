@@ -132,6 +132,65 @@ paths:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
 
+    delete:
+      tags:
+        - 'ManageCart'
+      summary: 'Delete carts'
+      description: |
+        Delete multiple carts
+      operationId: 'deleteCarts'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+      parameters:
+        - in: query
+          name: 'id[eq]'
+          description: 'Filter on cart ids to delete'
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'o[eq]'
+          description: 'Filter on owner id'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 's[eq]'
+          description: 'Filter on seller id'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'channel[eq]'
+          description: 'Filter on channel'
+          schema:
+            type: array
+            items:
+              type: string
+      responses:
+        200:
+          description: 'Carts deleted'
+        400:
+          description: 'Bad request'
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        403:
+          description: 'Access denied'
+
     get:
       tags:
         - 'SearchCart'
