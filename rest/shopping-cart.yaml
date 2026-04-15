@@ -208,6 +208,15 @@ paths:
           - SELLER_BUYER
       parameters:
         - in: query
+          name: 'id[eq]'
+          description: 'Filter on cart ids to get'
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
           name: 'o[eq]'
           description: 'Filter on owner id'
           schema:
