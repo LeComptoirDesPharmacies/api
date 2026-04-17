@@ -273,11 +273,11 @@ components:
         type:
           nullable: true
           allOf:
-            - $ref: '#/components/schemas/ProductTypeLink'
+            - $ref: 'product.yaml#/components/schemas/ProductType'
         secondaryType:
           nullable: true
           allOf:
-            - $ref: '#/components/schemas/ProductSecondaryTypeLink'
+            - $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
         laboratory:
           nullable: true
           allOf:
@@ -352,14 +352,14 @@ components:
           type: number
           nullable: true
           description: 'Public price of the product'
-        typeId:
-          type: string
+        type:
           nullable: true
-          description: 'Product Type Identifier'
-        secondaryTypeId:
-          type: string
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductType'
+        secondaryType:
           nullable: true
-          description: 'Product Secondary Type Identifier'
+          allOf:
+            - $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
         laboratoryId:
           type: integer
           format: int64
@@ -375,30 +375,6 @@ components:
             - $ref: 'product.yaml#/components/schemas/ProductStorageType'
       required:
         - signatures
-
-    ProductTypeLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-              description: 'Id of the product type (machine name)'
-            name:
-              type: string
-              description: 'Readable name for display'
-
-    ProductSecondaryTypeLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-              description: 'Id of the product secondary type'
-            name:
-              type: string
-              description: 'Readable name for display'
 
     VatLink:
       allOf:

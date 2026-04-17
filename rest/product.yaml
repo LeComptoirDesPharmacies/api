@@ -15,8 +15,6 @@ info:
     name: 'Apache 2.0'
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
-  - name: 'SearchProductMetadata'
-    description: "Get product's types"
   - name: 'SearchProduct'
     description: 'The product reader'
   - name: 'ManageProduct'
@@ -274,7 +272,7 @@ paths:
          - unitWeight
          - vatId
          - unitPrice
-         - typeId
+         - type
       operationId: 'createProduct'
       security:
         - bearerAuth: []
@@ -432,114 +430,6 @@ paths:
         400:
           description: 'Bad Request'
 
-  /products/types:
-    get:
-      tags:
-        - 'SearchProductMetadata'
-      summary: 'Get product types'
-      operationId: 'getProductTypes'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      responses:
-        200:
-          description: "Product's types found"
-          content:
-            application/json:
-              schema:
-                type: 'array'
-                items:
-                  $ref: '#/components/schemas/ProductType'
-        403:
-          description: 'Access denied'
-
-  /products/types/{typeId}:
-    get:
-      tags:
-        - 'SearchProductMetadata'
-      summary: 'Get product type'
-      operationId: 'getProductType'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/TypeIdParameter'
-      responses:
-        200:
-          description: "Product's type found"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProductType'
-        403:
-          description: 'Access denied'
-        404:
-          description: "Product's type not found"
-
-  /products/secondary-types:
-    get:
-      tags:
-        - 'SearchProductMetadata'
-      summary: 'Get product secondary types'
-      operationId: 'getProductSecondaryTypes'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      responses:
-        200:
-          description: "Product's types found"
-          content:
-            application/json:
-              schema:
-                type: 'array'
-                items:
-                  $ref: '#/components/schemas/ProductSecondaryType'
-        403:
-          description: 'Access denied'
-
-  /products/secondary-types/{secondaryTypeId}:
-    get:
-      tags:
-        - 'SearchProductMetadata'
-      summary: 'Get product secondary type'
-      operationId: 'getProductSecondaryType'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - LABORATORY
-      parameters:
-        - $ref: '#/components/parameters/SecondaryTypeIdParameter'
-      responses:
-        200:
-          description: "Product's secondary type found"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProductSecondaryType'
-        403:
-          description: 'Access denied'
-        404:
-          description: 'Secondary Type not found'
-
   /products/{productId}/proscriptions:
     get:
       tags:
@@ -689,22 +579,6 @@ components:
       schema:
         type: integer
         format: int64
-
-    TypeIdParameter:
-      in: 'path'
-      name: 'typeId'
-      required: true
-      description: Product type identifier
-      schema:
-        type: string
-
-    SecondaryTypeIdParameter:
-      in: 'path'
-      name: 'secondaryTypeId'
-      required: true
-      description: Product secondary type identifier
-      schema:
-        type: string
 
     WithSyncParameter:
       in: 'header'
@@ -914,24 +788,20 @@ components:
             The principal is the referent barcode (for display, invoices, ...)
 
     ProductType:
-      type: object
-      properties:
-        id:
-          type: string
-          description: 'Id of the product type (machine name)'
-        name:
-          type: string
-          description: 'Readable name for display'
+      type: string
+      enum:
+        [
+          'PARAPHARMACIE',
+          'DM',
+          'MEDICAMENT',
+          'HOMEOPATHIE',
+          'VETERINAIRE',
+          'COMPLEMENT',
+        ]
 
     ProductSecondaryType:
-      type: object
-      properties:
-        id:
-          type: string
-          description: 'Id of the product secondary type'
-        name:
-          type: string
-          description: 'Readable name for display'
+      type: string
+      enum: ['OTC', 'VIGNETTE', 'NR']
 
     Image:
       type: object
@@ -1221,14 +1091,14 @@ components:
           format: date-time
           nullable: true
           description: 'Date on which the unit price take effect'
-        typeId:
-          type: string
+        type:
           nullable: true
-          description: 'Product Type Identifier'
-        secondaryTypeId:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/ProductType'
+        secondaryType:
           nullable: true
-          description: 'Product Secondary Type Identifier'
+          allOf:
+            - $ref: '#/components/schemas/ProductSecondaryType'
         laboratoryId:
           type: integer
           format: int64

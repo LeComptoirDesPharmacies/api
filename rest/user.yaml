@@ -40,9 +40,9 @@ tags:
   - name: manageUserFavoriteLaboratoryStore
     description: Manage user laboratory stores favorites
   - name: searchUserRestriction
-    description: Search in user restrictions (restricted features and restricted product types)
+    description: Search in user restrictions (restricted features)
   - name: manageUserRestriction
-    description: Manage in user restrictions (restricted features and restricted product types)
+    description: Manage in user restrictions (restricted features)
 paths:
   /users:
     get:
@@ -1806,81 +1806,6 @@ paths:
           description: Feature deleted from user restricted features
         '403':
           description: Access denied
-  '/users/{userId}/restricted-product-types':
-    get:
-      tags:
-        - searchUserRestriction
-      summary: Get user restricted product types
-      operationId: getUserRestrictedProductTypes
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ProductTypeLink'
-        '403':
-          description: Access denied
-    post:
-      tags:
-        - manageUserRestriction
-      summary: Add this product type in restricted user product types
-      operationId: createUserRestrictedProductType
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-      requestBody:
-        description: ''
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserRestrictedProductTypeCreationParameter'
-      responses:
-        '204':
-          description: Product type added to user restricted product types
-        '403':
-          description: Access denied
-        '409':
-          description: This product type already exist in user product types
-  '/users/{userId}/restricted-product-types/{productTypeId}':
-    delete:
-      tags:
-        - manageUserRestriction
-      summary: Delete this product type from restricted user product types
-      operationId: deleteUserRestrictedProductType
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: '#/components/parameters/ProductTypeIdParameter'
-      responses:
-        '204':
-          description: Product type deleted from user restricted product types
-        '403':
-          description: Access denied
-        '404':
-          description: Not found
   '/users/{userId}/rules':
     get:
       tags:
@@ -2011,13 +1936,6 @@ components:
       description: Feature Id
       schema:
         type: string
-    ProductTypeIdParameter:
-      in: path
-      name: productTypeId
-      required: true
-      description: Product type Id
-      schema:
-        type: string
     RuleIdParameter:
       in: path
       name: ruleId
@@ -2142,6 +2060,10 @@ components:
           description: 'True if user have pickup enabled, false if not'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
+        restrictedProductTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestrictedProductType'
         restrictedProductStorageTypes:
           type: array
           items:
@@ -2316,7 +2238,9 @@ components:
         restrictedFeatures:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         restrictedProductTypes:
-          $ref: 'common.yaml#/components/schemas/HttpLink'
+          type: array
+          items:
+            $ref: '#/components/schemas/RestrictedProductType'
         restrictedProductStorageTypes:
           type: array
           items:
@@ -2335,7 +2259,7 @@ components:
         mangopayUbo:
           type: object
           properties:
-            available: 
+            available:
               description: 'True if user can manage its UBO, False if not'
               type: boolean
         mangopayConsent:
@@ -2823,23 +2747,6 @@ components:
           description: Feature id
       required:
         - featureId
-    ProductTypeLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-    UserRestrictedProductTypeCreationParameter:
-      type: object
-      properties:
-        productTypeId:
-          type: string
-          description: Product type id
-      required:
-        - productTypeId
     NotificationTypeLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -2854,12 +2761,23 @@ components:
           $ref: 'notification.yaml#/components/schemas/NotificationTypeId'
       required:
         - notificationTypeId
+    RestrictedProductType:
+      type: object
+      properties:
+        actions:
+          type: array
+          items:
+            type: string
+            enum: ['BUY']
+        target:
+          $ref: 'product.yaml#/components/schemas/ProductType'
     RestrictedProductStorageType:
       type: object
       properties:
         actions:
           type: array
           items:
+            type: string
             enum: ['BUY', 'SELL']
         target:
           $ref: 'product.yaml#/components/schemas/ProductStorageType'
