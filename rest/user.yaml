@@ -2768,7 +2768,7 @@ components:
           type: array
           items:
             type: string
-            enum: ['BUY']
+            enum: ['BUY', 'SELL']
         target:
           $ref: 'product.yaml#/components/schemas/ProductType'
     RestrictedProductStorageType:
