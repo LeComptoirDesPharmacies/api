@@ -75,7 +75,7 @@ paths:
           name: 'q'
           description: 'Product identifier (name, CIP, CIP13, EAN)'
           schema:
-            type: string
+            $ref: 'common.yaml#/components/schemas/Websearch'
         - in: query
           name: 'invoiceChargeDate[gte]'
           description: 'Invoices charged after this date. RFC 3339, section 5.6 (format YYYY-MM-DD)'

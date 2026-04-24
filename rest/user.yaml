@@ -69,7 +69,7 @@ paths:
             # Others roles :
             - Can only search on the Nickname field
           schema:
-            type: string
+            $ref: 'common.yaml#/components/schemas/Websearch'
         - in: query
           name: 'un[eq]'
           description: User nickname equal

@@ -43,7 +43,7 @@ paths:
           name: q
           description: 'Keyword to search in sale offer, product or laboratory'
           schema:
-            type: string
+            $ref: 'common.yaml#/components/schemas/Websearch'
         - in: query
           name: 'lab[eq]'
           description: Laboratory to search on (can be given multiple time which result in a OR condition)

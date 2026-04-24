@@ -40,7 +40,7 @@ paths:
           name: 'q'
           description: 'Keyword to search on'
           schema:
-            type: string
+            $ref: 'common.yaml#/components/schemas/Websearch'
         - in: 'query'
           name: 'name[eq]'
           description: 'Name of the laboratory equal to this'

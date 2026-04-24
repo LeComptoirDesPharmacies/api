@@ -303,6 +303,16 @@ components:
       format: email
       description: An email in conformity with pattern
 
+    Websearch:
+      type: string
+      maxLength: 1000
+      description: |
+        A websearch with following syntax supported :
+          - Flexible search using unquoted text
+          - Strict search using "quoted text"
+          - Disjunction using the word "or"
+          - Negative search using "-" before a word
+
     Phone:
       type: string
       format: phone
