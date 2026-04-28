@@ -136,7 +136,7 @@ paths:
           name: 'q'
           description: "Any field in the product contains 'q'"
           schema:
-            type: string
+            $ref: 'common.yaml#/components/schemas/Websearch'
         - in: query
           name: 'barcodes[anyeq]'
           description: 'Any barcode that equal to values'
