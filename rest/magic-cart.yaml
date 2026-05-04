@@ -1,10 +1,10 @@
 openapi: 3.0.0
 servers:
-  - url: 'https://www.lcdp.ovh/api/v1'
+  - url: 'https://api.lcdp.ovh/v1'
     description: Staging
-  - url: 'https://www.lecomptoirdespharmacies.fr/api/v1'
+  - url: 'https://api.lecomptoirdespharmacies.fr/v1'
     description: Prod
-  - url: 'http://www.lcdp.localhost/api/v1'
+  - url: 'http://api.lcdp.localhost/v1'
     description: Compose
   - url: 'http://localhost:7073/api/v1'
     description: Dev
