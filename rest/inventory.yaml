@@ -3,7 +3,7 @@ servers:
   - url: 'https://api.lcdp.ovh/v1'
   - url: 'https://api.lecomptoirdespharmacies.fr/v1'
   - url: 'http://api.lcdp.localhost/v1'
-  - url: 'http://localhost:7072/v1'
+  - url: 'http://localhost:7071/v1'
 info:
   description: 'This is the REST API of LCDP products'
   version: '1.0.0'
