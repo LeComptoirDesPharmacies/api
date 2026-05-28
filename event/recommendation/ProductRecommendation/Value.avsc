@@ -1,0 +1,81 @@
+{
+  "namespace": "recommendation",
+  "type": "record",
+  "name": "ProductRecommendationValue",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+    },
+    {
+      "name": "user",
+      "type": [
+        "null", {
+          "name": "UserLink",
+          "type" : "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "product",
+      "type": [
+        "null", {
+          "name": "ProductLink",
+          "type" : "record",
+          "fields": [
+            {
+              "name": "id",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "type",
+      "type": [
+        "null",
+        "string"
+      ],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "score",
+      "type": [
+        "null",
+        "double"
+      ],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "createdAt",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}

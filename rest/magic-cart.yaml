@@ -168,7 +168,6 @@ components:
           description: Minimal quantity needed
         maximalUnitPrice:
           type: number
-          format: double
           nullable: true
           description: Maximum unit price acceptable for the product
           example: 12.50

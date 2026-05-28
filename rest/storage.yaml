@@ -18,55 +18,6 @@ tags:
   - name: 'SearchStorage'
     description: 'Search in storage with different criteria'
 paths:
-  /stocks/me:
-    get:
-      tags:
-        - 'SearchStorage'
-      summary: 'Get stocks for current user'
-      operationId: 'getCurrentUserStocks'
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-        capabilities:
-          - PHARMAIDE_READ
-      parameters:
-        - in: query
-          name: 'productId[eq]'
-          description: 'Filter on product id'
-          schema:
-            type: array
-            items:
-              type: integer
-              format: int64
-        - in: query
-          name: p
-          description: 'Page number to search for (start at 0)'
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: pp
-          description: 'Number of stocks per page'
-          schema:
-            type: integer
-            maximum: 50
-            minimum: 0
-      responses:
-        200:
-          description: 'Stocks retrieved successfully'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedStocks'
-        401:
-          description: 'Unauthorized'
-        403:
-          description: 'Access denied'
-
   /stocks:
     get:
       tags:
@@ -84,7 +35,7 @@ paths:
           - PHARMAIDE_READ
       parameters:
         - in: query
-          name: 'productId[eq]'
+          name: 'p[eq]'
           description: 'Filter on product id'
           schema:
             type: array
@@ -92,7 +43,7 @@ paths:
               type: integer
               format: int64
         - in: query
-          name: 'ownerId[eq]'
+          name: 'o[eq]'
           description: 'Filter on owner id'
           schema:
             type: array
@@ -154,27 +105,27 @@ components:
         understockQuantity:
           type: integer
           nullable: true
-          description: 'Understock quantity'
+          description: 'Quantity missing to reach 1 month of stock coverage'
         owner:
           $ref: '#/components/schemas/OwnerLink'
         forecast:
           type: number
-          format: double
+
           nullable: true
           description: 'Stock forecast'
         salesForecast:
           type: number
-          format: double
+
           nullable: true
-          description: 'Sales forecast'
+          description: 'Sales forecast in days of stock coverage'
         overstockValue:
           type: number
-          format: double
+
           nullable: true
           description: 'Value of overstock'
         profitablePurchasePrice:
           type: number
-          format: double
+
           nullable: true
           description: 'Profitable purchase price for the product'
         lastSaleDate:

@@ -38,7 +38,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SupplyNeedsRequest'
+              $ref: '#/components/schemas/SupplyNeedsCreationParameters'
       responses:
         200:
           description: 'Supply needs computed successfully'
@@ -57,7 +57,7 @@ paths:
 
 components:
   schemas:
-    SupplyNeedsRequest:
+    SupplyNeedsCreationParameters:
       type: object
       properties:
         userId:
