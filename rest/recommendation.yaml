@@ -355,12 +355,14 @@ components:
           'SELLING_SIMILARITY',
           'BUYING_SIMILARITY',
           'BUYING_UNDERSTOCK',
+          'BUYING_OPPORTUNITY',
         ]
       description: |
         - BUYING_HISTORY : Based on user buying history
         - BUYING_SIMILARITY : Based on similarity with other user purchases
         - SELLING_SIMILARITY : Based on similarity with other user sales
         - BUYING_UNDERSTOCK : Based on the needs of products to be bought by a user
+        - BUYING_OPPORTUNITY : Based on the buying opportunity of products for a user
 
     ProductLink:
       allOf:
