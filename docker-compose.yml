@@ -48,6 +48,7 @@ services:
               {url: \"/rest/shopping-cart.yaml\", name: \"shopping-cart\"},
               {url: \"/rest/smuggler.yaml\", name: \"smuggler\"},
               {url: \"/rest/statistic.yaml\", name: \"statistic\"},
+              {url: \"/rest/storage.yaml\", name: \"storage\"},
               {url: \"/rest/subscription.yaml\", name: \"subscription\"},
               {url: \"/rest/third-party.yaml\", name: \"third-party\"},
               {url: \"/rest/thread.yaml\", name: \"thread\"},

@@ -23,6 +23,8 @@ tags:
     description: 'Search user inventory synchronizations'
   - name: 'ManageInventorySynchronization'
     description: 'Manage user inventory synchronizations'
+  - name: 'ManageSupply'
+    description: 'Manage supply needs'
 paths:
   /inventories:
     get:
@@ -1274,6 +1276,43 @@ paths:
         403:
           description: 'Access denied'
 
+  /supply-needs:
+    post:
+      tags:
+        - 'ManageSupply'
+      summary: 'Get supply needs for a user'
+      operationId: 'createSupplyNeeds'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - PHARMAIDE_SUPPLY
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplyNeedsCreationParameters'
+      responses:
+        200:
+          description: 'Supply needs computed successfully'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'magic-cart.yaml#/components/schemas/ExpressOrderNeed'
+        400:
+          description: 'Bad request'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+
 components:
   parameters:
     InventoryIdParameter:
@@ -1659,6 +1698,16 @@ components:
           properties:
             coefficient:
               type: number
+
+    SupplyNeedsCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: 'User id to compute supply needs for'
+      required:
+        - userId
 
   securitySchemes:
     bearerAuth:
