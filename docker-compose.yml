@@ -50,6 +50,7 @@ services:
               {url: \"/rest/statistic.yaml\", name: \"statistic\"},
               {url: \"/rest/storage.yaml\", name: \"storage\"},
               {url: \"/rest/subscription.yaml\", name: \"subscription\"},
+              {url: \"/rest/supply.yaml\", name: \"supply\"},
               {url: \"/rest/third-party.yaml\", name: \"third-party\"},
               {url: \"/rest/thread.yaml\", name: \"thread\"},
               {url: \"/rest/ubo.yaml\", name: \"ubo\"},
