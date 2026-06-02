@@ -2089,7 +2089,7 @@ components:
         pharmaideGeneratedCartPageViewAt:
           type: string
           format: date-time
-          description: 'Date of the updated status (RFC 3339, section 5.6)'
+          description: 'Date du dernier pageView de la page PharmAide. Utilisé pour piloter l affichage de la pastille de notification.'
 
     PasswordResetCreationParameters:
       type: object
@@ -2795,7 +2795,7 @@ components:
         pharmaideGeneratedCartPageViewAt:
           type: string
           format: date-time
-          description: 'Date of the updated status (RFC 3339, section 5.6)'
+          description: 'Date du dernier pageView de la page PharmAide. Utilisé pour piloter l affichage de la pastille de notification.'
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.
