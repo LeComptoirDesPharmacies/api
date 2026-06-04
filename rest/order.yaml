@@ -851,6 +851,7 @@ paths:
              - CODE000
              - CODE003
              - CODE014
+             - CODE023
 
   /orders/{orderReference}/delivery-voucher:
     get:
