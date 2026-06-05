@@ -2089,7 +2089,7 @@ components:
         pharmaideGeneratedCartPageViewAt:
           type: string
           format: date-time
-          description: 'Date du dernier pageView de la page PharmAide. Utilisé pour piloter l affichage de la pastille de notification.'
+          description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
 
     PasswordResetCreationParameters:
       type: object
@@ -2795,7 +2795,7 @@ components:
         pharmaideGeneratedCartPageViewAt:
           type: string
           format: date-time
-          description: 'Date du dernier pageView de la page PharmAide. Utilisé pour piloter l affichage de la pastille de notification.'
+          description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.
