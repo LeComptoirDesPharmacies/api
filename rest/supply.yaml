@@ -1,0 +1,78 @@
+openapi: '3.0.0'
+servers:
+  - url: 'https://api.lcdp.ovh/v1'
+  - url: 'https://api.lecomptoirdespharmacies.fr/v1'
+  - url: 'http://api.lcdp.localhost/v1'
+  - url: 'http://localhost:7071/v1'
+info:
+  description: 'This is the REST API of LCDP pharmaide supply'
+  version: '1.0.0'
+  title: 'lcdp-pharmaide-service'
+  termsOfService: 'https://www.lecomptoirdespharmacies.fr/mentions-legales'
+  contact:
+    email: 'contact@lecomptoirdespharmacies.fr'
+  license:
+    name: 'Apache 2.0'
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
+tags:
+  - name: 'ManageSupply'
+    description: 'Manage supply needs'
+paths:
+  /supply-needs:
+    post:
+      tags:
+        - 'ManageSupply'
+      summary: 'Get supply needs for a user'
+      operationId: 'createSupplyNeeds'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - PHARMAIDE_SUPPLY
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplyNeedsCreationParameters'
+      responses:
+        200:
+          description: 'Supply needs computed successfully'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'magic-cart.yaml#/components/schemas/ExpressOrderNeed'
+        400:
+          description: 'Bad request'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+
+components:
+  schemas:
+    SupplyNeedsCreationParameters:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: 'User id to compute supply needs for'
+      required:
+        - userId
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

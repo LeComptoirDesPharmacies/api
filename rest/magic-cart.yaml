@@ -166,12 +166,11 @@ components:
           type: integer
           minimum: 1
           description: Minimal quantity needed
-        minimalDiscount:
-          type: integer
-          format: int32
+        maximalUnitPrice:
+          type: number
           nullable: true
-          description: minimalDiscount can be negative cause discount can be negative
-          example: 35
+          description: Maximum unit price acceptable for the product
+          example: 12.50
         minimalLapsingDuration:
           type: string
           format: duration
