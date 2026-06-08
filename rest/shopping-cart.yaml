@@ -63,8 +63,7 @@ paths:
         400:
           description: |
             Bad request :
-             - CODE000 => If offer reference not available
-             - CODE013 => If invalid quantities
+             - CODE013
           content:
             application/json:
               schema:
@@ -552,7 +551,7 @@ components:
       properties:
         type:
           type: string
-          enum: ['OUTDATED_AD', 'RESTRICTED_PRODUCT', 'QUANTITY_EXCEEDED']
+          enum: ['OUTDATED_SALE_OFFER', 'RESTRICTED_PRODUCT', 'QUANTITY_EXCEEDED']
           description: 'Type of warning'
         cartId:
           type: integer

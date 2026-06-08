@@ -1791,7 +1791,7 @@ components:
 
     OrderStatusReason:
       type: string
-      enum: ['MAX_QUANTITY', 'OUTDATED_AD', 'OTHER']
+      enum: ['MAX_QUANTITY', 'OUTDATED_SALE_OFFER', 'OTHER']
       description: 'Reason of the status change or current status. Note that if you do not give any reason during status change, field will be set to OTHER'
 
     OrderPrices:
@@ -2248,7 +2248,8 @@ components:
                 [
                   'BAD_QUANTITY',
                   'MAX_QUANTITY',
-                  'OUTDATED_AD',
+                  'OUTDATED_SALE_OFFER',
+                  'INVALID_SALE_OFFER',
                   'RESTRICTED_PRODUCT',
                 ]
               description: 'Warning cause'
