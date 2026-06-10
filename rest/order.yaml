@@ -2249,7 +2249,6 @@ components:
                   'BAD_QUANTITY',
                   'MAX_QUANTITY',
                   'OUTDATED_SALE_OFFER',
-                  'INVALID_SALE_OFFER',
                   'RESTRICTED_PRODUCT',
                 ]
               description: 'Warning cause'
