@@ -166,6 +166,12 @@ components:
           type: integer
           minimum: 1
           description: Minimal quantity needed
+        minimalDiscount:
+          type: integer
+          format: int32
+          nullable: true
+          description: minimalDiscount can be negative cause discount can be negative
+          example: 35
         maximalUnitPrice:
           type: number
           nullable: true
