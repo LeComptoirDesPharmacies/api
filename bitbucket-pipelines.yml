@@ -137,6 +137,15 @@ pipelines:
             artifacts:
               - versions/*
       - step: *notify-versions
+    '{master}':
+      - step:
+          name: Back merge
+          image: ghcr.io/astral-sh/uv:python3.11-bookworm
+          clone:
+            depth: full
+          script:
+            - export AUTO_MERGE_TARGET_PATTERNS="develop"
+            - uvx lcdp-back-merge
 
   custom:
     perform-release:
@@ -164,10 +173,6 @@ pipelines:
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
-            # Merge master to develop
-            - git checkout develop
-            - git merge master
-            - git push
             # Delete release branch
             - git push origin --delete ${BITBUCKET_BRANCH}
     deploy-to-S3:
