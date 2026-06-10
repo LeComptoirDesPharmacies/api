@@ -2320,18 +2320,48 @@ components:
     Anomalies:
       type: object
       properties:
-        lapsingDate:
-          type: boolean
-          description: Error in the lapsing date
-        quantity:
-          type: boolean
-          description: Error in the quantity
-        broken:
-          type: boolean
-          description: Some products are broken
-        delivery:
-          type: boolean
-          description: Error during delivery
+        seller:
+          type: object
+          properties:
+            lapsingDate:
+              type: boolean
+              description: Error in the lapsing date
+            quantity:
+              type: boolean
+              description: Error in the quantity
+            product:
+              type: boolean
+              description: Some products are damaged
+            barcodes:
+              type: boolean
+              description: Error in the product barcodes
+            price:
+              type: boolean
+              description: Error in the price
+            other:
+              type: boolean
+              description: Other anomaly caused by the seller
+        buyer:
+          type: object
+          properties:
+            other:
+              type: boolean
+              description: Other anomaly caused by the buyer
+        external:
+          type: object
+          properties:
+            broken:
+              type: boolean
+              description: Some products are broken
+            delivery:
+              type: boolean
+              description: Error during delivery
+            proscription:
+              type: boolean
+              description: Some products are subject to a proscription
+            other:
+              type: boolean
+              description: Other anomaly caused by an external party
 
     AnySource:
       # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
