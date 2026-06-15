@@ -1218,6 +1218,8 @@ paths:
                   $ref: '#/components/schemas/UserForbiddenSellerLink'
         '403':
           description: Access denied
+        '404':
+          description: User not found
   '/users/{userId}/forbidden-sellers':
     get:
       tags:
@@ -1245,6 +1247,8 @@ paths:
                   $ref: '#/components/schemas/UserForbiddenSellerLink'
         '403':
           description: Access denied
+        '404':
+          description: User not found
   /users/me/transport:
     get:
       tags:
