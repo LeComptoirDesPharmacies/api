@@ -33,6 +33,9 @@
       "onFail": "error"
     }
   },
+  "engines": {
+    "pnpm": ">=11"
+  },
   "scripts": {
     "prepare": "husky install"
   },
