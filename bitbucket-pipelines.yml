@@ -1,5 +1,5 @@
 image:
-  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:latest
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:v1.20.1
   aws:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
@@ -67,7 +67,7 @@ pipelines:
               # build and deploy npm
               - trap 'rm -f .npmrc' EXIT
               - create-npmrc
-              - aikido-pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG} --force
+              - aikido-pnpm version --allow-same-version ${BITBUCKET_TAG}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
               - aikido-pnpm publish --tag latest --no-git-checks
@@ -111,9 +111,9 @@ pipelines:
               - trap 'rm -f .npmrc' EXIT
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
-              - aikido-pnpm version patch --force
+              - aikido-pnpm version patch 
               - export NEW_VERSION=`jq -r '.version' package.json`-${BITBUCKET_BRANCH#*/}.${BITBUCKET_BUILD_NUMBER}
-              - aikido-pnpm version --no-git-tag-version ${NEW_VERSION} --force
+              - aikido-pnpm version ${NEW_VERSION}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
               - aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
               - aikido-pnpm publish --tag dev --no-git-checks
@@ -161,7 +161,7 @@ pipelines:
             - git remote set-url origin ${BITBUCKET_GIT_SSH_ORIGIN}
             - git fetch origin
             # Update all NPM versions
-            - aikido-pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${NEW_VERSION} --force
+            - aikido-pnpm version --allow-same-version ${NEW_VERSION}
             # Commit change of version
             - git add .
             - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION}"
