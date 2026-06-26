@@ -551,7 +551,8 @@ components:
       properties:
         type:
           type: string
-          enum: ['OUTDATED_SALE_OFFER', 'RESTRICTED_PRODUCT', 'QUANTITY_EXCEEDED']
+          enum:
+            ['OUTDATED_SALE_OFFER', 'RESTRICTED_PRODUCT', 'QUANTITY_EXCEEDED']
           description: 'Type of warning'
         cartId:
           type: integer
@@ -645,7 +646,11 @@ components:
             freeCarriageThreshold:
               type: number
               nullable: true
-              description: 'Limit in euro (totalExcludingTaxes) to achieve to have free shipping fees. If no free carriage threshold reachable, value is null.'
+              description: 'Order amount excluding taxes, on free-carriage-eligible lines (every storage type except fridge), above which standard shipping fees become free. This is a static seller/buyer setting, independent of the cart content. Null when free carriage is disabled for this seller/buyer; a non-null value does not by itself guarantee the franco is reachable for this cart (e.g. a fridge-only cart never reaches it). Use freeCarriageShortfall for the remaining amount to reach it.'
+            freeCarriageShortfall:
+              type: number
+              nullable: true
+              description: 'Amount excluding taxes still needed, on free-carriage-eligible lines (every storage type except fridge), to reach the free carriage threshold. Clamped at 0 once the threshold is reached. Null when free carriage does not apply to this cart: either it is disabled for this seller/buyer, or the cart has no eligible (non-fridge) line. Consumers should display the franco gauge only when this value is non-null.'
             deliveryDelay:
               type: integer
               description: Delivery delay in days
@@ -653,6 +658,7 @@ components:
             - minimumPrice
             - totalShippingFeesExcludingTaxes
             - freeCarriageThreshold
+            - freeCarriageShortfall
             - deliveryDelay
         seller:
           $ref: '#/components/schemas/SellerLink'
