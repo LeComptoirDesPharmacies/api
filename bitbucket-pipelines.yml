@@ -77,7 +77,10 @@ pipelines:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
-              - python3 setup.py sdist bdist_wheel
+              - python3 -m pip install --upgrade build
+              # python -m build : sdist + wheel en une passe (nom normalisé
+              # en underscore ; version lue du PKG-INFO via setuptools-git-versioning).
+              - python3 -m build
               - python3 -m twine upload -u __token__ -p ${PYPI_TOKEN} dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json
@@ -123,7 +126,10 @@ pipelines:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
-              - python3 setup.py sdist bdist_wheel
+              - python3 -m pip install --upgrade build
+              # python -m build : sdist + wheel en une passe (nom normalisé
+              # en underscore ; version lue du PKG-INFO via setuptools-git-versioning).
+              - python3 -m build
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiApiVersion": $version }' > versions/pypi.json

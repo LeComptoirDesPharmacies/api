@@ -25,10 +25,11 @@ class CustomBuild(build_py):
 
 setup(
   name="lcdp_api",
-  version_config={
+  setuptools_git_versioning={
+    "enabled": True,
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
-  setup_requires=['setuptools-git-versioning==1.4.0'],
+  setup_requires=['setuptools-git-versioning==1.9.2'],
   packages=[TOP_LEVEL_PACKAGE_NAME,
             REST_PACKAGE,
             EVENT_PACKAGE,
