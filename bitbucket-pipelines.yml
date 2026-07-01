@@ -1,5 +1,5 @@
 image:
-  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:v1.21.0
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:LDS-5790-corriger-doubles-package-sur-ge
   aws:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
@@ -77,9 +77,6 @@ pipelines:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
-              - python3 -m pip install --upgrade build
-              # python -m build : sdist + wheel en une passe (nom normalisé
-              # en underscore ; version lue du PKG-INFO via setuptools-git-versioning).
               - python3 -m build
               - python3 -m twine upload -u __token__ -p ${PYPI_TOKEN} dist/*
               - >-
@@ -126,9 +123,6 @@ pipelines:
             name: Build & Deploy the LCDP API to PyPI Artifactory repo
             script:
               # build and deploy PyPi
-              - python3 -m pip install --upgrade build
-              # python -m build : sdist + wheel en une passe (nom normalisé
-              # en underscore ; version lue du PKG-INFO via setuptools-git-versioning).
               - python3 -m build
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
