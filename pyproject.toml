@@ -1,0 +1,12 @@
+[build-system]
+# Toolchain de build figée pour garantir une normalisation de nom stable
+# (PEP 625 : setuptools >= 69 produit toujours la forme underscore
+#  `lcdp_api-*.tar.gz`, jamais le tiret de l'ancien safe_name -> plus de
+#  doublon lcdp_api / lcdp-api sur Gemfury/PyPI).
+# Les métadonnées (name, version) restent définies dans setup.py.
+requires = [
+  "setuptools>=69",
+  "wheel",
+  "setuptools-git-versioning==1.9.2",
+]
+build-backend = "setuptools.build_meta"
