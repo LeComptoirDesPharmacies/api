@@ -242,6 +242,11 @@ paths:
             items:
               type: string
         - in: query
+          name: 'channel[sw]'
+          description: 'Filter on channel by prefix (e.g. pharmaide:)'
+          schema:
+            type: string
+        - in: query
           name: 'orderBy'
           description: "Order carts using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
           schema:
@@ -251,6 +256,8 @@ paths:
               - 'UPDATED_AT:desc'
               - 'TOTAL_EXCLUDING_TAXES:asc'
               - 'TOTAL_EXCLUDING_TAXES:desc'
+              - 'CREATED_AT:asc'
+              - 'CREATED_AT:desc'
             default: 'UPDATED_AT:desc'
         - in: query
           name: 'p'

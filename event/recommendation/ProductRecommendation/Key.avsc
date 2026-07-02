@@ -1,0 +1,15 @@
+{
+  "namespace": "recommendation",
+  "type": "record",
+  "name": "ProductRecommendationKey",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+    }
+  ]
+}

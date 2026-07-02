@@ -2090,6 +2090,10 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
+        pharmaideGeneratedCartPageViewAt:
+          type: string
+          format: date-time
+          description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
 
     PasswordResetCreationParameters:
       type: object
@@ -2792,6 +2796,10 @@ components:
           type: string
           format: date-time
           description: 'Date of the updated status (RFC 3339, section 5.6)'
+        pharmaideGeneratedCartPageViewAt:
+          type: string
+          format: date-time
+          description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.

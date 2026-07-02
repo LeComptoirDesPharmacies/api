@@ -94,6 +94,14 @@
             "default": null
         },
         {
+            "name": "profitablePurchasePrice",
+            "type": [
+                "null",
+                "double"
+            ],
+            "default": null
+        },
+        {
             "name": "lastSaleDate",
             "type": [
                 "null",
