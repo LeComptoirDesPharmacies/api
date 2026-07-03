@@ -24,7 +24,7 @@ class CustomBuild(build_py):
     copy_tree("event", event_package)
 
 setup(
-  name="lcdp_api",
+  name="lcdp-api",
   setuptools_git_versioning={
     "enabled": True,
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
