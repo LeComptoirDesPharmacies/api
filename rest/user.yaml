@@ -2094,10 +2094,6 @@ components:
           type: string
           format: date-time
           description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
-        pharmaideCartsGeneratedAt:
-          type: string
-          format: date-time
-          description: 'Date of the last PharmAide carts generation. Resilient to the generated carts being deleted or ordered.'
 
     PasswordResetCreationParameters:
       type: object
@@ -2804,10 +2800,6 @@ components:
           type: string
           format: date-time
           description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
-        pharmaideCartsGeneratedAt:
-          type: string
-          format: date-time
-          description: 'Date of the last PharmAide carts generation. Resilient to the generated carts being deleted or ordered.'
     KycLevel:
       type: string
       description: Kyc level for this user. User can sell only if it is REGULAR.
