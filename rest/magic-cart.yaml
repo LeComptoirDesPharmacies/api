@@ -74,7 +74,9 @@ paths:
           description: 'Number of executions per page'
           schema:
             type: integer
-            minimum: 0
+            maximum: 5000
+            default: 5000
+            minimum: 1
       responses:
         '200':
           description: 'Express order executions retrieved successfully'
