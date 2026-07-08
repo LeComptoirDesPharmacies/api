@@ -111,6 +111,16 @@ paths:
           description: 'Product not found'
         409:
           description: 'Product already exist'
+        429:
+          description: |
+            Too many requests
+            When using header [X-With-Sync=true], this status code is returned if one of our external catalogs is rate-limiting the synchronization.
+            Good practice is to retry your call after few seconds.
+        500:
+          description: |
+            Internal server error
+            When using header [X-With-Sync=true], this status code is returned if the synchronization failed unexpectedly.
+            Nothing was persisted (the product transaction was rolled back).
         503:
           description: |
             Service unavailable
@@ -306,8 +316,16 @@ paths:
           description: 'Product already exist'
         404:
           description: 'Object not found'
-        417:
-          description: 'Expectation failed'
+        429:
+          description: |
+            Too many requests
+            When using header [X-With-Sync=true], this status code is returned if one of our external catalogs is rate-limiting the synchronization.
+            Good practice is to retry your call after few seconds.
+        500:
+          description: |
+            Internal server error
+            When using header [X-With-Sync=true], this status code is returned if the synchronization failed unexpectedly.
+            Nothing was persisted (the product transaction was rolled back).
         503:
           description: |
             Service unavailable
