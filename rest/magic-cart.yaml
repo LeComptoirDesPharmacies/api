@@ -82,7 +82,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedExpressOrderExecutions'
+                $ref: '#/components/schemas/PaginatedExpressOrders'
         '400':
           description: Bad Request
         '401':
@@ -116,7 +116,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExpressOrder'
+                $ref: '#/components/schemas/GeneratedExpressOrder'
         '400':
           description: Bad Request
         '408':
@@ -183,26 +183,23 @@ components:
             - id
             - nickname
 
-    ExpressOrder:
-      title: ExpressOrder
-      type: object
-      description: Express Order as a list of sale offer proposal grouped by sellers
-      properties:
-        optimal:
-          description: 'True if the solution is optimal. False if solution could have been better with more time.'
-          type: boolean
-        shoppedOffers:
-          type: array
-          items:
-            $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
-        tags:
-          type: array
-          items:
-            type: string
-          description: 'Tags given at creation'
-      required:
-        - optimal
-        - shoppedOffers
+    GeneratedExpressOrder:
+      title: GeneratedExpressOrder
+      description: An express order returned at creation, carrying the computed proposal
+      allOf:
+        - $ref: '#/components/schemas/ExpressOrder'
+        - type: object
+          properties:
+            optimal:
+              description: 'True if the solution is optimal. False if solution could have been better with more time.'
+              type: boolean
+            shoppedOffers:
+              type: array
+              items:
+                $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
+          required:
+            - optimal
+            - shoppedOffers
 
     ExpressOrderCreationParameters:
       title: ExpressOrderCreationParameters
@@ -265,10 +262,10 @@ components:
         - productId
         - quantity
 
-    ExpressOrderExecution:
-      title: ExpressOrderExecution
+    ExpressOrder:
+      title: ExpressOrder
       type: object
-      description: A past express order execution
+      description: An express order execution
       properties:
         id:
           type: integer
@@ -292,7 +289,7 @@ components:
         - id
         - requestedAt
 
-    PaginatedExpressOrderExecutions:
+    PaginatedExpressOrders:
       allOf:
         - $ref: 'common.yaml#/components/schemas/PaginatedObject'
         - type: object
@@ -300,7 +297,7 @@ components:
             records:
               type: array
               items:
-                $ref: '#/components/schemas/ExpressOrderExecution'
+                $ref: '#/components/schemas/ExpressOrder'
           required:
             - records
 
