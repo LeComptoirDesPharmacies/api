@@ -20,8 +20,75 @@ info:
     url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
 tags:
   - name: manageExpressOrder
+    description: 'Manage express orders'
+  - name: searchExpressOrder
+    description: 'Search express order executions'
 paths:
   /express-orders:
+    get:
+      summary: Search express order executions
+      operationId: getExpressOrders
+      tags:
+        - searchExpressOrder
+      description: Retrieve past express order executions
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - MAGIC_CART_READ
+      parameters:
+        - in: query
+          name: 'b[eq]'
+          description: 'Filter on buyer id (non administrators only see their own executions)'
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+        - in: query
+          name: 'tags[sw]'
+          description: 'Filter on tags by prefix (e.g. pharmaide:)'
+          schema:
+            type: string
+        - in: query
+          name: 'orderBy'
+          description: "Order executions using specific sorting. Note : If sorting filter end with 'asc' or 'desc' it allow to select ascending or descending."
+          schema:
+            type: string
+            enum:
+              - 'REQUESTED_AT:asc'
+              - 'REQUESTED_AT:desc'
+            default: 'REQUESTED_AT:desc'
+        - in: query
+          name: 'p'
+          description: 'Page number to search for (start at 0)'
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: 'pp'
+          description: 'Number of executions per page'
+          schema:
+            type: integer
+            maximum: 50
+            minimum: 0
+      responses:
+        '200':
+          description: 'Express order executions retrieved successfully'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedExpressOrders'
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Access denied
     post:
       summary: Request Express Order proposition
       operationId: createExpressOrder
@@ -49,7 +116,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExpressOrder'
+                $ref: '#/components/schemas/GeneratedExpressOrder'
         '400':
           description: Bad Request
         '408':
@@ -58,50 +125,6 @@ paths:
           description: Unauthorized
 components:
   schemas:
-    ProductLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-              description: Identifier of the product
-            name:
-              type: string
-              description: Name of the product
-            barcodes:
-              $ref: 'product.yaml#/components/schemas/Barcodes'
-            storageType:
-              nullable: true
-              allOf:
-                - $ref: 'product.yaml#/components/schemas/ProductStorageType'
-          required:
-            - id
-            - name
-            - barcodes
-            - storageType
-
-    SaleOfferLink:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          properties:
-            reference:
-              type: string
-            distributionMode:
-              $ref: 'sale-offer.yaml#/components/schemas/AnyIdentifiedDistributionMode'
-            stock:
-              $ref: 'sale-offer.yaml#/components/schemas/Stock'
-            bestRebate:
-              type: integer
-              maximum: 100
-              description: Best Rebate for this sale offer
-          required:
-            - reference
-            - distributionMode
-            - stock
-
     UserLink:
       allOf:
         - $ref: 'common.yaml#/components/schemas/HttpLink'
@@ -110,27 +133,26 @@ components:
             id:
               type: integer
               format: int64
-            nickname:
-              type: string
           required:
             - id
-            - nickname
 
-    ExpressOrder:
-      title: ExpressOrder
-      type: object
-      description: Express Order as a list of sale offer proposal grouped by sellers
-      properties:
-        optimal:
-          description: 'True if the solution is optimal. False if solution could have been better with more time.'
-          type: boolean
-        shoppedOffers:
-          type: array
-          items:
-            $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
-      required:
-        - optimal
-        - shoppedOffers
+    GeneratedExpressOrder:
+      title: GeneratedExpressOrder
+      description: An express order returned at creation, carrying the computed proposal
+      allOf:
+        - $ref: '#/components/schemas/ExpressOrder'
+        - type: object
+          properties:
+            optimal:
+              description: 'True if the solution is optimal. False if solution could have been better with more time.'
+              type: boolean
+            shoppedOffers:
+              type: array
+              items:
+                $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
+          required:
+            - optimal
+            - shoppedOffers
 
     ExpressOrderCreationParameters:
       title: ExpressOrderCreationParameters
@@ -152,6 +174,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ExpressOrderNeed'
+        tags:
+          description: 'Free labels attached to the execution (e.g. pharmaide:{uuid})'
+          type: array
+          items:
+            type: string
+            maxLength: 255
       required:
         - buyerId
 
@@ -186,6 +214,46 @@ components:
       required:
         - productId
         - quantity
+
+    ExpressOrder:
+      title: ExpressOrder
+      type: object
+      description: An express order execution
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifier of the execution
+        buyer:
+          nullable: true
+          description: User the express order was requested for
+          allOf:
+            - $ref: '#/components/schemas/UserLink'
+        tags:
+          type: array
+          items:
+            type: string
+          description: 'Tags given at creation'
+        requestedAt:
+          type: string
+          format: date-time
+          description: 'Date the execution was requested (RFC 3339, section 5.6)'
+      required:
+        - id
+        - buyer
+        - requestedAt
+
+    PaginatedExpressOrders:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/ExpressOrder'
+          required:
+            - records
 
   securitySchemes:
     bearerAuth:
