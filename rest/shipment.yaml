@@ -399,6 +399,11 @@ components:
           description: URI to ZPL file
           type: string
           format: uri
+        isExpired:
+          description: |
+            True when the carrier no longer hosts the labels : the 'pdf' and 'zpl' links are
+            still returned but they lead to an error page and must not be offered for download.
+          type: boolean
 
     CancelParcelResponse:
       type: object
