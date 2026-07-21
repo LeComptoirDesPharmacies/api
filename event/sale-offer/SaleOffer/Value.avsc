@@ -95,6 +95,12 @@
       "type": ["null", "int"],
       "doc": "Best Rebate for this sale offer",
       "default": null
+    },
+    {
+      "name": "minBuyableQuantity",
+      "type": ["null", "int"],
+      "doc": "Minimal buyable quantity for this sale offer",
+      "default": null
     }
   ]
 }
