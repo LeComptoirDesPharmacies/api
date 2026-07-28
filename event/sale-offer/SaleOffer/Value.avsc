@@ -97,9 +97,9 @@
       "default": null
     },
     {
-      "name": "minBuyableQuantity",
+      "name": "minimumOrderQuantity",
       "type": ["null", "int"],
-      "doc": "Minimal buyable quantity for this sale offer",
+      "doc": "Minimum order quantity for this sale offer",
       "default": null
     }
   ]

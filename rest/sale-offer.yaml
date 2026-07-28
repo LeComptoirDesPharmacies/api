@@ -723,10 +723,10 @@ components:
           type: number
           nullable: true
           description: The minimal unit price for this sale offer.
-        minBuyableQuantity:
+        minimumOrderQuantity:
           type: integer
           nullable: true
-          description: The minimal buyable quantity for this sale offer.
+          description: The minimum order quantity for this sale offer.
         bestRebate:
           type: integer
           maximum: 100
