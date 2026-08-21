@@ -2900,48 +2900,46 @@ components:
                 $ref: '#/components/schemas/IdvSession'
 
     IdvSession:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/HttpLink'
-        - type: object
-          description: 'Hosted identity verification (IDV) session. href targets the session in the Mangopay Dashboard.'
+      type: object
+      description: 'Hosted identity verification (IDV) session'
+      properties:
+        id:
+          type: string
+          description: 'Unique identifier of the verification session'
+        status:
+          $ref: '#/components/schemas/IdvSessionStatus'
+        creationDate:
+          type: string
+          format: date-time
+          description: 'Creation date of the verification session'
+        checks:
+          type: object
+          description: 'Results of the verification checks performed during the session. Property names mirror the Mangopay check types.'
           properties:
-            id:
-              type: string
-              description: 'Unique identifier of the verification session'
-            status:
-              $ref: '#/components/schemas/IdvSessionStatus'
-            creationDate:
-              type: string
-              format: date-time
-              description: 'Creation date of the verification session'
-            checks:
-              type: object
-              description: 'Results of the verification checks performed during the session. Property names mirror the Mangopay check types.'
-              properties:
-                identityDocumentVerificationCheck:
-                  nullable: true
-                  allOf:
-                    - $ref: '#/components/schemas/IdvIdentityDocumentVerificationCheck'
-                idvAgeCheck:
-                  nullable: true
-                  allOf:
-                    - $ref: '#/components/schemas/IdvAgeCheck'
-                idvNameMatchCheck:
-                  nullable: true
-                  allOf:
-                    - $ref: '#/components/schemas/IdvNameMatchCheck'
-                businessVerificationCheck:
-                  nullable: true
-                  allOf:
-                    - $ref: '#/components/schemas/IdvBusinessVerificationCheck'
-                businessNameMatchCheck:
-                  nullable: true
-                  allOf:
-                    - $ref: '#/components/schemas/IdvBusinessNameMatchCheck'
-                businessInsightsMatchCheck:
-                  nullable: true
-                  allOf:
-                    - $ref: '#/components/schemas/IdvBusinessInsightsMatchCheck'
+            identityDocumentVerificationCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvIdentityDocumentVerificationCheck'
+            idvAgeCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvAgeCheck'
+            idvNameMatchCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvNameMatchCheck'
+            businessVerificationCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvBusinessVerificationCheck'
+            businessNameMatchCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvBusinessNameMatchCheck'
+            businessInsightsMatchCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvBusinessInsightsMatchCheck'
 
     IdvSessionStatus:
       type: string
