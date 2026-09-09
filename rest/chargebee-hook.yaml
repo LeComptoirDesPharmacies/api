@@ -56,6 +56,9 @@ paths:
                 source:
                   type: string
                   description: 'Event source (e.g., admin_console, api)'
+                site_id:
+                  type: string
+                  description: 'Chargebee site identifier'
                 user:
                   type: string
                   description: 'User who triggered the event'
