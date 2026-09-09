@@ -53,12 +53,15 @@ paths:
                 occurred_at:
                   type: integer
                   description: 'Event timestamp (epoch seconds)'
-                source:
+                origin_user:
                   type: string
-                  description: 'Event source (e.g., admin_console, api)'
+                  description: 'Origin user of the event'
                 site_id:
                   type: string
                   description: 'Chargebee site identifier'
+                source:
+                  type: string
+                  description: 'Event source (e.g., admin_console, api)'
                 user:
                   type: string
                   description: 'User who triggered the event'
