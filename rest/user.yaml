@@ -3091,8 +3091,6 @@ components:
           description: 'Reason code'
           enum:
             - BUSINESS_NAME_MATCH_FAILED
-            # Mangopay also returns document reason codes on this check, which
-            # its refusals guide does not list. Observed in sandbox.
             - DOCUMENT_NOT_ACCEPTED
             - UNKNOWN
         value:
@@ -3119,7 +3117,6 @@ components:
           description: 'Reason code'
           enum:
             - BUSINESS_INSIGHTS_MATCH_FAILED
-            # Same as the business name match check above.
             - DOCUMENT_NOT_ACCEPTED
             - UNKNOWN
         value:
