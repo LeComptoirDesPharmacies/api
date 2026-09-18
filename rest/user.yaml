@@ -41,6 +41,8 @@ tags:
     description: Search in user restrictions (restricted features)
   - name: manageUserRestriction
     description: Manage in user restrictions (restricted features)
+  - name: searchUserIdvSession
+    description: Retrieve users identity verification (IDV) sessions
 paths:
   /users:
     get:
@@ -144,10 +146,10 @@ paths:
           schema:
             type: boolean
         - in: query
-          name: 'kycl[eq]'
-          description: KYC level equal to search on
+          name: 'kycs[eq]'
+          description: KYC status equal to search on
           schema:
-            $ref: '#/components/schemas/KycLevel'
+            $ref: '#/components/schemas/KycStatus'
         - in: query
           name: orderBy
           description: Sort by
@@ -859,7 +861,7 @@ paths:
       summary: Upload document associated to current user
       description: |
         Restrictions:
-          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in 'ACTIVE'
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'sca.enrollmentStatus' should be in 'ACTIVE'
       operationId: createOrUpdateCurrentUserDocument
       security:
         - bearerAuth: []
@@ -986,7 +988,7 @@ paths:
       summary: Upload document associated to given user
       description: |
         Restrictions :
-          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'scaEnrollmentStatus' should be in 'ACTIVE'
+          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'sca.enrollmentStatus' should be in 'ACTIVE'
       operationId: createOrUpdateUserDocument
       security:
         - bearerAuth: []
@@ -1166,6 +1168,103 @@ paths:
           description: Access denied
         '404':
           description: Document not found
+  /users/me/idv-sessions:
+    get:
+      tags:
+        - searchUserIdvSession
+      summary: Get current user identity verification sessions
+      description: |
+        Sessions are returned from the most recent to the oldest ('creationDate'):
+        the first session of the list is the reference session.
+        This sort is a guarantee of the contract and is not configurable.
+      operationId: getCurrentUserIdvSessions
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of session per page
+          schema:
+            type: integer
+            maximum: 100
+            minimum: 0
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIdvSessions'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
+        '404':
+          description: User not found
+  '/users/{userId}/idv-sessions':
+    get:
+      tags:
+        - searchUserIdvSession
+      summary: Get given user identity verification sessions
+      description: |
+        Sessions are returned from the most recent to the oldest ('creationDate'):
+        the first session of the list is the reference session.
+        This sort is a guarantee of the contract and is not configurable.
+      operationId: getUserIdvSessions
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of session per page
+          schema:
+            type: integer
+            maximum: 100
+            minimum: 0
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIdvSessions'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
+        '404':
+          description: User not found
   /users/me/forbidden-sellers:
     get:
       tags:
@@ -2102,8 +2201,20 @@ components:
           description: Last login date
         cgvAccepted:
           type: boolean
-        kycLevel:
-          $ref: '#/components/schemas/KycLevel'
+        kyc:
+          type: object
+          description: 'Know Your Customer (KYC) verification'
+          properties:
+            available:
+              type: boolean
+              description: 'Whether this user is subject to KYC verification'
+            status:
+              $ref: '#/components/schemas/KycStatus'
+            renewalDeadline:
+              type: string
+              format: date
+              nullable: true
+              description: 'Deadline before which the user must renew their KYC verification to keep their VALID status. Null when not applicable.'
         comment:
           type: string
         company:
@@ -2197,8 +2308,15 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/UserStatisticLink'
-        scaEnrollmentStatus:
-          $ref: '#/components/schemas/ScaEnrollmentStatus'
+        sca:
+          type: object
+          description: 'Strong customer authentication (SCA)'
+          properties:
+            available:
+              description: 'Can user manage its Mangopay strong customer authentication (SCA)'
+              type: boolean
+            enrollmentStatus:
+              $ref: '#/components/schemas/ScaEnrollmentStatus'
         avatar:
           type: string
           description: User avatar
@@ -2697,12 +2815,12 @@ components:
           type: string
           format: date-time
           description: 'Date of the last pageView of the PharmAide page. Used to control the display of the notification badge.'
-    KycLevel:
+    KycStatus:
       type: string
-      description: Kyc level for this user. User can sell only if it is REGULAR.
+      description: KYC verification status. The user can sell only while VALID.
       enum:
-        - LIGHT
-        - REGULAR
+        - VALID
+        - INVALID
 
     UserStatisticLink:
       allOf:
@@ -2770,6 +2888,240 @@ components:
         - REQUIRED
         - PENDING
         - ACTIVE
+
+    PaginatedIdvSessions:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/IdvSession'
+
+    IdvSession:
+      type: object
+      description: 'Hosted identity verification (IDV) session'
+      properties:
+        id:
+          type: string
+          description: 'Unique identifier of the verification session'
+        status:
+          $ref: '#/components/schemas/IdvSessionStatus'
+        creationDate:
+          type: string
+          format: date-time
+          description: 'Creation date of the verification session'
+        checks:
+          type: object
+          description: 'Results of the verification checks performed during the session. Property names mirror the Mangopay check types.'
+          properties:
+            identityDocumentVerificationCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvIdentityDocumentVerificationCheck'
+            idvAgeCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvAgeCheck'
+            idvNameMatchCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvNameMatchCheck'
+            businessVerificationCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvBusinessVerificationCheck'
+            businessNameMatchCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvBusinessNameMatchCheck'
+            businessInsightsMatchCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvBusinessInsightsMatchCheck'
+
+    IdvSessionStatus:
+      type: string
+      description: 'Status of the identity verification session'
+      enum:
+        - PENDING
+        - REVIEW
+        - VALIDATED
+        - REFUSED
+        - EXPIRED
+        - OUT_OF_DATE
+        - UNKNOWN
+
+    IdvCheckStatus:
+      type: string
+      description: 'Outcome of the check'
+      enum:
+        - VALIDATED
+        - REFUSED
+        - UNKNOWN
+
+    IdvIdentityDocumentVerificationCheck:
+      type: object
+      description: 'Result of the identity document verification check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvIdentityDocumentVerificationCheckReason'
+
+    IdvIdentityDocumentVerificationCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - DOCUMENT_NOT_ACCEPTED
+            - FACE_MATCH_FAIL
+            - DOCUMENT_FALSIFIED
+            - DOCUMENT_UNREADABLE
+            - DOCUMENT_HAS_EXPIRED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvAgeCheck:
+      type: object
+      description: 'Result of the age check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvAgeCheckReason'
+
+    IdvAgeCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - DOCUMENT_NOT_ACCEPTED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvNameMatchCheck:
+      type: object
+      description: 'Result of the name match check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvNameMatchCheckReason'
+
+    IdvNameMatchCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - DOCUMENT_NOT_ACCEPTED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvBusinessVerificationCheck:
+      type: object
+      description: 'Result of the business verification check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvBusinessVerificationCheckReason'
+
+    IdvBusinessVerificationCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - DOCUMENT_NOT_ACCEPTED
+            - DOCUMENT_TYPE_NOT_SUPPORTED
+            - DOCUMENT_HAS_EXPIRED
+            - DOCUMENT_UNREADABLE
+            - DOCUMENT_INCOMPLETE
+            - REGISTRY_DATA_NOT_FOUND
+            - ONBOARDING_REFUSED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvBusinessNameMatchCheck:
+      type: object
+      description: 'Result of the business name match check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvBusinessNameMatchCheckReason'
+
+    IdvBusinessNameMatchCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - BUSINESS_NAME_MATCH_FAILED
+            - DOCUMENT_NOT_ACCEPTED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvBusinessInsightsMatchCheck:
+      type: object
+      description: 'Result of the business insights match check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvBusinessInsightsMatchCheckReason'
+
+    IdvBusinessInsightsMatchCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - BUSINESS_INSIGHTS_MATCH_FAILED
+            - DOCUMENT_NOT_ACCEPTED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
 
   securitySchemes:
     bearerAuth:
