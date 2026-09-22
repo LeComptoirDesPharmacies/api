@@ -153,8 +153,8 @@ components:
             missingNeeds:
               description: |
                 The needs the proposal does not cover, fully or partially : products the solver
-                could not source, and products it had to give up to honour the minimum cart amount
-                of `LAX_FOCUS`. Empty when every need is covered.
+                could not source, and products it had to give up to keep every sub cart worth
+                proposing under `LAX_FOCUS`. Empty when every need is covered.
               type: array
               items:
                 $ref: '#/components/schemas/ExpressOrderMissingNeed'
@@ -204,9 +204,10 @@ components:
           * `STRICT_FRANCO` : historical algorithm, finding every needed product comes first, then
             the solver reaches as many free carriage thresholds as possible with as few sellers as
             possible.
-          * `LAX_FOCUS` : the same arbitration, plus one rule : a sub cart below the minimum amount
-            the algorithm holds is never proposed. Its lines are moved onto a seller which is kept,
-            or given up, and the units then come out in `missingNeeds`.
+          * `LAX_FOCUS` : the same arbitration, plus one rule : a sub cart is only proposed when it
+            covers enough of the needs on its own, or reaches the free carriage threshold of its
+            seller. The lines of the other sub carts are moved onto a seller which is kept, or given
+            up, and the units then come out in `missingNeeds`.
       enum: ['STRICT_FRANCO', 'LAX_FOCUS']
 
     ExpressOrderMissingNeed:
