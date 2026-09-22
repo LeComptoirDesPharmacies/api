@@ -181,24 +181,71 @@ components:
             type: string
             maxLength: 255
         algorithm:
-          description: 'Algorithm used by the solver to build the express order'
-          default: 'STRICT_FRANCO'
-          allOf:
-            - $ref: '#/components/schemas/ExpressOrderAlgorithm'
+          $ref: '#/components/schemas/AnyExpressOrderAlgorithm'
       required:
         - buyerId
 
+    AnyExpressOrderAlgorithm:
+      description: 'Algorithm used by the solver, and its settings. STRICT_FRANCO applies when the field is omitted.'
+      # Le serveur Flask/Connexion ne sait pas instancier une variante de oneOf : il
+      # aplatit les branches en un seul modele. D'ou les deux regles a respecter ici :
+      # les branches ne partagent aucun nom de propriete en dehors de `type`, et `type`
+      # porte le meme `pattern` des deux cotes (un `enum` par branche serait ecrase par
+      # la derniere branche generee). L'exclusivite du oneOf est donc portee par
+      # `required`, comme pour AnyAuthenticationCredential dans auth.yaml.
+      oneOf:
+        - $ref: '#/components/schemas/StrictFrancoAlgorithm'
+        - $ref: '#/components/schemas/LaxFocusAlgorithm'
+      discriminator:
+        propertyName: type
+        mapping:
+          STRICT_FRANCO: '#/components/schemas/StrictFrancoAlgorithm'
+          LAX_FOCUS: '#/components/schemas/LaxFocusAlgorithm'
+
     ExpressOrderAlgorithm:
-      type: string
-      description: |
-        Strategy used by the solver to build the express order :
-          * `STRICT_FRANCO` : historical algorithm, finding every needed product comes first, then
-            the solver reaches as many free carriage thresholds as possible with as few sellers as
-            possible.
-          * `LAX_FOCUS` : gathers the needs on the fewest sellers possible, even at a higher unit
-            price. The sellers whose sub cart does not reach their free carriage threshold are
-            discarded, unless no other solution exists.
-      enum: ['STRICT_FRANCO', 'LAX_FOCUS']
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          description: |
+            Strategy used by the solver to build the express order :
+              * `STRICT_FRANCO` : historical algorithm, finding every needed product comes first,
+                then the solver reaches as many free carriage thresholds as possible with as few
+                sellers as possible.
+              * `LAX_FOCUS` : gathers the needs on the fewest sellers possible, even at a higher
+                unit price. The sellers whose sub cart does not reach their free carriage threshold
+                are discarded, unless no other solution exists.
+          pattern: '^(STRICT_FRANCO|LAX_FOCUS)$'
+
+    StrictFrancoAlgorithm:
+      allOf:
+        - $ref: '#/components/schemas/ExpressOrderAlgorithm'
+        - type: object
+          properties:
+            strictFranco:
+              $ref: '#/components/schemas/StrictFrancoSettings'
+          required:
+            - strictFranco
+
+    LaxFocusAlgorithm:
+      allOf:
+        - $ref: '#/components/schemas/ExpressOrderAlgorithm'
+        - type: object
+          properties:
+            laxFocus:
+              $ref: '#/components/schemas/LaxFocusSettings'
+          required:
+            - laxFocus
+
+    StrictFrancoSettings:
+      type: object
+      description: 'Settings of the STRICT_FRANCO strategy. None exposed yet.'
+
+    LaxFocusSettings:
+      type: object
+      description: 'Settings of the LAX_FOCUS strategy. None exposed yet.'
 
     ExpressOrderNeed:
       type: object
