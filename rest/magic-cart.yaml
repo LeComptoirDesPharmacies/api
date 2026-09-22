@@ -150,9 +150,18 @@ components:
               type: array
               items:
                 $ref: 'shopping-cart.yaml#/components/schemas/ShoppedOffer'
+            missingNeeds:
+              description: |
+                The needs the proposal does not cover, fully or partially : products the solver
+                could not source, and products it had to give up to honour the minimum cart amount
+                of `LAX_FOCUS`. Empty when every need is covered.
+              type: array
+              items:
+                $ref: '#/components/schemas/ExpressOrderMissingNeed'
           required:
             - optimal
             - shoppedOffers
+            - missingNeeds
 
     ExpressOrderCreationParameters:
       title: ExpressOrderCreationParameters
@@ -195,10 +204,30 @@ components:
           * `STRICT_FRANCO` : historical algorithm, finding every needed product comes first, then
             the solver reaches as many free carriage thresholds as possible with as few sellers as
             possible.
-          * `LAX_FOCUS` : gathers the needs on the fewest sellers possible, even at a higher unit
-            price. The sellers whose sub cart does not reach their free carriage threshold are
-            discarded, unless no other solution exists.
+          * `LAX_FOCUS` : the same arbitration, plus one rule : a sub cart below the minimum amount
+            the algorithm holds is never proposed. Its lines are moved onto a seller which is kept,
+            or given up, and the units then come out in `missingNeeds`.
       enum: ['STRICT_FRANCO', 'LAX_FOCUS']
+
+    ExpressOrderMissingNeed:
+      title: ExpressOrderMissingNeed
+      type: object
+      description: A need the generated express order does not cover, fully or partially
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: Concerned product
+        requestedQuantity:
+          type: integer
+          description: Quantity asked for in the request
+        missingQuantity:
+          type: integer
+          description: Part of the requested quantity the proposal does not cover
+      required:
+        - productId
+        - requestedQuantity
+        - missingQuantity
 
     ExpressOrderNeed:
       type: object
