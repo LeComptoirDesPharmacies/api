@@ -192,10 +192,12 @@ components:
       type: string
       description: |
         Strategy used by the solver to build the express order :
-          * `STRICT_FRANCO` : historical algorithm, reaching the free carriage threshold of the
-            selected sellers prevails over the cart price.
-          * `LAX_FOCUS` : the free carriage threshold is a weighted incentive rather than a
-            near absolute objective.
+          * `STRICT_FRANCO` : historical algorithm, finding every needed product comes first, then
+            the solver reaches as many free carriage thresholds as possible with as few sellers as
+            possible.
+          * `LAX_FOCUS` : gathers the needs on the fewest sellers possible, even at a higher unit
+            price. The sellers whose sub cart does not reach their free carriage threshold are
+            discarded, unless no other solution exists.
       enum: ['STRICT_FRANCO', 'LAX_FOCUS']
 
     ExpressOrderNeed:
