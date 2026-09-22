@@ -180,8 +180,23 @@ components:
           items:
             type: string
             maxLength: 255
+        algorithm:
+          description: 'Algorithm used by the solver to build the express order'
+          default: 'STRICT_FRANCO'
+          allOf:
+            - $ref: '#/components/schemas/ExpressOrderAlgorithm'
       required:
         - buyerId
+
+    ExpressOrderAlgorithm:
+      type: string
+      description: |
+        Strategy used by the solver to build the express order :
+          * `STRICT_FRANCO` : historical algorithm, reaching the free carriage threshold of the
+            selected sellers prevails over the cart price.
+          * `LAX_FOCUS` : the free carriage threshold is a weighted incentive rather than a
+            near absolute objective.
+      enum: ['STRICT_FRANCO', 'LAX_FOCUS']
 
     ExpressOrderNeed:
       type: object
