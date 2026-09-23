@@ -1275,8 +1275,7 @@ paths:
         - manageUserIdvDocument
       summary: Send a document to Mangopay for given user
       description: |
-        Sends a document requested by Mangopay through the legacy KYC document flow.
-        The file is not stored by LCDP.
+        Send a document requested by Mangopay for given user, one file per page, without storing it
         Restrictions:
           - Rejected while the 'hosted_idv' feature is disabled
       operationId: createUserIdvDocument
@@ -1298,19 +1297,15 @@ paths:
         '204':
           description: Document sent to Mangopay
         '400':
-          description: Invalid document type or too many files supplied
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
+          description: Invalid document type or number of files
         '403':
           description: Access denied
         '404':
           description: User not found
         '413':
-          description: Document too large maximum allowed is 7 MB
+          description: File over 7 MB or request over 10 MB
         '415':
-          description: Wrong media type
+          description: File type other than PDF, JPEG or PNG
         '501':
           description: The 'hosted_idv' feature is disabled
   /users/me/forbidden-sellers:
@@ -3192,8 +3187,8 @@ components:
       type: string
       description: |
         Type of document to send
-          - IDENTITY: an identity document. Appears as IDENTITY_PROOF in the Mangopay Dashboard.
-          - OTHER: any other requested document (company registration, articles of association...). Appears as ADDRESS_PROOF in the Mangopay Dashboard.
+          - IDENTITY: an identity document
+          - OTHER: any other document requested by Mangopay
       enum:
         - IDENTITY
         - OTHER
