@@ -192,12 +192,17 @@ components:
       type: string
       description: |
         Strategy used by the solver to build the express order :
-          * `STRICT_FRANCO` : historical algorithm, finding every needed product comes first, then
-            the solver reaches as many free carriage thresholds as possible with as few sellers as
-            possible.
-          * `LAX_FOCUS` : gathers the needs on the fewest sellers possible, even at a higher unit
-            price. The sellers whose sub cart does not reach their free carriage threshold are
-            discarded, unless no other solution exists.
+          * `STRICT_FRANCO` : the historical algorithm. Covering every requested product comes
+            first, then the smallest number of sellers. Those two settled, the solver reaches as
+            many free carriage thresholds as it can, and buys at the lowest price among the carts
+            reaching the same ones.
+          * `LAX_FOCUS` : the same arbitration, plus a minimum per sub cart. A sub cart is only
+            proposed when it carries at least 100 EUR of the request. That amount values every line
+            at the reference price of its product, its cheapest offer anywhere, so buying dearer
+            never helps reach it. The minimum binds every seller at once : as soon as one sub cart
+            reaches it, every seller kept has to. When none can, the rule lifts. The lines of a sub
+            cart left out move onto a seller which is kept, or are given up, in which case the
+            proposal covers only part of the request.
       enum: ['STRICT_FRANCO', 'LAX_FOCUS']
 
     ExpressOrderNeed:
