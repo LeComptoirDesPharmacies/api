@@ -3186,12 +3186,16 @@ components:
     IdvDocumentType:
       type: string
       description: |
-        Type of document to send
-          - IDENTITY: an identity document
-          - OTHER: any other document requested by Mangopay
+        Type of document to send, as named by Mangopay
+          - IDENTITY_PROOF: an identity document
+          - REGISTRATION_PROOF: a company registration proof
+          - ARTICLES_OF_ASSOCIATION: the articles of association
+          - SHAREHOLDER_DECLARATION: the shareholder declaration, or any other non-identity document requested by Mangopay
       enum:
-        - IDENTITY
-        - OTHER
+        - IDENTITY_PROOF
+        - REGISTRATION_PROOF
+        - ARTICLES_OF_ASSOCIATION
+        - SHAREHOLDER_DECLARATION
 
   securitySchemes:
     bearerAuth:
