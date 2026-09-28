@@ -180,8 +180,30 @@ components:
           items:
             type: string
             maxLength: 255
+        algorithm:
+          description: 'Algorithm used by the solver to build the express order'
+          default: 'STRICT_FRANCO'
+          allOf:
+            - $ref: '#/components/schemas/ExpressOrderAlgorithm'
       required:
         - buyerId
+
+    ExpressOrderAlgorithm:
+      type: string
+      description: |
+        Strategy used by the solver to build the express order :
+          * `STRICT_FRANCO` : the historical algorithm. Covering every requested product comes
+            first, then the smallest number of sellers. Those two settled, the solver reaches as
+            many free carriage thresholds as it can, and buys at the lowest price among the carts
+            reaching the same ones.
+          * `LAX_FOCUS` : the same arbitration, plus a minimum per sub cart. A sub cart is only
+            proposed when it carries at least 100 EUR of the request. That amount values every line
+            at the reference price of its product, its cheapest offer anywhere, so buying dearer
+            never helps reach it. The minimum binds every seller at once : as soon as one sub cart
+            reaches it, every seller kept has to. When none can, the rule lifts. The lines of a sub
+            cart left out move onto a seller which is kept, or are given up, in which case the
+            proposal covers only part of the request.
+      enum: ['STRICT_FRANCO', 'LAX_FOCUS']
 
     ExpressOrderNeed:
       type: object
