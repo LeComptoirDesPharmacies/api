@@ -43,6 +43,8 @@ tags:
     description: Manage in user restrictions (restricted features)
   - name: searchUserIdvSession
     description: Retrieve users identity verification (IDV) sessions
+  - name: manageUserIdvDocument
+    description: Manage users identity verification (IDV) documents
 paths:
   /users:
     get:
@@ -862,6 +864,7 @@ paths:
       description: |
         Restrictions:
           - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'sca.enrollmentStatus' should be in 'ACTIVE'
+          - If the 'hosted_idv' feature is enabled then only the 'CGV' DocumentType is accepted
       operationId: createOrUpdateCurrentUserDocument
       security:
         - bearerAuth: []
@@ -987,8 +990,9 @@ paths:
         - manageUserDocument
       summary: Upload document associated to given user
       description: |
-        Restrictions :
+        Restrictions:
           - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'sca.enrollmentStatus' should be in 'ACTIVE'
+          - If the 'hosted_idv' feature is enabled then only the 'CGV' DocumentType is accepted
       operationId: createOrUpdateUserDocument
       security:
         - bearerAuth: []
@@ -1265,6 +1269,45 @@ paths:
           description: Access denied
         '404':
           description: User not found
+  '/users/{userId}/idv-documents':
+    post:
+      tags:
+        - manageUserIdvDocument
+      summary: Send a document to Mangopay for given user
+      description: |
+        Send a document requested by Mangopay for given user, one file per page, without storing it
+        Restrictions:
+          - Rejected while the 'hosted_idv' feature is disabled
+      operationId: createUserIdvDocument
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/IdvDocumentCreationParameters'
+      responses:
+        '204':
+          description: Document sent to Mangopay
+        '400':
+          description: Invalid document type or number of files
+        '403':
+          description: Access denied
+        '404':
+          description: User not found
+        '413':
+          description: File over 7 MB or request over 10 MB
+        '415':
+          description: File type other than PDF, JPEG or PNG
+        '501':
+          description: The 'hosted_idv' feature is disabled
   /users/me/forbidden-sellers:
     get:
       tags:
@@ -3209,6 +3252,37 @@ components:
         value:
           type: string
           description: 'Human-readable reason, in English'
+
+    IdvDocumentCreationParameters:
+      type: object
+      required:
+        - type
+        - upload
+      properties:
+        type:
+          $ref: '#/components/schemas/IdvDocumentType'
+        upload:
+          description: List of files to upload. Each file becomes a page of the Mangopay document.
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+            format: binary
+
+    IdvDocumentType:
+      type: string
+      description: |
+        Type of document to send, as named by Mangopay
+          - IDENTITY_PROOF: an identity document
+          - REGISTRATION_PROOF: a company registration proof
+          - ARTICLES_OF_ASSOCIATION: the articles of association
+          - SHAREHOLDER_DECLARATION: the shareholder declaration, or any other non-identity document requested by Mangopay
+      enum:
+        - IDENTITY_PROOF
+        - REGISTRATION_PROOF
+        - ARTICLES_OF_ASSOCIATION
+        - SHAREHOLDER_DECLARATION
 
   securitySchemes:
     bearerAuth:
