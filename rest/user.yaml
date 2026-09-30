@@ -2983,6 +2983,18 @@ components:
               nullable: true
               allOf:
                 - $ref: '#/components/schemas/IdvBusinessInsightsMatchCheck'
+            pscRoleCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvPscRoleCheck'
+            pscConsistencyCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvPscConsistencyCheck'
+            pscBusinessNatureCheck:
+              nullable: true
+              allOf:
+                - $ref: '#/components/schemas/IdvPscBusinessNatureCheck'
 
     IdvSessionStatus:
       type: string
@@ -3161,6 +3173,81 @@ components:
           enum:
             - BUSINESS_INSIGHTS_MATCH_FAILED
             - DOCUMENT_NOT_ACCEPTED
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvPscRoleCheck:
+      type: object
+      description: 'Result of the PSC role check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvPscRoleCheckReason'
+
+    IdvPscRoleCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - PSC_MISSING
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvPscConsistencyCheck:
+      type: object
+      description: 'Result of the PSC consistency check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvPscConsistencyCheckReason'
+
+    IdvPscConsistencyCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
+            - PSC_FORM_ALTERED
+            - UNVERIFIED_BUSINESS_PSC
+            - UNKNOWN
+        value:
+          type: string
+          description: 'Human-readable reason, in English'
+
+    IdvPscBusinessNatureCheck:
+      type: object
+      description: 'Result of the PSC business nature check. Null if the check was not performed.'
+      properties:
+        status:
+          $ref: '#/components/schemas/IdvCheckStatus'
+        reasons:
+          type: array
+          description: 'Refusal reasons. Empty unless the check is REFUSED.'
+          items:
+            $ref: '#/components/schemas/IdvPscBusinessNatureCheckReason'
+
+    IdvPscBusinessNatureCheckReason:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Reason code'
+          enum:
             - UNKNOWN
         value:
           type: string
