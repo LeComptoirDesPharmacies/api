@@ -3012,8 +3012,11 @@ components:
       type: string
       description: 'Outcome of the check'
       enum:
+        - PENDING
+        - REVIEW
         - VALIDATED
         - REFUSED
+        - EXPIRED
         - UNKNOWN
 
     IdvIdentityDocumentVerificationCheck:
