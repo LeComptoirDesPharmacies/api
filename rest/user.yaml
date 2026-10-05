@@ -3121,6 +3121,7 @@ components:
             - DOCUMENT_INCOMPLETE
             - REGISTRY_DATA_NOT_FOUND
             - ONBOARDING_REFUSED
+            - BUSINESS_NAME_MATCH_FAILED
             - UNKNOWN
         value:
           type: string
