@@ -2995,10 +2995,6 @@ components:
               nullable: true
               allOf:
                 - $ref: '#/components/schemas/IdvPscBusinessNatureCheck'
-            pscIdvNameMatchCheck:
-              nullable: true
-              allOf:
-                - $ref: '#/components/schemas/IdvPscIdvNameMatchCheck'
 
     IdvSessionStatus:
       type: string
@@ -3256,31 +3252,6 @@ components:
           type: string
           description: 'Reason code'
           enum:
-            - UNKNOWN
-        value:
-          type: string
-          description: 'Human-readable reason, in English'
-
-    IdvPscIdvNameMatchCheck:
-      type: object
-      description: 'Result of the PSC identity name match check, reported by Mangopay on the main session as PSC_IDV_NAME_MATCH_CHECK. Null if the check was not performed.'
-      properties:
-        status:
-          $ref: '#/components/schemas/IdvCheckStatus'
-        reasons:
-          type: array
-          description: 'Refusal reasons. Empty unless the check is REFUSED.'
-          items:
-            $ref: '#/components/schemas/IdvPscIdvNameMatchCheckReason'
-
-    IdvPscIdvNameMatchCheckReason:
-      type: object
-      properties:
-        type:
-          type: string
-          description: 'Reason code'
-          enum:
-            - PSC_MATCH_FAILED
             - UNKNOWN
         value:
           type: string
