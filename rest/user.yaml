@@ -799,6 +799,32 @@ paths:
             application/json:
               schema:
                 $ref: 'common.yaml#/components/schemas/RestError'
+  /users/me/documents:
+    get:
+      tags:
+        - searchUserDocument
+      summary: Get all current user documents
+      operationId: getCurrentUserDocuments
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - WAITING
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserDocument'
+        '404':
+          description: Documents not found
   '/users/{userId}/documents':
     get:
       tags:
@@ -824,6 +850,121 @@ paths:
                   $ref: '#/components/schemas/UserDocument'
         '404':
           description: Documents not found
+  '/users/me/documents/{documentType}':
+    put:
+      tags:
+        - manageUserDocument
+      summary: Upload document associated to current user
+      operationId: createOrUpdateCurrentUserDocument
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+          - WAITING
+      parameters:
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserDocumentCreationParameters'
+      responses:
+        '200':
+          description: Existing document was updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDocument'
+        '201':
+          description: New document was created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDocument'
+        '400':
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
+          description: User not found
+        '413':
+          description: Document too large maximum allowed is 7 MB
+        '415':
+          description: Wrong media type
+    get:
+      tags:
+        - searchUserDocument
+      summary: Get document associated to current user
+      description: ''
+      operationId: getCurrentUserDocument
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        '200':
+          description: successful operation
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: attachment; filename=myFile.jpg
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
+          description: Document not found
+    head:
+      tags:
+        - searchUserDocument
+      summary: Get metadata of document associated to current user
+      description: ''
+      operationId: getCurrentUserDocumentMetadata
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/DocumentTypeParameter'
+      responses:
+        '204':
+          description: successful operation
+        '400':
+          description: Invalid ID or document type supplied
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '404':
+          description: Document not found
   '/users/{userId}/documents/{documentType}':
     put:
       tags:
