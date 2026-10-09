@@ -203,14 +203,7 @@ components:
             reaches it, every seller kept has to. When none can, the rule lifts. The lines of a sub
             cart left out move onto a seller which is kept, or are given up, in which case the
             proposal covers only part of the request.
-          * `STRICT_FRANCO_100` : temporary, do not use. `STRICT_FRANCO` with its result sifted
-            afterwards, every sub cart billing less than 100 EUR being removed from the proposal.
-            The solver arbitrates without that rule in hand, so nothing is moved onto the sellers
-            which are kept : the lines of a removed sub cart are simply not served, where
-            `LAX_FOCUS` would have had the chance to buy them from a seller it keeps. It exists to
-            compare that sifting with the minimum `LAX_FOCUS` enforces as a constraint, and will be
-            withdrawn once the comparison is settled.
-      enum: ['STRICT_FRANCO', 'LAX_FOCUS', 'STRICT_FRANCO_100']
+      enum: ['STRICT_FRANCO', 'LAX_FOCUS']
 
     ExpressOrderNeed:
       type: object
