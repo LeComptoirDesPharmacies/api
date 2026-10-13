@@ -406,7 +406,7 @@ components:
           description: Transfer of the net funds (debitedFunds minus fees) to the LCDP levy wallet
           allOf:
             - $ref: '#/components/schemas/Transaction'
-        feesTransfer:
+        transferFees:
           nullable: true
           description: >-
             Transfer of the fees to the LCDP fees wallet. Null when not applicable: fees equal to 0,
