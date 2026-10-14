@@ -43,6 +43,10 @@ tags:
     description: Manage in user restrictions (restricted features)
   - name: searchUserIdvSession
     description: Retrieve users identity verification (IDV) sessions
+  - name: manageUserIdvSession
+    description: Manage users identity verification (IDV) sessions
+  - name: searchUserIdvPsc
+    description: Retrieve users persons with significant control (PSC) declared in IDV sessions
   - name: manageUserIdvDocument
     description: Manage users identity verification (IDV) documents
 paths:
@@ -1221,6 +1225,42 @@ paths:
           description: Access denied
         '404':
           description: User not found
+    post:
+      tags:
+        - manageUserIdvSession
+      summary: Create or resume the current user identity verification session
+      description: |
+        Returns the pending session when Mangopay already has one, otherwise creates it
+        Restrictions:
+          - Rejected while the 'hosted_idv' feature is disabled
+      operationId: createCurrentUserIdvSession
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdvSessionCreationParameters'
+      responses:
+        '200':
+          description: Pending or created session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdvSession'
+        '403':
+          description: Access denied
+        '412':
+          description: The user is not a Mangopay owner
+        '501':
+          description: The 'hosted_idv' feature is disabled
   '/users/{userId}/idv-sessions':
     get:
       tags:
@@ -1259,6 +1299,99 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedIdvSessions'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
+        '404':
+          description: User not found
+  /users/me/idv-pscs:
+    get:
+      tags:
+        - searchUserIdvPsc
+      summary: Get current user persons with significant control
+      description: |
+        Persons with significant control (PSC) declared in the user identity verification sessions, oldest first ('creationDate')
+      operationId: getCurrentUserIdvPscs
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of PSC per page
+          schema:
+            type: integer
+            maximum: 100
+            minimum: 0
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIdvPscs'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
+        '403':
+          description: Access denied
+        '404':
+          description: User not found
+  '/users/{userId}/idv-pscs':
+    get:
+      tags:
+        - searchUserIdvPsc
+      summary: Get given user persons with significant control
+      description: |
+        Persons with significant control (PSC) declared in the user identity verification sessions, oldest first ('creationDate')
+      operationId: getUserIdvPscs
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - in: query
+          name: p
+          description: Page number to search for (start at 0)
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: pp
+          description: Number of PSC per page
+          schema:
+            type: integer
+            maximum: 100
+            minimum: 0
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIdvPscs'
         '400':
           description: Bad Request
           content:
@@ -2955,6 +3088,10 @@ components:
           type: string
           format: date-time
           description: 'Creation date of the verification session'
+        hostedUrl:
+          type: string
+          nullable: true
+          description: 'URL of the Mangopay hosted verification page'
         checks:
           type: object
           description: 'Results of the verification checks performed during the session. Property names mirror the Mangopay check types.'
@@ -2995,6 +3132,82 @@ components:
               nullable: true
               allOf:
                 - $ref: '#/components/schemas/IdvPscBusinessNatureCheck'
+
+    IdvSessionCreationParameters:
+      type: object
+      properties:
+        tag:
+          type: string
+          description: 'Custom data passed to Mangopay on creation, ignored in production'
+
+    PaginatedIdvPscs:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/IdvPsc'
+
+    IdvPsc:
+      type: object
+      description: 'Person with significant control (PSC) of a business user, verified by Mangopay'
+      properties:
+        id:
+          type: string
+          description: 'Mangopay identifier of the PSC'
+        type:
+          $ref: '#/components/schemas/IdvPscType'
+        firstName:
+          type: string
+          nullable: true
+          description: 'First name of the PSC, or of the legal representative of a business PSC'
+        lastName:
+          type: string
+          nullable: true
+          description: 'Last name of the PSC, or of the legal representative of a business PSC'
+        businessName:
+          type: string
+          nullable: true
+          description: 'Name of a business PSC'
+        status:
+          $ref: '#/components/schemas/IdvPscStatus'
+        creationDate:
+          type: string
+          format: date-time
+          description: 'Creation date of the PSC'
+        lastUpdate:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Last update date of the PSC'
+
+    IdvPscType:
+      type: string
+      description: |
+        Type of the PSC
+          - INDIVIDUAL: a natural person
+          - BUSINESS: a company, represented by its legal representative
+      enum:
+        - INDIVIDUAL
+        - BUSINESS
+        - UNKNOWN
+
+    IdvPscStatus:
+      type: string
+      description: |
+        Status of the PSC verification
+          - PENDING_VALIDATION: the PSC has not completed their verification yet
+          - VALIDATED: the PSC is verified
+          - REJECTED: the verification failed or expired
+          - ABANDONED: the PSC no longer needs to be verified
+      enum:
+        - PENDING_VALIDATION
+        - VALIDATED
+        - REJECTED
+        - ABANDONED
+        - UNKNOWN
 
     IdvSessionStatus:
       type: string
