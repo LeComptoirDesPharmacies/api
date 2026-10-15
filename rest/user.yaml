@@ -1257,10 +1257,14 @@ paths:
                 $ref: '#/components/schemas/IdvSession'
         '403':
           description: Access denied
+        '404':
+          description: User not found
         '412':
           description: The user is not a Mangopay owner
         '501':
           description: The 'hosted_idv' feature is disabled
+        '503':
+          description: Mangopay is unavailable
   '/users/{userId}/idv-sessions':
     get:
       tags:
@@ -1315,7 +1319,7 @@ paths:
         - searchUserIdvPsc
       summary: Get current user persons with significant control
       description: |
-        Persons with significant control (PSC) declared in the user identity verification sessions, oldest first ('creationDate')
+        Persons with significant control (PSC) declared in the user identity verification sessions, oldest first ('creationDate', then 'id')
       operationId: getCurrentUserIdvPscs
       security:
         - bearerAuth: []
@@ -1362,7 +1366,7 @@ paths:
         - searchUserIdvPsc
       summary: Get given user persons with significant control
       description: |
-        Persons with significant control (PSC) declared in the user identity verification sessions, oldest first ('creationDate')
+        Persons with significant control (PSC) declared in the user identity verification sessions, oldest first ('creationDate', then 'id')
       operationId: getUserIdvPscs
       security:
         - bearerAuth: []
