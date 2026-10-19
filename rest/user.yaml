@@ -1132,10 +1132,7 @@ paths:
       tags:
         - manageUserIdvSession
       summary: Create or resume the current user identity verification session
-      description: |
-        Returns the pending session when Mangopay already has one, otherwise creates it
-        Restrictions:
-          - Rejected while the 'hosted_idv' feature is disabled
+      description: Returns the pending session when Mangopay already has one, otherwise creates it
       operationId: createCurrentUserIdvSession
       security:
         - bearerAuth: []
@@ -1164,8 +1161,6 @@ paths:
           description: User not found
         '412':
           description: The user is not a Mangopay owner
-        '501':
-          description: The 'hosted_idv' feature is disabled
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-sessions':
@@ -2971,6 +2966,7 @@ components:
           description: 'Creation date of the verification session'
         hostedUrl:
           type: string
+          format: uri
           nullable: true
           description: 'URL of the Mangopay hosted verification page'
         checks:
@@ -3020,75 +3016,6 @@ components:
         tag:
           type: string
           description: 'Custom data passed to Mangopay on creation, ignored in production'
-
-    PaginatedIdvPscs:
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
-        - type: object
-          properties:
-            records:
-              type: array
-              items:
-                $ref: '#/components/schemas/IdvPsc'
-
-    IdvPsc:
-      type: object
-      description: 'Person with significant control (PSC) of a business user, verified by Mangopay'
-      properties:
-        id:
-          type: string
-          description: 'Mangopay identifier of the PSC'
-        type:
-          $ref: '#/components/schemas/IdvPscType'
-        firstName:
-          type: string
-          nullable: true
-          description: 'First name of the PSC, or of the legal representative of a business PSC'
-        lastName:
-          type: string
-          nullable: true
-          description: 'Last name of the PSC, or of the legal representative of a business PSC'
-        businessName:
-          type: string
-          nullable: true
-          description: 'Name of a business PSC'
-        status:
-          $ref: '#/components/schemas/IdvPscStatus'
-        creationDate:
-          type: string
-          format: date-time
-          description: 'Creation date of the PSC'
-        lastUpdate:
-          type: string
-          format: date-time
-          nullable: true
-          description: 'Last update date of the PSC'
-
-    IdvPscType:
-      type: string
-      description: |
-        Type of the PSC
-          - INDIVIDUAL: a natural person
-          - BUSINESS: a company, represented by its legal representative
-      enum:
-        - INDIVIDUAL
-        - BUSINESS
-        - UNKNOWN
-
-    IdvPscStatus:
-      type: string
-      description: |
-        Status of the PSC verification
-          - PENDING_VALIDATION: the PSC has not completed their verification yet
-          - VALIDATED: the PSC is verified
-          - REJECTED: the verification failed or expired
-          - ABANDONED: the PSC no longer needs to be verified
-      enum:
-        - PENDING_VALIDATION
-        - VALIDATED
-        - REJECTED
-        - ABANDONED
-        - UNKNOWN
 
     IdvSessionStatus:
       type: string
@@ -3350,6 +3277,67 @@ components:
         value:
           type: string
           description: 'Human-readable reason, in English'
+
+    PaginatedIdvPscs:
+      allOf:
+        - $ref: 'common.yaml#/components/schemas/PaginatedObject'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/IdvPsc'
+
+    IdvPsc:
+      type: object
+      description: 'Person with significant control (PSC) of a business user, verified by Mangopay'
+      properties:
+        id:
+          type: string
+          description: 'Mangopay identifier of the PSC'
+        type:
+          $ref: '#/components/schemas/IdvPscType'
+        firstname:
+          type: string
+          nullable: true
+          description: 'First name of the PSC, or of the legal representative of a business PSC'
+        lastname:
+          type: string
+          nullable: true
+          description: 'Last name of the PSC, or of the legal representative of a business PSC'
+        legalName:
+          type: string
+          nullable: true
+          description: 'Legal name of a business PSC'
+        status:
+          $ref: '#/components/schemas/IdvPscStatus'
+        creationDate:
+          type: string
+          format: date-time
+          description: 'Creation date of the PSC'
+        lastUpdate:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Last update date of the PSC'
+
+    IdvPscType:
+      type: string
+      description: 'Type of the PSC'
+      enum:
+        - INDIVIDUAL
+        - BUSINESS
+        - UNKNOWN
+
+    IdvPscStatus:
+      type: string
+      description: 'Status of the PSC verification'
+      enum:
+        - PENDING_VALIDATION
+        - VALIDATED
+        - REJECTED
+        - ABANDONED
+        - UNKNOWN
 
     IdvDocumentCreationParameters:
       type: object
