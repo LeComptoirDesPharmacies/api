@@ -34,48 +34,26 @@ paths:
           application/json:
             schema:
               type: object
+              # Chargebee owns this contract and adds attributes without notice (LDS-6148: site_id).
+              # Only the fields actually read by the monolith are declared; everything else is kept
+              # in the generated additionalProperties map instead of failing the decoding with a 400.
+              additionalProperties: true
               required:
                 - event_type
                 - id
               properties:
-                api_version:
-                  type: string
-                  description: 'API version (e.g., v2)'
-                event_type:
-                  type: string
-                  description: 'Event type (e.g., subscription_created, customer_updated)'
                 id:
                   type: string
                   description: 'Unique event identifier'
-                object:
+                event_type:
                   type: string
-                  description: 'Object type (e.g., event)'
+                  description: 'Event type (e.g., subscription_created, customer_updated)'
                 occurred_at:
                   type: integer
-                  description: 'Event timestamp (epoch seconds)'
-                origin_user:
-                  type: string
-                  description: 'Origin user of the event'
-                site_id:
-                  type: string
-                  description: 'Chargebee site identifier'
-                source:
-                  type: string
-                  description: 'Event source (e.g., admin_console, api)'
-                user:
-                  type: string
-                  description: 'User who triggered the event'
-                webhook_status:
-                  type: string
-                  description: 'Webhook status (e.g., scheduled)'
+                  description: 'Event timestamp (epoch seconds), used to tell a temporary missing object from a permanent one'
                 content:
                   type: object
-                  description: 'Event-specific content containing customer, subscription, etc.'
-                webhooks:
-                  type: array
-                  description: 'List of webhooks'
-                  items:
-                    type: object
+                  description: 'Event-specific content (customer, subscription, invoice...), decoded by the monolith per event type'
       responses:
         200:
           description: 'Chargebee hook'
