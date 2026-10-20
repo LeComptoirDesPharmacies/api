@@ -3015,7 +3015,7 @@ components:
       properties:
         tag:
           type: string
-          description: 'Custom data passed to Mangopay on creation, ignored in production'
+          description: 'Custom data passed to Mangopay on creation'
 
     IdvSessionStatus:
       type: string
