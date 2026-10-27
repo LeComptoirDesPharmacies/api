@@ -343,7 +343,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
         '200':
@@ -373,7 +372,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
         - $ref: '#/components/parameters/WithScaParameter'
@@ -417,7 +415,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
         '204':
@@ -438,7 +435,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
         description: Body to update user password
@@ -500,7 +496,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       requestBody:
         required: true
@@ -818,7 +813,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       responses:
         '200':
@@ -861,10 +855,6 @@ paths:
       tags:
         - manageUserDocument
       summary: Upload document associated to current user
-      description: |
-        Restrictions:
-          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'sca.enrollmentStatus' should be in 'ACTIVE'
-          - If the 'hosted_idv' feature is enabled then only the 'CGV' DocumentType is accepted
       operationId: createOrUpdateCurrentUserDocument
       security:
         - bearerAuth: []
@@ -874,7 +864,6 @@ paths:
           - ADMINISTRATOR
           - SELLER_BUYER
           - LABORATORY
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
       parameters:
         - $ref: '#/components/parameters/DocumentTypeParameter'
@@ -904,14 +893,6 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User not found
-        '412':
-          description: |
-            Precondition failed with values :
-             - CODE023
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
         '413':
           description: Document too large maximum allowed is 7 MB
         '415':
@@ -989,10 +970,6 @@ paths:
       tags:
         - manageUserDocument
       summary: Upload document associated to given user
-      description: |
-        Restrictions:
-          - If DocumentType is in ('ID', 'KBIS', 'SHARE_HOLDER', 'STATUS') then user 'sca.enrollmentStatus' should be in 'ACTIVE'
-          - If the 'hosted_idv' feature is enabled then only the 'CGV' DocumentType is accepted
       operationId: createOrUpdateUserDocument
       security:
         - bearerAuth: []
@@ -1029,14 +1006,6 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User not found
-        '412':
-          description: |
-            Precondition failed with values :
-             - CODE023
-          content:
-            application/json:
-              schema:
-                $ref: 'common.yaml#/components/schemas/RestError'
         '413':
           description: Document too large maximum allowed is 7 MB
         '415':
@@ -1106,72 +1075,6 @@ paths:
                 $ref: 'common.yaml#/components/schemas/RestError'
         '404':
           description: User or Document not found
-  '/users/{userId}/documents/{documentType}/status':
-    get:
-      tags:
-        - searchUserDocument
-      summary: Get document status
-      description: Get document status
-      operationId: getUserDocumentStatus
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-          - SELLER_BUYER
-          - SUBSCRIPTION_IN_PROGRESS
-          - WAITING
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: '#/components/parameters/DocumentTypeParameter'
-      responses:
-        '200':
-          description: successful operation
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/UserDocumentStatus'
-        '400':
-          description: Bad Request
-        '403':
-          description: Access denied
-        '404':
-          description: Document not found
-    put:
-      tags:
-        - manageUserDocument
-      summary: Update document status
-      operationId: updateUserDocumentStatus
-      security:
-        - bearerAuth: []
-        - apiKeyAuth: []
-      x-restrict:
-        roles:
-          - ADMINISTRATOR
-      parameters:
-        - $ref: '#/components/parameters/UserIdParameter'
-        - $ref: '#/components/parameters/DocumentTypeParameter'
-      requestBody:
-        description: New document status
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserDocumentStatus'
-      responses:
-        '200':
-          description: successful operation
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/UserDocumentStatus'
-        '400':
-          description: Bad Request
-        '403':
-          description: Access denied
-        '404':
-          description: Document not found
   /users/me/idv-sessions:
     get:
       tags:
@@ -1276,8 +1179,6 @@ paths:
       summary: Send a document to Mangopay for given user
       description: |
         Send a document requested by Mangopay for given user, one file per page, without storing it
-        Restrictions:
-          - Rejected while the 'hosted_idv' feature is disabled
       operationId: createUserIdvDocument
       security:
         - bearerAuth: []
@@ -1306,8 +1207,6 @@ paths:
           description: File over 7 MB or request over 10 MB
         '415':
           description: File type other than PDF, JPEG or PNG
-        '501':
-          description: The 'hosted_idv' feature is disabled
   /users/me/forbidden-sellers:
     get:
       tags:
@@ -1377,7 +1276,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
       responses:
@@ -1404,7 +1302,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
       parameters:
@@ -1500,7 +1397,6 @@ paths:
         roles:
           - ADMINISTRATOR
           - SELLER_BUYER
-          - SUBSCRIPTION_IN_PROGRESS
           - WAITING
           - LABORATORY
       requestBody:
@@ -1954,10 +1850,6 @@ components:
       schema:
         type: string
         enum:
-          - KBIS
-          - ID
-          - SHARE_HOLDER
-          - STATUS
           - CGV
     UserIdParameter:
       in: path
@@ -2556,7 +2448,6 @@ components:
       type: string
       description: Role associated to the user
       enum:
-        - SUBSCRIPTION_IN_PROGRESS
         - WAITING
         - SELLER_BUYER
         - ARCHIVED
@@ -2611,20 +2502,6 @@ components:
           description: 'Type of the document. See #DocumentTypeParameter for possible values'
         status:
           $ref: '#/components/schemas/UserDocumentStatus'
-        statusReason:
-          type: string
-          enum:
-            - DOCUMENT_MISSING
-            - DOCUMENT_UNREADABLE
-            - DOCUMENT_NOT_ACCEPTED
-            - DOCUMENT_HAS_EXPIRED
-            - DOCUMENT_INCOMPLETE
-            - DOCUMENT_DO_NOT_MATCH_USER_DATA
-            - DOCUMENT_DO_NOT_MATCH_ACCOUNT_DATA
-            - DOCUMENT_FALSIFIED
-            - UNDERAGE_PERSON
-            - SPECIFIC_CASE
-          description: 'If documentStatus is REFUSED, this field give the cause'
     UserDocumentStatus:
       type: string
       enum:
