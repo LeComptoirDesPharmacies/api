@@ -1,5 +1,5 @@
 image:
-  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:v1.22.11
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk21-node-awscli:v1.22.12
   aws:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
