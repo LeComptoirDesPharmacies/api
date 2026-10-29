@@ -575,6 +575,14 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Transaction'
+        transferCommissionBuyer:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferCommissionSeller:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
 
     Transaction:
       type: object
