@@ -2920,6 +2920,7 @@ components:
             - DOCUMENT_FALSIFIED
             - DOCUMENT_UNREADABLE
             - DOCUMENT_HAS_EXPIRED
+            - NAME_MISMATCH
             - UNKNOWN
         value:
           type: string
