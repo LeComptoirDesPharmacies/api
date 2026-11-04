@@ -602,7 +602,16 @@ components:
       in: 'header'
       name: X-With-Sync
       required: false
-      description: If true, will sync the product against catalogs
+      description: |
+        If true, will sync the product against catalogs.
+
+        The barcodes given in the body (principal, cip, cip13, eans) are applied before the synchronization: the
+        principal barcode is used to search the product in the catalogs, then the catalogs overwrite the barcodes they
+        know and are the reference for them. The barcodes of the returned product may therefore differ from the ones
+        sent, including the principal barcode.
+
+        The other fields given in the body are applied after the synchronization and take precedence over the
+        catalogs.
       schema:
         type: boolean
         default: false
