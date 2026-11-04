@@ -493,6 +493,40 @@ paths:
         404:
           description: 'Pub not found'
 
+  /pubs/{pubId}/views:
+    post:
+      tags:
+        - 'ManagePub'
+      summary: 'Tracking impressions on pubs'
+      description: 'Records one impression. Nothing is deduplicated : every call counts.'
+      operationId: 'createPubView'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - LABORATORY
+          - SELLER_BUYER
+        capabilities:
+          - PUB_READ
+      parameters:
+        - in: path
+          required: true
+          name: 'pubId'
+          description: 'Pub Id'
+          schema:
+            type: 'integer'
+            format: 'int64'
+      responses:
+        204:
+          description: 'Success'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Pub not found'
+
 components:
   schemas:
     ########################
@@ -614,6 +648,9 @@ components:
         clickCount:
           type: integer
           description: Total click count
+        viewCount:
+          type: integer
+          description: Total impression count, from the day the counter was added
         statistics:
           $ref: 'common.yaml#/components/schemas/HttpLink'
         createdAt:
