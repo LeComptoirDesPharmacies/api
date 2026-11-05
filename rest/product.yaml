@@ -111,6 +111,10 @@ paths:
           description: 'Product not found'
         409:
           description: 'Product already exist'
+        412:
+          description: |
+            Precondition failed
+            The principal barcode is none of the product codes (cip7, cip13, eans), whether sent or obtained through the synchronization [X-With-Sync=true].
         429:
           description: |
             Too many requests
@@ -314,6 +318,10 @@ paths:
           description: 'Access denied'
         409:
           description: 'Product already exist'
+        412:
+          description: |
+            Precondition failed
+            The principal barcode is none of the product codes (cip7, cip13, eans), whether sent or obtained through the synchronization [X-With-Sync=true].
         404:
           description: 'Object not found'
         429:
