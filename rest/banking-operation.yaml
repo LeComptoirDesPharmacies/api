@@ -403,6 +403,14 @@ components:
             - $ref: '#/components/schemas/Transaction'
         transfer:
           nullable: true
+          description: Transfer of the net funds (debitedFunds minus fees) to the LCDP levy wallet
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferFees:
+          nullable: true
+          description: >-
+            Transfer of the fees to the LCDP fees wallet. Null when not applicable: fees equal to 0,
+            or legacy levy whose fees were taken natively by the PayIn.
           allOf:
             - $ref: '#/components/schemas/Transaction'
         manualCheck:
@@ -416,10 +424,10 @@ components:
           description: Tag associated to levy
         fees:
           type: number
-          description: Fees amount
+          description: LCDP fees included in debitedFunds, moved to the LCDP fees wallet
         debitedFunds:
           type: number
-          description: Debited amount
+          description: Amount debited to the client, fees included
         createdAt:
           type: string
           format: date-time
@@ -427,8 +435,6 @@ components:
         - id
         - debitedUser
         - creditedUser
-        - payment
-        - status
         - fees
         - debitedFunds
 
@@ -457,10 +463,12 @@ components:
           description: User to charge on
         debitedFunds:
           type: number
-          description: Amount of the levy
+          description: Amount debited to the client, fees included
         fees:
           type: number
-          description: Fees of the levy
+          description: >-
+            LCDP fees included in debitedFunds, 0 accepted. Must satisfy 0 <= fees < debitedFunds,
+            enforced server side.
         tag:
           type: string
           description: Associated tag
@@ -567,6 +575,30 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Transaction'
+        transferCommissionBuyer:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferCommissionSeller:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferSellerRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferShippingFeesRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferCommissionBuyerRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferCommissionSellerRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
 
     Transaction:
       type: object
@@ -591,7 +623,7 @@ components:
 
     TransactionStatus:
       type: string
-      enum: [ 'CREATED', 'SUCCEEDED', 'FAILED', 'UNKNOWN' ]
+      enum: ['CREATED', 'SUCCEEDED', 'FAILED', 'UNKNOWN']
       description: 'Status of this transaction. FAILED transaction can be retried.'
 
     TransactionMangopayTarget:
