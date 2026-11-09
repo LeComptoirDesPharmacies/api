@@ -583,6 +583,22 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/Transaction'
+        transferSellerRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferShippingFeesRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferCommissionBuyerRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
+        transferCommissionSellerRefund:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Transaction'
 
     Transaction:
       type: object
