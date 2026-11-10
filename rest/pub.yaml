@@ -413,6 +413,10 @@ paths:
                 'CLICKS_COUNT:desc',
                 'LAST_CLICK_DATE:asc',
                 'LAST_CLICK_DATE:desc',
+                'VIEWS_COUNT:asc',
+                'VIEWS_COUNT:desc',
+                'LAST_VIEW_DATE:asc',
+                'LAST_VIEW_DATE:desc',
               ]
         - in: 'query'
           name: 'p'
@@ -498,7 +502,7 @@ paths:
       tags:
         - 'ManagePub'
       summary: 'Tracking impressions on pubs'
-      description: 'Records one impression. Nothing is deduplicated : every call counts.'
+      description: 'Records one impression for the calling user. Every call counts; impressions are kept per user and per day.'
       operationId: 'createPubView'
       security:
         - bearerAuth: []
@@ -719,7 +723,16 @@ components:
         lastClickDate:
           type: string
           format: date-time
-          description: Last date of click for this user
+          nullable: true
+          description: Last date of click for this user, null if the user only saw the pub
+        viewCount:
+          type: integer
+          description: Impression count for this user
+        lastViewDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last impression date for this user, null if none was recorded
 
     PubLocationEnum:
       type: string
