@@ -502,7 +502,7 @@ paths:
       tags:
         - 'ManagePub'
       summary: 'Tracking impressions on pubs'
-      description: 'Records one impression for the calling user. Every call counts; impressions are kept per user and per day.'
+      description: "Records one impression of the pub for the calling user. Every call counts. An administrator's impressions are not recorded."
       operationId: 'createPubView'
       security:
         - bearerAuth: []
