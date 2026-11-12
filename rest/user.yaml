@@ -1317,6 +1317,7 @@ paths:
           - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
           - PSC status is PENDING_VALIDATION : the current link is returned, 'hostedUrlCreationDate' only changes if Mangopay returns another link
         The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
+        A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
       operationId: renewCurrentUserIdvPscHostedUrl
       security:
         - bearerAuth: []
@@ -1354,6 +1355,7 @@ paths:
           - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
           - PSC status is PENDING_VALIDATION : the current link is returned, 'hostedUrlCreationDate' only changes if Mangopay returns another link
         The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
+        A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
       operationId: renewUserIdvPscHostedUrl
       security:
         - bearerAuth: []

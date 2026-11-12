@@ -565,6 +565,7 @@ components:
         - CLIENT_BADGE_LOST
         - CLIENT_BADGE_INCENTIVE
         - CLIENT_ENROLLMENT_REQUIRED
+        - IDV_PSC_HOSTED_URL_RENEWED
 
     NotificationUpdateParameters:
       type: object
