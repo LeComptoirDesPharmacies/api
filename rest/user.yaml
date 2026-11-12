@@ -47,6 +47,8 @@ tags:
     description: Manage users identity verification (IDV) sessions
   - name: searchUserIdvPsc
     description: Retrieve users persons with significant control (PSC) declared in IDV sessions
+  - name: manageUserIdvPsc
+    description: Manage users persons with significant control (PSC) declared in IDV sessions
   - name: manageUserIdvDocument
     description: Manage users identity verification (IDV) documents
 paths:
@@ -1304,6 +1306,79 @@ paths:
           description: Access denied
         '404':
           description: User not found
+  '/users/me/idv-pscs/{pscId}/hosted-url':
+    put:
+      tags:
+        - manageUserIdvPsc
+      summary: Renew the hosted verification link of a current user PSC
+      description: |
+        Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
+        # Preconditions :
+          - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
+          - PSC status is PENDING_VALIDATION : the current link is returned, 'hostedUrlCreationDate' only changes if Mangopay returns another link
+        The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
+      operationId: renewCurrentUserIdvPscHostedUrl
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+          - SELLER_BUYER
+          - LABORATORY
+      parameters:
+        - $ref: '#/components/parameters/IdvPscIdParameter'
+      responses:
+        '200':
+          description: PSC with its hosted verification link
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdvPsc'
+        '403':
+          description: Access denied
+        '404':
+          description: User or PSC not found
+        '412':
+          description: The PSC status does not allow a new link (VALIDATED, ABANDONED or UNKNOWN)
+        '503':
+          description: Mangopay is unavailable
+  '/users/{userId}/idv-pscs/{pscId}/hosted-url':
+    put:
+      tags:
+        - manageUserIdvPsc
+      summary: Renew the hosted verification link of a given user PSC
+      description: |
+        Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
+        # Preconditions :
+          - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
+          - PSC status is PENDING_VALIDATION : the current link is returned, 'hostedUrlCreationDate' only changes if Mangopay returns another link
+        The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
+      operationId: renewUserIdvPscHostedUrl
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+        - $ref: '#/components/parameters/IdvPscIdParameter'
+      responses:
+        '200':
+          description: PSC with its hosted verification link
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdvPsc'
+        '403':
+          description: Access denied
+        '404':
+          description: User or PSC not found
+        '412':
+          description: The PSC status does not allow a new link (VALIDATED, ABANDONED or UNKNOWN)
+        '503':
+          description: Mangopay is unavailable
   '/users/{userId}/idv-documents':
     post:
       tags:
@@ -1991,6 +2066,13 @@ components:
       schema:
         type: integer
         format: int64
+    IdvPscIdParameter:
+      in: path
+      name: pscId
+      required: true
+      description: Mangopay identifier of the PSC
+      schema:
+        type: string
     LaboratoryStoreIdParameter:
       in: path
       name: laboratoryStoreId
@@ -3320,6 +3402,16 @@ components:
           format: date-time
           nullable: true
           description: 'Last update date of the PSC'
+        hostedUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: 'URL of the Mangopay hosted verification page of the PSC, to be forwarded to the PSC'
+        hostedUrlCreationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Creation date of the current hosted verification link: creation date of the PSC, then date of its last renewal'
 
     IdvPscType:
       type: string
