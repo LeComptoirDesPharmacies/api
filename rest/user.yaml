@@ -3404,10 +3404,9 @@ components:
           description: 'Last update date of the PSC'
         hostedUrl:
           type: string
+          format: uri
           nullable: true
-          description: |
-            URL of the Mangopay hosted verification page of the PSC, to be forwarded to the PSC.
-            Given as sent by Mangopay : its query may hold characters a strict URI parser rejects.
+          description: 'URL of the Mangopay hosted verification page of the PSC, to be forwarded to the PSC'
         hostedUrlCreationDate:
           type: string
           format: date-time
