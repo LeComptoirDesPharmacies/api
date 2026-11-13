@@ -725,8 +725,11 @@ components:
           description: The minimal unit price for this sale offer.
         minimumOrderQuantity:
           type: integer
+          minimum: 1
           nullable: true
-          description: The minimum order quantity for this sale offer.
+          description: |
+            The minimum order quantity for this sale offer : the minimal quantity rounded up to a whole number of
+            steps (sold by, or the smallest range), never below one since a buyer always orders at least one unit.
         bestRebate:
           type: integer
           maximum: 100
