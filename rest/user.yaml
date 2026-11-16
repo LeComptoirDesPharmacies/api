@@ -1341,8 +1341,6 @@ paths:
           description: User or PSC not found
         '412':
           description: The PSC status is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
-        '409':
-          description: A renewal of the same PSC is already in progress
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-pscs/{pscId}/hosted-url':
@@ -1379,8 +1377,6 @@ paths:
           description: User or PSC not found
         '412':
           description: The PSC status is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
-        '409':
-          description: A renewal of the same PSC is already in progress
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-documents':
