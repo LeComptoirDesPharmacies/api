@@ -1315,7 +1315,6 @@ paths:
         Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
         # Preconditions :
           - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
-          - PSC status is PENDING_VALIDATION : the current link is returned, 'hostedUrlCreationDate' only changes if Mangopay returns another link
         The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
         A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
       operationId: renewCurrentUserIdvPscHostedUrl
@@ -1341,7 +1340,7 @@ paths:
         '404':
           description: User or PSC not found
         '412':
-          description: The PSC status does not allow a new link (VALIDATED, ABANDONED or UNKNOWN)
+          description: The PSC status is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
         '409':
           description: A renewal of the same PSC is already in progress
         '503':
@@ -1355,7 +1354,6 @@ paths:
         Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
         # Preconditions :
           - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
-          - PSC status is PENDING_VALIDATION : the current link is returned, 'hostedUrlCreationDate' only changes if Mangopay returns another link
         The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
         A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
       operationId: renewUserIdvPscHostedUrl
@@ -1380,7 +1378,7 @@ paths:
         '404':
           description: User or PSC not found
         '412':
-          description: The PSC status does not allow a new link (VALIDATED, ABANDONED or UNKNOWN)
+          description: The PSC status is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
         '409':
           description: A renewal of the same PSC is already in progress
         '503':
