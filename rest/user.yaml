@@ -1314,7 +1314,6 @@ paths:
       description: |
         Mails its hosted verification link to the PSC again, as often as asked (a lost mail for instance).
           - PSC status is REJECTED : Mangopay generates a new link, mailed as a renewed link (notification type IDV_PSC_HOSTED_URL_RENEWED).
-            The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
           - PENDING_VALIDATION with a link : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
           - Any other case (VALIDATED, ABANDONED, UNKNOWN, or PENDING_VALIDATION without link) : refused (412).
         'journal.lastEmailSentAt' is set to the date the mail is queued. A mail is sent only when its template is written and enabled in the admin.
@@ -1331,12 +1330,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdvPscIdParameter'
       responses:
-        '200':
-          description: PSC with its hosted verification link
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdvPsc'
+        '204':
+          description: Mail queued to the PSC, 'journal.lastEmailSentAt' set to now
         '403':
           description: Access denied
         '404':
@@ -1355,7 +1350,6 @@ paths:
       description: |
         Mails its hosted verification link to the PSC again, as often as asked (a lost mail for instance).
           - PSC status is REJECTED : Mangopay generates a new link, mailed as a renewed link (notification type IDV_PSC_HOSTED_URL_RENEWED).
-            The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
           - PENDING_VALIDATION with a link : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
           - Any other case (VALIDATED, ABANDONED, UNKNOWN, or PENDING_VALIDATION without link) : refused (412).
         'journal.lastEmailSentAt' is set to the date the mail is queued. A mail is sent only when its template is written and enabled in the admin.
@@ -1371,12 +1365,8 @@ paths:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/IdvPscIdParameter'
       responses:
-        '200':
-          description: PSC with its hosted verification link
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdvPsc'
+        '204':
+          description: Mail queued to the PSC, 'journal.lastEmailSentAt' set to now
         '403':
           description: Access denied
         '404':
