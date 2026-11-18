@@ -1315,7 +1315,8 @@ paths:
         Mails its hosted verification link to the PSC again, as often as asked (a lost mail for instance).
           - PSC status is REJECTED : Mangopay generates a new link, mailed as a renewed link (notification type IDV_PSC_HOSTED_URL_RENEWED).
             The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
-          - Any other status : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
+          - PENDING_VALIDATION or UNKNOWN : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
+          - VALIDATED or ABANDONED : nothing left to verify, refused (412).
         'journal.lastEmailSentAt' is set to the date the mail is queued. A mail is sent only when its template is written and enabled in the admin.
       operationId: renewCurrentUserIdvPscHostedUrl
       security:
@@ -1340,7 +1341,7 @@ paths:
         '404':
           description: User or PSC not found
         '412':
-          description: The PSC has no hosted verification link to mail
+          description: The PSC is VALIDATED or ABANDONED, or has no hosted verification link to mail
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-pscs/{pscId}/hosted-url':
@@ -1352,7 +1353,8 @@ paths:
         Mails its hosted verification link to the PSC again, as often as asked (a lost mail for instance).
           - PSC status is REJECTED : Mangopay generates a new link, mailed as a renewed link (notification type IDV_PSC_HOSTED_URL_RENEWED).
             The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
-          - Any other status : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
+          - PENDING_VALIDATION or UNKNOWN : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
+          - VALIDATED or ABANDONED : nothing left to verify, refused (412).
         'journal.lastEmailSentAt' is set to the date the mail is queued. A mail is sent only when its template is written and enabled in the admin.
       operationId: renewUserIdvPscHostedUrl
       security:
@@ -1376,7 +1378,7 @@ paths:
         '404':
           description: User or PSC not found
         '412':
-          description: The PSC has no hosted verification link to mail
+          description: The PSC is VALIDATED or ABANDONED, or has no hosted verification link to mail
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-documents':
