@@ -567,6 +567,7 @@ components:
         - CLIENT_ENROLLMENT_REQUIRED
         - IDV_PSC_HOSTED_URL_RENEWED
         - IDV_PSC_HOSTED_URL_CREATED
+        - IDV_PSC_HOSTED_URL_REMINDED
 
     NotificationUpdateParameters:
       type: object
