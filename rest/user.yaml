@@ -1314,7 +1314,7 @@ paths:
       description: |
         Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
         # Preconditions :
-          - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
+          - PSC status is REJECTED : a new link is generated and mailed to the PSC ('journal.lastEmailSentAt' set once the mail is sent)
         The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
         A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
       operationId: renewCurrentUserIdvPscHostedUrl
@@ -1351,7 +1351,7 @@ paths:
       description: |
         Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
         # Preconditions :
-          - PSC status is REJECTED : a new link is generated, 'hostedUrlCreationDate' is set to now
+          - PSC status is REJECTED : a new link is generated and mailed to the PSC ('journal.lastEmailSentAt' set once the mail is sent)
         The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
         A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
       operationId: renewUserIdvPscHostedUrl
@@ -3408,11 +3408,18 @@ components:
           format: uri
           nullable: true
           description: 'URL of the Mangopay hosted verification page of the PSC, to be forwarded to the PSC'
-        hostedUrlCreationDate:
+        journal:
+          $ref: '#/components/schemas/IdvPscJournal'
+
+    IdvPscJournal:
+      type: object
+      description: 'Journal of the PSC'
+      properties:
+        lastEmailSentAt:
           type: string
           format: date-time
           nullable: true
-          description: 'Creation date of the current hosted verification link: creation date of the PSC, then date of its last renewal'
+          description: 'Date of the last mail sent to the PSC with its hosted verification link (first link or renewed one), null if none was sent'
 
     IdvPscType:
       type: string
