@@ -1318,6 +1318,7 @@ paths:
           - PENDING_VALIDATION with a link : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
           - Any other case (VALIDATED, ABANDONED, UNKNOWN, or PENDING_VALIDATION without link) : refused (412).
         'journal.lastEmailSentAt' is set to the date the mail is queued. A mail is sent only when its template is written and enabled in the admin.
+        A PSC mailed less than 5 minutes ago is refused (429), so that a loop cannot flood it.
       operationId: renewCurrentUserIdvPscHostedUrl
       security:
         - bearerAuth: []
@@ -1342,6 +1343,8 @@ paths:
           description: User or PSC not found
         '412':
           description: The PSC is neither REJECTED nor PENDING_VALIDATION with a hosted verification link
+        '429':
+          description: The PSC was mailed less than 5 minutes ago
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-pscs/{pscId}/hosted-url':
@@ -1356,6 +1359,7 @@ paths:
           - PENDING_VALIDATION with a link : the current link is mailed again as the first one (notification type IDV_PSC_HOSTED_URL_CREATED), Mangopay is not called.
           - Any other case (VALIDATED, ABANDONED, UNKNOWN, or PENDING_VALIDATION without link) : refused (412).
         'journal.lastEmailSentAt' is set to the date the mail is queued. A mail is sent only when its template is written and enabled in the admin.
+        A PSC mailed less than 5 minutes ago is refused (429), so that a loop cannot flood it.
       operationId: renewUserIdvPscHostedUrl
       security:
         - bearerAuth: []
@@ -1379,6 +1383,8 @@ paths:
           description: User or PSC not found
         '412':
           description: The PSC is neither REJECTED nor PENDING_VALIDATION with a hosted verification link
+        '429':
+          description: The PSC was mailed less than 5 minutes ago
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-documents':
