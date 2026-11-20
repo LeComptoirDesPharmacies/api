@@ -1312,11 +1312,10 @@ paths:
         - manageUserIdvPsc
       summary: Renew the hosted verification link of a current user PSC
       description: |
-        Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
-        # Preconditions :
-          - PSC status is REJECTED : a new link is generated and mailed to the PSC ('journal.lastEmailSentAt' set once the mail is sent)
-        The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
-        A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
+        Gives a REJECTED PSC (refused or expired) a new Mangopay hosted verification link, mailed to the PSC
+        (notification type IDV_PSC_VERIFICATION_REQUIRED, the same as the first mail and the reminders, when written and enabled in the admin).
+        'journal.lastEmailSentAt' is set to the date the mail is queued.
+        A PSC waiting for its verification is not renewed : it is reminded by mail 2, 4 and 6 days after its first mail.
       operationId: renewCurrentUserIdvPscHostedUrl
       security:
         - bearerAuth: []
@@ -1329,18 +1328,14 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdvPscIdParameter'
       responses:
-        '200':
-          description: PSC with its hosted verification link
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdvPsc'
+        '204':
+          description: New link mailed to the PSC
         '403':
           description: Access denied
         '404':
           description: User or PSC not found
         '412':
-          description: The PSC status is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
+          description: The PSC is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-pscs/{pscId}/hosted-url':
@@ -1349,11 +1344,10 @@ paths:
         - manageUserIdvPsc
       summary: Renew the hosted verification link of a given user PSC
       description: |
-        Gives the PSC a usable Mangopay hosted verification link, to be forwarded to the PSC.
-        # Preconditions :
-          - PSC status is REJECTED : a new link is generated and mailed to the PSC ('journal.lastEmailSentAt' set once the mail is sent)
-        The status of the returned PSC is the one sent back by Mangopay (PENDING_VALIDATION after a renewal).
-        A new link is mailed to the PSC (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
+        Gives a REJECTED PSC (refused or expired) a new Mangopay hosted verification link, mailed to the PSC
+        (notification type IDV_PSC_VERIFICATION_REQUIRED, the same as the first mail and the reminders, when written and enabled in the admin).
+        'journal.lastEmailSentAt' is set to the date the mail is queued.
+        A PSC waiting for its verification is not renewed : it is reminded by mail 2, 4 and 6 days after its first mail.
       operationId: renewUserIdvPscHostedUrl
       security:
         - bearerAuth: []
@@ -1365,18 +1359,14 @@ paths:
         - $ref: '#/components/parameters/UserIdParameter'
         - $ref: '#/components/parameters/IdvPscIdParameter'
       responses:
-        '200':
-          description: PSC with its hosted verification link
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdvPsc'
+        '204':
+          description: New link mailed to the PSC
         '403':
           description: Access denied
         '404':
           description: User or PSC not found
         '412':
-          description: The PSC status is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
+          description: The PSC is not REJECTED (PENDING_VALIDATION, VALIDATED, ABANDONED or UNKNOWN)
         '503':
           description: Mangopay is unavailable
   '/users/{userId}/idv-documents':
@@ -3413,7 +3403,7 @@ components:
           type: string
           format: date-time
           nullable: true
-          description: 'Date of the last mail sent to the PSC with its hosted verification link (first link or renewed one), null if none was sent'
+          description: 'Date of the last mail sent to the PSC with its hosted verification link (first link, reminder or renewed link), null if none was sent'
 
     IdvPscType:
       type: string
