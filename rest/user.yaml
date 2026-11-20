@@ -1313,7 +1313,7 @@ paths:
       summary: Renew the hosted verification link of a current user PSC
       description: |
         Gives a REJECTED PSC (refused or expired) a new Mangopay hosted verification link, mailed to the PSC
-        (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
+        (notification type IDV_PSC_VERIFICATION_REQUIRED, the same as the first mail and the reminders, when written and enabled in the admin).
         'journal.lastEmailSentAt' is set to the date the mail is queued.
         A PSC waiting for its verification is not renewed : it is reminded by mail 2, 4 and 6 days after its first mail.
       operationId: renewCurrentUserIdvPscHostedUrl
@@ -1345,7 +1345,7 @@ paths:
       summary: Renew the hosted verification link of a given user PSC
       description: |
         Gives a REJECTED PSC (refused or expired) a new Mangopay hosted verification link, mailed to the PSC
-        (notification type IDV_PSC_HOSTED_URL_RENEWED, when written and enabled in the admin).
+        (notification type IDV_PSC_VERIFICATION_REQUIRED, the same as the first mail and the reminders, when written and enabled in the admin).
         'journal.lastEmailSentAt' is set to the date the mail is queued.
         A PSC waiting for its verification is not renewed : it is reminded by mail 2, 4 and 6 days after its first mail.
       operationId: renewUserIdvPscHostedUrl
