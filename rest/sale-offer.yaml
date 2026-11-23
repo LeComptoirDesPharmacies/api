@@ -478,7 +478,14 @@ paths:
         '204':
           description: successful operation
         400:
-          description: 'Some arguments are invalid'
+          description: |
+            Some arguments are invalid, with values :
+             - CODE027 : the sale offer is above the maximum price of its product (see `Product.limits`), it can only be
+               archived, disabled or refused
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         401:
           description: 'User is not authorized to modify this sale offer'
         403:
@@ -612,7 +619,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/SaleOffer'
         400:
-          description: 'Some arguments are invalid'
+          description: |
+            Some arguments are invalid, with values :
+             - CODE027 : the sale offer is above the maximum price of its product (see `Product.limits`), it can only be
+               archived, disabled or refused
+          content:
+            application/json:
+              schema:
+                $ref: 'common.yaml#/components/schemas/RestError'
         401:
           description: 'User is not authorized to modify this sale offer'
         403:
