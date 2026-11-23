@@ -1200,12 +1200,12 @@ components:
           'PRODUCT_STATUS',
           'ORDER_COUNTERPROPOSAL',
           'ORDER_CANCELLED',
-          'PRICE_ABOVE_THRESHOLD',
+          'OVERPRICED',
           'OTHER',
         ]
       description: |
         Reason of the status change or current status.
-        * `PRICE_ABOVE_THRESHOLD` - Archived because its unit price (or one of its price ranges) exceeds the maximum
+        * `OVERPRICED` - Archived because its unit price (or one of its price ranges) exceeds the maximum
           allowed price of the product (see `Product.limits`).
 
   securitySchemes:

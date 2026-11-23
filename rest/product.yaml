@@ -796,7 +796,7 @@ components:
           nullable: true
           minimum: 0
           maximum: 0.3
-          description: "Rate above unitPrice used to compute maxUnitPrice (0.15 = 15 %), from the variable 'overprice.threshold.medicament'. Null when there is no limit."
+          description: "Rate above unitPrice used to compute maxUnitPrice (0.15 = 15 %), from the variable 'sale_offer.condition.overprice_rate.medicament'. Null when there is no limit."
       required:
         - maxUnitPrice
         - maxUnitPriceThreshold
