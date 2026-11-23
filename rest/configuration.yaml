@@ -126,7 +126,7 @@ paths:
       summary: 'Update variable value'
       description: |
         Some variables have a restricted range of values, otherwise 400 :
-          - 'sale_offer.max.price.threshold' : rate from 0 to 0.3 (0.15 = 15 %, rate above product unitPrice allowed
+          - 'overprice.threshold.medicament' : rate from 0 to 0.3 (0.15 = 15 %, rate above product unitPrice allowed
             for MEDICAMENT sale offers, see `Product.limits`)
       operationId: 'setVariableValue'
       security:
