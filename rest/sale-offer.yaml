@@ -304,7 +304,7 @@ paths:
           - Owner should have a valid mangopay mandate
           - Unit price should be lower than product unitPrice
           - For MEDICAMENT products with a unitPrice, unit price (or each price range unit price) should not exceed
-            the maximum allowed price (see `SaleOfferMaxPrice`), otherwise 400 with CODE027
+            the maximum allowed price (see `Product.limits`), otherwise 400 with CODE027
           - For unitary sale offer, minimalQuantity should be lower than stock remainingQuantity
         # Pharmacy :
           - Can only create UNITARY sale offer
@@ -358,7 +358,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SaleOfferRestError'
+                $ref: 'common.yaml#/components/schemas/RestError'
         '401':
           description: Unauthorized
         '403':
@@ -677,7 +677,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SaleOfferRestError'
+                $ref: 'common.yaml#/components/schemas/RestError'
         '401':
           description: Unauthorized
         '403':
@@ -1192,35 +1192,7 @@ components:
       description: |
         Reason of the status change or current status.
         * `PRICE_ABOVE_THRESHOLD` - Archived because its unit price (or one of its price ranges) exceeds the maximum
-          allowed price of the product (see `SaleOfferMaxPrice`).
-
-    SaleOfferMaxPrice:
-      type: object
-      description: |
-        Maximum unit price allowed for a sale offer of this product, such as :
-        unitPrice = round(product.unitPrice * (1 + threshold / 100), 2) (rounding half up)
-      properties:
-        threshold:
-          type: integer
-          minimum: 0
-          maximum: 30
-          description: "Allowed percentage above the product unitPrice, from the variable 'sale_offer.max.price.threshold'"
-        unitPrice:
-          type: number
-          format: double
-          description: 'Maximum unit price excluding taxes, without buyer commission'
-      required:
-        - threshold
-        - unitPrice
-
-    SaleOfferRestError:
-      description: 'RestError of sale offer creation, `maxPrice` is set only with CODE027'
-      allOf:
-        - $ref: 'common.yaml#/components/schemas/RestError'
-        - type: object
-          properties:
-            maxPrice:
-              $ref: '#/components/schemas/SaleOfferMaxPrice'
+          allowed price of the product (see `Product.limits`).
 
   securitySchemes:
     bearerAuth:

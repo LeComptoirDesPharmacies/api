@@ -746,6 +746,8 @@ components:
           $ref: '#/components/schemas/ProductSource'
         journal:
           $ref: '#/components/schemas/ProductJournal'
+        limits:
+          $ref: '#/components/schemas/ProductLimits'
       required:
         - id
         - barcodes
@@ -774,6 +776,30 @@ components:
         - tags
         - source
         - journal
+        - limits
+
+    ProductLimits:
+      type: object
+      description: 'Constraints applied when selling this product'
+      properties:
+        maxUnitPrice:
+          type: number
+          nullable: true
+          description: |
+            Maximum unit price, excluding taxes and without buyer commission, allowed for a sale offer of this product
+            (unit price of a UNITARY sale offer, unit price of each range of a RANGE sale offer).
+            Set for MEDICAMENT products with a unitPrice, such as :
+            maxUnitPrice = round(unitPrice * (1 + maxUnitPriceThreshold / 100), 2) (rounding half up).
+            Null when there is no limit. A sale offer above this price is refused with CODE027.
+        maxUnitPriceThreshold:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 30
+          description: "Percentage above unitPrice used to compute maxUnitPrice, from the variable 'sale_offer.max.price.threshold'. Null when there is no limit."
+      required:
+        - maxUnitPrice
+        - maxUnitPriceThreshold
 
     Statistics:
       type: object
