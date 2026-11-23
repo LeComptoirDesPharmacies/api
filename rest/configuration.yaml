@@ -124,6 +124,10 @@ paths:
       tags:
         - 'ManageVariable'
       summary: 'Update variable value'
+      description: |
+        Some variables have a restricted range of values, otherwise 400 :
+          - 'sale_offer.max.price.threshold' : integer from 0 to 30 (percentage above product unitPrice allowed
+            for MEDICAMENT sale offers, see `SaleOfferMaxPrice`)
       operationId: 'setVariableValue'
       security:
         - bearerAuth: []
