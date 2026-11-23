@@ -1,0 +1,21 @@
+min_version = "2026.10"
+
+[settings]
+# Same policy as pnpm minimumReleaseAge: never resolve a tool version
+# published less than 3 days ago (exact pins are not filtered).
+minimum_release_age = "3d"
+
+# Versions: java from CI image atlassian-jdk21; pnpm >=11 (devEngines)
+[tools]
+java = "temurin-21"
+maven = "3.9"
+pnpm = "11.5.2"
+node = "24"
+
+[tasks.install]
+description = "Install dependencies (redocly, git hooks)"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.lint]
+description = "Lint the OpenAPI specs (same rules as the pre-commit hook)"
+run = "pnpm exec redocly lint rest/*.yaml"
