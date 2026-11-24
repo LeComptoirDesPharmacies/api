@@ -788,15 +788,13 @@ components:
           description: |
             Maximum unit price, excluding taxes and without buyer commission, allowed for a sale offer of this product
             (unit price of a UNITARY sale offer, unit price of each range of a RANGE sale offer).
-            Set for MEDICAMENT products with a unitPrice, such as :
+            Set for products with a unitPrice whose type has a rate, such as :
             maxUnitPrice = round(unitPrice * (1 + maxUnitPriceThreshold), 2) (rounding half up).
             Null when there is no limit. A sale offer above this price is refused with CODE027.
         maxUnitPriceThreshold:
           type: number
           nullable: true
-          minimum: 0
-          maximum: 0.3
-          description: "Rate above unitPrice used to compute maxUnitPrice (0.15 = 15 %), from the variable 'sale_offer.condition.overprice_rate.medicament'. Null when there is no limit."
+          description: "Rate above unitPrice used to compute maxUnitPrice (0.15 = 15 %), from the variable 'sale_offer.condition.overprice_rate.<product type>', otherwise the default variable 'sale_offer.condition.overprice_rate'. Null when there is no limit."
       required:
         - maxUnitPrice
         - maxUnitPriceThreshold
