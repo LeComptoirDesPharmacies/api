@@ -53,7 +53,6 @@ services:
               {url: \"/rest/supply.yaml\", name: \"supply\"},
               {url: \"/rest/third-party.yaml\", name: \"third-party\"},
               {url: \"/rest/thread.yaml\", name: \"thread\"},
-              {url: \"/rest/ubo.yaml\", name: \"ubo\"},
               {url: \"/rest/user.yaml\", name: \"user\"},
               {url: \"/rest/wish.yaml\", name: \"wish\"}
               ]"
