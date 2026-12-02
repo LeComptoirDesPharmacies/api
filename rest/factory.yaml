@@ -567,6 +567,11 @@ components:
                     $ref: 'sale-offer.yaml#/components/schemas/Stock'
                   status:
                     $ref: 'sale-offer.yaml#/components/schemas/SaleOfferStatus'
+                  externalReference:
+                    type: string
+                    nullable: true
+                    maxLength: 100
+                    description: Reference of the sale offer product in the seller's own system (e.g. logistician product code)
           required:
             - sellerId
 
@@ -614,6 +619,11 @@ components:
                     type: string
                     nullable: true
                     description: Description of the sale offer
+                  externalReference:
+                    type: string
+                    nullable: true
+                    maxLength: 100
+                    description: Reference of the sale offer product in the seller's own system (e.g. logistician product code)
           required:
             - offerName
             - sellerId

@@ -785,6 +785,13 @@ components:
           items:
             type: string
           description: Labels of the sale offer
+        externalReference:
+          type: string
+          nullable: true
+          maxLength: 100
+          description: |
+            Reference of the sale offer product in the seller's own system (e.g. logistician product code).
+            Only returned to the sale offer owner and administrators, null otherwise.
         journal:
           $ref: '#/components/schemas/SaleOfferJournal'
         statistic:
@@ -1070,6 +1077,11 @@ components:
           type: integer
           nullable: true
           description: Rank of this sale offer. Only useful for laboratories sale offer yet
+        externalReference:
+          type: string
+          nullable: true
+          maxLength: 100
+          description: Reference of the sale offer product in the seller's own system (e.g. logistician product code)
 
     SaleOfferStatus:
       type: string
@@ -1119,6 +1131,11 @@ components:
           items:
             type: string
           description: Labels of the sale offer
+        externalReference:
+          type: string
+          nullable: true
+          maxLength: 100
+          description: Reference of the sale offer product in the seller's own system (e.g. logistician product code)
 
     SaleOfferCreationImagesParameters:
       type: object
@@ -1156,6 +1173,11 @@ components:
           type: integer
           nullable: true
           description: Rank of this sale offer. Only useful for laboratories sale offer yet
+        externalReference:
+          type: string
+          nullable: true
+          maxLength: 100
+          description: Reference of the sale offer product in the seller's own system (e.g. logistician product code)
     SaleOfferJournal:
       type: object
       description: Journal of the sale offer

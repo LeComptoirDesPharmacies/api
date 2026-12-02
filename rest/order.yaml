@@ -2131,6 +2131,13 @@ components:
             reference:
               type: string
               description: 'Sale offer reference'
+            externalReference:
+              type: string
+              nullable: true
+              maxLength: 100
+              description: |
+                Reference of the sale offer product in the seller's own system (e.g. logistician product code).
+                Only returned to the order seller and administrators, null otherwise.
           required:
             - reference
 
