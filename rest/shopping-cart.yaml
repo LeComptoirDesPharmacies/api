@@ -409,6 +409,9 @@ paths:
       tags:
         - 'ManageCartLine'
       summary: 'Update a cart line'
+      description: |
+        Merge patch: only the fields sent are updated, an absent field keeps
+        its current value. A body without any field leaves the line unchanged.
       operationId: 'updateCartLine'
       parameters:
         - $ref: '#/components/parameters/CartIdParameter'
@@ -811,14 +814,15 @@ components:
         distributionRangeId:
           type: integer
           format: int64
-          description: 'Identifier of the distribution range to change in cart line'
-          default: null
+          description: |
+            Identifier of the distribution range to set on the cart line.
+            Absent: the line keeps its current range.
         quantity:
           type: integer
           minimum: 1
-          description: 'New quantity for the cart line'
-      required:
-        - quantity
+          description: |
+            New quantity for the cart line. Absent: the line keeps its current
+            quantity.
 
     ShoppedOffer:
       type: object
