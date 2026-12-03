@@ -791,7 +791,7 @@ components:
           maxLength: 100
           description: |
             Reference of the sale offer product in the seller's own system (e.g. logistician product code).
-            Only returned to the sale offer owner and administrators, null otherwise.
+            Only returned to the sale offer owner and administrators (null when the sale offer has none), absent for anyone else.
         journal:
           $ref: '#/components/schemas/SaleOfferJournal'
         statistic:
