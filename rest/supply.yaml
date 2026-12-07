@@ -81,6 +81,8 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleVatIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleGlobalParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
@@ -166,6 +168,8 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleVatIdsParameter'
       requestBody:
         required: true
         content:
@@ -199,6 +203,8 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleVatIdsParameter'
       responses:
         204:
           description: 'Supply rules deleted'
@@ -278,6 +284,22 @@ components:
         type: array
         items:
           $ref: 'product.yaml#/components/schemas/ProductType'
+    SupplyRuleProductSecondaryTypesParameter:
+      in: query
+      name: 'spt[eq]'
+      description: 'Filter on product secondary types listed in the scope'
+      schema:
+        type: array
+        items:
+          $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
+    SupplyRuleVatIdsParameter:
+      in: query
+      name: 'vat[eq]'
+      description: 'Filter on VAT identifiers listed in the scope'
+      schema:
+        type: array
+        items:
+          type: string
     SupplyRuleGlobalParameter:
       in: query
       name: 'global[eq]'
@@ -320,28 +342,35 @@ components:
 
     SupplyRuleScope:
       type: object
-      description: 'Set of products: a product matches when it satisfies every field given, with any of its values'
+      description: 'Set of products: a product matches when it satisfies every field given, with any of its values; an empty list is a field not given'
       properties:
         productIds:
           type: array
           description: 'Products (weight 1000)'
-          minItems: 1
           items:
             type: integer
             format: int64
         laboratoryIds:
           type: array
           description: 'Laboratories (weight 10)'
-          minItems: 1
           items:
             type: integer
             format: int64
         productTypes:
           type: array
           description: 'Product types (weight 10)'
-          minItems: 1
           items:
             $ref: 'product.yaml#/components/schemas/ProductType'
+        productSecondaryTypes:
+          type: array
+          description: 'Product secondary types (weight 10); a rule using them is not applied to supply needs'
+          items:
+            $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
+        vatIds:
+          type: array
+          description: 'VAT identifiers (weight 10); a rule using them is not applied to supply needs'
+          items:
+            type: string
         restricted:
           type: boolean
           description: 'Products only sold by laboratories, or not (weight 10)'
