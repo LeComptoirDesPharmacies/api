@@ -3341,6 +3341,7 @@ components:
           type: string
           description: 'Reason code'
           enum:
+            - PSC_FORM_ALTERED
             - UNKNOWN
         value:
           type: string
