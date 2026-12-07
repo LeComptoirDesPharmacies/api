@@ -378,7 +378,7 @@ components:
             weight:
               type: integer
               format: int32
-              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product the heaviest applies, the most restrictive one when weights are equal'
+              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product the heaviest applies, then a rule of the client before one applying to every client, then the most restrictive'
             createdAt:
               type: string
               format: date-time
