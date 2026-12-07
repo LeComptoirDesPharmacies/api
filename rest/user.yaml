@@ -3342,6 +3342,7 @@ components:
           description: 'Reason code'
           enum:
             - PSC_FORM_ALTERED
+            - UNVERIFIED_BUSINESS_PSC
             - UNKNOWN
         value:
           type: string
