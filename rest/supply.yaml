@@ -27,6 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; the other rules are stored for their consumers only'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
@@ -63,7 +64,7 @@ paths:
       tags:
         - 'SearchSupplyRule'
       summary: 'Get supply rules'
-      description: 'Rules are sorted by id'
+      description: 'A user who is not an administrator gets its own rules and the rules without owner; rules are sorted by id'
       operationId: 'getSupplyRules'
       security:
         - bearerAuth: []
@@ -80,10 +81,14 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
+        - $ref: '#/components/parameters/SupplyRuleGlobalParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
           name: 'p'
-          description: 'Page number'
+          description: 'Page number to search for (start at 0)'
           schema:
             type: integer
             minimum: 0
@@ -110,7 +115,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and target and keeps its active state, a new rule is active'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule, or one that was deleted, is active'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
@@ -141,7 +146,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SupplyRulesWithWarnings'
         400:
-          description: 'Malformed batch, nothing written'
+          description: 'Malformed batch or same rule given twice, nothing written'
         401:
           description: 'Unauthorized'
         403:
@@ -158,11 +163,9 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/SupplyRuleRequiredOwnerIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
       requestBody:
         required: true
         content:
@@ -171,7 +174,7 @@ paths:
               $ref: '#/components/schemas/SupplyRuleUpdateParameters'
       responses:
         204:
-          description: 'Supply rules updated'
+          description: 'Matching supply rules updated, if any'
         400:
           description: 'Bad request'
         401:
@@ -190,14 +193,12 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/SupplyRuleRequiredOwnerIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
       responses:
         204:
-          description: 'Supply rules deleted'
+          description: 'Matching supply rules deleted, if any'
         400:
           description: 'Bad request'
         401:
@@ -216,11 +217,10 @@ components:
         items:
           type: integer
           format: int64
-    SupplyRuleRequiredOwnerIdsParameter:
+    SupplyRuleAffectedOwnerIdsParameter:
       in: query
       name: 'o[eq]'
-      description: 'Owners whose rules are affected'
-      required: true
+      description: 'Owners whose rules are affected, required unless rule ids are given; a rule without owner is reached by its id only'
       schema:
         type: array
         items:
@@ -252,7 +252,7 @@ components:
     SupplyRuleLaboratoryIdsParameter:
       in: query
       name: 'lab[eq]'
-      description: 'Filter on targeted laboratory ids'
+      description: 'Filter on laboratory ids listed in the scope'
       schema:
         type: array
         items:
@@ -261,12 +261,42 @@ components:
     SupplyRuleProductIdsParameter:
       in: query
       name: 'pId[eq]'
-      description: 'Filter on targeted product ids'
+      description: 'Filter on product ids listed in the scope'
       schema:
         type: array
         items:
           type: integer
           format: int64
+    SupplyRuleProductTypesParameter:
+      in: query
+      name: 'pt[eq]'
+      description: 'Filter on product types listed in the scope'
+      schema:
+        type: array
+        items:
+          $ref: 'product.yaml#/components/schemas/ProductType'
+    SupplyRuleProductSecondaryTypesParameter:
+      in: query
+      name: 'spt[eq]'
+      description: 'Filter on product secondary types listed in the scope'
+      schema:
+        type: array
+        items:
+          $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
+    SupplyRuleVatRatesParameter:
+      in: query
+      name: 'vat[eq]'
+      description: 'Filter on VAT rates listed in the scope'
+      schema:
+        type: array
+        items:
+          type: number
+    SupplyRuleGlobalParameter:
+      in: query
+      name: 'global[eq]'
+      description: 'Get rules without owner or not, both when absent'
+      schema:
+        type: boolean
 
   schemas:
     SupplyNeedsCreationParameters:
@@ -275,7 +305,7 @@ components:
         userId:
           type: integer
           format: int64
-          description: 'User id to compute supply needs for'
+          description: 'User to compute supply needs for, owner of the rules applied'
       required:
         - userId
 
@@ -301,26 +331,57 @@ components:
         - PRIX_PROMO
         - PRIX_1MOIS
 
+    SupplyRuleScope:
+      type: object
+      description: 'Set of products: a product matches when it satisfies every field given, with any of its values; an empty list is a field not given'
+      properties:
+        productIds:
+          type: array
+          description: 'Products (weight 1000)'
+          items:
+            type: integer
+            format: int64
+        laboratoryIds:
+          type: array
+          description: 'Laboratories (weight 10)'
+          items:
+            type: integer
+            format: int64
+        productTypes:
+          type: array
+          description: 'Product types (weight 10)'
+          items:
+            $ref: 'product.yaml#/components/schemas/ProductType'
+        productSecondaryTypes:
+          type: array
+          description: 'Product secondary types (weight 10); a rule using them is not applied to supply needs'
+          items:
+            $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
+        vatRates:
+          type: array
+          description: 'VAT rates in percent (weight 10); a rule using them is not applied to supply needs'
+          items:
+            type: number
+            example: 2.1
+        restricted:
+          type: boolean
+          description: 'Products only sold by laboratories, or not (weight 10)'
+
     SupplyRuleCreationParameters:
       type: object
-      description: 'Targets a laboratory, a product, or the whole client when neither is set; for a given type, product wins over laboratory, which wins over client'
+      description: 'Applies to the products of scope, every product when absent, except those of excludedScope; each type of parameters states the scopes it accepts'
       properties:
         ownerId:
           type: integer
           format: int64
-          description: 'Client the rule belongs to'
-        laboratoryId:
-          type: integer
-          format: int64
-          description: 'Targeted laboratory, exclusive with productId'
-        productId:
-          type: integer
-          format: int64
-          description: 'Targeted product, exclusive with laboratoryId'
+          description: 'User the rule belongs to; without owner, exclusion, maximum unit price, minimum discount and minimum lapsing duration rules apply to every user, the other rules require one'
+        scope:
+          $ref: '#/components/schemas/SupplyRuleScope'
+        excludedScope:
+          $ref: '#/components/schemas/SupplyRuleScope'
         parameters:
           $ref: '#/components/schemas/AnySupplyRuleParameters'
       required:
-        - ownerId
         - parameters
 
     SupplyRule:
@@ -335,6 +396,10 @@ components:
             active:
               type: boolean
               description: 'Whether the rule is applied'
+            weight:
+              type: integer
+              format: int32
+              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product the heaviest applies, then a rule of the user before a rule without owner, then the most restrictive'
             createdAt:
               type: string
               format: date-time
@@ -354,6 +419,7 @@ components:
           required:
             - id
             - active
+            - weight
             - createdAt
             - createdBy
             - updatedAt
@@ -402,24 +468,21 @@ components:
           type: string
           enum: ['UNKNOWN_PRODUCT', 'UNKNOWN_LABORATORY']
           description: 'Type of warning'
-        ownerId:
+        ruleId:
           type: integer
           format: int64
-          description: 'Owner of the rule concerned by the warning'
-        ruleType:
-          $ref: '#/components/schemas/SupplyRuleType'
+          description: 'Id of the rule concerned by the warning'
         laboratoryId:
           type: integer
           format: int64
-          description: 'Laboratory targeted by the rule concerned by the warning'
+          description: 'Unknown laboratory listed by the rule'
         productId:
           type: integer
           format: int64
-          description: 'Product targeted by the rule concerned by the warning'
+          description: 'Unknown product listed by the rule'
       required:
         - type
-        - ownerId
-        - ruleType
+        - ruleId
 
     AnySupplyRuleParameters:
       oneOf:
@@ -452,13 +515,13 @@ components:
         - type
 
     ExclusionRuleParameters:
-      description: 'Excludes a laboratory with all its products, or a product'
+      description: 'Excludes the products of the scope, which is required; every matching exclusion applies'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
 
     MaxUnitPriceRuleParameters:
-      description: 'Targets a product only'
+      description: 'Only lowers the maximal unit price of a need; requires a scope listing products only, without excluded scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -467,6 +530,7 @@ components:
               type: number
               description: 'Maximum unit price excluding VAT'
               minimum: 0.01
+              example: 12.50
           required:
             - maximalUnitPrice
 
@@ -479,10 +543,12 @@ components:
               type: integer
               format: int32
               description: 'Minimum discount in percent, can be negative'
+              example: 35
           required:
             - minimalDiscount
 
     MinLapsingDurationRuleParameters:
+      description: 'Replaces the default minimal lapsing duration of a need'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -490,13 +556,13 @@ components:
             minimalLapsingDuration:
               type: string
               format: duration
-              description: 'Minimum time before the lapsing date (ISO-8601)'
+              description: 'Minimum time before the lapsing date (ISO-8601 period of years, months, weeks or days, strictly positive)'
               example: P8M
           required:
             - minimalLapsingDuration
 
     StockCoverageRuleParameters:
-      description: 'Targets the whole client only'
+      description: 'Requires an owner and accepts no scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -511,6 +577,7 @@ components:
             - coverageDays
 
     PriceCategoryRuleParameters:
+      description: 'Requires an owner; no scope, a single laboratory or a single product, without excluded scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -521,7 +588,7 @@ components:
             - priceCategory
 
     PriceGapRuleParameters:
-      description: 'Applies to the reference price given by the price category rule'
+      description: 'Applies to the reference price given by the price category rule; requires an owner; no scope, a single laboratory or a single product, without excluded scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
