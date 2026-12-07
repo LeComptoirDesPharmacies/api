@@ -115,7 +115,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule, or one that was deleted, is active'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
