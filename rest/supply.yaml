@@ -80,6 +80,8 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleGlobalParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
           name: 'p'
@@ -110,7 +112,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and target and keeps its active state, a new rule is active'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its active state, a new rule is active'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
@@ -158,11 +160,12 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/SupplyRuleRequiredOwnerIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
       requestBody:
         required: true
         content:
@@ -190,11 +193,12 @@ paths:
         roles:
           - ADMINISTRATOR
       parameters:
-        - $ref: '#/components/parameters/SupplyRuleRequiredOwnerIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
+        - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
       responses:
         204:
           description: 'Supply rules deleted'
@@ -216,11 +220,10 @@ components:
         items:
           type: integer
           format: int64
-    SupplyRuleRequiredOwnerIdsParameter:
+    SupplyRuleAffectedOwnerIdsParameter:
       in: query
       name: 'o[eq]'
-      description: 'Owners whose rules are affected'
-      required: true
+      description: 'Owners whose rules are affected, required unless rule ids are given'
       schema:
         type: array
         items:
@@ -252,7 +255,7 @@ components:
     SupplyRuleLaboratoryIdsParameter:
       in: query
       name: 'lab[eq]'
-      description: 'Filter on targeted laboratory ids'
+      description: 'Filter on laboratory ids listed in the scope'
       schema:
         type: array
         items:
@@ -261,12 +264,26 @@ components:
     SupplyRuleProductIdsParameter:
       in: query
       name: 'pId[eq]'
-      description: 'Filter on targeted product ids'
+      description: 'Filter on product ids listed in the scope'
       schema:
         type: array
         items:
           type: integer
           format: int64
+    SupplyRuleProductTypesParameter:
+      in: query
+      name: 'pt[eq]'
+      description: 'Filter on product types listed in the scope'
+      schema:
+        type: array
+        items:
+          $ref: 'product.yaml#/components/schemas/ProductType'
+    SupplyRuleGlobalParameter:
+      in: query
+      name: 'global[eq]'
+      description: 'Get rules applying to every client or not, both when absent'
+      schema:
+        type: boolean
 
   schemas:
     SupplyNeedsCreationParameters:
@@ -301,26 +318,49 @@ components:
         - PRIX_PROMO
         - PRIX_1MOIS
 
+    SupplyRuleScope:
+      type: object
+      description: 'Set of products: a product matches when it satisfies every field given, with any of its values'
+      properties:
+        productIds:
+          type: array
+          description: 'Products (weight 1000)'
+          minItems: 1
+          items:
+            type: integer
+            format: int64
+        laboratoryIds:
+          type: array
+          description: 'Laboratories (weight 10)'
+          minItems: 1
+          items:
+            type: integer
+            format: int64
+        productTypes:
+          type: array
+          description: 'Product types (weight 10)'
+          minItems: 1
+          items:
+            $ref: 'product.yaml#/components/schemas/ProductType'
+        restricted:
+          type: boolean
+          description: 'Products only sold by laboratories, or not (weight 10)'
+
     SupplyRuleCreationParameters:
       type: object
-      description: 'Targets a laboratory, a product, or the whole client when neither is set; for a given type, product wins over laboratory, which wins over client'
+      description: 'Applies to the products of scope, every product when absent, except those of excludedScope'
       properties:
         ownerId:
           type: integer
           format: int64
-          description: 'Client the rule belongs to'
-        laboratoryId:
-          type: integer
-          format: int64
-          description: 'Targeted laboratory, exclusive with productId'
-        productId:
-          type: integer
-          format: int64
-          description: 'Targeted product, exclusive with laboratoryId'
+          description: 'Client the rule belongs to; exclusion, price, discount and lapsing rules apply to every client when absent'
+        scope:
+          $ref: '#/components/schemas/SupplyRuleScope'
+        excludedScope:
+          $ref: '#/components/schemas/SupplyRuleScope'
         parameters:
           $ref: '#/components/schemas/AnySupplyRuleParameters'
       required:
-        - ownerId
         - parameters
 
     SupplyRule:
@@ -335,6 +375,10 @@ components:
             active:
               type: boolean
               description: 'Whether the rule is applied'
+            weight:
+              type: integer
+              format: int32
+              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product the heaviest applies, the most restrictive one when weights are equal'
             createdAt:
               type: string
               format: date-time
@@ -354,6 +398,7 @@ components:
           required:
             - id
             - active
+            - weight
             - createdAt
             - createdBy
             - updatedAt
@@ -405,20 +450,19 @@ components:
         ownerId:
           type: integer
           format: int64
-          description: 'Owner of the rule concerned by the warning'
+          description: 'Owner of the rule concerned by the warning, absent for a rule applying to every client'
         ruleType:
           $ref: '#/components/schemas/SupplyRuleType'
         laboratoryId:
           type: integer
           format: int64
-          description: 'Laboratory targeted by the rule concerned by the warning'
+          description: 'Unknown laboratory listed by the rule'
         productId:
           type: integer
           format: int64
-          description: 'Product targeted by the rule concerned by the warning'
+          description: 'Unknown product listed by the rule'
       required:
         - type
-        - ownerId
         - ruleType
 
     AnySupplyRuleParameters:
@@ -452,13 +496,13 @@ components:
         - type
 
     ExclusionRuleParameters:
-      description: 'Excludes a laboratory with all its products, or a product'
+      description: 'Excludes the products of the scope, which is required; every matching exclusion applies'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
 
     MaxUnitPriceRuleParameters:
-      description: 'Targets a product only'
+      description: 'The scope lists products only'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -496,7 +540,7 @@ components:
             - minimalLapsingDuration
 
     StockCoverageRuleParameters:
-      description: 'Targets the whole client only'
+      description: 'Targets a whole client, without scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -511,6 +555,7 @@ components:
             - coverageDays
 
     PriceCategoryRuleParameters:
+      description: 'Targets a client: no scope, a single laboratory or a single product'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -521,7 +566,7 @@ components:
             - priceCategory
 
     PriceGapRuleParameters:
-      description: 'Applies to the reference price given by the price category rule'
+      description: 'Applies to the reference price given by the price category rule; targets a client: no scope, a single laboratory or a single product'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
