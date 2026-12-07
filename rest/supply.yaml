@@ -566,7 +566,7 @@ components:
             minimalLapsingDuration:
               type: string
               format: duration
-              description: 'Minimum time before the lapsing date (ISO-8601 period of years, months, weeks or days)'
+              description: 'Minimum time before the lapsing date (ISO-8601 period of years, months, weeks or days, strictly positive)'
               example: P8M
           required:
             - minimalLapsingDuration
