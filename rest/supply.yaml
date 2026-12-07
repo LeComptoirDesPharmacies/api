@@ -166,11 +166,6 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
       requestBody:
         required: true
         content:
@@ -201,11 +196,6 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
       responses:
         204:
           description: 'Matching supply rules deleted, if any'
