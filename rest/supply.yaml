@@ -505,6 +505,8 @@ components:
               type: integer
               format: int32
               description: 'Days of stock to cover'
+              minimum: 30
+              multipleOf: 15
           required:
             - coverageDays
 
