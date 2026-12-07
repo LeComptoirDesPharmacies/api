@@ -123,7 +123,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SupplyRulesCreationParameters'
+              type: array
+              items:
+                $ref: '#/components/schemas/SupplyRuleCreationParameters'
+              minItems: 1
       responses:
         201:
           description: 'Supply rules created or replaced'
@@ -297,17 +300,6 @@ components:
         - PRIX_CIBLE
         - PRIX_PROMO
         - PRIX_1MOIS
-
-    SupplyRulesCreationParameters:
-      type: object
-      properties:
-        rules:
-          type: array
-          minItems: 1
-          items:
-            $ref: '#/components/schemas/SupplyRuleCreationParameters'
-      required:
-        - rules
 
     SupplyRuleCreationParameters:
       type: object
