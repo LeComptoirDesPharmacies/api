@@ -1,12 +1,13 @@
 # Branch builds of lcdp-api: publishes development versions of the 3 artifacts
 # built from this repository (Maven JAR, npm @lcdp/api, Python lcdp-api on
-# Gemfury), then notifies Hookdeck of the published versions.
+# Gemfury) on every push, as the Bitbucket pipelines did.
 #
 # Why: GitHub Actions translation of the `branches` section of
 # bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
-# the same steps per branch. release/** is added on top of Bitbucket's branch
-# list because lcdp-versioning (`validate_on_branch: true`) waits for this
-# workflow to be green on the release branch before tagging.
+# the same steps per branch, except the Hookdeck notification, dropped with
+# the migration (decision of 2026-12-08). release/** is added on top of
+# Bitbucket's branch list because lcdp-versioning (`validate_on_branch: true`)
+# waits for this workflow to be green on the release branch before tagging.
 #
 # NEVER RENAME THIS FILE. The branch version number N derives from
 # GITHUB_RUN_NUMBER, which is counted per workflow file: a renamed file restarts
@@ -14,11 +15,6 @@
 # version, even an unpublished one). If a rename is ever unavoidable, raise the
 # 10000 offset to 20000 in the same commit. The npm trusted publishing
 # configuration of @lcdp/api also names this file.
-#
-# Trial mode: unless the repository variable PUBLISH is exactly 'true', every
-# upload is replaced by an equivalent that sends nothing (npm publish
-# --dry-run, twine check, Maven deploy to a local folder, Hookdeck request
-# printed only). Trial jobs never receive credentials that could publish.
 #
 # Tool versions mirror the Bitbucket CI image atlassian-jdk21-node-awscli
 # (lcdp-docker build/jdk21-node/Dockerfile): OpenJDK 21.0.1, Node 24.22.1
@@ -37,9 +33,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  PUBLISH: ${{ vars.PUBLISH == 'true' }}
 
 defaults:
   run:
@@ -76,9 +69,8 @@ jobs:
       # <repositories> of the monolith and the services must follow.
       # wagon-git pushes the JAR to the Bitbucket repository maven_repository
       # over SSH: it needs a write key and the pinned host keys of
-      # ssh.bitbucket.org. Trial mode loads neither, so it cannot push.
+      # ssh.bitbucket.org.
       - name: Load the maven_repository write key
-        if: env.PUBLISH == 'true'
         uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
         with:
           ssh-private-key: ${{ secrets.MAVEN_REPOSITORY_SSH_KEY }}
@@ -87,7 +79,6 @@ jobs:
       # fingerprints Atlassian publishes (support.atlassian.com, "Configure SSH
       # and two-step verification"). Exactly 3 keys, each fingerprint expected.
       - name: Pin the ssh.bitbucket.org host keys
-        if: env.PUBLISH == 'true'
         run: |
           known_hosts_file=$(mktemp)
           cat > "$known_hosts_file" <<'EOF'
@@ -111,17 +102,12 @@ jobs:
       # one in its clone, GitHub runners have none, and wagon-git commits into
       # maven_repository. To confirm on the first real run.
       - name: Build and deploy the JAR to maven_repository
-        if: env.PUBLISH == 'true'
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: mvn deploy
-
-      - name: Build and deploy the JAR to a local folder (trial mode)
-        if: env.PUBLISH != 'true'
-        run: mvn deploy -DaltDeploymentRepository=local::file:./target/staging-deploy
 
   npm-build:
     name: Build the LCDP API npm package
@@ -161,8 +147,6 @@ jobs:
           N=$(( GITHUB_RUN_NUMBER + 10000 ))
           NEW_VERSION="$(jq -r '.version' package.json)-${GITHUB_REF_NAME#*/}.${N}"
           aikido-pnpm version "${NEW_VERSION}"
-          mkdir -p versions
-          jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
 
       - name: Install the development dependencies
         run: aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
@@ -184,14 +168,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Keep the npm version for the Hookdeck notification
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: versions-npm
-          path: versions/npm.json
-          if-no-files-found: error
-          retention-days: 7
-
   # BEFORE / AFTER (OIDC) - npm publication
   #   Bitbucket: `create-npmrc` (script of the CI image) appended the
   #     variable NPM_TOKEN to ~/.npmrc, then
@@ -207,7 +183,6 @@ jobs:
   npm-publish:
     name: Publish @lcdp/api to npm (dist-tag dev)
     needs: npm-build
-    if: vars.PUBLISH == 'true'
     runs-on: ubuntu-latest
     environment: npm-dev
     permissions:
@@ -291,66 +266,8 @@ jobs:
       # (PyPI / TestPyPI, as the release workflow does); the Python consumers
       # (magic-cart, smuggler, data-intelligence) read https://pypi.fury.io/lcdp/.
       - name: Upload to Gemfury
-        if: env.PUBLISH == 'true'
         env:
           PUSH_GEMFURY_TOKEN: ${{ secrets.PUSH_GEMFURY_TOKEN }}
         run: |
           : "${PUSH_GEMFURY_TOKEN:?secret PUSH_GEMFURY_TOKEN is not set}"
           python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" dist/*
-
-      - name: Check the distributions (trial mode)
-        if: env.PUBLISH != 'true'
-        run: python3 -m twine check dist/*
-
-      - name: Record the Python version
-        run: |
-          mkdir -p versions
-          jq -n --arg version "$(python3 setup.py --version)" '{ "pypiApiVersion": $version }' > versions/pypi.json
-
-      - name: Keep the Python version for the Hookdeck notification
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: versions-pypi
-          path: versions/pypi.json
-          if-no-files-found: error
-          retention-days: 7
-
-  # Runs only when every build succeeded, like the last Bitbucket step. In
-  # trial mode npm-publish is skipped, which must not block the notification.
-  notify-versions:
-    name: Notify hookdeck about new version
-    needs: [maven, npm-build, npm-publish, python]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fetch the recorded versions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: versions-*
-          path: versions
-          merge-multiple: true
-
-      - name: Diagnostic - variable names (never values)
-        run: env | cut -d= -f1 | sort
-
-      - name: Add the branch name
-        run: |
-          jq -n --arg branch "${GITHUB_REF_NAME#*/}" '{ "branch": $branch }' > versions/branch.json
-
-      - name: Send the versions to Hookdeck
-        if: env.PUBLISH == 'true'
-        env:
-          HOOKDECK_SECRET: ${{ secrets.HOOKDECK_SECRET }}
-        run: |
-          : "${HOOKDECK_SECRET:?secret HOOKDECK_SECRET is not set}"
-          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
-          curl -X POST -H "Authorization: Basic ${HOOKDECK_SECRET}" -H "Content-Type: application/json" -d "$VERSIONS" https://events.hookdeck.com/e/src_V5JZAVPECU64
-
-      - name: Print the Hookdeck request without sending it (trial mode)
-        if: env.PUBLISH != 'true'
-        run: |
-          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
-          echo "POST https://events.hookdeck.com/e/src_V5JZAVPECU64"
-          echo "Authorization: Basic <HOOKDECK_SECRET>"
-          echo "Content-Type: application/json"
-          echo "$VERSIONS"

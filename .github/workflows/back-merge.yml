@@ -7,10 +7,6 @@
 # authenticates as a GitHub App (installation token minted at run time): the
 # workflow's GITHUB_TOKEN stays read-only and is not kept in the checkout.
 #
-# Trial mode (repository variable PUBLISH not 'true'): `--dry-run`, which
-# pushes nothing, opens no pull request and merges nothing. The App
-# credentials are still required, because the tool authenticates first.
-#
 # GitHub forbids secret and variable names starting with GITHUB_: the App
 # credentials live under LCDP_BACKMERGE_* names and are mapped to the names
 # the tool reads (as in the lcdp-back-merge README).
@@ -23,9 +19,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  PUBLISH: ${{ vars.PUBLISH == 'true' }}
 
 defaults:
   run:
@@ -61,9 +54,4 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           AUTO_MERGE_DEFAULT_REVIEWERS: ${{ vars.AUTO_MERGE_DEFAULT_REVIEWERS }}
-        run: |
-          if [ "$PUBLISH" = 'true' ]; then
-            uvx lcdp-back-merge
-          else
-            uvx lcdp-back-merge --dry-run
-          fi
+        run: uvx lcdp-back-merge

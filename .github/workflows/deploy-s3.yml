@@ -8,9 +8,8 @@
 # (workflow_call), as the Bitbucket tag pipeline did.
 #
 # AWS access goes through OIDC: the role named by the repository variable
-# AWS_ROLE_ARN, no static key. Trial mode (PUBLISH not 'true') runs
-# `aws s3 sync --dryrun`; without AWS_ROLE_ARN it only builds and skips the
-# sync, while a real run without the role fails.
+# AWS_ROLE_ARN, no static key. Without AWS_ROLE_ARN the job builds, then
+# fails before any AWS call.
 name: deploy-s3
 
 on:
@@ -19,9 +18,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  PUBLISH: ${{ vars.PUBLISH == 'true' }}
 
 defaults:
   run:
@@ -53,13 +49,10 @@ jobs:
         run: ./build.sh
 
       - name: Stop when AWS access is missing
-        if: vars.AWS_ROLE_ARN == ''
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
         run: |
-          if [ "$PUBLISH" = 'true' ]; then
-            echo "::error::variable AWS_ROLE_ARN is not set: cannot deploy to S3"
-            exit 1
-          fi
-          echo "::notice::variable AWS_ROLE_ARN is not set: S3 sync skipped (trial mode)"
+          : "${AWS_ROLE_ARN:?variable AWS_ROLE_ARN is not set: cannot deploy to S3}"
 
       # BEFORE / AFTER (OIDC) - AWS S3 deployment
       #   Bitbucket: pipe atlassian/aws-s3-deploy:1.1.0 with the variables
@@ -74,16 +67,10 @@ jobs:
       #     (pull of the CI image from ECR) are dropped too, without OIDC:
       #     GitHub runners need no private image.
       - name: Configure AWS credentials (OIDC)
-        if: vars.AWS_ROLE_ARN != ''
         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Deploy to S3
-        if: vars.AWS_ROLE_ARN != '' && env.PUBLISH == 'true'
         run: aws s3 sync dist/ s3://lcdp-openapi/ --delete --acl public-read
-
-      - name: Show what would be deployed to S3 (trial mode)
-        if: vars.AWS_ROLE_ARN != '' && env.PUBLISH != 'true'
-        run: aws s3 sync dist/ s3://lcdp-openapi/ --delete --acl public-read --dryrun

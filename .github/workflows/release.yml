@@ -1,9 +1,10 @@
 # Releases of lcdp-api: on a v* tag, publishes the release of the 3 artifacts
 # (Maven JAR, npm @lcdp/api with dist-tag latest, Python lcdp-api on PyPI),
-# deploys the Swagger UI to the S3 bucket lcdp-openapi, then notifies Hookdeck.
+# and deploys the Swagger UI to the S3 bucket lcdp-openapi.
 #
 # Why: GitHub Actions translation of the `tags` section of
-# bitbucket-pipelines.yml (LDS-6371). The tag is pushed by lcdp-versioning
+# bitbucket-pipelines.yml (LDS-6371), without the Hookdeck notification,
+# dropped with the migration (decision of 2026-12-08). The tag is pushed by lcdp-versioning
 # (mode github-push-tags) from the release workstation: a tag pushed with
 # GITHUB_TOKEN would start no workflow, so no workflow here pushes tags, and
 # the Bitbucket custom pipeline perform-release has no equivalent. Bitbucket
@@ -11,11 +12,6 @@
 #
 # The npm and PyPI trusted publishing configurations name this file: do not
 # rename it without updating them.
-#
-# Trial mode: unless the repository variable PUBLISH is exactly 'true', every
-# upload is replaced by an equivalent that sends nothing (npm publish
-# --dry-run, twine check, Maven deploy to a local folder, aws s3 sync
-# --dryrun, Hookdeck request printed only).
 #
 # Tool versions mirror the Bitbucket CI image (see branches.yml).
 name: release
@@ -27,9 +23,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  PUBLISH: ${{ vars.PUBLISH == 'true' }}
 
 defaults:
   run:
@@ -66,9 +59,8 @@ jobs:
       # <repositories> of the monolith and the services must follow.
       # wagon-git pushes the JAR to the Bitbucket repository maven_repository
       # over SSH: it needs a write key and the pinned host keys of
-      # ssh.bitbucket.org. Trial mode loads neither, so it cannot push.
+      # ssh.bitbucket.org.
       - name: Load the maven_repository write key
-        if: env.PUBLISH == 'true'
         uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
         with:
           ssh-private-key: ${{ secrets.MAVEN_REPOSITORY_SSH_KEY }}
@@ -77,7 +69,6 @@ jobs:
       # fingerprints Atlassian publishes (support.atlassian.com, "Configure SSH
       # and two-step verification"). Exactly 3 keys, each fingerprint expected.
       - name: Pin the ssh.bitbucket.org host keys
-        if: env.PUBLISH == 'true'
         run: |
           known_hosts_file=$(mktemp)
           cat > "$known_hosts_file" <<'EOF'
@@ -101,17 +92,12 @@ jobs:
       # one in its clone, GitHub runners have none, and wagon-git commits into
       # maven_repository. To confirm on the first real run.
       - name: Build and deploy the JAR to maven_repository
-        if: env.PUBLISH == 'true'
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: mvn deploy
-
-      - name: Build and deploy the JAR to a local folder (trial mode)
-        if: env.PUBLISH != 'true'
-        run: mvn deploy -DaltDeploymentRepository=local::file:./target/staging-deploy
 
   npm-build:
     name: Build the LCDP API npm package
@@ -145,8 +131,6 @@ jobs:
       - name: Set the release version
         run: |
           aikido-pnpm version --allow-same-version "${GITHUB_REF_NAME}"
-          mkdir -p versions
-          jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
 
       - name: Install the development dependencies
         run: aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
@@ -168,14 +152,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Keep the npm version for the Hookdeck notification
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: versions-npm
-          path: versions/npm.json
-          if-no-files-found: error
-          retention-days: 7
-
   # BEFORE / AFTER (OIDC) - npm publication
   #   Bitbucket: `create-npmrc` (script of the CI image) appended the
   #     variable NPM_TOKEN to ~/.npmrc, then
@@ -192,7 +168,6 @@ jobs:
   npm-publish:
     name: Publish @lcdp/api to npm (dist-tag latest)
     needs: npm-build
-    if: vars.PUBLISH == 'true'
     runs-on: ubuntu-latest
     environment: npm-release
     permissions:
@@ -271,24 +246,11 @@ jobs:
       - name: Check the distributions
         run: python3 -m twine check dist/*
 
-      - name: Record the Python version
-        run: |
-          mkdir -p versions
-          jq -n --arg version "$(python3 setup.py --version)" '{ "pypiApiVersion": $version }' > versions/pypi.json
-
       - name: Keep the distributions for the publication job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-dist
           path: dist/
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Keep the Python version for the Hookdeck notification
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: versions-pypi
-          path: versions/pypi.json
           if-no-files-found: error
           retention-days: 7
 
@@ -306,7 +268,6 @@ jobs:
   pypi-publish:
     name: Publish lcdp-api to PyPI
     needs: python-build
-    if: vars.PUBLISH == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -333,43 +294,3 @@ jobs:
     permissions:
       contents: read
       id-token: write # OIDC token for this publication job only (npm, PyPI or AWS)
-
-  # Runs only when every job succeeded, like the last Bitbucket step. In
-  # trial mode the publication jobs are skipped, which must not block it.
-  notify-versions:
-    name: Notify hookdeck about new version
-    needs: [maven, npm-build, npm-publish, python-build, pypi-publish, s3]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fetch the recorded versions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: versions-*
-          path: versions
-          merge-multiple: true
-
-      - name: Diagnostic - variable names (never values)
-        run: env | cut -d= -f1 | sort
-
-      - name: Add the branch name
-        run: |
-          echo '{ "branch": "main" }' > versions/branch.json
-
-      - name: Send the versions to Hookdeck
-        if: env.PUBLISH == 'true'
-        env:
-          HOOKDECK_SECRET: ${{ secrets.HOOKDECK_SECRET }}
-        run: |
-          : "${HOOKDECK_SECRET:?secret HOOKDECK_SECRET is not set}"
-          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
-          curl -X POST -H "Authorization: Basic ${HOOKDECK_SECRET}" -H "Content-Type: application/json" -d "$VERSIONS" https://events.hookdeck.com/e/src_V5JZAVPECU64
-
-      - name: Print the Hookdeck request without sending it (trial mode)
-        if: env.PUBLISH != 'true'
-        run: |
-          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
-          echo "POST https://events.hookdeck.com/e/src_V5JZAVPECU64"
-          echo "Authorization: Basic <HOOKDECK_SECRET>"
-          echo "Content-Type: application/json"
-          echo "$VERSIONS"
