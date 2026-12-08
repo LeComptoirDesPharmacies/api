@@ -448,7 +448,7 @@ components:
             weight:
               type: integer
               format: int32
-              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product, a rule listing products applies before one that does not, then a rule whose scope gives every field of another and more; otherwise a rule of the user applies before a rule without owner, then the most restrictive'
+              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product, the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
             createdAt:
               type: string
               format: date-time
