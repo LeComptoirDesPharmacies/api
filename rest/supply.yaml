@@ -211,7 +211,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Replace the scopes and parameters of a supply rule'
-      description: 'The rule keeps its id, owner and active state'
+      description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning'
       operationId: 'replaceSupplyRule'
       security:
         - bearerAuth: []
@@ -233,7 +233,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SupplyRule'
+                $ref: '#/components/schemas/SupplyRuleWithWarnings'
         400:
           description: 'Bad request'
         401:
@@ -520,6 +520,19 @@ components:
             $ref: '#/components/schemas/SupplyRuleWarning'
       required:
         - rules
+        - warnings
+
+    SupplyRuleWithWarnings:
+      type: object
+      properties:
+        rule:
+          $ref: '#/components/schemas/SupplyRule'
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplyRuleWarning'
+      required:
+        - rule
         - warnings
 
     SupplyRuleWarning:
