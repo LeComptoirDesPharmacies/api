@@ -14,7 +14,7 @@
 # rename it without updating them.
 #
 # Tool versions mirror the Bitbucket CI image (see branches.yml).
-name: release
+name: releases
 
 on:
   push:
@@ -163,7 +163,7 @@ jobs:
   #     (npm-release) against each package's trusted publisher settings.
   #   Variables: NPM_TOKEN removed (not recreated on GitHub).
   # npm trusted publishing (OIDC): no npm token. The npm configuration of
-  # @lcdp/api trusts this repository, release.yml and the environment
+  # @lcdp/api trusts this repository, releases.yml and the environment
   # npm-release (restricted to v* tags).
   npm-publish:
     name: Publish @lcdp/api to npm (dist-tag latest)
@@ -259,7 +259,7 @@ jobs:
   #     dist/*` with the variable PYPI_TOKEN (long-lived API token).
   #   GitHub: no token. pypa/gh-action-pypi-publish swaps the OIDC token
   #     for a PyPI token valid 15 min at most; PyPI checks owner,
-  #     repository, workflow file (release.yml) and environment (pypi).
+  #     repository, workflow file (releases.yml) and environment (pypi).
   #   Variables: PYPI_TOKEN removed (only kept by the fallback below).
   # PyPI trusted publishing (OIDC). PyPI requires the publishing job to sit in
   # the workflow file named in its configuration (no reusable workflow).

@@ -4,7 +4,7 @@
 # Why: GitHub Actions translation of the Bitbucket step build-and-deploy-to-s3
 # (pipe atlassian/aws-s3-deploy: sync of dist/ with DELETE_FLAG and the ACL
 # public-read). It runs by hand (workflow_dispatch, formerly the custom
-# pipeline deploy-to-S3) and from release.yml on every v* tag
+# pipeline deploy-to-S3) and from releases.yml on every v* tag
 # (workflow_call), as the Bitbucket tag pipeline did.
 #
 # AWS access goes through OIDC: the role named by the repository variable
