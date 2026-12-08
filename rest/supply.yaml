@@ -338,12 +338,14 @@ components:
         productIds:
           type: array
           description: 'Products (weight 1000)'
+          maxItems: 50
           items:
             type: integer
             format: int64
         laboratoryIds:
           type: array
           description: 'Laboratories (weight 10)'
+          maxItems: 50
           items:
             type: integer
             format: int64
@@ -360,6 +362,7 @@ components:
         vatRates:
           type: array
           description: 'VAT rates in percent (weight 10); a rule using them is not applied to supply needs'
+          maxItems: 50
           items:
             type: number
             example: 2.1
