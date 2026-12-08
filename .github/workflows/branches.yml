@@ -1,11 +1,14 @@
 # Branch builds of lcdp-api: publishes development versions of the 3 artifacts
-# built from this repository (Maven JAR, npm @lcdp/api, Python lcdp-api on
-# Gemfury) on every push, as the Bitbucket pipelines did.
+# built from this repository (Maven JAR as a SNAPSHOT on Maven Central, npm
+# @lcdp/api, Python lcdp-api on Gemfury) on every push, as the Bitbucket
+# pipelines did.
 #
 # Why: GitHub Actions translation of the `branches` section of
 # bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
 # the same steps per branch, except the Hookdeck notification, dropped with
-# the migration (decision of 2026-12-08). release/** is added on top of
+# the migration (decision of 2026-12-08), and the Maven JAR, which moves from
+# the Bitbucket git repository to Maven Central as
+# fr.lecomptoirdespharmacies:api (step F1). release/** is added on top of
 # Bitbucket's branch list because lcdp-versioning (`validate_on_branch: true`)
 # waits for this workflow to be green on the release branch before tagging.
 #
@@ -39,9 +42,25 @@ defaults:
     shell: bash
 
 jobs:
+  # BEFORE / AFTER - Maven publication of the api JAR (LDS-6371, step F1)
+  #   Bitbucket: `mvn deploy` with wagon-git pushed fr.lcdp:api into the
+  #     Bitbucket git repository maven_repository over SSH, with the pipeline
+  #     SSH key (first GitHub port: MAVEN_REPOSITORY_SSH_KEY, long-lived
+  #     write key) and the pinned host keys of ssh.bitbucket.org.
+  #   GitHub: fr.lecomptoirdespharmacies:api goes to Maven Central, like
+  #     openapi-codegen: SNAPSHOT versions (every branch) to the Central
+  #     snapshot repository, signed with GPG; Sonatype user token through
+  #     ci-settings.xml. No SSH key, no host keys, no git identity.
+  #   Variables: MAVEN_REPOSITORY_SSH_KEY removed; GPG_SECRET_KEY,
+  #     GPG_PASSPHRASE, SONATYPE_USERNAME, SONATYPE_PASSWORD needed (org
+  #     secrets shared with openapi-codegen). GPG_PUBLIC_KEY is not needed:
+  #     Central reads the public key from a keyserver.
   maven:
     name: Build & Deploy the LCDP API to Maven
     runs-on: ubuntu-latest
+    env:
+      # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
+      AUTO_RELEASE_AFTER_CLOSE: 'false'
     steps:
       - name: Check out the full history (jgitver computes the Maven version from git)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,11 +68,25 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Java (same version as the CI image)
+      # setup-java skips the import silently when the key is empty: fail here.
+      - name: Check the GPG signing key is available
+        env:
+          GPG_SECRET_KEY: ${{ secrets.GPG_SECRET_KEY }}
+        run: |
+          : "${GPG_SECRET_KEY:?secret GPG_SECRET_KEY is not set}"
+
+      # GPG_SECRET_KEY is the org-level armored private key, used as is (not
+      # base64): setup-java imports it, like openapi-codegen and the other
+      # GitHub repos of the org (medipim-java-sdk, deadbolt-java-extension).
+      # Bitbucket stored it base64.
+      # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
+      # signatures; OIDC authenticates the upload, it does not sign.
+      - name: Set up Java and import the GPG signing key
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21.0.1'
+          gpg-private-key: ${{ secrets.GPG_SECRET_KEY }}
 
       - name: Diagnostic - variable names and tool versions (never values)
         run: |
@@ -61,53 +94,33 @@ jobs:
           java -version 2>&1 | head -n 1
           mvn -v | head -n 1
 
-      # NOT OIDC: maven_repository is a git repository on Bitbucket; a git
-      # push has no OIDC exchange, so the SSH write key MAVEN_REPOSITORY_SSH_KEY
-      # stays a secret. To drop it, publish the JAR to a registry instead:
-      # GitHub Packages (GITHUB_TOKEN + permissions: packages: write; readers
-      # still need a token) or Maven Central like openapi-codegen. The
-      # <repositories> of the monolith and the services must follow.
-      # wagon-git pushes the JAR to the Bitbucket repository maven_repository
-      # over SSH: it needs a write key and the pinned host keys of
-      # ssh.bitbucket.org.
-      - name: Load the maven_repository write key
-        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.MAVEN_REPOSITORY_SSH_KEY }}
-
-      # Host keys from the keyscan of ssh.bitbucket.org, checked against the
-      # fingerprints Atlassian publishes (support.atlassian.com, "Configure SSH
-      # and two-step verification"). Exactly 3 keys, each fingerprint expected.
-      - name: Pin the ssh.bitbucket.org host keys
+      # Central only takes immutable releases from releases.yml. jgitver gives
+      # a branch x.y.z-<branch>-SNAPSHOT (develop: x.y.z-SNAPSHOT), unless
+      # HEAD sits on an annotated release tag: then it gives the release
+      # version, which a branch build must not stage. Fail visibly instead.
+      - name: Check that the branch version is a SNAPSHOT
         run: |
-          known_hosts_file=$(mktemp)
-          cat > "$known_hosts_file" <<'EOF'
-          ssh.bitbucket.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPIQmuzMBuKdWeF4+a2sjSSpBK0iqitSQ+5BM9KhpexuGt20JpTVM7u5BDZngncgrqDMbWdxMWWOGtZ9UgbqgZE=
-          ssh.bitbucket.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIazEu89wgQZ4bqs3d63QSMzYVa0MuJ2e2gKTKqu+UUO
-          ssh.bitbucket.org ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDQeJzhupRu0u0cdegZIa8e86EG2qOCsIsD1Xw0xSeiPDlCr7kq97NLmMbpKTX6Esc30NuoqEEHCuc7yWtwp8dI76EEEB1VqY9QJq6vk+aySyboD5QF61I/1WeTwu+deCbgKMGbUijeXhtfbxSxm6JwGrXrhBdofTsbKRUsrN1WoNgUa8uqN1Vx6WAJw1JHPhglEGGHea6QICwJOAr/6mrui/oB7pkaWKHj3z7d1IC4KWLtY47elvjbaTlkN04Kc/5LFEirorGYVbt15kAUlqGM65pk6ZBxtaO3+30LVlORZkxOh+LKL/BvbZ/iRNhItLqNyieoQj/uh/7Iv4uyH/cV/0b4WDSd3DptigWq84lJubb9t/DnZlrJazxyDCulTmKdOR7vs9gMTo+uoIrPSb8ScTtvw65+odKAlBj59dhnVp9zd7QUojOpXlL62Aw56U4oO+FALuevvMjiWeavKhJqlR7i5n9srYcrNV7ttmDw7kf/97P5zauIhxcjX+xHv4M=
-          EOF
-          expected=$(printf '%s\n' \
-            'SHA256:46OSHA1Rmj8E8ERTC6xkNcmGOw9oFxYr0WF6zWW8l1E' \
-            'SHA256:FC73VB6C4OQLSCrjEayhMp9UMxS97caD/Yyi2bhW/J0' \
-            'SHA256:ybgmFkzwOSotHTHLJgHO0QN8L0xErw6vd0VhFA9m3SM' | sort)
-          actual=$(ssh-keygen -lf "$known_hosts_file" | awk '{print $2}' | sort)
-          if [ "$(wc -l < "$known_hosts_file")" -ne 3 ] || [ "$actual" != "$expected" ]; then
-            echo "::error::ssh.bitbucket.org host keys do not match the published fingerprints"
-            exit 1
-          fi
-          mkdir -p ~/.ssh
-          cat "$known_hosts_file" >> ~/.ssh/known_hosts
+          version=$(mvn --batch-mode --quiet help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "Maven version: ${version}"
+          case "$version" in
+            *-SNAPSHOT) ;;
+            *) echo "::error::branch build computed the release version ${version} (HEAD is on a release tag); only releases.yml publishes releases"; exit 1 ;;
+          esac
 
-      # The commit identity is an assumption: Bitbucket Pipelines configures
-      # one in its clone, GitHub runners have none, and wagon-git commits into
-      # maven_repository. To confirm on the first real run.
-      - name: Build and deploy the JAR to maven_repository
+      # NOT OIDC: the Sonatype Central Portal documents publishing with a user
+      # token (SONATYPE_USERNAME / SONATYPE_PASSWORD); no trusted publishing
+      # found in its docs on 2026-12-08. Replace these two secrets by an OIDC
+      # exchange if Central adds one. GPG_PASSPHRASE stays (signing).
+      # The pom's signing profile only turns on when GPG_PASSPHRASE is
+      # non-empty: the check below stops an unsigned upload.
+      - name: Build, sign and deploy the JAR to Sonatype Central
         env:
-          GIT_AUTHOR_NAME: github-actions[bot]
-          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-          GIT_COMMITTER_NAME: github-actions[bot]
-          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: mvn deploy
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
+          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+        run: |
+          : "${GPG_PASSPHRASE:?secret GPG_PASSPHRASE is not set}"
+          mvn --batch-mode -s ci-settings.xml deploy
 
   npm-build:
     name: Build the LCDP API npm package

@@ -1,11 +1,58 @@
+<!--
+  Maven JAR of the LCDP API: packages only the OpenAPI specifications of rest/
+  and event/ as resources (no Java code). Services read it as a dependency of
+  their code generation plugin (lcdp-api-version / lcdp.api.version).
+
+  Why this POM looks like this (LDS-6371, step F1): the JAR is published to
+  Maven Central under the namespace fr.lecomptoirdespharmacies, already
+  verified on Sonatype and used by openapi-codegen, instead of a Bitbucket
+  git repository pushed to over SSH. Central requires the
+  metadata below (name, description, url, licenses, developers, scm), a
+  sources JAR, a javadoc JAR and GPG signatures:
+  https://central.sonatype.org/publish/requirements/
+  The build section mirrors the parent POM of openapi-codegen (same Sonatype
+  account, same CI settings file ci-settings.xml).
+
+  The version 0 is rewritten at build time by jgitver (.mvn/extensions.xml):
+  the tag version on a v* tag, a -SNAPSHOT version on a branch.
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>fr.lcdp</groupId>
+    <groupId>fr.lecomptoirdespharmacies</groupId>
     <artifactId>api</artifactId>
     <packaging>jar</packaging>
     <name>api</name>
     <version>0</version>
+
+    <description>OpenAPI 3.0 specifications (REST and events) of the Le Comptoir Des Pharmacies API, packaged for code generation</description>
+    <url>https://github.com/LeComptoirDesPharmacies/api</url>
+
+    <!-- Same license as LICENSE.md, package.json and setup.py -->
+    <licenses>
+        <license>
+            <name>Apache-2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+            <comments>A business-friendly OSS license</comments>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Le Comptoir Des Pharmacies</name>
+            <email>webmaster@lecomptoirdespharmacies.fr</email>
+            <organization>Le Comptoir Des Pharmacies</organization>
+            <organizationUrl>https://www.lecomptoirdespharmacies.fr/</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/LeComptoirDesPharmacies/api.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/LeComptoirDesPharmacies/api.git</developerConnection>
+        <url>https://github.com/LeComptoirDesPharmacies/api</url>
+    </scm>
+
     <build>
         <resources>
             <resource>
@@ -18,13 +65,63 @@
             </resource>
         </resources>
 
-        <extensions>
-            <extension>
-                <groupId>ar.com.synergian</groupId>
-                <artifactId>wagon-git</artifactId>
-                <version>0.2.5</version>
-            </extension>
-        </extensions>
+        <plugins>
+            <!-- Sources jar (required by Maven Central): holds the same
+                 specifications as the main JAR, since they are the sources. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Javadoc jar (required by Maven Central). There is no Java code,
+                 so maven-javadoc-plugin would produce no JAR at all; Central
+                 accepts a placeholder javadoc JAR holding a README instead
+                 (central.sonatype.org/publish/requirements, "Supply Javadoc
+                 and Sources"). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-placeholder-javadoc</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>javadoc</classifier>
+                            <classesDirectory>${project.basedir}</classesDirectory>
+                            <includes>
+                                <include>README.md</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Staging / release to Sonatype Central -->
+            <plugin>
+                <groupId>org.sonatype.plugins</groupId>
+                <artifactId>nexus-staging-maven-plugin</artifactId>
+                <version>1.6.13</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <serverId>ossrh</serverId>
+                    <nexusUrl>https://ossrh-staging-api.central.sonatype.com/</nexusUrl>
+                    <autoReleaseAfterClose>${env.AUTO_RELEASE_AFTER_CLOSE}</autoReleaseAfterClose>
+                </configuration>
+            </plugin>
+        </plugins>
     </build>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -32,24 +129,59 @@
         <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
 
-    <!-- Delivery -->
-    <pluginRepositories>
-        <pluginRepository>
-            <id>synergian-repo</id>
-            <url>https://raw.github.com/synergian/wagon-git/releases</url>
-        </pluginRepository>
-    </pluginRepositories>
-
+    <!-- Delivery to Sonatype Central (Maven Central): SNAPSHOT versions (branch
+         builds) go to the Central snapshot repository, release versions (v*
+         tags) through the OSSRH staging API. -->
     <distributionManagement>
-        <repository>
-            <id>lecomptoirdespharmacies.repo</id>
-            <name>Le Comptoir Des Pharmacies Repository</name>
-            <url>git:releases://git@ssh.bitbucket.org:lecomptoirdespharmacies/maven_repository.git</url>
-        </repository>
         <snapshotRepository>
-            <id>lecomptoirdespharmacies.repo</id>
-            <name>Le Comptoir Des Pharmacies Repository</name>
-            <url>git:snapshots://git@ssh.bitbucket.org:lecomptoirdespharmacies/maven_repository.git</url>
+            <id>ossrh-snapshot</id>
+            <name>Central Repository OSSRH Snapshots</name>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
         </snapshotRepository>
+        <repository>
+            <id>ossrh</id>
+            <name>Central Repository OSSRH Releases</name>
+            <url>https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/</url>
+        </repository>
     </distributionManagement>
+
+    <profiles>
+        <!-- GPG signing (required by Maven Central). Activated only when the
+             passphrase is provided (CI), so local builds (mvn install/verify)
+             don't fail. -->
+        <profile>
+            <id>ci-sign</id>
+            <activation>
+                <property>
+                    <name>env.GPG_PASSPHRASE</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>1.6</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                                <configuration>
+                                    <!-- Prevent gpg from using pinentry programs. Fixes:
+                                         gpg: signing failed: Inappropriate ioctl for device -->
+                                    <gpgArguments>
+                                        <arg>--pinentry-mode</arg>
+                                        <arg>loopback</arg>
+                                    </gpgArguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
