@@ -1,11 +1,10 @@
 #!/bin/bash
 
-# Install docker-compose via pip
-
-DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
-mkdir -p $DOCKER_CONFIG/cli-plugins
-curl -SL https://github.com/docker/compose/releases/download/v2.6.0/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
-chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+# Builds the static Swagger UI of the specifications in rest/ into dist/
+# (deployed to the S3 bucket lcdp-openapi by .github/workflows/deploy-s3.yml).
+# It runs the swagger_ui service of docker-compose.yml and copies its html out.
+# Docker Compose v2 comes with the GitHub runner (and Docker Desktop): the
+# download of the plugin, needed by the Bitbucket docker service, is gone.
 
 docker compose version
 

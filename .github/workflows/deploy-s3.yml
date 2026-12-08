@@ -1,0 +1,76 @@
+# Builds the static Swagger UI of the lcdp-api specifications (build.sh, with
+# docker compose) and syncs it to the public S3 bucket lcdp-openapi.
+#
+# Why: GitHub Actions translation of the Bitbucket step build-and-deploy-to-s3
+# (pipe atlassian/aws-s3-deploy: sync of dist/ with DELETE_FLAG and the ACL
+# public-read). It runs by hand (workflow_dispatch, formerly the custom
+# pipeline deploy-to-S3) and from releases.yml on every v* tag
+# (workflow_call), as the Bitbucket tag pipeline did.
+#
+# AWS access goes through OIDC: the role named by the repository variable
+# AWS_ROLE_ARN, no static key. Without AWS_ROLE_ARN the job builds, then
+# fails before any AWS call.
+name: deploy-s3
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-and-deploy-to-s3:
+    name: Build static html and deploy to s3
+    runs-on: ubuntu-latest
+    # The environment gives the AWS role a stable OIDC subject
+    # (repo:LeComptoirDesPharmacies/api:environment:s3) for both triggers.
+    environment: s3
+    permissions:
+      contents: read
+      id-token: write # OIDC token for this publication job only (npm, PyPI or AWS)
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          docker compose version
+          aws --version
+
+      - name: Build html
+        run: ./build.sh
+
+      - name: Stop when AWS access is missing
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+        run: |
+          : "${AWS_ROLE_ARN:?variable AWS_ROLE_ARN is not set: cannot deploy to S3}"
+
+      # BEFORE / AFTER (OIDC) - AWS S3 deployment
+      #   Bitbucket: pipe atlassian/aws-s3-deploy:1.1.0 with the variables
+      #     AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and AWS_DEFAULT_REGION
+      #     (static keys of an IAM user, shared with other repositories).
+      #   GitHub: no key. This action swaps the OIDC token for temporary
+      #     credentials (1 h by default) of the role in AWS_ROLE_ARN; the
+      #     role's trust policy accepts only this repository (environment s3).
+      #   Variables: AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY removed;
+      #     AWS_DEFAULT_REGION -> AWS_REGION; new AWS_ROLE_ARN (an ARN, not a
+      #     secret). AWS_STAGING_ACCESS_KEY_ID / AWS_STAGING_SECRET_ACCESS_KEY
+      #     (pull of the CI image from ECR) are dropped too, without OIDC:
+      #     GitHub runners need no private image.
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Deploy to S3
+        run: aws s3 sync dist/ s3://lcdp-openapi/ --delete --acl public-read
