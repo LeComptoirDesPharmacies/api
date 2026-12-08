@@ -84,7 +84,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
-        - $ref: '#/components/parameters/SupplyRuleGlobalParameter'
+        - $ref: '#/components/parameters/SupplyRuleOwnedParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
           name: 'p'
@@ -115,7 +115,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active, and rules missing from the batch are kept'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
@@ -338,10 +338,10 @@ components:
         type: array
         items:
           type: number
-    SupplyRuleGlobalParameter:
+    SupplyRuleOwnedParameter:
       in: query
-      name: 'global[eq]'
-      description: 'Get rules without owner or not, both when absent'
+      name: 'o[pr]'
+      description: 'Get rules with an owner or not, both when absent'
       schema:
         type: boolean
 
@@ -380,7 +380,7 @@ components:
 
     SupplyRuleScope:
       type: object
-      description: 'Set of products: a product matches when it satisfies every field given, with any of its values; an empty list is a field not given'
+      description: 'Set of products: a product matches when it satisfies every field given, with any of its values; an empty list is a field not given, and one field at least is given'
       properties:
         productIds:
           type: array
@@ -421,7 +421,8 @@ components:
         ownerId:
           type: integer
           format: int64
-          description: 'User the rule belongs to; without owner, exclusion, maximum unit price, minimum discount and minimum lapsing duration rules apply to every user, the other rules require one'
+          nullable: true
+          description: 'User the rule belongs to; null for an exclusion, maximum unit price, minimum discount or minimum lapsing duration rule applying to every user'
         scope:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
@@ -429,6 +430,7 @@ components:
         parameters:
           $ref: '#/components/schemas/AnySupplyRuleParameters'
       required:
+        - ownerId
         - parameters
 
     SupplyRule:
@@ -446,7 +448,7 @@ components:
             weight:
               type: integer
               format: int32
-              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product the heaviest applies, then a rule of the user before a rule without owner, then the most restrictive'
+              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product, a rule listing products applies before one that does not, then a rule whose scope gives every field of another and more; otherwise a rule of the user applies before a rule without owner, then the most restrictive'
             createdAt:
               type: string
               format: date-time
