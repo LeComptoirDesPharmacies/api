@@ -206,8 +206,55 @@ paths:
         403:
           description: 'Access denied'
 
+  /supply-rules/{supplyRuleId}:
+    put:
+      tags:
+        - 'ManageSupplyRule'
+      summary: 'Replace the scopes and parameters of a supply rule'
+      description: 'The rule keeps its id, owner and active state'
+      operationId: 'replaceSupplyRule'
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      x-restrict:
+        roles:
+          - ADMINISTRATOR
+      parameters:
+        - $ref: '#/components/parameters/SupplyRuleIdParameter'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplyRuleReplacementParameters'
+      responses:
+        200:
+          description: 'Supply rule replaced'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplyRule'
+        400:
+          description: 'Bad request'
+        401:
+          description: 'Unauthorized'
+        403:
+          description: 'Access denied'
+        404:
+          description: 'Supply rule not found'
+        409:
+          description: 'A rule with the same owner, type and scopes already exists'
+
 components:
   parameters:
+    SupplyRuleIdParameter:
+      in: path
+      name: supplyRuleId
+      required: true
+      description: 'Rule id'
+      schema:
+        type: integer
+        format: int64
     SupplyRuleOwnerIdsParameter:
       in: query
       name: 'o[eq]'
@@ -424,6 +471,18 @@ components:
             - createdBy
             - updatedAt
             - updatedBy
+
+    SupplyRuleReplacementParameters:
+      type: object
+      properties:
+        scope:
+          $ref: '#/components/schemas/SupplyRuleScope'
+        excludedScope:
+          $ref: '#/components/schemas/SupplyRuleScope'
+        parameters:
+          $ref: '#/components/schemas/AnySupplyRuleParameters'
+      required:
+        - parameters
 
     SupplyRuleUpdateParameters:
       type: object
