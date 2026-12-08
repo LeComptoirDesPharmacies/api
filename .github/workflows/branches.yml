@@ -1,0 +1,356 @@
+# Branch builds of lcdp-api: publishes development versions of the 3 artifacts
+# built from this repository (Maven JAR, npm @lcdp/api, Python lcdp-api on
+# Gemfury), then notifies Hookdeck of the published versions.
+#
+# Why: GitHub Actions translation of the `branches` section of
+# bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
+# the same steps per branch. release/** is added on top of Bitbucket's branch
+# list because lcdp-versioning (`validate_on_branch: true`) waits for this
+# workflow to be green on the release branch before tagging.
+#
+# NEVER RENAME THIS FILE. The branch version number N derives from
+# GITHUB_RUN_NUMBER, which is counted per workflow file: a renamed file restarts
+# at 1 and would reuse versions npm already holds (npm refuses to republish a
+# version, even an unpublished one). If a rename is ever unavoidable, raise the
+# 10000 offset to 20000 in the same commit. The npm trusted publishing
+# configuration of @lcdp/api also names this file.
+#
+# Trial mode: unless the repository variable PUBLISH is exactly 'true', every
+# upload is replaced by an equivalent that sends nothing (npm publish
+# --dry-run, twine check, Maven deploy to a local folder, Hookdeck request
+# printed only). Trial jobs never receive credentials that could publish.
+#
+# Tool versions mirror the Bitbucket CI image atlassian-jdk21-node-awscli
+# (lcdp-docker build/jdk21-node/Dockerfile): OpenJDK 21.0.1, Node 24.22.1
+# (bundled npm 11.19.1, >= 11.5.1 for trusted publishing), pnpm 11.5.2,
+# Aikido safe-chain 1.5.7, python3 3.10 (Ubuntu 22.04). Maven is the runner's.
+name: branches
+
+on:
+  push:
+    branches:
+      - develop
+      - 'feature/**'
+      - 'bugfix/**'
+      - 'hotfix/**'
+      - 'release/**'
+
+permissions:
+  contents: read
+
+env:
+  PUBLISH: ${{ vars.PUBLISH == 'true' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  maven:
+    name: Build & Deploy the LCDP API to Maven
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history (jgitver computes the Maven version from git)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Java (same version as the CI image)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21.0.1'
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          java -version 2>&1 | head -n 1
+          mvn -v | head -n 1
+
+      # NOT OIDC: maven_repository is a git repository on Bitbucket; a git
+      # push has no OIDC exchange, so the SSH write key MAVEN_REPOSITORY_SSH_KEY
+      # stays a secret. To drop it, publish the JAR to a registry instead:
+      # GitHub Packages (GITHUB_TOKEN + permissions: packages: write; readers
+      # still need a token) or Maven Central like openapi-codegen. The
+      # <repositories> of the monolith and the services must follow.
+      # wagon-git pushes the JAR to the Bitbucket repository maven_repository
+      # over SSH: it needs a write key and the pinned host keys of
+      # ssh.bitbucket.org. Trial mode loads neither, so it cannot push.
+      - name: Load the maven_repository write key
+        if: env.PUBLISH == 'true'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.MAVEN_REPOSITORY_SSH_KEY }}
+
+      # Host keys from the keyscan of ssh.bitbucket.org, checked against the
+      # fingerprints Atlassian publishes (support.atlassian.com, "Configure SSH
+      # and two-step verification"). Exactly 3 keys, each fingerprint expected.
+      - name: Pin the ssh.bitbucket.org host keys
+        if: env.PUBLISH == 'true'
+        run: |
+          known_hosts_file=$(mktemp)
+          cat > "$known_hosts_file" <<'EOF'
+          ssh.bitbucket.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPIQmuzMBuKdWeF4+a2sjSSpBK0iqitSQ+5BM9KhpexuGt20JpTVM7u5BDZngncgrqDMbWdxMWWOGtZ9UgbqgZE=
+          ssh.bitbucket.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIazEu89wgQZ4bqs3d63QSMzYVa0MuJ2e2gKTKqu+UUO
+          ssh.bitbucket.org ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDQeJzhupRu0u0cdegZIa8e86EG2qOCsIsD1Xw0xSeiPDlCr7kq97NLmMbpKTX6Esc30NuoqEEHCuc7yWtwp8dI76EEEB1VqY9QJq6vk+aySyboD5QF61I/1WeTwu+deCbgKMGbUijeXhtfbxSxm6JwGrXrhBdofTsbKRUsrN1WoNgUa8uqN1Vx6WAJw1JHPhglEGGHea6QICwJOAr/6mrui/oB7pkaWKHj3z7d1IC4KWLtY47elvjbaTlkN04Kc/5LFEirorGYVbt15kAUlqGM65pk6ZBxtaO3+30LVlORZkxOh+LKL/BvbZ/iRNhItLqNyieoQj/uh/7Iv4uyH/cV/0b4WDSd3DptigWq84lJubb9t/DnZlrJazxyDCulTmKdOR7vs9gMTo+uoIrPSb8ScTtvw65+odKAlBj59dhnVp9zd7QUojOpXlL62Aw56U4oO+FALuevvMjiWeavKhJqlR7i5n9srYcrNV7ttmDw7kf/97P5zauIhxcjX+xHv4M=
+          EOF
+          expected=$(printf '%s\n' \
+            'SHA256:46OSHA1Rmj8E8ERTC6xkNcmGOw9oFxYr0WF6zWW8l1E' \
+            'SHA256:FC73VB6C4OQLSCrjEayhMp9UMxS97caD/Yyi2bhW/J0' \
+            'SHA256:ybgmFkzwOSotHTHLJgHO0QN8L0xErw6vd0VhFA9m3SM' | sort)
+          actual=$(ssh-keygen -lf "$known_hosts_file" | awk '{print $2}' | sort)
+          if [ "$(wc -l < "$known_hosts_file")" -ne 3 ] || [ "$actual" != "$expected" ]; then
+            echo "::error::ssh.bitbucket.org host keys do not match the published fingerprints"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          cat "$known_hosts_file" >> ~/.ssh/known_hosts
+
+      # The commit identity is an assumption: Bitbucket Pipelines configures
+      # one in its clone, GitHub runners have none, and wagon-git commits into
+      # maven_repository. To confirm on the first real run.
+      - name: Build and deploy the JAR to maven_repository
+        if: env.PUBLISH == 'true'
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: mvn deploy
+
+      - name: Build and deploy the JAR to a local folder (trial mode)
+        if: env.PUBLISH != 'true'
+        run: mvn deploy -DaltDeploymentRepository=local::file:./target/staging-deploy
+
+  npm-build:
+    name: Build the LCDP API npm package
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js (same version as the CI image)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Install pnpm and Aikido safe-chain (same versions as the CI image)
+        run: |
+          npm install -g pnpm@11.5.2 @aikidosec/safe-chain@1.5.7
+          safe-chain setup
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          echo "node $(node -v), npm $(npm -v), pnpm $(pnpm -v)"
+
+      # Same version scheme as Bitbucket, with N = GITHUB_RUN_NUMBER + 10000
+      # (Bitbucket's BITBUCKET_BUILD_NUMBER was about 4900 on 2026-12-07) and
+      # the branch name without its prefix (feature/LDS-1234-x -> LDS-1234-x).
+      - name: Set the branch version
+        run: |
+          # Upgrade version to next patch for develop, feature, bugfix, hotfix and release
+          aikido-pnpm version patch
+          N=$(( GITHUB_RUN_NUMBER + 10000 ))
+          NEW_VERSION="$(jq -r '.version' package.json)-${GITHUB_REF_NAME#*/}.${N}"
+          aikido-pnpm version "${NEW_VERSION}"
+          mkdir -p versions
+          jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmApiVersion")' ./package.json > versions/npm.json
+
+      - name: Install the development dependencies
+        run: aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
+
+      # The archive is built here and published by npm-publish, the only job
+      # holding id-token: write, which runs no code from the repository.
+      - name: Pack the package
+        run: aikido-pnpm pack --pack-destination "${RUNNER_TEMP}/npm"
+
+      - name: Check the package with npm publish --dry-run
+        working-directory: ${{ runner.temp }}/npm
+        run: npm publish ./*.tgz --dry-run --tag dev
+
+      - name: Keep the package for the publication job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Keep the npm version for the Hookdeck notification
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: versions-npm
+          path: versions/npm.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # BEFORE / AFTER (OIDC) - npm publication
+  #   Bitbucket: `create-npmrc` (script of the CI image) appended the
+  #     variable NPM_TOKEN to ~/.npmrc, then
+  #     `aikido-pnpm publish --no-git-checks --tag dev`. Long-lived
+  #     token, readable by every command of the step.
+  #   GitHub: no npm token and no .npmrc. `id-token: write` lets npm
+  #     (>= 11.5.1) swap the GitHub OIDC token for a one-shot publish
+  #     token; npm checks repository + workflow file + environment
+  #     (npm-dev) against each package's trusted publisher settings.
+  #   Variables: NPM_TOKEN removed (not recreated on GitHub).
+  # npm trusted publishing (OIDC): no npm token. The npm configuration of
+  # @lcdp/api trusts this repository, branches.yml and the environment npm-dev.
+  npm-publish:
+    name: Publish @lcdp/api to npm (dist-tag dev)
+    needs: npm-build
+    if: vars.PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: npm-dev
+    permissions:
+      contents: read
+      id-token: write # OIDC token for this publication job only (npm, PyPI or AWS)
+    steps:
+      - name: Set up Node.js (npm >= 11.5.1 for trusted publishing)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Fetch the package built by npm-build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          echo "node $(node -v), npm $(npm -v)"
+
+      # Up to 5 attempts 10 s apart, like `retry -t 5 -d 10` on Bitbucket.
+      # A version npm already holds counts as success: a re-run keeps the
+      # same GITHUB_RUN_NUMBER, hence the same version.
+      - name: Publish with retry
+        working-directory: ${{ runner.temp }}/npm
+        run: |
+          shopt -s nullglob
+          tarballs=(./*.tgz)
+          if [ "${#tarballs[@]}" -ne 1 ]; then
+            echo "::error::expected exactly one package archive, found ${#tarballs[@]}"
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5; do
+            if output=$(npm publish "${tarballs[0]}" --tag dev 2>&1); then
+              echo "$output"
+              exit 0
+            fi
+            echo "$output"
+            if grep -q 'cannot publish over the previously published versions' <<< "$output"; then
+              echo "Version already published: nothing to do."
+              exit 0
+            fi
+            echo "Attempt ${attempt} failed."
+            if [ "$attempt" -lt 5 ]; then sleep 10; fi
+          done
+          exit 1
+
+  python:
+    name: Build & Deploy the LCDP API to PyPI Artifactory repo (Gemfury)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history (setuptools-git-versioning reads the tags)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python (python3 of the CI image, Ubuntu 22.04)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+
+      - name: Install build and twine (unpinned, as in the CI image)
+        run: python3 -m pip install twine build
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          python3 --version
+
+      - name: Build the distributions
+        run: python3 -m build
+
+      # NOT OIDC: Gemfury offers no OIDC / trusted publishing (checked
+      # 2026-12-08), so the push-only token PUSH_GEMFURY_TOKEN stays a secret.
+      # Nothing to replace today. To drop it: switch to OIDC if Gemfury adds
+      # it, or move the branch builds to an index with trusted publishing
+      # (PyPI / TestPyPI, as the release workflow does); the Python consumers
+      # (magic-cart, smuggler, data-intelligence) read https://pypi.fury.io/lcdp/.
+      - name: Upload to Gemfury
+        if: env.PUBLISH == 'true'
+        env:
+          PUSH_GEMFURY_TOKEN: ${{ secrets.PUSH_GEMFURY_TOKEN }}
+        run: |
+          : "${PUSH_GEMFURY_TOKEN:?secret PUSH_GEMFURY_TOKEN is not set}"
+          python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" dist/*
+
+      - name: Check the distributions (trial mode)
+        if: env.PUBLISH != 'true'
+        run: python3 -m twine check dist/*
+
+      - name: Record the Python version
+        run: |
+          mkdir -p versions
+          jq -n --arg version "$(python3 setup.py --version)" '{ "pypiApiVersion": $version }' > versions/pypi.json
+
+      - name: Keep the Python version for the Hookdeck notification
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: versions-pypi
+          path: versions/pypi.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Runs only when every build succeeded, like the last Bitbucket step. In
+  # trial mode npm-publish is skipped, which must not block the notification.
+  notify-versions:
+    name: Notify hookdeck about new version
+    needs: [maven, npm-build, npm-publish, python]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the recorded versions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: versions-*
+          path: versions
+          merge-multiple: true
+
+      - name: Diagnostic - variable names (never values)
+        run: env | cut -d= -f1 | sort
+
+      - name: Add the branch name
+        run: |
+          jq -n --arg branch "${GITHUB_REF_NAME#*/}" '{ "branch": $branch }' > versions/branch.json
+
+      - name: Send the versions to Hookdeck
+        if: env.PUBLISH == 'true'
+        env:
+          HOOKDECK_SECRET: ${{ secrets.HOOKDECK_SECRET }}
+        run: |
+          : "${HOOKDECK_SECRET:?secret HOOKDECK_SECRET is not set}"
+          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
+          curl -X POST -H "Authorization: Basic ${HOOKDECK_SECRET}" -H "Content-Type: application/json" -d "$VERSIONS" https://events.hookdeck.com/e/src_V5JZAVPECU64
+
+      - name: Print the Hookdeck request without sending it (trial mode)
+        if: env.PUBLISH != 'true'
+        run: |
+          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
+          echo "POST https://events.hookdeck.com/e/src_V5JZAVPECU64"
+          echo "Authorization: Basic <HOOKDECK_SECRET>"
+          echo "Content-Type: application/json"
+          echo "$VERSIONS"

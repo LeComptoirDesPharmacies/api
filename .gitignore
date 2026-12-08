@@ -33,7 +33,7 @@ node_modules/
 json_build/
 json/
 
-# Versions directory for bitbucket pipeline, it avoid to have dirty python version see : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
+# Versions directory for the CI pipeline, it avoid to have dirty python version see : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
 versions/
 
 # NixOS

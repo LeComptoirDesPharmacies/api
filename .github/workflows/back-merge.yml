@@ -1,0 +1,69 @@
+# Back-merges master into develop after every push on master (in practice,
+# the release that lcdp-versioning lands on master with its tag).
+#
+# Why: GitHub Actions translation of the `master` branch pipeline of
+# bitbucket-pipelines.yml (LDS-6371). The tool is the same, `uvx
+# lcdp-back-merge` (lcdp-gitflow), which detects GitHub Actions by itself. It
+# authenticates as a GitHub App (installation token minted at run time): the
+# workflow's GITHUB_TOKEN stays read-only and is not kept in the checkout.
+#
+# Trial mode (repository variable PUBLISH not 'true'): `--dry-run`, which
+# pushes nothing, opens no pull request and merges nothing. The App
+# credentials are still required, because the tool authenticates first.
+#
+# GitHub forbids secret and variable names starting with GITHUB_: the App
+# credentials live under LCDP_BACKMERGE_* names and are mapped to the names
+# the tool reads (as in the lcdp-back-merge README).
+name: back-merge
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+env:
+  PUBLISH: ${{ vars.PUBLISH == 'true' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  back-merge:
+    name: Back merge
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history (every divergent branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Bitbucket ran it in the image ghcr.io/astral-sh/uv:python3.11-bookworm.
+      - name: Set up uv with Python 3.11
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.11'
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          uv --version
+
+      - name: Back merge
+        env:
+          AUTO_MERGE_TARGET_PATTERNS: develop
+          GITHUB_APP_ID: ${{ vars.LCDP_BACKMERGE_APP_ID }}
+          GITHUB_APP_PRIVATE_KEY: ${{ secrets.LCDP_BACKMERGE_APP_PRIVATE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          AUTO_MERGE_DEFAULT_REVIEWERS: ${{ vars.AUTO_MERGE_DEFAULT_REVIEWERS }}
+        run: |
+          if [ "$PUBLISH" = 'true' ]; then
+            uvx lcdp-back-merge
+          else
+            uvx lcdp-back-merge --dry-run
+          fi
