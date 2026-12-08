@@ -45,7 +45,7 @@ setup(
   long_description='Rest api specification for Le Comptoir Des Pharmacies',
   author='Le Comptoir Des Pharmacies',
   author_email='g.thrasibule@lecomptoirdespharmacies.fr',
-  url='https://bitbucket.org/lecomptoirdespharmacies/lcdp-api',
+  url='https://github.com/LeComptoirDesPharmacies/api',
   keywords=['openapi', 'rest-api', 'rest', 'openapi3'],
   cmdclass={'build_py': CustomBuild},
 )

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!-- Maven settings used by the CI (.github/workflows/branches.yml and
+         releases.yml) to deploy the api JAR to Sonatype Central. Same file as
+         in openapi-codegen: both repositories publish with the same Sonatype
+         account under fr.lecomptoirdespharmacies.
+         Values come from environment variables set from GitHub Actions
+         secrets; nothing is stored here:
+           - SONATYPE_USERNAME / SONATYPE_PASSWORD : Sonatype Central user token
+           - GPG_PASSPHRASE                        : passphrase of the signing key -->
+    <servers>
+        <server>
+            <id>ossrh</id>
+            <username>${env.SONATYPE_USERNAME}</username>
+            <password>${env.SONATYPE_PASSWORD}</password>
+        </server>
+        <server>
+            <id>ossrh-snapshot</id>
+            <username>${env.SONATYPE_USERNAME}</username>
+            <password>${env.SONATYPE_PASSWORD}</password>
+        </server>
+    </servers>
+
+    <profiles>
+        <profile>
+            <id>gpg</id>
+            <properties>
+                <gpg.passphrase>${env.GPG_PASSPHRASE}</gpg.passphrase>
+            </properties>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>gpg</activeProfile>
+    </activeProfiles>
+
+</settings>

@@ -1,0 +1,311 @@
+# Releases of lcdp-api: on a v* tag, publishes the release of the 3 artifacts
+# (Maven JAR on Maven Central, npm @lcdp/api with dist-tag latest, Python
+# lcdp-api on PyPI), and deploys the Swagger UI to the S3 bucket lcdp-openapi.
+#
+# Why: GitHub Actions translation of the `tags` section of
+# bitbucket-pipelines.yml (LDS-6371), without the Hookdeck notification,
+# dropped with the migration (decision of 2026-12-08), and with the Maven JAR
+# moved from the Bitbucket git repository to Maven Central as
+# fr.lecomptoirdespharmacies:api (step F1). The tag is pushed by lcdp-versioning
+# (mode github-push-tags) from the release workstation: a tag pushed with
+# GITHUB_TOKEN would start no workflow, so no workflow here pushes tags, and
+# the Bitbucket custom pipeline perform-release has no equivalent. Bitbucket
+# ran on any tag; only v* tags are release tags (the last other tag is 1.12.2).
+#
+# The npm and PyPI trusted publishing configurations name this file: do not
+# rename it without updating them.
+#
+# Tool versions mirror the Bitbucket CI image (see branches.yml).
+name: releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # BEFORE / AFTER - Maven publication of the api JAR (LDS-6371, step F1)
+  #   Bitbucket: `mvn deploy` with wagon-git pushed fr.lcdp:api into the
+  #     Bitbucket git repository maven_repository over SSH, with the pipeline
+  #     SSH key (first GitHub port: MAVEN_REPOSITORY_SSH_KEY, long-lived
+  #     write key) and the pinned host keys of ssh.bitbucket.org.
+  #   GitHub: fr.lecomptoirdespharmacies:api goes to Maven Central, like
+  #     openapi-codegen: the release version, signed with GPG, through the
+  #     OSSRH staging API, closed and released automatically
+  #     (AUTO_RELEASE_AFTER_CLOSE). Sonatype user token through
+  #     ci-settings.xml. No SSH key, no host keys, no git identity. A release
+  #     on Central is immutable: it can never be replaced, only followed by a
+  #     new version.
+  #   Variables: MAVEN_REPOSITORY_SSH_KEY removed; GPG_SECRET_KEY,
+  #     GPG_PASSPHRASE, SONATYPE_USERNAME, SONATYPE_PASSWORD needed (org
+  #     secrets shared with openapi-codegen). GPG_PUBLIC_KEY is not needed:
+  #     Central reads the public key from a keyserver.
+  maven:
+    name: Build & Deploy the LCDP API to Maven
+    runs-on: ubuntu-latest
+    env:
+      # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
+      AUTO_RELEASE_AFTER_CLOSE: 'true'
+    steps:
+      - name: Check out the full history (jgitver computes the Maven version from git)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # setup-java skips the import silently when the key is empty: fail here.
+      - name: Check the GPG signing key is available
+        env:
+          GPG_SECRET_KEY: ${{ secrets.GPG_SECRET_KEY }}
+        run: |
+          : "${GPG_SECRET_KEY:?secret GPG_SECRET_KEY is not set}"
+
+      # GPG_SECRET_KEY is the org-level armored private key, used as is (not
+      # base64): setup-java imports it, like openapi-codegen and the other
+      # GitHub repos of the org (medipim-java-sdk, deadbolt-java-extension).
+      # Bitbucket stored it base64.
+      # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
+      # signatures; OIDC authenticates the upload, it does not sign.
+      - name: Set up Java and import the GPG signing key
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21.0.1'
+          gpg-private-key: ${{ secrets.GPG_SECRET_KEY }}
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          java -version 2>&1 | head -n 1
+          mvn -v | head -n 1
+
+      # jgitver gives the tag version (v1.2.3 -> 1.2.3) only for an annotated
+      # tag; on a lightweight tag it gives 1.2.3-SNAPSHOT, which would go to
+      # the snapshot repository and leave the release unpublished. Fail
+      # visibly instead.
+      - name: Check that the Maven version is the tag version
+        run: |
+          version=$(mvn --batch-mode --quiet help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "Maven version: ${version}, tag: ${GITHUB_REF_NAME}"
+          if [ "$version" != "${GITHUB_REF_NAME#v}" ]; then
+            echo "::error::Maven version ${version} does not match the tag ${GITHUB_REF_NAME} (is the tag annotated?)"
+            exit 1
+          fi
+
+      # NOT OIDC: the Sonatype Central Portal documents publishing with a user
+      # token (SONATYPE_USERNAME / SONATYPE_PASSWORD); no trusted publishing
+      # found in its docs on 2026-12-08. Replace these two secrets by an OIDC
+      # exchange if Central adds one. GPG_PASSPHRASE stays (signing).
+      # The pom's signing profile only turns on when GPG_PASSPHRASE is
+      # non-empty: the check below stops an unsigned upload.
+      - name: Build, sign and deploy the JAR to Sonatype Central
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
+          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+        run: |
+          : "${GPG_PASSPHRASE:?secret GPG_PASSPHRASE is not set}"
+          mvn --batch-mode -s ci-settings.xml deploy
+
+  npm-build:
+    name: Build the LCDP API npm package
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js (same version as the CI image)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Install pnpm and Aikido safe-chain (same versions as the CI image)
+        run: |
+          npm install -g pnpm@11.5.2 @aikidosec/safe-chain@1.5.7
+          safe-chain setup
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          echo "node $(node -v), npm $(npm -v), pnpm $(pnpm -v)"
+
+      # The package version is the tag (v1.2.3 -> 1.2.3), as on Bitbucket.
+      - name: Set the release version
+        run: |
+          aikido-pnpm version --allow-same-version "${GITHUB_REF_NAME}"
+
+      - name: Install the development dependencies
+        run: aikido-pnpm install --only=dev --safe-chain-skip-minimum-package-age
+
+      # The archive is built here and published by npm-publish, the only job
+      # holding id-token: write, which runs no code from the repository.
+      - name: Pack the package
+        run: aikido-pnpm pack --pack-destination "${RUNNER_TEMP}/npm"
+
+      - name: Check the package with npm publish --dry-run
+        working-directory: ${{ runner.temp }}/npm
+        run: npm publish ./*.tgz --dry-run --tag latest
+
+      - name: Keep the package for the publication job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # BEFORE / AFTER (OIDC) - npm publication
+  #   Bitbucket: `create-npmrc` (script of the CI image) appended the
+  #     variable NPM_TOKEN to ~/.npmrc, then
+  #     `aikido-pnpm publish --no-git-checks --tag latest`. Long-lived
+  #     token, readable by every command of the step.
+  #   GitHub: no npm token and no .npmrc. `id-token: write` lets npm
+  #     (>= 11.5.1) swap the GitHub OIDC token for a one-shot publish
+  #     token; npm checks repository + workflow file + environment
+  #     (npm-release) against each package's trusted publisher settings.
+  #   Variables: NPM_TOKEN removed (not recreated on GitHub).
+  # npm trusted publishing (OIDC): no npm token. The npm configuration of
+  # @lcdp/api trusts this repository, releases.yml and the environment
+  # npm-release (restricted to v* tags).
+  npm-publish:
+    name: Publish @lcdp/api to npm (dist-tag latest)
+    needs: npm-build
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write # OIDC token for this publication job only (npm, PyPI or AWS)
+    steps:
+      - name: Set up Node.js (npm >= 11.5.1 for trusted publishing)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Fetch the package built by npm-build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          echo "node $(node -v), npm $(npm -v)"
+
+      # Up to 5 attempts 10 s apart, like `retry -t 5 -d 10` on Bitbucket.
+      # A version npm already holds counts as success (re-run of the job).
+      - name: Publish with retry
+        working-directory: ${{ runner.temp }}/npm
+        run: |
+          shopt -s nullglob
+          tarballs=(./*.tgz)
+          if [ "${#tarballs[@]}" -ne 1 ]; then
+            echo "::error::expected exactly one package archive, found ${#tarballs[@]}"
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5; do
+            if output=$(npm publish "${tarballs[0]}" --tag latest 2>&1); then
+              echo "$output"
+              exit 0
+            fi
+            echo "$output"
+            if grep -q 'cannot publish over the previously published versions' <<< "$output"; then
+              echo "Version already published: nothing to do."
+              exit 0
+            fi
+            echo "Attempt ${attempt} failed."
+            if [ "$attempt" -lt 5 ]; then sleep 10; fi
+          done
+          exit 1
+
+  python-build:
+    name: Build the LCDP API Python distributions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history (setuptools-git-versioning reads the tags)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python (python3 of the CI image, Ubuntu 22.04)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+
+      - name: Install build and twine (unpinned, as in the CI image)
+        run: python3 -m pip install twine build
+
+      - name: Diagnostic - variable names and tool versions (never values)
+        run: |
+          env | cut -d= -f1 | sort
+          python3 --version
+
+      - name: Build the distributions
+        run: python3 -m build
+
+      - name: Check the distributions
+        run: python3 -m twine check dist/*
+
+      - name: Keep the distributions for the publication job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  # BEFORE / AFTER (OIDC) - PyPI publication
+  #   Bitbucket: `python3 -m twine upload -u __token__ -p ${PYPI_TOKEN}
+  #     dist/*` with the variable PYPI_TOKEN (long-lived API token).
+  #   GitHub: no token. pypa/gh-action-pypi-publish swaps the OIDC token
+  #     for a PyPI token valid 15 min at most; PyPI checks owner,
+  #     repository, workflow file (releases.yml) and environment (pypi).
+  #   Variables: PYPI_TOKEN removed (only kept by the fallback below).
+  # PyPI trusted publishing (OIDC). PyPI requires the publishing job to sit in
+  # the workflow file named in its configuration (no reusable workflow).
+  # Fallback if the OIDC is postponed: give the action the input
+  # `password: <the PYPI_TOKEN secret>` and drop id-token: write (README.md).
+  pypi-publish:
+    name: Publish lcdp-api to PyPI
+    needs: python-build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # OIDC token for this publication job only (npm, PyPI or AWS)
+    steps:
+      - name: Fetch the distributions built by python-build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-dist
+          path: dist
+
+      - name: Diagnostic - variable names (never values)
+        run: env | cut -d= -f1 | sort
+
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  # Same job as the manual workflow deploy-s3.yml (Bitbucket custom
+  # pipeline deploy-to-S3), which also ran inside the tag pipeline.
+  s3:
+    name: Build static html and deploy to s3
+    uses: ./.github/workflows/deploy-s3.yml
+    permissions:
+      contents: read
+      id-token: write # OIDC token for this publication job only (npm, PyPI or AWS)

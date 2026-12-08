@@ -19,7 +19,7 @@
   "author": "Le Comptoir Des Pharmacies",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/LeComptoirDesPharmacies/api.git"
   },
   "devEngines": {
     "runtime": {
