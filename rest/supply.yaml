@@ -422,7 +422,7 @@ components:
           type: integer
           format: int64
           nullable: true
-          description: 'User the rule belongs to; null for an exclusion, maximum unit price, minimum discount or minimum lapsing duration rule applying to every user'
+          description: 'User the rule belongs to; null for an exclusion, maximum unit price, minimum discount, minimum lapsing duration or stock coverage rule applying to every user'
         scope:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
