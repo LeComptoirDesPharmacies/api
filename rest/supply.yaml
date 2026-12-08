@@ -636,7 +636,7 @@ components:
             - minimalLapsingDuration
 
     StockCoverageRuleParameters:
-      description: 'Requires an owner and accepts no scope'
+      description: 'Accepts no scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
