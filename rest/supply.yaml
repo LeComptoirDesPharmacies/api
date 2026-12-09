@@ -131,7 +131,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id, source and active state; a new rule is active, and rules missing from the batch are kept'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active, and rules missing from the batch are kept'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
@@ -231,7 +231,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Update the scopes and parameters of a supply rule'
-      description: 'The rule keeps its id, owner, source, type and active state; an unknown product or laboratory gives a warning'
+      description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning'
       operationId: 'updateSupplyRule'
       security:
         - bearerAuth: []
@@ -453,7 +453,7 @@ components:
           description: 'User the rule belongs to; null for an exclusion, maximum unit price, minimum discount, minimum lapsing duration or stock coverage rule applying to every user'
         source:
           type: string
-          description: 'Where the rule comes from, as its writer names it; set when the rule is created'
+          description: 'Where the last write of the rule comes from, as its writer names it'
         scope:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
@@ -508,6 +508,9 @@ components:
     SupplyRuleUpdateParameters:
       type: object
       properties:
+        source:
+          type: string
+          description: 'Where the last write of the rule comes from, as its writer names it'
         scope:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
