@@ -27,7 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
-      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; the other rules are stored for their consumers only'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner, the other rules being stored for their consumers only; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
@@ -64,7 +64,7 @@ paths:
       tags:
         - 'SearchSupplyRule'
       summary: 'Get supply rules'
-      description: 'A user who is not an administrator gets its own rules and the rules without owner; rules are sorted by id'
+      description: 'A user who is not an administrator gets its own rules and the rules without owner'
       operationId: 'getSupplyRules'
       security:
         - bearerAuth: []
@@ -86,6 +86,21 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
         - $ref: '#/components/parameters/SupplyRuleOwnedParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
+        - in: query
+          name: 'orderBy'
+          description: 'Sort by'
+          schema:
+            type: string
+            default: 'ID:asc'
+            enum:
+              [
+                'ID:asc',
+                'ID:desc',
+                'TYPE:asc',
+                'TYPE:desc',
+                'UPDATED_AT:asc',
+                'UPDATED_AT:desc',
+              ]
         - in: query
           name: 'p'
           description: 'Page number to search for (start at 0)'
@@ -155,6 +170,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Activate or deactivate supply rules matching the filters'
+      description: 'An owner or a rule id is required'
       operationId: 'updateSupplyRules'
       security:
         - bearerAuth: []
@@ -169,9 +185,9 @@ paths:
       requestBody:
         required: true
         content:
-          application/json:
+          application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/SupplyRuleUpdateParameters'
+              $ref: '#/components/schemas/SupplyRulesUpdateParameters'
       responses:
         204:
           description: 'Matching supply rules updated, if any'
@@ -185,6 +201,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Delete supply rules matching the filters'
+      description: 'An owner or a rule id is required'
       operationId: 'deleteSupplyRules'
       security:
         - bearerAuth: []
@@ -212,7 +229,7 @@ paths:
         - 'ManageSupplyRule'
       summary: 'Replace the scopes and parameters of a supply rule'
       description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning'
-      operationId: 'replaceSupplyRule'
+      operationId: 'updateSupplyRule'
       security:
         - bearerAuth: []
         - apiKeyAuth: []
@@ -226,7 +243,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SupplyRuleReplacementParameters'
+              $ref: '#/components/schemas/SupplyRuleUpdateParameters'
       responses:
         200:
           description: 'Supply rule replaced'
@@ -372,11 +389,11 @@ components:
       type: string
       description: 'Reference price of a product'
       enum:
-        - PRIX_ACHAT
-        - PRMP
-        - PRIX_CIBLE
-        - PRIX_PROMO
-        - PRIX_1MOIS
+        - PURCHASE_PRICE
+        - WEIGHTED_AVERAGE_OFFER_PRICE
+        - TARGET_PRICE
+        - PROMOTIONAL_PRICE
+        - MEDIAN_SALE_PRICE
 
     SupplyRuleScope:
       type: object
@@ -416,7 +433,7 @@ components:
 
     SupplyRuleCreationParameters:
       type: object
-      description: 'Applies to the products of scope, every product when absent, except those of excludedScope; each type of parameters states the scopes it accepts'
+      description: 'Applies to the products of scope, every product when absent, except those of excludedScope, both being given for a laboratory except one of its products; each type of parameters states the scopes it accepts'
       properties:
         ownerId:
           type: integer
@@ -448,7 +465,7 @@ components:
             weight:
               type: integer
               format: int32
-              description: 'Sum of the weights of the scope fields; among the rules of a type matching a product, the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
+              description: 'Sum of the weights of the scope fields'
             createdAt:
               type: string
               format: date-time
@@ -474,7 +491,7 @@ components:
             - updatedAt
             - updatedBy
 
-    SupplyRuleReplacementParameters:
+    SupplyRuleUpdateParameters:
       type: object
       properties:
         scope:
@@ -486,7 +503,7 @@ components:
       required:
         - parameters
 
-    SupplyRuleUpdateParameters:
+    SupplyRulesUpdateParameters:
       type: object
       properties:
         active:
@@ -641,14 +658,14 @@ components:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
           properties:
-            coverageDays:
+            coverage:
               type: integer
               format: int32
               description: 'Days of stock to cover'
               minimum: 30
               multipleOf: 15
           required:
-            - coverageDays
+            - coverage
 
     PriceCategoryRuleParameters:
       description: 'Requires an owner; no scope, a single laboratory or a single product, without excluded scope'
@@ -667,11 +684,11 @@ components:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
           properties:
-            gapPercent:
+            gap:
               type: number
-              description: 'Gap to the reference price in percent'
+              description: 'Percentage added to the reference price'
           required:
-            - gapPercent
+            - gap
 
   securitySchemes:
     bearerAuth:
