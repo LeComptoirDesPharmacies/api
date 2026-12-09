@@ -227,7 +227,7 @@ paths:
     put:
       tags:
         - 'ManageSupplyRule'
-      summary: 'Replace the scopes and parameters of a supply rule'
+      summary: 'Update the scopes and parameters of a supply rule'
       description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning'
       operationId: 'updateSupplyRule'
       security:
@@ -246,7 +246,7 @@ paths:
               $ref: '#/components/schemas/SupplyRuleUpdateParameters'
       responses:
         200:
-          description: 'Supply rule replaced'
+          description: 'Supply rule updated'
           content:
             application/json:
               schema:
