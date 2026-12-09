@@ -79,6 +79,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleSourcesParameter'
         - $ref: '#/components/parameters/SupplyRuleLaboratoryIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
@@ -130,7 +131,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active, and rules missing from the batch are kept'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id, source and active state; a new rule is active, and rules missing from the batch are kept'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
@@ -182,6 +183,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleSourcesParameter'
       requestBody:
         required: true
         content:
@@ -213,6 +215,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleTypesParameter'
+        - $ref: '#/components/parameters/SupplyRuleSourcesParameter'
       responses:
         204:
           description: 'Matching supply rules deleted, if any'
@@ -228,7 +231,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Update the scopes and parameters of a supply rule'
-      description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning'
+      description: 'The rule keeps its id, owner, source, type and active state; an unknown product or laboratory gives a warning'
       operationId: 'updateSupplyRule'
       security:
         - bearerAuth: []
@@ -313,6 +316,14 @@ components:
         type: array
         items:
           $ref: '#/components/schemas/SupplyRuleType'
+    SupplyRuleSourcesParameter:
+      in: query
+      name: 'source[eq]'
+      description: 'Filter on rule sources'
+      schema:
+        type: array
+        items:
+          type: string
     SupplyRuleLaboratoryIdsParameter:
       in: query
       name: 'lab[eq]'
@@ -440,6 +451,9 @@ components:
           format: int64
           nullable: true
           description: 'User the rule belongs to; null for an exclusion, maximum unit price, minimum discount, minimum lapsing duration or stock coverage rule applying to every user'
+        source:
+          type: string
+          description: 'Where the rule comes from, as its writer names it; set when the rule is created'
         scope:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
