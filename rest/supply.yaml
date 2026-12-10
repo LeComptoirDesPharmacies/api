@@ -507,7 +507,7 @@ components:
               description: 'Whether the rule is applied'
             scopeWeight:
               type: integer
-              description: 'How specific the rule is: 128 for a rule with an owner, plus the weights of the scope fields given; each weight is above the sum of the lower ones, so a rule of the user comes before a rule without owner, and a scope with a field comes before any scope without it whatever its lower fields'
+              description: 'How specific the rule is, in three blocks each heavier than the whole block below it: 16384 for a rule with an owner, plus 128 times the sum of the weights of the scope fields given, plus the sum of the weights of the excludedScope fields given. A rule of the user comes before a rule without owner whatever their scopes; a scope field comes before any combination of lower fields; an exception only ranks two rules whose scopes weigh the same'
             parameterWeight:
               type: number
               description: 'How demanding the parameters are, the higher the more demanding; compares the rules of a same type only: the opposite of the maximum unit price, the minimum discount, the minimum lapsing duration in days, 0 for the other types'
