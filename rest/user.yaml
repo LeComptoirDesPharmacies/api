@@ -3341,6 +3341,7 @@ components:
           type: string
           description: 'Reason code'
           enum:
+            - BUSINESS_INSIGHTS_MATCH_FAILED
             - PSC_FORM_ALTERED
             - UNVERIFIED_BUSINESS_PSC
             - UNKNOWN
