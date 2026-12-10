@@ -85,6 +85,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
+        - $ref: '#/components/parameters/SupplyRuleSeasonsParameter'
         - $ref: '#/components/parameters/SupplyRuleOwnedParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
@@ -366,6 +367,14 @@ components:
         type: array
         items:
           type: number
+    SupplyRuleSeasonsParameter:
+      in: query
+      name: 'season[eq]'
+      description: 'Filter on seasons listed in the scope'
+      schema:
+        type: array
+        items:
+          type: string
     SupplyRuleOwnedParameter:
       in: query
       name: 'o[pr]'
@@ -438,6 +447,12 @@ components:
           items:
             type: number
             example: 2.1
+        seasons:
+          type: array
+          description: 'Product seasons (weight 10)'
+          items:
+            type: string
+            example: 'ete_solaire'
         restricted:
           type: boolean
           description: 'Products only sold by laboratories, or not (weight 10)'
@@ -458,6 +473,14 @@ components:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
           $ref: '#/components/schemas/SupplyRuleScope'
+        months:
+          type: array
+          description: 'Months of the year, from 1 to 12, in which the rule applies; every month when absent'
+          items:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 12
         parameters:
           $ref: '#/components/schemas/AnySupplyRuleParameters'
       required:
@@ -515,6 +538,14 @@ components:
           $ref: '#/components/schemas/SupplyRuleScope'
         excludedScope:
           $ref: '#/components/schemas/SupplyRuleScope'
+        months:
+          type: array
+          description: 'Months of the year, from 1 to 12, in which the rule applies; every month when absent'
+          items:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 12
         parameters:
           $ref: '#/components/schemas/AnySupplyRuleParameters'
       required:
