@@ -429,12 +429,12 @@ components:
             $ref: 'product.yaml#/components/schemas/ProductType'
         productSecondaryTypes:
           type: array
-          description: 'Product secondary types (weight 10); a rule using them is not applied to supply needs'
+          description: 'Product secondary types (weight 10)'
           items:
             $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
         vatRates:
           type: array
-          description: 'VAT rates in percent (weight 10); a rule using them is not applied to supply needs'
+          description: 'VAT rates in percent (weight 10)'
           items:
             type: number
             example: 2.1
