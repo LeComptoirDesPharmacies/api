@@ -27,7 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
-      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; every matching exclusion excludes, and for each other type, the matching rule of the highest priority applies (see orderBy PRIORITY)'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
@@ -90,7 +90,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
           name: 'orderBy'
-          description: 'Sort by'
+          description: 'Sort by; PRIORITY sorts by scopeWeight, then parameterWeight, then id descending for PRIORITY:desc, so that among the rules of a type matching a product the first one listed is the one applied'
           schema:
             type: string
             default: 'ID:asc'
@@ -102,6 +102,8 @@ paths:
                 'TYPE:desc',
                 'UPDATED_AT:asc',
                 'UPDATED_AT:desc',
+                'PRIORITY:asc',
+                'PRIORITY:desc',
               ]
         - in: query
           name: 'p'
@@ -422,41 +424,41 @@ components:
       properties:
         productIds:
           type: array
-          description: 'Products (weight 1000)'
+          description: 'Products (weight 64)'
           items:
             type: integer
             format: int64
         laboratoryIds:
           type: array
-          description: 'Laboratories (weight 10)'
+          description: 'Laboratories (weight 32)'
           items:
             type: integer
             format: int64
         productTypes:
           type: array
-          description: 'Product types (weight 10)'
+          description: 'Product types (weight 16)'
           items:
             $ref: 'product.yaml#/components/schemas/ProductType'
         productSecondaryTypes:
           type: array
-          description: 'Product secondary types (weight 10)'
+          description: 'Product secondary types (weight 8)'
           items:
             $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
         vatRates:
           type: array
-          description: 'VAT rates in percent (weight 10)'
+          description: 'VAT rates in percent (weight 4)'
           items:
             type: number
             example: 2.1
         seasons:
           type: array
-          description: 'Product seasons (weight 10)'
+          description: 'Product seasons (weight 2)'
           items:
             type: string
             example: 'ete_solaire'
         restricted:
           type: boolean
-          description: 'Products only sold by laboratories, or not (weight 10)'
+          description: 'Products only sold by laboratories, or not (weight 1)'
 
     SupplyRuleCreationParameters:
       type: object
@@ -500,10 +502,12 @@ components:
             active:
               type: boolean
               description: 'Whether the rule is applied'
-            weight:
+            scopeWeight:
               type: integer
-              format: int32
-              description: 'Sum of the weights of the scope fields'
+              description: 'How specific the rule is: 128 for a rule with an owner, plus the weights of the scope fields given; each weight is above the sum of the lower ones, so a rule of the user comes before a rule without owner, and a scope with a field comes before any scope without it whatever its lower fields'
+            parameterWeight:
+              type: number
+              description: 'How demanding the parameters are, the higher the more demanding; compares the rules of a same type only: the opposite of the maximum unit price, the minimum discount, the minimum lapsing duration in days, 0 for the other types'
             createdAt:
               type: string
               format: date-time
@@ -523,7 +527,8 @@ components:
           required:
             - id
             - active
-            - weight
+            - scopeWeight
+            - parameterWeight
             - createdAt
             - createdBy
             - updatedAt
