@@ -410,6 +410,7 @@ components:
       description: 'Reference price of a product'
       enum:
         - PURCHASE_PRICE
+        - ESTIMATED_PURCHASE_PRICE
         - WEIGHTED_AVERAGE_OFFER_PRICE
         - TARGET_PRICE
         - PROMOTIONAL_PRICE
