@@ -27,7 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
-      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner, in their months; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
@@ -64,7 +64,7 @@ paths:
       tags:
         - 'SearchSupplyRule'
       summary: 'Get supply rules'
-      description: 'A user who is not an administrator gets its own rules and the rules without owner'
+      description: 'A user who is not an administrator and gives no owner gets its own rules and the rules without owner'
       operationId: 'getSupplyRules'
       security:
         - bearerAuth: []
@@ -389,7 +389,7 @@ components:
         userId:
           type: integer
           format: int64
-          description: 'User to compute supply needs for, owner of the rules applied'
+          description: 'User to compute supply needs for'
       required:
         - userId
 
@@ -422,41 +422,41 @@ components:
       properties:
         productIds:
           type: array
-          description: 'Products (weight 1000)'
+          description: 'Products'
           items:
             type: integer
             format: int64
         laboratoryIds:
           type: array
-          description: 'Laboratories (weight 10)'
+          description: 'Laboratories'
           items:
             type: integer
             format: int64
         productTypes:
           type: array
-          description: 'Product types (weight 10)'
+          description: 'Product types'
           items:
             $ref: 'product.yaml#/components/schemas/ProductType'
         productSecondaryTypes:
           type: array
-          description: 'Product secondary types (weight 10)'
+          description: 'Product secondary types'
           items:
             $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
         vatRates:
           type: array
-          description: 'VAT rates in percent (weight 10)'
+          description: 'VAT rates in percent'
           items:
             type: number
             example: 2.1
         seasons:
           type: array
-          description: 'Product seasons (weight 10)'
+          description: 'Product seasons'
           items:
             type: string
             example: 'ete_solaire'
         restricted:
           type: boolean
-          description: 'Products only sold by laboratories, or not (weight 10)'
+          description: 'Products only sold by laboratories, or not'
 
     SupplyRuleCreationParameters:
       type: object
@@ -500,10 +500,6 @@ components:
             active:
               type: boolean
               description: 'Whether the rule is applied'
-            weight:
-              type: integer
-              format: int32
-              description: 'Sum of the weights of the scope fields'
             createdAt:
               type: string
               format: date-time
@@ -523,7 +519,6 @@ components:
           required:
             - id
             - active
-            - weight
             - createdAt
             - createdBy
             - updatedAt
