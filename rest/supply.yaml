@@ -450,7 +450,7 @@ components:
           type: integer
           format: int64
           nullable: true
-          description: 'User the rule belongs to; null for an exclusion, maximum unit price, minimum discount, minimum lapsing duration or stock coverage rule applying to every user'
+          description: 'User the rule belongs to; null for a rule applying to every user'
         source:
           type: string
           description: 'Where the last write of the rule comes from, as its writer names it'
@@ -670,7 +670,6 @@ components:
             - minimalLapsingDuration
 
     StockCoverageRuleParameters:
-      description: 'Accepts no scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -685,7 +684,6 @@ components:
             - coverage
 
     PriceCategoryRuleParameters:
-      description: 'Requires an owner; no scope, or a scope listing laboratories only, products only or VAT rates only, without excluded scope'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
@@ -696,7 +694,7 @@ components:
             - priceCategory
 
     PriceGapRuleParameters:
-      description: 'Applies to the reference price given by the price category rule; requires an owner; no scope, or a scope listing laboratories only, products only or VAT rates only, without excluded scope'
+      description: 'Applies to the reference price given by the price category rule'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
