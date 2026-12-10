@@ -475,7 +475,7 @@ components:
           $ref: '#/components/schemas/SupplyRuleScope'
         months:
           type: array
-          description: 'Months of the year, from 1 to 12, in which the rule applies; every month when absent'
+          description: 'Months of the year, from 1 to 12, in which the rule applies; every month when absent or empty'
           items:
             type: integer
             format: int32
@@ -540,7 +540,7 @@ components:
           $ref: '#/components/schemas/SupplyRuleScope'
         months:
           type: array
-          description: 'Months of the year, from 1 to 12, in which the rule applies; every month when absent'
+          description: 'Months of the year, from 1 to 12, in which the rule applies; every month when absent or empty'
           items:
             type: integer
             format: int32
