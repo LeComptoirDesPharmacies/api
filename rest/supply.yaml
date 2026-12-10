@@ -27,7 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
-      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; every matching exclusion excludes, and for each other type, the matching rule of the highest priority applies (see orderBy PRIORITY)'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner; every matching exclusion excludes, and for each other type, the matching rule of the highest scopeWeight applies, then of the highest parameterWeight, then the latest one (see orderBy of GET /supply-rules)'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
@@ -90,21 +90,24 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
         - in: query
           name: 'orderBy'
-          description: 'Sort by; PRIORITY sorts by scopeWeight, then parameterWeight, then id descending for PRIORITY:desc, so that among the rules of a type matching a product the first one listed is the one applied'
+          description: 'Sort keys, applied in the order given, then the id ascending when the id is not one of them. orderBy=SCOPE_WEIGHT:desc&orderBy=PARAMETER_WEIGHT:desc&orderBy=ID:desc lists the rules in the order the supply needs apply them: among the rules of a type matching a product, the first one listed is the one applied'
           schema:
-            type: string
-            default: 'ID:asc'
-            enum:
-              [
-                'ID:asc',
-                'ID:desc',
-                'TYPE:asc',
-                'TYPE:desc',
-                'UPDATED_AT:asc',
-                'UPDATED_AT:desc',
-                'PRIORITY:asc',
-                'PRIORITY:desc',
-              ]
+            type: array
+            items:
+              type: string
+              enum:
+                [
+                  'ID:asc',
+                  'ID:desc',
+                  'TYPE:asc',
+                  'TYPE:desc',
+                  'UPDATED_AT:asc',
+                  'UPDATED_AT:desc',
+                  'SCOPE_WEIGHT:asc',
+                  'SCOPE_WEIGHT:desc',
+                  'PARAMETER_WEIGHT:asc',
+                  'PARAMETER_WEIGHT:desc',
+                ]
         - in: query
           name: 'p'
           description: 'Page number to search for (start at 0)'
