@@ -27,7 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
-      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner, in their months; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule listing products before one that does not, then a rule whose scope gives every field of another and more, then the most restrictive'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner, in their months; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule whose scope matches listed products before one that does not, then a rule whose scope matches on every field of another and more, then the most restrictive'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
@@ -84,7 +84,7 @@ paths:
         - $ref: '#/components/parameters/SupplyRuleProductIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleProductTypesParameter'
         - $ref: '#/components/parameters/SupplyRuleProductSecondaryTypesParameter'
-        - $ref: '#/components/parameters/SupplyRuleVatRatesParameter'
+        - $ref: '#/components/parameters/SupplyRuleVatIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleSeasonsParameter'
         - $ref: '#/components/parameters/SupplyRuleOwnedParameter'
         - $ref: '#/components/parameters/SupplyRuleActiveParameter'
@@ -340,7 +340,7 @@ components:
     SupplyRuleLaboratoryIdsParameter:
       in: query
       name: 'lab[eq]'
-      description: 'Filter on laboratory ids listed in the scope'
+      description: 'Filter on laboratory ids the scope matches on'
       schema:
         type: array
         items:
@@ -349,7 +349,7 @@ components:
     SupplyRuleProductIdsParameter:
       in: query
       name: 'pId[eq]'
-      description: 'Filter on product ids listed in the scope'
+      description: 'Filter on product ids the scope matches on'
       schema:
         type: array
         items:
@@ -358,7 +358,7 @@ components:
     SupplyRuleProductTypesParameter:
       in: query
       name: 'pt[eq]'
-      description: 'Filter on product types listed in the scope'
+      description: 'Filter on product types the scope matches on'
       schema:
         type: array
         items:
@@ -366,23 +366,23 @@ components:
     SupplyRuleProductSecondaryTypesParameter:
       in: query
       name: 'spt[eq]'
-      description: 'Filter on product secondary types listed in the scope'
+      description: 'Filter on product secondary types the scope matches on'
       schema:
         type: array
         items:
           $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
-    SupplyRuleVatRatesParameter:
+    SupplyRuleVatIdsParameter:
       in: query
       name: 'vat[eq]'
-      description: 'Filter on VAT rates listed in the scope'
+      description: 'Filter on VAT ids the scope matches on'
       schema:
         type: array
         items:
-          type: number
+          type: string
     SupplyRuleSeasonsParameter:
       in: query
       name: 'season[eq]'
-      description: 'Filter on seasons listed in the scope'
+      description: 'Filter on seasons the scope matches on'
       schema:
         type: array
         items:
@@ -430,6 +430,15 @@ components:
 
     SupplyRuleScope:
       type: object
+      description: 'Products the rule applies to: those of match, every product when match is absent, except those of except; a laboratory except one of its products gives both'
+      properties:
+        match:
+          $ref: '#/components/schemas/SupplyRuleCriteria'
+        except:
+          $ref: '#/components/schemas/SupplyRuleCriteria'
+
+    SupplyRuleCriteria:
+      type: object
       description: 'Set of products: a product matches when it satisfies every field given, with any of its values; an empty list is a field not given, and one field at least is given'
       properties:
         productIds:
@@ -454,12 +463,12 @@ components:
           description: 'Product secondary types'
           items:
             $ref: 'product.yaml#/components/schemas/ProductSecondaryType'
-        vatRates:
+        vatIds:
           type: array
-          description: 'VAT rates in percent'
+          description: 'VAT ids, as /vats lists them'
           items:
-            type: number
-            example: 2.1
+            type: string
+            example: 'vat3'
         seasons:
           type: array
           description: 'Product seasons'
@@ -472,7 +481,7 @@ components:
 
     SupplyRuleCreationParameters:
       type: object
-      description: 'Applies to the products of scope, every product when absent, except those of excludedScope, both being given for a laboratory except one of its products; each type of parameters states the scopes it accepts'
+      description: 'Applies to the products of scope, every product when absent; each type of parameters states the scope it accepts'
       properties:
         ownerId:
           type: integer
@@ -483,8 +492,6 @@ components:
           type: string
           description: 'Where the last write of the rule comes from, as its writer names it'
         scope:
-          $ref: '#/components/schemas/SupplyRuleScope'
-        excludedScope:
           $ref: '#/components/schemas/SupplyRuleScope'
         months:
           type: array
@@ -543,8 +550,6 @@ components:
           type: string
           description: 'Where the last write of the rule comes from, as its writer names it'
         scope:
-          $ref: '#/components/schemas/SupplyRuleScope'
-        excludedScope:
           $ref: '#/components/schemas/SupplyRuleScope'
         months:
           type: array
@@ -662,13 +667,13 @@ components:
         - type
 
     ExclusionRuleParameters:
-      description: 'Excludes the products of the scope, which is required; every matching exclusion applies'
+      description: 'Excludes the products of the scope, whose match is required; every matching exclusion applies'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
 
     MaxUnitPriceRuleParameters:
-      description: 'Only lowers the maximal unit price of a need; requires a scope listing products only, without excluded scope'
+      description: 'Only lowers the maximal unit price of a need; requires a scope matching on products only, without except'
       allOf:
         - $ref: '#/components/schemas/SupplyRuleParameters'
         - type: object
