@@ -132,7 +132,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Create or replace supply rules'
-      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active, and rules missing from the batch are kept'
+      description: 'A rule replaces the one with the same owner, type and scopes and keeps its id and active state; a new rule is active, and rules missing from the batch are kept; only an administrator writes a rule without owner'
       operationId: 'createOrUpdateSupplyRules'
       security:
         - bearerAuth: []
@@ -140,6 +140,9 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - PHARMAIDE_SUPPLY
       requestBody:
         required: true
         content:
@@ -172,7 +175,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Activate or deactivate supply rules matching the filters'
-      description: 'An owner or a rule id is required'
+      description: 'An owner or a rule id is required; a user who is not an administrator and gives no owner affects its own rules only'
       operationId: 'updateSupplyRules'
       security:
         - bearerAuth: []
@@ -180,6 +183,9 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - PHARMAIDE_SUPPLY
       parameters:
         - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
@@ -204,7 +210,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Delete supply rules matching the filters'
-      description: 'An owner or a rule id is required'
+      description: 'An owner or a rule id is required; a user who is not an administrator and gives no owner affects its own rules only'
       operationId: 'deleteSupplyRules'
       security:
         - bearerAuth: []
@@ -212,6 +218,9 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - PHARMAIDE_SUPPLY
       parameters:
         - $ref: '#/components/parameters/SupplyRuleAffectedOwnerIdsParameter'
         - $ref: '#/components/parameters/SupplyRuleIdsParameter'
@@ -232,7 +241,7 @@ paths:
       tags:
         - 'ManageSupplyRule'
       summary: 'Update the scopes and parameters of a supply rule'
-      description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning'
+      description: 'The rule keeps its id, owner, type and active state; an unknown product or laboratory gives a warning; only an administrator updates a rule without owner, and a rule of another user is not found'
       operationId: 'updateSupplyRule'
       security:
         - bearerAuth: []
@@ -240,6 +249,9 @@ paths:
       x-restrict:
         roles:
           - ADMINISTRATOR
+          - SELLER_BUYER
+        capabilities:
+          - PHARMAIDE_SUPPLY
       parameters:
         - $ref: '#/components/parameters/SupplyRuleIdParameter'
       requestBody:
