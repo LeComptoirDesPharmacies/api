@@ -27,7 +27,7 @@ paths:
       tags:
         - 'ManageSupply'
       summary: 'Get supply needs for a user'
-      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner, in their months; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule whose scope matches listed products before one that does not, then a rule whose scope matches on every field of another and more, then the most restrictive'
+      description: 'Applies the active exclusion, maximum unit price, minimum discount and minimum lapsing duration rules of the user and the rules without owner, in their months; every matching exclusion excludes, and for the other types the rules of the user apply before the rules without owner, then a rule whose scope matches listed products before one that does not, then a rule whose scope matches on every field of another and more, then the most restrictive; none of a type is applied when one of its rules matches or excepts on a product secondary type, a VAT or a season'
       operationId: 'createSupplyNeeds'
       security:
         - bearerAuth: []
