@@ -3317,6 +3317,8 @@ components:
           enum:
             - PSC_FORM_ALTERED
             - UNVERIFIED_BUSINESS_PSC
+            - PSC_MISSING
+            - DOCUMENT_INCOMPLETE
             - UNKNOWN
         value:
           type: string
