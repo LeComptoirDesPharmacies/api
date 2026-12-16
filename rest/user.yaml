@@ -2193,6 +2193,9 @@ components:
         pickupEnabled:
           type: boolean
           description: 'True if user have pickup enabled, false if not'
+        pharmamlEnabled:
+          type: boolean
+          description: 'True if user have PharmaML enabled, false if not'
         delegatedServices:
           $ref: '#/components/schemas/UserDelegatedServices'
         restrictedFeatures:
@@ -2386,6 +2389,9 @@ components:
         pickupEnabled:
           type: boolean
           description: 'True if user have pickup enabled, false if not'
+        pharmamlEnabled:
+          type: boolean
+          description: 'True if user have PharmaML enabled, false if not'
         threads:
           $ref: '#/components/schemas/UserThreads'
         rules:
