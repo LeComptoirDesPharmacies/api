@@ -3325,6 +3325,7 @@ components:
             - UNVERIFIED_BUSINESS_PSC
             - PSC_MISSING
             - DOCUMENT_INCOMPLETE
+            - BUSINESS_INSIGHTS_MATCH_FAILED
             - UNKNOWN
         value:
           type: string
