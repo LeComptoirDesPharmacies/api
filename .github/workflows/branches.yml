@@ -3,6 +3,11 @@
 # @lcdp/api, Python lcdp-api on Gemfury) on every push, as the Bitbucket
 # pipelines did.
 #
+# A push by Pill-LCDP (the team's agents: nobody has read the branch yet) only
+# runs npm-build: the jobs that publish are skipped. Once the branch is
+# reviewed, "Re-run all jobs" (not "failed jobs") publishes: triggering_actor is
+# then the person who re-runs. A new publishing job needs the same condition.
+#
 # Why: GitHub Actions translation of the `branches` section of
 # bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
 # the same steps per branch, except the Hookdeck notification, dropped with
@@ -57,6 +62,7 @@ jobs:
   #     Central reads the public key from a keyserver.
   maven:
     name: Build & Deploy the LCDP API to Maven
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     env:
       # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
@@ -196,6 +202,7 @@ jobs:
   npm-publish:
     name: Publish @lcdp/api to npm (dist-tag dev)
     needs: npm-build
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     environment: npm-dev
     permissions:
@@ -248,6 +255,7 @@ jobs:
 
   python:
     name: Build & Deploy the LCDP API to PyPI Artifactory repo (Gemfury)
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the full history (setuptools-git-versioning reads the tags)
